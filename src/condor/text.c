@@ -6430,7 +6430,62 @@ void func_800B3A48(CondorEntX *p, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800B3B84);
+static inline void step(u8 *arg0, s32 off) {
+    u16 x, y;
+    arg0[0x3A] = D_8012C58C.fx;
+    arg0[0x3B] = D_8012C590;
+    *(u16 *)(arg0 + 0x48) = D_8012C594;
+    *(u16 *)(arg0 + 0x4A) = D_8012C596;
+    *(u16 *)(arg0 + 0x4C) = D_8012C598;
+    *(u16 *)(arg0 + 0x50) = D_8012C59C;
+    *(u16 *)(arg0 + 0x52) = D_8012C59E;
+    *(u16 *)(arg0 + 0x54) = D_8012C5A0;
+    func_800A76BC((*(u16 *)(arg0 + 0x34) + off) & 0xFFF);
+    x = *(u16 *)&D_8012C544;
+    y = *(u16 *)&D_8012C548;
+    *(u16 *)(arg0 + 0x58) = x;
+    *(u16 *)(arg0 + 0x5A) = y;
+    func_800B4720(arg0);
+    func_800B4720(arg0);
+}
+
+s16 func_800B3B84(u8 *arg0) {
+    s32 a;
+    s32 b;
+    s16 c;
+
+    step(arg0, -0x80);
+    a = func_800A8158(arg0);
+    if (a != -1) {
+        return a;
+    }
+    step(arg0, 0x80);
+    b = func_800A8158(arg0);
+    if (b != a) {
+        return b;
+    }
+    step(arg0, -0x420);
+    a = func_800A8158(arg0);
+    if (a != b) {
+        return a;
+    }
+    step(arg0, 0x420);
+    b = func_800A8158(arg0);
+    if (b != a) {
+        return b;
+    }
+    step(arg0, -0x720);
+    a = func_800A8158(arg0);
+    if (a != b) {
+        return a;
+    }
+    step(arg0, 0x720);
+    c = func_800A8158(arg0);
+    if (c != a) {
+        return c;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800B4060);
 

@@ -675,5 +675,10 @@ extern s16 D_8012C5E4;
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u16 h4; u8 b6; u8 b7; } CondorSpawn;
 typedef struct { s32 n0; s32 n1; } CondorCnt;
 typedef struct { u16 flags; u8 pad02[4]; u16 w06; u8 pad08[0x19]; u8 b21; u8 pad22[0x56]; } CondorObjF;
+s16 func_800B3B84(u8 *arg0);
+extern u16 D_8012C594;
+extern u16 D_8012C596;
+extern u16 D_8012C598;
+extern u16 D_8012C5A0;
 
 #endif /* CONDOR_DECLS_H */
