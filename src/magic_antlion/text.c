@@ -631,7 +631,108 @@ void func_801B1F10(void) {
     func_801B0B20(&m, &D_801E400C);
 }
 
-INCLUDE_ASM("../asm/us/magic_antlion/nonmatchings/text", func_801B1FA0);
+void func_801B1FA0(void) {
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 r;
+    s32 ang1;
+    s32 ang2;
+    s32 r2;
+    s32 r3;
+    s32 a0;
+    s32 a1;
+    s32 off_row;
+    s32 off_next2;
+    s32 off_q;
+    s32 off_next;
+    s32 sv_off;
+    s32 off_cell;
+    u8 *base;
+    u8 *row;
+    u8 *row_next;
+    u8 *cell;
+    u8 *sv;
+    u8 *p;
+
+    i = 0;
+    off_q = 0x880;
+    r = 0;
+    off_next = 0x80;
+    do {
+        r2 = r + 4;
+        if (r2 >= 0x40) {
+            r2 = 0x3F;
+        }
+        j = 0;
+        off_row = i << 7;
+        off_next2 = off_next;
+        off_cell = 0;
+        do {
+            base = D_801E3FC8;
+            cell = (u8 *)(off_q + (u32)base + off_cell);
+            row = (u8 *)(off_row + (u32)base);
+            a0 = j << 3;
+            *(u8 **)(cell + 0x0) = row + a0;
+            a1 = ((j + 1) % 16) * 8;
+            ang1 = j << 8;
+            ang2 = (j + 1) << 8;
+            *(u8 **)(cell + 0x4) = row + a1;
+            row_next = (u8 *)(off_next2 + (u32)base);
+            *(u8 **)(cell + 0x8) = row_next + a0;
+            *(u8 **)(cell + 0xC) = row_next + a1;
+            for (k = 0; k < 2; k++) {
+                p = cell + k * 0x34;
+                *(u32 *)(p + 0x10) = 0x0C000000;
+                *(u16 *)(p + 0x2A) = 0x12E;
+            }
+            for (k = 0; k < 4; k++) {
+                p = cell + k * 0x34;
+                *(u32 *)(p + 0x78) = 0x0C000000;
+                *(u8 *)(p + 0x84) = ((r * func_80039A74(ang1)) >> 11) - 0x80;
+                *(u8 *)(p + 0x85) = ((r * func_80039B40(ang1)) >> 11) - 0x80;
+                *(u8 *)(p + 0x90) = ((r * func_80039A74(ang2)) >> 11) - 0x80;
+                *(u8 *)(p + 0x91) = ((r * func_80039B40(ang2)) >> 11) - 0x80;
+                *(u8 *)(p + 0x9C) = ((r2 * func_80039A74(ang1)) >> 11) - 0x80;
+                *(u8 *)(p + 0x9D) = ((r2 * func_80039B40(ang1)) >> 11) - 0x80;
+                *(u8 *)(p + 0xA8) = ((r2 * func_80039A74(ang2)) >> 11) - 0x80;
+                {
+                    s32 tmp = r2 * func_80039B40(ang2);
+                    *(u16 *)(p + 0x92) = 0xAC;
+                    *(u16 *)(p + 0x86) = 0x3FF0;
+                    *(u8 *)(p + 0xA9) = (tmp >> 11) - 0x80;
+                }
+            }
+            j++;
+            off_cell += 0x148;
+        } while (j < 0x10);
+        r += 4;
+        i++;
+        off_q += 0x1480;
+        off_next += 0x80;
+    } while (i < 0x10);
+
+    i = 0;
+    do {
+        r3 = (i < 0x10) ? (i << 8) : 0xFC0;
+        j = 0;
+        goto loop2;
+        do {
+            s32 x;
+loop2:
+            ang1 = j << 8;
+            sv_off = (i << 7) + (j << 3);
+            x = (r3 * func_80039A74(ang1)) >> 12;
+            *(s16 *)(D_801E3FC8 + sv_off + 2) = 0;
+            *(s16 *)(D_801E3FC8 + sv_off + 0) = x;
+            *(s16 *)(D_801E3FC8 + sv_off + 4) = (-r3 * func_80039B40(ang1)) >> 12;
+            j++;
+        } while (j < 0x10);
+        *(u32 *)((i << 2) + (u32)D_801E3FC8 + 0x15080) = 0x3C808080;
+        i++;
+    } while (i < 0x11);
+    D_801E4164 = 0;
+}
 
 void func_801B22D4(s32 arg0, s32 arg1, s32 arg2) {
     s32 i;
