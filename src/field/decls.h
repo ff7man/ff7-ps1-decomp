@@ -433,7 +433,7 @@ extern u8 *D_800E0200;
 s32 func_800D152C(s16 arg0);
 void func_800BA534(u8 *arg0, u8 *arg1, u8 *arg2);
 void func_800BA7C4(void);
-M2C_UNK func_800BAF54();
+void func_800BAF54(void);
 s32 func_800D4038(void);
 extern struct { u8 pad0[1]; u8 b1; u8 pad2[2]; s32 v4; u8 pad8[0x28]; } D_80083290[];
 s32 func_800D9FFC(s16 arg0, u8 *arg1, s32 arg2);

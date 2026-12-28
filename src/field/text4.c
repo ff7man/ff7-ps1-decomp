@@ -1426,7 +1426,43 @@ void func_800BA7C4(void) {
     *q |= 3;
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800BAF54);
+void func_800BAF54(void) {
+    s16 off;
+    u8 op;
+
+    D_8009C6C4 = 0;
+    D_800722C4 = 0;
+    if (D_8009C6DC[2] != 0) {
+        do {
+            if ((u8)D_80071E24 & 3) {
+                func_800DA334(&D_800E4254, (u8 *)&D_800E0628);
+                func_800DA368(&D_800E4254, (D_800722C4 * 8) + 0x20 + D_8009C6DC);
+                if ((u8)D_80071E24 & 1) {
+                    func_800DA124(4, 0, &D_800E4254);
+                }
+                if ((u8)D_80071E24 & 2) {
+                    func_800D4840(&D_800E4254);
+                }
+            }
+            off = *(u16 *)(D_8009C6DC + 6) * 4;
+            D_800831FC[D_800722C4] = *(D_8009C6DC + (D_8009C6DC[2] * 8 + (D_800722C4 * 0x40) + off + 0x20));
+            D_800831FC[D_800722C4] |= *(D_8009C6DC + (D_8009C6DC[2] * 8 + (D_800722C4 * 0x40) + 0x21) + off) << 8;
+            op = D_8009C6DC[D_800831FC[D_800722C4]];
+            D_8009A058 = op;
+            if (op != 0) {
+                do {
+                    u16 *p = D_800831FC;
+                    D_800E0228[D_8009A058]();
+                    op = D_8009C6DC[p[D_800722C4]];
+                    D_8009A058 = op;
+                } while (op != 0);
+            }
+            D_800831FC[D_800722C4]++;
+            D_800722C4++;
+        } while (D_800722C4 < D_8009C6DC[2]);
+        D_800722C4 = 0;
+    }
+}
 
 void func_800BB1B4(void) {
     s16 i;
