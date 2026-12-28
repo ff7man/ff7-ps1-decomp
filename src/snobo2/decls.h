@@ -1033,7 +1033,7 @@ extern s16 D_800E18F8;
 extern u16 D_801069F8;
 extern s32 D_800B8380;
 void func_800A0C44(void);
-void func_800ACCBC(s32 *, s32 *, s32, s32);
+void func_800ACCBC(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
 void func_800A738C(s32 arg0, s32 *arg1);
 extern s8 D_800DF787;
 extern s8 D_800DF790;
@@ -1169,5 +1169,7 @@ extern u8 *D_800DF74C[];
 extern u8 *D_800DF760[];
 extern s16 D_800DF774[];
 extern u8 D_80106AF3[];
+extern u16 D_800DFA3C;
+typedef struct { u32 tag; u32 r0g0b0code; s32 xy0; s32 uv0; s32 xy1; s32 uv1; s32 xy2; s32 uv2; s32 xy3; s32 uv3; } Sb2PolyFT4;
 
 #endif /* SNOBO2_DECLS_H */

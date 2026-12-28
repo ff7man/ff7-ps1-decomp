@@ -4393,7 +4393,69 @@ void func_800ACB5C(Sb2FxP *arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800ACCBC);
+void func_800ACCBC(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
+    Sb2PolyFT4 *p;
+    s32 c;
+    s32 x, y;
+    s32 xl, yb, c2;
+    s32 u2, u3, w;
+
+    if (!(M2C_FIELD(D_80106AF8, u8 **, 0xC)[D_801069CC] & 0x10)) {
+        if (arg3 != 0) {
+            D_800DFA3C += 1;
+        }
+        if (*(s16 *)(arg0 + 0x12) < 3) {
+            p = (Sb2PolyFT4 *)D_8010538C;
+            p->tag = 0x09000000;
+            c = (*(s16 *)(arg0 + 0x14)) >> 3;
+            if ((u32)c >= 0xF1U) {
+                c = 0xF0;
+            }
+            p->r0g0b0code = (c << 0x10) | 0x2E000000 | (c << 8) | c;
+            *(s16 *)(arg2 + 0x10) = (*(s32 *)(arg0 + 0x24) >> 0xC) - D_80106A60;
+            *(s16 *)(arg2 + 0x12) = (*(s32 *)(arg0 + 0x28) >> 0xC) - D_80106A64;
+            *(s16 *)(arg2 + 0x14) = (*(s32 *)(arg0 + 0x2C) >> 0xC) - D_80106A68;
+            func_8003B27C((s32)arg1, (s32)(arg2 + 0x10), (s32)(arg2 + 0x54));
+            *(s32 *)(arg2 + 0x54) += *(s32 *)(arg1 + 0x14);
+            *(s32 *)(arg2 + 0x58) += *(s32 *)(arg1 + 0x18);
+            *(s32 *)(arg2 + 0x5C) += *(s32 *)(arg1 + 0x1C);
+            func_8003B51C((s32)(arg2 + 0x40));
+            *(s16 *)(arg2 + 0x14) = 0;
+            *(s16 *)(arg2 + 0x12) = 0;
+            *(s16 *)(arg2 + 0x10) = 0;
+            gte_ldv0(arg2 + 0x10);
+            gte_rtps();
+            gte_stsxy_m(arg2);
+            gte_stszotz_m(arg2 + 4);
+            x = *(s16 *)arg2;
+            y = *(s16 *)(arg2 + 2);
+            xl = x - 0x20;
+            x += 0x20;
+            yb = y - 0x28;
+            c2 = y + 0x18;
+            y = ((D_800DFA3C * 0x10) & 0x60) + 0x80;
+            u3 = y << 8;
+            p->xy0 = (yb << 0x10) | (xl & 0xFFFF);
+            p->xy1 = (yb << 0x10) | (x & 0xFFFF);
+            p->xy2 = (c2 << 0x10) | (xl & 0xFFFF);
+            p->xy3 = (c2 << 0x10) | (x & 0xFFFF);
+            u2 = u3 & 0xFFFF;
+            p->uv0 = u2 | 0x78C00000;
+            if (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) {
+                w = 0xA5001F;
+            } else {
+                w = 0x35001F;
+            }
+            u3 = u2 | w;
+            p->uv1 = u3;
+            p->uv2 = ((y + 0x1F) << 8) & 0xFF00;
+            p->uv3 = (u16)(((y + 0x1F) << 8) | 0x1F);
+            ((Sb2Tag *)p)->addr = ((Sb2Tag *)(D_80105380 + 4))->addr;
+            D_8010538C = (u8 *)p + 0x28;
+            ((Sb2Tag *)(D_80105380 + 4))->addr = (u32)p;
+        }
+    }
+}
 
 void func_800ACF90(SbRelocHdr *h) {
     SbRelocEnt *e;
