@@ -1529,7 +1529,7 @@ extern volatile u32 *D_80062D30;
 s32 func_800437AC(void *arg0, s32 arg1, s32 arg2);
 s32 func_80047060(u32 *arg0, u32 *arg1);
 s32 func_8003F500(void);
-s32 func_8003F644();
+s32 func_8003F644(void);
 extern u8 D_80062C03;
 u8 *func_80043654(u8 *arg0, u8 *arg1, s32 arg2);
 s32 func_80037D10(u32 arg0);
@@ -1921,5 +1921,7 @@ void func_80037664();
 extern s32 D_80062D10;
 extern struct { s32 fn; volatile s32 a; volatile s32 b; s32 buf[21]; } mainCb_8009AD40[];
 typedef struct { MainDrawEnv env44; u8 bg_on; u8 bg_r, bg_g, bg_b; } DrawEnvInfo;
+void func_8002E954(void *arg0, s32 arg1);
+extern M2C_UNK D_80051908;
 
 #endif /* MAIN_DECLS_H */
