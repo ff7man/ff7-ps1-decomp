@@ -2,7 +2,7 @@
 #include "magic_titan/decls.h"
 
 M2C_UNK *func_801B0040(void) {
-    func_801B5190();
+    ((void (*)(void))func_801B5190)();
     return &D_801C0EC8;
 }
 
@@ -420,9 +420,9 @@ void func_801B1B50(void) {
                 if (D_801D39A8.part != -1) {
                     func_800D3994(D_801D39A8.actor, D_801D39A8.part, sv);
                 } else {
-                    sv->vx = D_80151A4C[D_801D39A8.actor].vx;
-                    sv->vy = D_80151A4C[D_801D39A8.actor].vy;
-                    sv->vz = D_80151A4C[D_801D39A8.actor].vz;
+                    sv->vx = D_80151A4C[D_801D39A8.actor].pos.vx;
+                    sv->vy = D_80151A4C[D_801D39A8.actor].pos.vy;
+                    sv->vz = D_80151A4C[D_801D39A8.actor].pos.vz;
                 }
                 D_80158D00.vx = vec->vx + sv->vx;
                 D_80158D00.vy = vec->vy + sv->vy;
@@ -442,9 +442,9 @@ void func_801B1B50(void) {
                 if (D_801D39D4.part != -1) {
                     func_800D3994(D_801D39D4.actor, D_801D39D4.part, sv);
                 } else {
-                    sv->vx = D_80151A4C[D_801D39D4.actor].vx;
-                    sv->vy = D_80151A4C[D_801D39D4.actor].vy;
-                    sv->vz = D_80151A4C[D_801D39D4.actor].vz;
+                    sv->vx = D_80151A4C[D_801D39D4.actor].pos.vx;
+                    sv->vy = D_80151A4C[D_801D39D4.actor].pos.vy;
+                    sv->vz = D_80151A4C[D_801D39D4.actor].pos.vz;
                 }
                 D_801031E8.vx = vec->vx + sv->vx;
                 D_801031E8.vy = vec->vy + sv->vy;
@@ -1293,4 +1293,50 @@ void func_801B4F68(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_titan/nonmatchings/text", func_801B5190);
+void func_801B5190(s32 arg0, s32 arg1) {
+    u8 sp10[0x48];
+    s32 i;
+    s32 j;
+    s16 flags;
+
+    func_800D2980(D_801B5468, 0, 0, 0);
+    func_800D2538(&D_801D39A0, &D_801D399C);
+    D_801D3DA4 = 0;
+    D_801D3DA0 = 0;
+    D_801D3DAC = arg0;
+    func_800D54EC(arg0, sp10);
+    if (*(s16 *)(sp10 + 4) < D_80151A4C[arg1].pos.vz) {
+        D_801D3DA8 = *(s16 *)(sp10 + 4) + 0xBB8;
+        D_801D35B6 = 0x800;
+    } else {
+        D_801D3DA8 = *(s16 *)(sp10 + 4) - 0xBB8;
+    }
+    func_8003C21C(&D_801D35B4, &D_801D3D8C);
+    func_801B4CC4();
+    func_801B4F68();
+    func_800BBEAC(func_801B4910);
+
+    D_801D3DB0 = D_801517B4;
+    for (i = 4; i < 10; i++) {
+        ((TiPos8 *)D_801D3DD4)[i - 4] = D_80151A4C[i].pos;
+        flags = D_801517B4;
+        if (!((flags >> i) & 1)) {
+            for (j = 4; j < 10; j++) {
+                if (i != j && ((flags >> j) & 1)) {
+                    if (D_80151A4C[i].pos.vx == D_80151A4C[j].pos.vx &&
+                        D_80151A4C[i].pos.vz == D_80151A4C[j].pos.vz) {
+                        D_801D3DB0 |= 1 << i;
+                    }
+                }
+            }
+        }
+    }
+
+    if (func_80042DA8() & 0x100) {
+        ((void (*)(s32, s32, s32))func_801B2B84)((s32)&D_801D35CC, (s32)&D_801D3D8C, arg1);
+    } else {
+        ((void (*)(s32, s32, s32))func_801B2B84)((s32)&D_801D36D8, (s32)&D_801D3D8C, arg1);
+    }
+    D_800F8380 |= 8;
+    ((void (*)(s32, s16, s32))func_8001C3C4)(D_801D3DAC, D_801517B4, D_801D3DB0);
+}
