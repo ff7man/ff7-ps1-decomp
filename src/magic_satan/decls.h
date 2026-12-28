@@ -131,7 +131,7 @@ typedef struct { s16 unk0; s16 unk2; MgSVec pos; u8 padC[8]; s16 unk14; s16 unk1
 M2C_UNK func_800D54EC();
 void func_8003BF8C(MgSVec *, MgMat *);
 s32 func_801B5388(u16 *arg0);
-M2C_UNK func_801B6060();
+void func_801B6060();
 extern MgB8 D_801E07C8[];
 extern s16 D_80151A46[][0x5CE];
 extern u8 D_801C2514[];
