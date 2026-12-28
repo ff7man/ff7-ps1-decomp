@@ -9,7 +9,6 @@ void func_801B20EC(void);
 extern u8 D_801E0EAE[];
 void func_801B0BF8(void);
 typedef struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; s16 unk18; s16 unk1A; s16 unk1C; s16 unk1E; } MgTask;
-void func_801B079C();
 extern u8 D_80062D98;
 extern s16 D_8015169C;
 extern MgTask D_80162978[];
@@ -68,5 +67,15 @@ typedef struct { u8 r; u8 g; u8 b; u8 pad[17]; } NnCol;
 extern NnCol D_801E0EB8[300];
 s32 func_80042DA8(void);
 void func_8003A08C(MgVec *, MgVec *);
+typedef struct { s16 x; s16 y; s16 z; s16 idx; s16 vx; s16 vy; s16 vz; s16 pad; s32 t0; s32 t1; } NnElem;
+typedef struct { MgTag tag; u32 rgb0; s32 xy0; s32 uv0; s32 xy1; s32 uv1; s32 xy2; s32 uv2; s32 xy3; s32 uv3; } NnPolyFT4;
+typedef struct { s16 rx; s16 ry; s16 rz; s16 pad; } NnRot;
+extern NnElem D_801DBEF8[21][40];
+extern u8 D_801E0DB8[];
+extern u16 D_801E0DBC;
+extern u8 D_801E0E30[];
+extern u8 D_801E0E32[];
+extern u8 D_801E0E34[];
+void func_801B079C(NnCtx2 *arg0);
 
 #endif /* MAGIC_NANNTOKA_DECLS_H */

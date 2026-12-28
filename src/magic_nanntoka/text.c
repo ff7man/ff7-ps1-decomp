@@ -68,7 +68,94 @@ void func_801B008C(arg0) {
 
 INCLUDE_ASM("../asm/us/magic_nanntoka/nonmatchings/text", func_801B0240);
 
-INCLUDE_ASM("../asm/us/magic_nanntoka/nonmatchings/text", func_801B079C);
+void func_801B079C(NnCtx2 *arg0) {
+    NnPolyFT4 *var_t1;
+    s32 tmp;
+    s32 var_s1;
+    s32 var_s5;
+    s32 var_s6;
+    s32 j;
+    u16 *var_s2;
+    u16 *var_s3;
+    u16 *var_s4;
+    u8 *var_t0;
+    s32 idx;
+
+    var_s6 = 0;
+    var_s2 = &D_801E0DBC;
+    var_s4 = &D_801E0DBC - 1;
+    var_s3 = &D_801E0DBC - 2;
+    var_s5 = 0x50;
+    var_s1 = 0;
+    arg0->v[0].vx = -0x10;
+    arg0->v[0].vy = -0x10;
+    arg0->v[0].vz = 0;
+    arg0->v[1].vx = 0x10;
+    arg0->v[1].vy = -0x10;
+    arg0->v[1].vz = 0;
+    arg0->v[2].vx = -0x10;
+    arg0->v[2].vy = 0x10;
+    arg0->v[2].vz = 0;
+    arg0->v[3].vx = 0x10;
+    arg0->v[3].vy = 0x10;
+    arg0->v[3].vz = 0;
+    do {
+        func_8003BF8C((MgSVec *)(var_s1 + D_801E0DB8), (MgMat *)((u8 *)arg0 + var_s5));
+        var_s5 += 0x20;
+        if (D_80062D98 == 0) {
+            *var_s3 += *(u16 *)(D_801E0E30 + var_s1);
+            *var_s4 += *(u16 *)(D_801E0E32 + var_s1);
+            *var_s2 += *(u16 *)(D_801E0E34 + var_s1);
+        }
+        var_s2 += 4;
+        var_s4 += 4;
+        var_s3 += 4;
+        var_s6 += 1;
+        var_s1 += 8;
+    } while (var_s6 < 0xF);
+    var_t1 = (NnPolyFT4 *)D_801DBEF0;
+    for (var_s6 = 0; var_s6 < 0x15; var_s6++) {
+        var_t0 = (u8 *)var_t1 + 7;
+        for (j = 0; j < 0x28; j++) {
+            arg0->tm.t[0] = D_801DBEF8[var_s6][j].x * 4;
+            arg0->tm.t[1] = D_801DBEF8[var_s6][j].y * 4;
+            arg0->tm.t[2] = D_801DBEF8[var_s6][j].z;
+            idx = D_801DBEF8[var_s6][j].idx << 5;
+            gte_SetRotMatrix_d((u8 *)arg0 + (idx + 0x50));
+            gte_SetTransMatrix(&arg0->tm);
+            gte_ldv3(&arg0->v[0], &arg0->v[1], &arg0->v[2]);
+            gte_rtpt();
+            if (D_80062D98 == 0) {
+                tmp = D_801DBEF8[var_s6][j].vz;
+                D_801DBEF8[var_s6][j].x += D_801DBEF8[var_s6][j].vx;
+                D_801DBEF8[var_s6][j].z += tmp;
+                tmp -= tmp >> 4;
+                D_801DBEF8[var_s6][j].vz = tmp;
+                D_801DBEF8[var_s6][j].y += D_801DBEF8[var_s6][j].vy;
+                D_801DBEF8[var_s6][j].vy += 5;
+            }
+            gte_stflg(&arg0->flag);
+            if (!(arg0->flag & 0x60000)) {
+                gte_stsxy3(&var_t1->xy0, &var_t1->xy1, &var_t1->xy2);
+                gte_ldv0c(&arg0->v[3]);
+                gte_rtps();
+                tmp = D_801DBEF8[var_s6][j].t0;
+                var_t1->rgb0 = 0x808080;
+                var_t1->uv0 = tmp;
+                var_t1->uv1 = D_801DBEF8[var_s6][j].t1;
+                var_t1->uv2 = tmp + 0x800;
+                var_t1->uv3 = tmp + 0x808;
+                gte_stsxy(&var_t1->xy3);
+                var_t1->tag.len = 9;
+                ((u8 *)var_t1)[7] = 0x2C;
+                var_t1->tag.addr = ((MgTag *)D_801517C0)[0x20].addr;
+                ((MgTag *)D_801517C0)[0x20].addr = (u32)var_t1;
+                var_t1++;
+            }
+        }
+    }
+    D_801DBEF0 = (NnPoly *)var_t1;
+}
 
 void func_801B0BF8(void) {
     MgTask *p;
