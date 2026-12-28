@@ -558,7 +558,23 @@ BzIdx4b *func_801B17E8(BzCtx *ctx, u8 *verts, BzList4b *list) {
     return l;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B1AD0);
+void func_801B1AD0(BzCtx *arg0) {
+    s32 *p;
+    u8 *p1;
+    void *q;
+    BzCtx *ctx;
+
+    ctx = arg0;
+    p = *(s32 **)ctx;
+    p1 = (u8 *)(p + 1);
+    q = p1 + *p;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    q = func_801B0F78(ctx, p1, (BzList *)q);
+    q = func_801B123C(ctx, p1, (BzList4 *)q);
+    q = func_801B1524(ctx, p1, (BzListT3 *)q);
+    func_801B17E8(ctx, p1, (BzList4b *)q);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+}
 
 BzPolyEnt *func_801B1B68(BzTCtxF *arg0, u8 *arg1, u16 *arg2) {
     BzPolyEnt *e;

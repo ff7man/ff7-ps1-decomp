@@ -141,5 +141,6 @@ extern s16 D_801D9234[];
 extern u16 D_801D9240[];
 extern u16 D_801D924C[];
 extern u16 D_801D9258[];
+void func_801B1AD0(BzCtx *arg0);
 
 #endif /* MAGIC_BRIZAG2_DECLS_H */
