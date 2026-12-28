@@ -2761,7 +2761,71 @@ s32 func_800A76DC(s32 arg0, s32 arg1, s32 arg2) {
     return a * (arg0 >> 2) + b * (arg1 >> 2) + c * (arg2 >> 2) + D_800A8A64;
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A7730);
+s32 func_800A7730(s32 *arg0, s16 arg1)
+{
+  s32 a;
+  s32 b;
+  s32 c;
+  s32 d;
+  s32 e;
+  s32 f;
+  s32 temp_a0;
+  s32 temp_a0_2;
+  s32 var_t0;
+  s32 var_t1;
+  s32 var_v0;
+  s32 var_v1;
+  var_t0 = 0;
+  var_t1 = 0;
+  a = D_800A892C;
+  b = D_800A8930;
+  c = D_800A8934;
+  temp_a0 = (((a * (arg0[0] >> 2)) + (b * (arg0[1] >> 2))) + (c * (arg0[2] >> 2))) + D_800A8A5C;
+  if (D_800A8950 > 0)
+  {
+    if (temp_a0 >= 0)
+    {
+      var_t0 = 1;
+    }
+  }
+  if ((D_800A8950 < 0) && (temp_a0 <= 0))
+  {
+    var_t0 = 1;
+  }
+  if (var_t0 == 0)
+  {
+    var_v0 = (temp_a0 < 0) ? (-temp_a0) : (temp_a0);
+    var_v1 = (s32) D_800AB890;
+    var_v1 = var_v0 / var_v1;
+    if (arg1 > var_v1)
+    {
+      var_t0 = 1;
+    }
+  }
+  d = D_800A893C;
+  e = D_800A8940;
+  f = D_800A8944;
+  temp_a0_2 = (((d * (arg0[0] >> 2)) + (e * (arg0[1] >> 2))) + (f * (arg0[2] >> 2))) + D_800A8A64;
+  if ((D_800A8968 > 0) && (temp_a0_2 >= 0))
+  {
+    var_t1 = 1;
+  }
+  if ((D_800A8968 < 0) && (temp_a0_2 <= 0))
+  {
+    var_t1 = 1;
+  }
+  if (var_t1 == 0)
+  {
+    var_v0 = (temp_a0_2 < 0) ? (-temp_a0_2) : (temp_a0_2);
+    var_v1 = (s32) D_800D0550;
+    var_v1 = var_v0 / var_v1;
+    if (arg1 > var_v1)
+    {
+      var_t1 = 1;
+    }
+  }
+  return var_t0 & var_t1;
+}
 
 s32 func_800A7928(s32 arg0, s32 arg1, s32 arg2, s16 arg3) {
     s32 a, b, c;

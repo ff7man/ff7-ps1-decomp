@@ -184,7 +184,7 @@ extern s32 D_800D1CC8;
 extern s32 D_800D1CFC[];
 void func_800A1B64(s32 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_800A1198(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4);
-M2C_UNK func_800A1CD8(s16, M2C_UNK, M2C_UNK, M2C_UNK, s32);
+void func_800A1CD8(s32, s32, s32, s16, u16);
 extern s16 D_800A89CC;
 extern s32 *D_800A8A74;
 extern s16 D_800A8A88;
@@ -335,5 +335,6 @@ extern s32 *D_800D1C04;
 extern s32 *D_800D1C08;
 extern u8 D_800A0008;
 void func_800A385C(u16 arg0);
+s32 func_800A7730(s32 *arg0, s16 arg1);
 
 #endif /* JET_DECLS_H */
