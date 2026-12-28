@@ -134,7 +134,7 @@ extern CondorSprW D_8011CB40[];
 extern CondorSprB D_8011CB44[];
 extern CondorSprC D_8011CB48[];
 typedef struct { u16 flags; u8 pad02[2]; u8 b04; u8 b05; u16 w06; u8 pad08[2]; u16 w0A; u8 pad0C[4]; u8 b10; u8 b11; u8 b12; u8 kind; u8 pad14[0x34]; u16 w48; u16 w4A; u8 pad4C[0x2C]; } CondorEnt;
-M2C_UNK func_800A2798(s16, s16);
+void func_800A2798(s32 arg0, s32 arg1);
 extern u8 D_8012C5FC[];
 extern u8 D_8012C600[];
 extern u16 D_8018001C;

@@ -279,7 +279,6 @@ extern s32 D_800E0E14;
 void func_800B7FE0(s16 arg0, s32 arg1);
 extern s32 D_800E0E20;
 void func_800B805C(s16 arg0, s32 arg1);
-M2C_UNK func_800B1248(s16, M2C_UNK *);
 extern M2C_UNK D_800E0E48;
 void func_800B80F0(s16 arg0, s32 arg1);
 extern M2C_UNK D_800E0E84;
@@ -1155,5 +1154,10 @@ typedef struct { u8 unk0; u8 unk1; u8 pad2[2]; s16 unk4; s16 unk6; u8 pad8[0xC];
 typedef struct { u8 pad0[0x44]; s16 unk44; s16 unk46; s16 unk48; s16 unk4A; s16 unk4C; s16 unk4E; s16 unk50; s16 unk52; s16 unk54; u8 pad56[2]; s32 unk58; u8 pad5C[4]; s32 unk60; u8 pad64[0x340]; s16 unk3A4; u8 pad3A6[2]; s16 unk3A8; } Sb2MatDb;
 s32 func_8003B27C();
 void func_800B0FE4(Sb2FxK *p, Sb2MatDb *m);
+typedef struct { s16 m0; u8 bp2[0xE]; s16 m10; s16 m12; s16 m14; u8 bp16[6]; u16 m1C; u8 bp1E[6]; s32 m24; s32 m28; s32 m2C; u8 bp30[0x18]; } Sb2TmplB1248;
+typedef struct { u16 mid; s16 mx; s16 my; s16 mz; u16 ma; s16 mb; s16 mc; s16 md; } Sb2ArgB1248;
+extern Sb2TmplB1248 D_800DFE00;
+extern Sb2TmplB1248 D_800DFE48;
+void func_800B1248(s16 arg0, Sb2ArgB1248 *arg1);
 
 #endif /* SNOBO2_DECLS_H */

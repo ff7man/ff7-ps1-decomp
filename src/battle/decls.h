@@ -822,7 +822,7 @@ extern volatile s16 D_801031E8;
 extern volatile s16 D_801031EA;
 extern volatile s16 D_801031EC;
 void func_800C2864(u8 arg0);
-u8 *func_800C2704(s32, s16, s16, s32, s32, s32, s32, s32);
+u8 *func_800C2704(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5, u16 arg6, s32 arg7);
 extern BtlRect D_80151700[];
 extern u8 D_801620A4;
 void func_800AE764(s32 arg0, s32 arg1, s32 arg2);
@@ -1157,7 +1157,6 @@ extern BtlB9CW D_801518F8[];
 extern BtlB9CRGB D_8015190C[];
 void func_800C36B4(u8 arg0);
 void func_800C5864(void);
-u8 *func_800C59B8(s32, u8);
 u8 *func_800C5ADC(s32 arg0);
 void func_800BB538(s16 arg0, void *arg1, s32 arg2);
 void func_800C76C8(void *, void *, s16);
@@ -1945,5 +1944,8 @@ extern u8 D_800E7CBC[];
 extern u8 D_800E7CDC[];
 extern V8 D_800EA1C8[];
 u8 *func_800C5040(u8 arg0, u8 arg1, u8 arg2, s32 arg3, BtlTag *arg4);
+extern u8 D_800EA264[];
+s32 func_8003BC9C(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
+u8 *func_800C59B8(BtlTag *arg0, s16 arg1);
 
 #endif /* BATTLE_DECLS_H */

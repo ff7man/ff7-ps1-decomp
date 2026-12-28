@@ -411,7 +411,41 @@ void func_800A2640(void) {
     } while (i < 0x10);
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A2798);
+void func_800A2798(s32 arg0, s32 arg1) {
+    u8 *dst; s32 d; s32 i; s32 src; u32 base;
+
+    dst = (u8 *)D_8012AF5C + (arg0 * 8);
+    if ((arg1 % 100) / 10 != 0 || arg1 >= 0x64) {
+        d = (arg1 % 100) / 10;
+        i = 0;
+        base = 0x80198880;
+        src = d * 4;
+        do {
+            *(s32 *)dst = *(s32 *)((src + i * 0x80) + base);
+            i += 1;
+            dst += 0x80;
+        } while (i < 8);
+    } else {
+        i = 7;
+        do {
+            *(s32 *)dst = 0;
+            i -= 1;
+            dst += 0x80;
+        } while (i >= 0);
+    }
+
+    dst = (u8 *)D_8012AF5C + (arg0 * 8);
+    i = 0;
+    base = 0x80198880;
+    d = arg1 % 10;
+    src = d * 4;
+    do {
+        *(s32 *)(dst + 4) = *(s32 *)((src + i * 0x80) + base);
+        i += 1;
+        dst += 0x80;
+    } while (i < 8);
+    D_8012AF54++;
+}
 
 INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A28E4);
 
@@ -6147,7 +6181,7 @@ s32 func_800B332C(arg0) {
         *(u16 *)(D_8012C5FC + 2 + off) = g;
         *(u16 *)(D_8012C600 + off) = e->w48;
         *(u16 *)(D_8012C600 + 2 + off) = e->w4A;
-        func_800A2798(idx, g);
+        func_800A2798(idx, (s16)g);
     }
     D_8009A000 = 0x2B;
     D_8009A004 = 0x40;

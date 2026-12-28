@@ -3992,7 +3992,28 @@ u8 *func_800C223C(s32 arg0, u16 *arg1, u8 arg2, u8 arg3) {
     return pk[1];
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C2704);
+u8 *func_800C2704(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5, u16 arg6, s32 arg7) {
+    u8 *dm = D_80163C74;
+    u8 *sp = dm + 0xF0;
+
+    func_80044A68(dm, 1, 0, 0x1F, 0);
+    func_80046960(sp);
+    if ((arg7 & 1) == 0) {
+        *(u16 *)(sp + 0xE) = func_80046634(0x100, 0x1E7);
+    } else {
+        *(u16 *)(sp + 0xE) = func_80046634(0x100, 0x1E4);
+    }
+    sp[4] = 0x80;
+    sp[5] = 0x80;
+    sp[6] = 0x80;
+    sp[0xC] = arg3; sp[0xD] = arg4; *(u16 *)(sp + 0x10) = arg5; *(u16 *)(sp + 0x12) = arg6; *(s16 *)(sp + 0x8) = arg1; *(s16 *)(sp + 0xA) = arg2;
+    ((BtlTag *)sp)->addr = ((BtlTag *)arg0)->addr;
+    ((BtlTag *)arg0)->addr = (u32)sp;
+    ((BtlTag *)dm)->addr = ((BtlTag *)arg0)->addr;
+    ((BtlTag *)arg0)->addr = (u32)dm;
+    sp += 0x14;
+    return sp;
+}
 
 void func_800C2864(u8 arg0) {
     if (D_80163C7C == 4 && D_800FAFDC == 0 && D_801620A4 == 0) {
@@ -4697,7 +4718,39 @@ void func_800C5864(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C59B8);
+u8 *func_800C59B8(BtlTag *arg0, s16 arg1) {
+    u8 *p = D_80163C74;
+
+    func_800468FC(p);
+    *(u16 *)(p + 0x16) = 0x28A;
+    *(u16 *)(p + 0xE) = func_80046634(0x140, 0x1FE);
+    p[4] = 0x80;
+    p[5] = 0x80;
+    p[6] = 0x80;
+    func_8003BC9C(
+        D_800EA264,
+        D_800EA264 + 8,
+        D_800EA264 + 0x10,
+        D_800EA264 + 0x18,
+        p + 8,
+        p + 0x10,
+        p + 0x18,
+        p + 0x20,
+        (void *)0x1F800000,
+        (void *)0x1F800008
+    );
+    p[0xC] = arg1;
+    p[0xD] = 0xA0;
+    p[0x14] = arg1 + 0x20;
+    p[0x15] = 0xA0;
+    p[0x1C] = arg1;
+    p[0x1D] = 0xC0;
+    p[0x24] = arg1 + 0x20;
+    p[0x25] = 0xC0;
+    ((BtlTag *)p)->addr = arg0->addr;
+    arg0->addr = (u32)p;
+    return p + 0x28;
+}
 
 u8 *func_800C5ADC(s32 arg0) {
     s32 sp10;

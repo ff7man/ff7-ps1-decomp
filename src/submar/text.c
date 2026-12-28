@@ -36,7 +36,47 @@ void func_800A10E0(void) {
     D_801BA30C.f2C = k2 - a;
 }
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A11C4);
+void func_800A11C4(void) {
+    s16 var_a1;
+    s16 var_t1;
+    s16 var_t2;
+    s32 *p;
+    s32 *end;
+    s32 off;
+
+    var_t2 = 0;
+    p = (s32 *)(D_801B8B08 + D_800AD3B8 * 0x1800);
+    end = (s32 *)(D_801B8B08 + D_800AD3B8 * 0x1800 - 0x17FC);
+    var_a1 = 0x5FF;
+    while ((u32)end < (u32)p) {
+        if (*p != (s32)((((u32)p << 8) >> 8) - 4)) {
+            var_t2 = var_a1;
+            break;
+        }
+        p--;
+        var_a1--;
+    }
+    off = a_800AD3B8[0] * 0x1800;
+    p = (s32 *)(D_801B7310 + off);
+    var_t1 = 0;
+    if (*p == (s32)(((u32)end << 8) >> 8)) {
+        var_a1 = 2;
+        end = (s32 *)(D_801B7310 + off + 0x17F8);
+        p++;
+        while ((u32)p < (u32)end) {
+            if (*p != (s32)((((u32)p << 8) >> 8) - 4)) {
+                u8 *b = D_801B7310 - 4;
+                var_t1 = var_a1;
+                p[-1] = (s32)(((u32)(a_800AD3B8[0] * 0x1800 + b) << 8) >> 8);
+                break;
+            }
+            p++;
+            var_a1++;
+        }
+    }
+    D_800AD3BC = var_t1;
+    D_800AD3BA = var_t2;
+}
 
 void func_800A12EC(void) {
     func_80033E34(D_800AD330, D_800AD334, (s32)D_800B365C, 0);

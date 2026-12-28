@@ -6122,7 +6122,104 @@ void func_800B0FE4(Sb2FxK *p, Sb2MatDb *m) {
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800B1248);
+void func_800B1248(s16 arg0, Sb2ArgB1248 *arg1) {
+    Sb2V3 *q;
+    Sb2SlotA *p;
+    Sb2SlotA *s;
+    Sb2SlotA *head;
+    Sb2SlotA *s2;
+    Sb2SlotA *p2;
+    s32 i2;
+    s32 i;
+    s32 n;
+    s32 t;
+    u8 one1;
+    u8 one2;
+
+    if (D_801053A4 == 0) {
+        if (arg1->md != 0) {
+            D_800DFE00.m0 = 0xE8;
+            D_800DFE00.m10 = 0xA0;
+            D_800DFE00.m12 = 0x100;
+            D_800DFE00.m14 = 0xE0;
+        } else {
+            D_800DFE00.m0 = 0xE9;
+            D_800DFE00.m10 = 0x60;
+            D_800DFE00.m12 = 0xC0;
+            D_800DFE00.m14 = 0xA0;
+        }
+        one1 = 1;
+        D_800DFE00.m1C = arg1->mid;
+        q = &D_800C5A8C[arg0];
+        D_800DFE00.m24 = (arg1->mx + q->x) << 12;
+        D_800DFE00.m28 = (arg1->my + q->y) << 12;
+        D_800DFE00.m2C = (arg1->mz + q->z) << 12;
+        n = 0x1F;
+        i = D_801050F0;
+        do {
+            p = (Sb2SlotA *)((u8 *)&D_80103F70 + i * 0x8C);
+            if (p->flag == 0) {
+                D_801050F0 = (i + 1) & 0x1F;
+                s = p;
+                goto found1;
+            }
+            i = (i + 1) & 0x1F;
+        } while (--n != -1);
+        s = NULL;
+found1:
+        if (s != NULL) {
+            s->flag = one1;
+            s->unk1 = 0;
+            s->unk2 = arg0;
+            s->unk4 = *(Sb2Block48 *)&D_800DFE00;
+            s->unk6C.x = 0;
+            s->unk6C.y = 0;
+            s->unk6C.z = 0;
+            s->unk6C.w = 0;
+            s->unk84 = 0;
+            s->unk86 = 0;
+            s->unk88 = 0;
+            s->unk8A = 0;
+        }
+        head = s;
+        t = ((s32 *)head)[0x2C / 4] + (arg1->md != 0 ? -0x80000 : -0x40000);
+        ((s32 *)head)[0x2C / 4] = t;
+        D_800DFE48.m28 = t + (arg1->md != 0 ? -0x80000 : -0x40000);
+        one2 = 1;
+        D_800DFE48.m1C = arg1->mid;
+        n = 0x1F;
+        i2 = D_801050F0;
+        do {
+            p2 = (Sb2SlotA *)((u8 *)&D_80103F70 + i2 * 0x8C);
+            if (p2->flag == 0) {
+                D_801050F0 = (i2 + 1) & 0x1F;
+                s2 = p2;
+                goto found2;
+            }
+            i2 = (i2 + 1) & 0x1F;
+        } while (--n != -1);
+        s2 = NULL;
+found2:
+        if (s2 != NULL) {
+            s2->flag = one2;
+            s2->unk1 = 0;
+            s2->unk2 = arg0;
+            s2->unk4 = *(Sb2Block48 *)&D_800DFE48;
+            s2->unk6C.x = 0;
+            s2->unk6C.y = 0;
+            s2->unk6C.z = 0;
+            s2->unk6C.w = 0;
+            s2->unk84 = 0;
+            s2->unk86 = 0;
+            s2->unk88 = 0;
+            s2->unk8A = 0;
+        }
+        ((Sb2SlotA **)head)[0x3C / 4] = s2;
+        ((s32 *)head)[0x40 / 4] = arg1->mb;
+        ((s32 *)head)[0x44 / 4] = arg1->mc;
+        head->unk86 = arg1->ma;
+    }
+}
 
 s16 func_800B1588(s32 arg0) {
     return D_800DFE90[arg0 % 6];

@@ -172,7 +172,73 @@ void func_800A0EB0(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800A0F1C);
+void func_800A0F1C(s32 arg0, s32 arg1) {
+    SbRec8A0F1C sp10[3];
+    u8 *base;
+    u8 *prev;
+    u8 *p;
+    s16 *q;
+    s16 *r;
+    s32 i;
+    s32 val;
+
+    func_800A17A4();
+    D_801028F4 = 1;
+    if (arg0 != 0) {
+        base = &D_800DB240;
+        func_800A4930(D_801027C4, D_801027C8, base, 0x1F800000);
+        func_800A88A8(base - 0x6C, 0x1F800000);
+    }
+    if (D_800DD744 == 0) {
+        func_800A36C4(&D_800DB1F8, &D_801028F8);
+        D_8010281C = (u16)D_801027C4 + (u16)D_800BFE70[D_801028E0];
+    }
+    p = D_800C000C + ((SbQ *)D_801028D4)->unk8[D_801027C4] * 0x374;
+    func_800A5848(0x1F800000);
+    if (D_801027C4 <= 0) {
+        prev = p + 8;
+    } else {
+        u8 *q2 = D_800C000C - (-(((SbQ *)D_801028D4)->unk8[D_801027C4 - 1] * 0x374));
+        prev = q2 + 0x158;
+    }
+    for (i = 0; i < 3; i++) {
+        s32 idx = *(u8 *)(p + D_801027C8 * 4 + i + 0x254);
+        sp10[i] = *(SbRec8A0F1C *)(p + idx * 8 + 8);
+        if (idx < 7) {
+            *(u16 *)&sp10[i].bytes[2] = *(u16 *)(prev + idx * 8 + 2) - *(u16 *)(prev + 2);
+        }
+    }
+    if (D_800DD744 == 0) {
+        val = (func_800A4728(&D_801028E4, &sp10[0], &sp10[1], &sp10[2]) +
+               ((s32 *)((SbQ *)D_801028D4)->unk1C)[D_801027C4 * 3 + 1]) << 12;
+    } else {
+        val = 0x7FFFFFFF;
+    }
+    D_800DB1EC = val;
+    if (arg0 != 0) {
+        func_800A8A80(&D_800DB1D4);
+    }
+    r = &D_800DB1E6;
+    if (*r >= 9) {
+        D_800DB234 = 0;
+        D_800DB230 = 0;
+    } else {
+        func_800A48D4((u8 *)r + 0x5A, (u8 *)r + 0x4A);
+    }
+    q = &D_800DD734;
+    q[0] = (D_800DB1F8.v[0] >> 12) - (u16)D_8010284C;
+    D_800DD736 = (D_800DB1FC >> 12) - (u16)D_80102850;
+    D_800DD738 = (D_800DB200 >> 12) - (u16)D_80102854;
+    if (arg1 != 0) {
+        func_800A212C(0, 7 - (D_800BFE80[D_801028E0] - D_8010281C), 8);
+    }
+    func_800A18C4();
+    D_8010285C = func_80042B10((void *)0x1F8003FC);
+    func_800A6D28(q, 0x1F800000, D_801028F4, 0);
+    func_80042B10((void *)D_8010285C);
+    func_800A1978();
+    func_800A1A68();
+}
 
 void func_800A12DC(void) {
     D_8009D456 = D_800BFEC0[D_801028E0];
