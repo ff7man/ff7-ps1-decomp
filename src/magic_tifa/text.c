@@ -1592,7 +1592,112 @@ void func_801B4F70(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_tifa/nonmatchings/text", func_801B54E8);
+void func_801B54E8(void) {
+    s16 *scratch;
+    MgTask *t;
+    MgTask *t2;
+    s32 i;
+    s32 n;
+    s32 scale;
+
+    if (D_80062D98 == 0) {
+        MgTask *tasks = D_80162978;
+        scratch = (s16 *)0x1F800000;
+        t = &tasks[D_8015169C];
+        if (t->unk2 == 6) {
+            t2 = &D_80162978[func_800BBEAC(&func_801B24A8)];
+            *(MgB8 *)&t2->unk4 = *(MgB8 *)&t->unk4;
+            t2->unk4 += func_80042DA8() % 100 - 0x32;
+            t2->unk6 += func_80042DA8() % 100 - 0x32;
+            i = 0x1400;
+            t2->unk8 += func_80042DA8() % 100 - 0x32;
+            n = func_80042DA8() % 0x800 + 0x1100;
+            t2->unk18 = 1;
+            t2->unkC = (n * i) >> 0xC;
+            n = func_80042DA8() % 4 + 6;
+            {
+                for (i = 0; i < n; i++) {
+                    t2 = &D_80162978[func_800BBEAC(&func_801B258C)];
+                    *(MgB8 *)&t2->unk4 = *(MgB8 *)&t->unk4;
+                    t2->unk4 += func_80042DA8() % 700 - 0x15E;
+                    scale = 0xDC0;
+                    t2->unk6 += func_80042DA8() % 700 - 0x15E;
+                    t2->unk8 += func_80042DA8() % 700 - 0x15E;
+                    t2->unkC = (func_80042DA8() % 1280 + 0xA00) * scale >> 0xC;
+                    t2->unk18 = 1;
+                }
+            }
+            func_800D55F4(0x20, func_800D56A8(&t->unk4), 0x125);
+        }
+        if (t->unk2 == 5) {
+            void *mdl = D_80151F04[D_801F3D5C];
+            scratch[0x34 / 2] = 0;
+            scratch[0x36 / 2] = 0xC8;
+            scratch[0x38 / 2] = 0;
+            func_801B1258((MgTask *)mdl, (MgSVec *)(scratch + 0x34 / 2), &D_801F3D60);
+            func_800D3994(t->unk14, D_8015190F[t->unk14][0], (MgB8 *)&t->unk4);
+            t->unk6 = D_801F3D62 - 0x140;
+            t2 = &D_80162978[func_800BBEAC(&func_801B2F08)];
+            *(MgB8 *)&t2->unk4 = *(MgB8 *)&t->unk4;
+            t2->unkC = 0x32;
+            t2->unkE = 0x10E;
+            t2->unk10 = 3;
+            t2->unk12 = 0x14;
+            t2->unk18 = 0xA;
+            t2->unk1A = 6;
+            for (i = 99; i >= 0; i--) {
+                ((TfPart *)D_801F3D48)[i].unk0 = 0;
+            }
+        }
+        if (t->unk2 == 6) {
+            t2 = &D_80162978[func_800BBEAC(&func_801B2980)];
+            *(MgB8 *)&t2->unk4 = *(MgB8 *)&t->unk4;
+            t2->unkE = 0xB75;
+            t2->unkC = 0xB75;
+            t2->unk18 = 9;
+            t2->unk1A = 5;
+        }
+        if (t->unk2 == 8) {
+            t2 = &D_80162978[func_800BBEAC(&func_801B2980)];
+            *(MgB8 *)&t2->unk4 = *(MgB8 *)&t->unk4;
+            t2->unkE = 0x898;
+            t2->unkC = 0x898;
+            t2->unk18 = 7;
+            t2->unk1A = 3;
+        }
+        if (t->unk2 == 0) {
+            t2 = &D_80162978[func_800BBEAC(&func_801B4F70)];
+            t2->unk1A = 7;
+            t2->unk18 = D_801F3D70;
+            D_801F3D30[D_801F3D70].a = ((TfTr *)D_801F3D74)[D_801F3D70].b = ((TfTr *)D_801F3D74)[D_801F3D70].c = 0;
+            D_801F3D80[D_801F3D70].d = 0x14;
+            D_801F3D70++;
+            if (D_801F3D70 >= 8) {
+                D_801F3D70 = 0;
+            }
+            D_801F3D30[D_801F3D70].a = ((TfTr *)D_801F3D74)[D_801F3D70].b = ((TfTr *)D_801F3D74)[D_801F3D70].c = 0;
+            D_801F3D80[D_801F3D70].d = 0x14;
+            D_801F3D70++;
+            if (D_801F3D70 >= 8) {
+                D_801F3D70 = 0;
+            }
+            D_801F3D30[D_801F3D70].a = ((TfTr *)D_801F3D74)[D_801F3D70].b = ((TfTr *)D_801F3D74)[D_801F3D70].c = 0;
+            D_801F3D80[D_801F3D70].d = 0x14;
+            D_801F3D70++;
+            if (D_801F3D70 >= 8) {
+                D_801F3D70 = 0;
+            }
+            func_800D55F4(0x20, func_800D574C(D_801F3D58), 0xE7);
+        }
+        if (t->unk2 == 6) {
+            func_800D5774(t->unk14);
+        }
+        if (t->unk2 >= 0x10) {
+            t->unk0 = -1;
+        }
+        t->unk2++;
+    }
+}
 
 INCLUDE_ASM("../asm/us/magic_tifa/nonmatchings/text", func_801B5C74);
 
