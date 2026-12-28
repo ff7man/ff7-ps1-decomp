@@ -8,7 +8,7 @@ s32 func_801B2738(s32 arg0);
 extern u8 D_80083184[];
 void func_801B137C(s32 arg0);
 s32 func_801B1530(u32 *arg0);
-void func_801B23E0(s32 arg0, void (*arg1)(void));
+void func_801B23E0(s32 arg0, void (*arg1)());
 void func_801B1CB0(void);
 typedef struct { u16 id; u8 qty; u8 a; u8 f; u8 pad; } BiInv;
 extern u8 D_800722D8[][0x1C];
@@ -104,5 +104,13 @@ extern u32 D_801B002C[];
 typedef struct { u8 pad0[0x23]; u8 b23; u8 pad24[0x18]; u16 h3C; u8 pad3E[6]; s32 w44; s32 w48; u8 pad4C[0x3BC]; u8 b408; u8 pad409[7]; u8 b410; u8 pad411[7]; u16 h418; u8 pad41A[0x26]; } BiChar;
 typedef struct { u8 id; u8 b1; u8 pad2[0x1C]; u8 b1E; u8 pad1F[0xD]; u16 h2C; u8 pad2E[2]; u16 h30; u8 pad32[0x52]; } BiForm;
 typedef struct { u8 b0; u8 pad1[2]; u8 b3; u8 pad4[0xA]; s16 hE; u8 pad10[4]; s32 w14; } BiR;
+void func_80017108(void *, void *);
+extern u16 D_800F7DB2;
+extern u16 D_800F7DB6;
+extern s16 D_80163614;
+extern s8 D_80163627;
+extern u16 D_8016376A;
+extern u32 D_801C0000[];
+static u8 D_801B0044[];
 
 #endif /* BATINI_DECLS_H */
