@@ -1409,5 +1409,10 @@ extern s16 D_800DD738;
 s32 func_80046794(void *, void *);
 typedef struct { s32 v[3]; } S12;
 s32 func_800A3E58(SbObjD *p);
+extern s16 D_800BFE6E;
+extern s16 D_800DD72C;
+extern s16 D_800DD72E;
+extern s16 D_800DD730;
+extern s16 D_801027F0;
 
 #endif /* SNOBO_DECLS_H */

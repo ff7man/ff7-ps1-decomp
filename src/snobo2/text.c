@@ -4094,7 +4094,79 @@ void func_800ABE64(s32 arg0) {
     ((Sb2Tag *)(D_80105380 + 8))->addr = (u32)p;
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800ABF3C);
+M2C_UNK func_800ABF3C(M2C_UNK arg0, s32 arg1, u8 *arg2) {
+    struct SbRankBox {
+        s32 rb_0;
+        s32 rb_4;
+        u8 rb_8[120];
+        s16 rb_80;
+        s16 rb_82;
+        s16 rb_84;
+        s16 rb_86;
+    };
+    s32 i;
+    s32 val;
+    s32 tens;
+    u8 *str;
+    s32 t;
+    s32 c;
+
+    if (arg1 >= 0x10) {
+        ((struct SbRankBox *)arg0)->rb_0 = ((arg1 - 0x10) >> 4) + 1;
+        if (((struct SbRankBox *)arg0)->rb_0 >= 6) {
+            ((struct SbRankBox *)arg0)->rb_0 = 5;
+        }
+        for (i = 0; i < ((struct SbRankBox *)arg0)->rb_0; i++) {
+            str = D_800DF760[i];
+            if (i >= 4) {
+                val = D_80106AF3[D_80106A28];
+            } else {
+                val = ((s16 *)&D_80105390)[i];
+            }
+            if (val >= 100) {
+                *(s32 *)str = 0x2F303031;
+            } else {
+                str[0] = 0x40;
+                tens = val / 10;
+                if (tens != 0) {
+                    str[1] = tens + 0x30;
+                } else {
+                    str[1] = 0x40;
+                }
+                tens = val % 10;
+                str[2] = tens + 0x30;
+            }
+        }
+        for (i = 0; i < ((struct SbRankBox *)arg0)->rb_0; i++) {
+            if (i == 3) {
+                c = *(s16 *)&D_8010537C;
+                c &= 0x1F;
+                if (c >= 0x11) {
+                    c = 0x20 - c;
+                }
+                c = (c * 2) + 0x60;
+                c = (c << 16) | (c << 8) | c;
+                ((struct SbRankBox *)arg0)->rb_4 = c;
+            } else {
+                ((struct SbRankBox *)arg0)->rb_4 = 0x787878;
+            }
+            func_800AC42C(D_800DF74C[i], -0x45, D_800DF774[i], ((struct SbRankBox *)arg0)->rb_4);
+            func_800AC42C(D_800DF760[i], -7, D_800DF774[i], ((struct SbRankBox *)arg0)->rb_4);
+            func_800AC42C("PTS.\0\0\0\0" "5TH.\0\0\0\0" "4TH.\0\0\0\0" "3RD.\0\0\0\0" "2ND.\0\0\0\0" "1ST.", 0x2C, D_800DF774[i], ((struct SbRankBox *)arg0)->rb_4);
+        }
+    }
+    t = arg1 * 0x10;
+    ((struct SbRankBox *)arg0)->rb_80 = -0x4D;
+    ((struct SbRankBox *)arg0)->rb_82 = -0x36;
+    ((struct SbRankBox *)arg0)->rb_84 = 0x99;
+    ((struct SbRankBox *)arg0)->rb_86 = 0x4C;
+    if (t >= 0x101) {
+        t = 0x100;
+    }
+    if (t != 0) {
+        return func_800AC580(arg0, t, arg2);
+    }
+}
 
 void func_800AC1C8(s32 arg0, s32 arg1, s32 arg2) {
     s32 n;
