@@ -125,7 +125,25 @@ void *func_801B033C(QrCtx *arg0, u8 *arg1, s32 *arg2) {
     return t;
 }
 
-INCLUDE_ASM("../asm/us/magic_queir/nonmatchings/text", func_801B05EC);
+void func_801B05EC(QrCtx *arg0)
+{
+  u8 *p;
+  u8 *sp_addr;
+  s32 off;
+  u8 *q;
+  void *ret;
+  p = *((u8 **) arg0);
+  sp_addr = (u8 *) 0x1F8003FC;
+  off = *((s32 *) p);
+  p += 4;
+  arg0->unk24 = 0;
+  q = p + off;
+  asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+  q = func_801B0094(arg0, p, q);
+  ret = q;
+  func_801B033C(arg0, p, ret);
+  asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)\n\tnop" : : : "memory");
+}
 
 QrShEnt *func_801B0668(QrShCtx *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
     s32 i;

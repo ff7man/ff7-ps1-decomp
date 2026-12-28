@@ -46,7 +46,6 @@ void func_800D3994(s32, s32, void *);
 void func_800D54EC(s32, void *);
 void func_800D55F4(s32, s32, s32);
 s32 func_800D574C(s32);
-void func_801B05EC();
 extern u8 D_8015190F[][0xB9C];
 extern u16 D_801518F6[][0x5CE];
 void func_801B2590(void);
@@ -79,5 +78,6 @@ typedef struct { QrTag tag; u8 r0; u8 g0; u8 b0; u8 code; s32 xy0; s32 uvclut0; 
 typedef struct { u16 idx[4]; u32 w8; u16 uv1; u16 uv2; u16 uv3; u16 pad; } QrShEnt4;
 typedef struct { u8 pad0[4]; QrTag *ot; s32 shift; QrPolyFT4 *prim; s32 w10; s32 area; u8 pad18[4]; s32 otz; u8 pad20[4]; s32 cnt; MgMat m28; MgMat m48; u8 pad68[0x10]; MgVec l78; MgSVec v88; MgSVec v90; MgSVec v98; MgSVec vA0; MgSVec vA8; MgSVec vB0; } QrShCtx4;
 QrShEnt4 *func_801B104C(QrShCtx4 *arg0, u8 *arg1, u16 *arg2, s32 arg3);
+void func_801B05EC(QrCtx *arg0);
 
 #endif /* MAGIC_QUEIR_DECLS_H */
