@@ -354,7 +354,75 @@ void func_801B251C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut0/nonmatchings/text", func_801B2610);
+extern u8 *D_801FCBF4;
+typedef struct { u32 addr : 24; u32 len : 8; } VhTag;
+
+MgPolyT *func_801B2610(MgSVec *arg0, s32 arg1, s32 arg2, MgPolyT *arg3)
+{
+  s32 i;
+  s32 cnt;
+  u8 *p;
+  u8 *out;
+  u16 u0;
+  u16 u1;
+  u8 b0;
+  u8 b1;
+  s16 s0_hi;
+  s16 s1_hi;
+  out = (u8 *) arg3;
+  p = (*((u8 **) arg0)) + 8;
+  for (i = 0; i < (*((u16 *) (((u8 *) arg0) + 8))); i++)
+  {
+    p += ((*((s16 *) (p + 2))) * 0x14) + 4;
+  }
+
+  cnt = *((s16 *) (p + 2));
+  p += 4;
+  *((s16 *) (D_801FCBF4 + 0x1C)) = 0;
+  *((s16 *) (D_801FCBF4 + 0x14)) = 0;
+  *((s16 *) (D_801FCBF4 + 0xC)) = 0;
+  *((s16 *) (D_801FCBF4 + 4)) = 0;
+  for (i = 0; i < cnt; i++) {
+      s32 otz;
+      s32 *ot;
+      u8 *buf;
+      u0 = *((u16 *) (p + 0x10));
+      u1 = *((u16 *) (p + 0x12));
+      s0_hi = u0 >> 8;
+      s1_hi = u1 >> 8;
+      buf = D_801FCBF4;
+      *((s16 *) (buf + 0)) = (*((s16 *) (buf + 0x10)) = (*((u16 *) (p + 4))) << 5);
+      *((s16 *) (buf + 8)) = (*((s16 *) (buf + 0x18)) = ((u0 & 0xFF) + (*((u16 *) (p + 4)))) << 5);
+      *((s16 *) (buf + 2)) = (*((s16 *) (buf + 0xA)) = (*((u16 *) (p + 6))) << 5);
+      *((s16 *) (buf + 0x12)) = (*((s16 *) (buf + 0x1A)) = ((u1 & 0xFF) + (*((u16 *) (p + 6)))) << 5);
+      otz = func_8003BD7C((s32) buf, (s32) (buf + 8), (s32) (buf + 0x10), (s32) (buf + 0x18), &((MgPolyT *) out)->xy0, &((MgPolyT *) out)->xy1, &((MgPolyT *) out)->xy2, (s32 *) (out + 0x20), (s32 *) (buf + 0x20), (s32 *) (buf + 0x24));
+      if (!((*((s32 *) (D_801FCBF4 + 0x24))) & 0x60000))
+      {
+        ((MgPolyT *) out)->tag = 0x09000000;
+        *((s32 *) (out + 4)) = *((s32 *) (((u8 *) arg0) + 4));
+        *((u16 *) (out + 0xE)) = *((u16 *) (p + 0xE));
+        *((u16 *) (out + 0x16)) = *((u16 *) (p + 0xC));
+        b0 = *((u8 *) (p + 8));
+        { u8 t0 = s0_hi + b0;
+        *((u8 *) (out + 0x1C)) = b0;
+        *((u8 *) (out + 0xC)) = b0;
+        *((u8 *) (out + 0x24)) = t0;
+        *((u8 *) (out + 0x14)) = t0; }
+        b1 = *((u8 *) (p + 0xA));
+        { u8 t1 = s1_hi + b1;
+        *((u8 *) (out + 0x15)) = b1;
+        *((u8 *) (out + 0xD)) = b1;
+        *((u8 *) (out + 0x25)) = t1;
+        *((u8 *) (out + 0x1D)) = t1; }
+        ot = (s32 *) ((D_801517C0 + ((otz >> ((u16) (0xE - arg2))) * 4)) + 0x70);
+        ((VhTag *) out)->addr = ((VhTag *) ot)->addr;
+        ((VhTag *) ot)->addr = (u32) out;
+        out += 0x28;
+      }
+      p += 0x14;
+  }
+  return (MgPolyT *) out;
+}
 
 void func_801B2888(void) {
     MgTask *p;
@@ -450,7 +518,81 @@ void *func_801B2BDC(void *arg0, s32 arg1, void *arg2) {
     return arg2 + 0x20;
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut0/nonmatchings/text", func_801B2C9C);
+typedef struct { u8 pad0[8]; MgVec vec; MgMat mat; } Vh0Scratch;
+typedef struct { s16 x; s16 y; u8 pad4[0x10]; } Vh0Spr;
+typedef struct { s16 a; s16 b; } Vh0Pt;
+
+extern Vh0Scratch *D_801FCCDC;
+extern s32 D_801FD100;
+extern Vh0Spr D_801FCC80;
+extern Vh0Spr D_801FCC94[];
+extern Vh0Pt D_801FCCD0[];
+
+void func_8003B16C(MgMat *, MgMat *);
+s32 func_8003CC1C(s32, s32);
+
+void func_801B2C9C(void) {
+    MgTask *p;
+    Vh0Scratch *s;
+    s32 a;
+    s32 b;
+    s32 t1;
+    s32 t2;
+    s32 i;
+
+    p = (MgTask *)&D_80162978[D_8015169C];
+    s = D_801FCCDC;
+    s->mat.m[0][0] = 0x1000;
+    s->mat.m[0][1] = 0;
+    s->mat.m[0][2] = 0;
+    s->mat.m[1][0] = 0;
+    s->mat.m[1][1] = D_801FD11C.m[1][1];
+    s->mat.m[1][2] = -D_801FD11C.m[1][2];
+    s->mat.m[2][0] = 0;
+    s->mat.m[2][1] = D_801FD11C.m[1][2];
+    s->mat.m[2][2] = D_801FD11C.m[1][1];
+    func_8003B16C(&D_801FD11C, &s->mat);
+
+    a = (func_8003CC1C(D_801FCCDC->mat.m[2][2], D_801FCCDC->mat.m[0][2]) << 11) >> 12;
+    D_801FCCDC->vec.vx = D_801FD11C.m[0][2];
+    D_801FCCDC->vec.vy = 0;
+    D_801FCCDC->vec.vz = D_801FD11C.m[2][2];
+    D_801FD100 = ((s32 (*)(MgVec *, MgVec *))func_8003A08C)(&D_801FCCDC->vec, &D_801FCCDC->vec);
+    b = (func_8003CC1C(D_801FD11C.m[1][2], func_80039F5C(D_801FD100)) << 11) >> 12;
+
+    t1 = a & 0xFF;
+    t2 = b & 0xFF;
+    D_801FCC80.x = -t1;
+    D_801FCC80.y = -t2;
+    D_80163C74 = func_801B2BDC(&D_801FCC80, D_801517C0 + 0x4068, D_80163C74);
+    D_801FCC80.x += 0x100;
+    D_80163C74 = func_801B2BDC(&D_801FCC80, D_801517C0 + 0x4068, D_80163C74);
+    D_801FCC80.x += 0x100;
+    D_80163C74 = func_801B2BDC(&D_801FCC80, D_801517C0 + 0x4068, D_80163C74);
+    D_801FCC80.y += 0x100;
+    D_80163C74 = func_801B2BDC(&D_801FCC80, D_801517C0 + 0x4068, D_80163C74);
+    D_801FCC80.x -= 0x100;
+    D_80163C74 = func_801B2BDC(&D_801FCC80, D_801517C0 + 0x4068, D_80163C74);
+    D_801FCC80.x -= 0x100;
+    D_80163C74 = func_801B2BDC(&D_801FCC80, D_801517C0 + 0x4068, D_80163C74);
+
+    for (i = 0; i < 3; i++) {
+        t1 = D_801FCCD0[i].a - a;
+        t2 = D_801FCCD0[i].b - b;
+        t1 = (t1 % 0x300 + 0x300) % 0x300 - 0x80;
+        t2 = (t2 % 0x300 + 0x300) % 0x300 - 0x80;
+        D_801FCC94[i].x = t1;
+        D_801FCC94[i].y = t2;
+        D_80163C74 = func_801B2BDC(&D_801FCC94[i], D_801517C0 + 0x4064, D_80163C74);
+    }
+
+    if (D_80062D98 == 0) {
+        p->unk2++;
+        if (p->unk2 >= 0x226) {
+            p->unk0 = -1;
+        }
+    }
+}
 
 void func_801B3088(void) {
     MgTask *p;
