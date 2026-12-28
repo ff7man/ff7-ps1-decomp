@@ -333,5 +333,11 @@ void func_800A8124(s16 *arg0, s16 *arg1);
 void func_800ACA40(SubClipV *arg0, SubClipV *arg1, SubClipV *arg2);
 void func_800ACF6C(SubClipV *, SubClipV *, SubClipV *);
 typedef struct { s32 pad00[3]; s32 f0C; u8 p10[0x30]; u8 *ot_base; SubClipPrim *prim; s32 pad48; s32 otz; u8 p50[0x18]; s32 nearz; u8 p6C[0x188]; u32 mask; s32 z0; s32 z1; s32 z2; } SubScratch;
+void func_800AA1D0(void);
+M2C_UNK func_8002DA7C();
+M2C_UNK func_800A96C8();
+extern s32 D_800AEA08;
+extern M2C_UNK D_800F6BEC;
+extern M2C_UNK D_800F786C;
 
 #endif /* SUBMAR_DECLS_H */

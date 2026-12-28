@@ -2145,7 +2145,165 @@ void func_800AA180(SubTrail *a) {
     a->p[0] = n;
 }
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800AA1D0);
+void func_800AA1D0(void) {
+    SubObj *var_s1;
+    SubTileM *tile;
+    s32 temp_v0;
+    s32 var_a1;
+    s32 var_a2;
+    u32 var_a3;
+
+    func_800A96C8();
+    var_s1 = D_800F5F6C;
+    tile = D_800B5F4C;
+    do {
+        if (var_s1->a7C & 2) {
+            func_800A9CB0((SubDirIn *)var_s1);
+        }
+        var_a2 = var_s1->v0.vx;
+        var_a3 = var_s1->v0.vy;
+        var_a1 = var_s1->v0.vz;
+        if (var_s1->a7C & 6) {
+            var_a2 += (s32)(var_s1->s3.vx * var_s1->a70) >> 0xC;
+            var_a3 += (s32)(var_s1->s3.vy * var_s1->a70) >> 0xC;
+            var_a1 += (s32)(var_s1->s3.vz * var_s1->a70) >> 0xC;
+        }
+        if (((u32)(var_a2 + 0x800000) > 0x01000000U) || ((u32)(var_a1 + 0x800000) > 0x01000000U) || (var_a3 > 0x400000U)) {
+            var_s1->a7C = 1;
+            var_s1->a74 = 0;
+            var_s1->a84 = 0;
+        } else {
+            var_s1->v0.vx = var_a2;
+            var_s1->v0.vy = var_a3;
+            var_s1->v0.vz = var_a1;
+        }
+        if (var_s1->a7C & 6) {
+            temp_v0 = M2C_FIELD(var_s1, s32 *, 0x88) - 1;
+            M2C_FIELD(var_s1, s32 *, 0x88) = temp_v0;
+            if (temp_v0 <= 0) {
+                s16 *n;
+                s16 *p3;
+                s16 *p2;
+                s16 *p1;
+                s16 *p0;
+                s32 x = var_s1->v0.vx >> 0xC;
+                s32 y;
+                s32 z;
+                n = ((SubTrail *)var_s1)->p[4];
+                y = var_s1->v0.vy >> 0xC;
+                n[0] = x;
+                z = var_s1->v0.vz >> 0xC;
+                n[1] = y;
+                n[2] = z;
+                p3 = ((SubTrail *)var_s1)->p[3];
+                p2 = ((SubTrail *)var_s1)->p[2];
+                p1 = ((SubTrail *)var_s1)->p[1];
+                p0 = ((SubTrail *)var_s1)->p[0];
+                ((SubTrail *)var_s1)->p[0] = n;
+                M2C_FIELD(var_s1, s32 *, 0x88) = D_800AEA08;
+                ((SubTrail *)var_s1)->p[4] = p3;
+                ((SubTrail *)var_s1)->p[3] = p2;
+                ((SubTrail *)var_s1)->p[2] = p1;
+                ((SubTrail *)var_s1)->p[1] = p0;
+            }
+            if (var_s1->a7C & 6) {
+                func_800A9FD0((SubDirIn *)var_s1);
+                if (var_s1->a7C & 6) {
+                    if (tile[var_s1->a80].flags & 0x2000) {
+                        if (!(tile[var_s1->a80].flags & 0x8000) && ((u32)((((s32)var_s1->v0.vy >> 0xC) - (u16)tile[var_s1->a80].fC) + 0x3F) < 0x3FU)) {
+                            var_s1->a7C = 8;
+                            var_s1->a74 = 0xC;
+                            var_s1->a84 = 0;
+                            tile[var_s1->a80].flags |= 0x8080;
+                            D_8009A000[0] = 0x2B;
+                            *(s32 *)(D_8009A000 + 2) = 0x40;
+                            *(s32 *)(D_8009A000 + 4) = 0x229;
+                            func_8002DA7C();
+                        }
+                    }
+                    if (((u16)tile[var_s1->a80].fE - ((s32)var_s1->v0.vy >> 0xC)) < 0) {
+                        var_s1->a7C = 8;
+                        var_s1->a74 = 0xC;
+                        var_s1->a84 = 0;
+                    }
+                }
+            }
+        }
+        switch (var_s1->a7C) {
+        case 2:
+            if (var_s1->a74 > 0) {
+                if (var_s1->a64 < var_s1->a78) {
+                    if (var_s1->a84 != 0) {
+                        D_8009A000[0] = 0x2B;
+                        *(s32 *)(D_8009A000 + 2) = 0x40;
+                        *(s32 *)(D_8009A000 + 4) = 0x22A;
+                        func_8002DA7C();
+                        if (var_s1->a84 == (s32)D_800AE8D0) {
+                            D_800AD974 += D_800AD964;
+                        }
+                        M2C_FIELD((void *)var_s1->a84, s32 *, 0x10) -= 0x100;
+                        var_s1->a84 = 0;
+                    }
+                    var_s1->a7C = 0x20;
+                    var_s1->a74 = 0xC;
+                } else {
+                    if (var_s1->a68 < 0x800 || (var_s1->a84 != 0 && M2C_FIELD(var_s1->a84, s32 *, 0x10) <= 0)) {
+                        var_s1->a7C = 4;
+                        var_s1->a84 = 0;
+                        if (var_s1->a74 >= 0x20) {
+                            var_s1->a74 = 0x20;
+                        }
+                        if ((u32)var_s1 < (u32)&D_800F6BEC) {
+                            *(s32 *)(u8 *)&D_800AE9FC += 1;
+                        }
+                    } else {
+                        var_s1->v1.vx = *(s32 *)var_s1->a84;
+                        var_s1->v1.vy = M2C_FIELD(var_s1->a84, s32 *, 4);
+                        var_s1->v1.vz = M2C_FIELD(var_s1->a84, s32 *, 8);
+                    }
+                }
+                var_s1->a74 -= 1;
+            } else {
+                var_s1->a7C = 0x10;
+                var_s1->a84 = 0;
+                var_s1->a74 = 0xC;
+                if ((u32)var_s1 < (u32)&D_800F6BEC) {
+                    { s32 *p = (s32 *)(u8 *)&D_800AE9FC; gte_copy(p, p); *p += 1; }
+                }
+            }
+            break;
+        case 4:
+            if (var_s1->a74 > 0) {
+                if (var_s1->a64 < var_s1->a78) {
+                    var_s1->a7C = 0x10;
+                    var_s1->a74 = 0xC;
+                }
+                var_s1->a74 -= 1;
+            } else {
+                var_s1->a7C = 0x10;
+                var_s1->a74 = 0xC;
+            }
+            break;
+        case 8:
+        case 16:
+        case 32:
+            temp_v0 = var_s1->a74 - 1;
+            var_s1->a74 = temp_v0;
+            if (temp_v0 <= 0) {
+                var_s1->a7C = 1;
+                var_s1->a74 = 0;
+                var_s1->a84 = 0;
+            }
+            break;
+        }
+        var_s1++;
+    } while ((u32)var_s1 < (u32)&D_800F786C);
+    {
+        s32 *m = D_800F5F4C;
+        gte_SetRotMatrix_d(m);
+        gte_SetTransMatrix(m);
+    }
+}
 
 INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800AA714);
 
