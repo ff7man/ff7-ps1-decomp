@@ -271,7 +271,20 @@ BzG4Ent *func_801B0C04(BzG4Ctx *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B0EB4);
+s32 func_801B0EB4(void *arg0, s32 arg1) {
+    s32 *temp_s0;
+    s32 *temp_a2;
+    u8 *temp_s0_2;
+
+    temp_s0 = M2C_FIELD(arg0, s32 **, 0);
+    temp_s0_2 = (u8 *)(temp_s0 + 1);
+    temp_a2 = (s32 *)(temp_s0_2 + *temp_s0);
+    M2C_FIELD(arg0, s32 *, 0x14) = *temp_a2 & 0xFFFF0000;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    func_801B0C04((BzG4Ctx *) arg0, temp_s0_2, func_801B09C4((BzG3Ctx *) arg0, temp_s0_2, func_801B06F8((BzQuadCtx *) arg0, temp_s0_2, func_801B048C((BzPolyCtx *) arg0, temp_s0_2, (u16 *)temp_a2, arg1), arg1), arg1), arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return M2C_FIELD(arg0, s32 *, 0xC);
+}
 
 BzIdx *func_801B0F78(BzCtx *ctx, u8 *verts, BzList *list) {
     BzRec *r;
@@ -861,7 +874,26 @@ BzG4Ent *func_801B29DC(BzTCtxG4 *arg0, u8 *arg1, s32 *arg2) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B2F08);
+s32 func_801B2F08(void *arg0, s32 arg1) {
+    s32 *temp_s0;
+    s32 *temp_a2;
+    u8 *temp_s0_2;
+
+    temp_s0 = M2C_FIELD(arg0, s32 **, 0);
+    temp_s0_2 = (u8 *)(temp_s0 + 1);
+    temp_a2 = (s32 *)(temp_s0_2 + *temp_s0);
+    M2C_FIELD(arg0, s32 *, 0x14) = *temp_a2 & 0xFFFF0000;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    ((void *(*)(BzTCtxG4 *, u8 *, void *, s32))func_801B29DC)((BzTCtxG4 *) arg0, temp_s0_2,
+        ((void *(*)(BzTCtx *, u8 *, void *, s32))func_801B2548)((BzTCtx *) arg0, temp_s0_2,
+            ((void *(*)(BzTCtxQ *, u8 *, void *, s32))func_801B200C)((BzTCtxQ *) arg0, temp_s0_2,
+                ((void *(*)(BzTCtxF *, u8 *, u16 *, s32))func_801B1B68)((BzTCtxF *) arg0, temp_s0_2, (u16 *)temp_a2, arg1),
+                arg1),
+            arg1),
+        arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return M2C_FIELD(arg0, s32 *, 0xC);
+}
 
 void func_801B2FCC(MgSVec *v0, MgSVec *v1, s32 color) {
     MgLineG2 *p;

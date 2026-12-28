@@ -69,7 +69,7 @@ void func_801B19EC(void);
 extern u8 D_801C2EE8[];
 extern u8 D_801C307C[];
 typedef struct { void *unk0; s32 unk4; s32 unk8; s32 unkC; } QrFrame;
-s32 func_801B17F4(void *, s32);
+s32 func_801B17F4(void *arg0, s32 arg1);
 typedef struct { u32 addr : 24; u32 len : 8; } QrTag;
 typedef struct { QrTag tag; u8 r0; u8 g0; u8 b0; u8 code; s32 xy0; s32 uvclut0; s32 xy1; s32 uvtp1; s32 xy2; u16 uv2; u16 pad; } QrPolyFT3;
 typedef struct { u16 idx[3]; u16 pad6; u32 w8; u16 uv1; u16 uv2; } QrShEnt;
