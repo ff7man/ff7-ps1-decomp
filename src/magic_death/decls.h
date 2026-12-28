@@ -107,5 +107,7 @@ extern MgTask D_80153E64;
 extern MgSVec D_801BE614;
 extern MgSVec D_801BE61C;
 extern DeathTrail D_801D667C[];
+extern u8 D_801BE638[];
+void func_8003BF8C(MgSVec *, MgMat *);
 
 #endif /* MAGIC_DEATH_DECLS_H */
