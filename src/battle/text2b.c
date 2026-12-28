@@ -10,7 +10,6 @@ extern BtlB9Cf D_8015190B[];
 s32 func_800D3520();
 extern u8 D_801518E8[];
 M2C_UNK func_801B0000(s16, u8);
-extern P4x2 D_801516FC[];
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2b", func_800C7C4C);
 
@@ -1142,11 +1141,91 @@ INCLUDE_ASM("../asm/us/battle/nonmatchings/text2b", func_800D32B4);
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2b", func_800D3354);
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2b", func_800D3418);
+void func_800D3418(void) {
+    u32 x;
+    u32 y;
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2b", func_800D3474);
+    asm volatile(
+        "cfc2 $v0,$0\n\t"
+        "nop\n\t"
+        "andi $v1,$v0,0xFFFF\n\t"
+        "beqz $v1,1f\n\t"
+        "xori $v0,$v0,0xFFFF\n\t"
+        "addiu $v0,$v0,1\n\t"
+        "ctc2 $v0,$0\n\t"
+        "1:\n\t"
+        "cfc2 $v0,$1\n\t"
+        "nop\n\t"
+        "lui $v1,0xFFFF\n\t"
+        "xor $v0,$v0,$v1\n\t"
+        "lui $v1,0x1\n\t"
+        "addu $v0,$v0,$v1\n\t"
+        "ctc2 $v0,$1\n\t"
+        "cfc2 $v0,$3\n\t"
+        "nop\n\t"
+        "andi $v1,$v0,0xFFFF\n\t"
+        "beqz $v1,2f\n\t"
+        "xori $v0,$v0,0xFFFF\n\t"
+        "addiu $v0,$v0,1\n\t"
+        "ctc2 $v0,$3\n\t"
+        "2:"
+        : : : "$2", "$3"
+    );
+}
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2b", func_800D34C8);
+void func_800D3474(void) {
+    asm volatile(
+        "cfc2 $v0,$0\n\t"
+        "lui $v1,0xFFFF\n\t"
+        "xor $v0,$v0,$v1\n\t"
+        "lui $v1,0x1\n\t"
+        "add $v0,$v0,$v1\n\t"
+        "ctc2 $v0,$0\n\t"
+        "cfc2 $v0,$2\n\t"
+        "nop\n\t"
+        "andi $v1,$v0,0xFFFF\n\t"
+        "beqz $v1,1f\n\t"
+        "xori $v0,$v0,0xFFFF\n\t"
+        "addi $v0,$v0,1\n\t"
+        "ctc2 $v0,$2\n\t"
+        "1:\n\t"
+        "cfc2 $v0,$3\n\t"
+        "lui $v1,0xFFFF\n\t"
+        "xor $v0,$v0,$v1\n\t"
+        "lui $v1,0x1\n\t"
+        "add $v0,$v0,$v1\n\t"
+        "ctc2 $v0,$3"
+        : : : "$2", "$3"
+    );
+}
+
+void func_800D34C8(void) {
+    asm volatile(
+        "cfc2 $v0,$1\n\t"
+        "nop\n\t"
+        "andi $v1,$v0,0xFFFF\n\t"
+        "beqz $v1,1f\n\t"
+        "xori $v0,$v0,0xFFFF\n\t"
+        "addi $v0,$v0,1\n\t"
+        "ctc2 $v0,$1\n\t"
+        "1:\n\t"
+        "cfc2 $v0,$2\n\t"
+        "lui $v1,0xFFFF\n\t"
+        "xor $v0,$v0,$v1\n\t"
+        "lui $v1,0x1\n\t"
+        "add $v0,$v0,$v1\n\t"
+        "ctc2 $v0,$2\n\t"
+        "cfc2 $v0,$4\n\t"
+        "nop\n\t"
+        "andi $v1,$v0,0xFFFF\n\t"
+        "beqz $v1,2f\n\t"
+        "xori $v0,$v0,0xFFFF\n\t"
+        "addi $v0,$v0,1\n\t"
+        "ctc2 $v0,$4\n\t"
+        "2:"
+        : : : "$2", "$3"
+    );
+}
 
 s32 func_800D3520(arg0, arg1) {
     s16 *p;

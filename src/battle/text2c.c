@@ -3,7 +3,6 @@
 
 /* Declared here otherwise than in the other files (tools/work.py). */
 M2C_UNK func_800E53C8();
-extern P4x2 D_801516FC[];
 
 void func_800D93E4(u8 *arg0) {
     volatile BtlSprt *volatile *pp;
