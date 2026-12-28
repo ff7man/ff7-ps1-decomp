@@ -588,7 +588,73 @@ s32 func_800373AC(s32 arg0, s32 arg1) {
     return addr;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_80037664);
+void func_80037664(void) {
+    s32 i;
+    s32 j;
+    u32 tmp0;
+    s32 tmp1;
+
+    for (i = 0; i <= D_8004AB54; ) {
+        if (D_8004AB58[i].w0 & 0x80000000) {
+            j = i + 1;
+            while (1) {
+                if (D_8004AB58[j].w0 != 0x2FFFFFFF) {
+                    break;
+                }
+                j++;
+            }
+            if ((D_8004AB58[j].w0 & 0x80000000) &&
+                ((D_8004AB58[j].w0 & 0x0FFFFFFF) == (D_8004AB58[i].w0 & 0x0FFFFFFF) + D_8004AB58[i].w4)) {
+                D_8004AB58[j].w0 = 0x2FFFFFFF;
+                D_8004AB58[i].w4 += D_8004AB58[j].w4;
+                continue;
+            }
+        }
+        i++;
+    }
+    for (i = 0; i <= D_8004AB54; i++) {
+        if (D_8004AB58[i].w4 == 0) {
+            D_8004AB58[i].w0 = 0x2FFFFFFF;
+        }
+    }
+    for (i = 0; i <= D_8004AB54; i++) {
+        if (D_8004AB58[i].w0 & 0x40000000) {
+            break;
+        }
+        for (j = i + 1; j <= D_8004AB54; j++) {
+            if (D_8004AB58[j].w0 & 0x40000000) {
+                break;
+            }
+            if (((u32)D_8004AB58[j].w0 & 0x0FFFFFFFU) < ((u32)D_8004AB58[i].w0 & 0x0FFFFFFFU)) {
+                tmp0 = D_8004AB58[i].w0;
+                tmp1 = D_8004AB58[i].w4;
+                D_8004AB58[i].w0 = D_8004AB58[j].w0;
+                D_8004AB58[i].w4 = D_8004AB58[j].w4;
+                D_8004AB58[j].w0 = tmp0;
+                D_8004AB58[j].w4 = tmp1;
+            }
+        }
+    }
+    for (i = 0; i <= D_8004AB54; i++) {
+        if (D_8004AB58[i].w0 & 0x40000000) {
+            break;
+        }
+        if (D_8004AB58[i].w0 == 0x2FFFFFFF) {
+            D_8004AB58[i].w0 = D_8004AB58[D_8004AB54].w0;
+            D_8004AB58[i].w4 = D_8004AB58[D_8004AB54].w4;
+            D_8004AB54 = i;
+            break;
+        }
+    }
+    for (i = D_8004AB54 - 1; i >= 0; i--) {
+        if (!(D_8004AB58[i].w0 & 0x80000000)) {
+            break;
+        }
+        D_8004AB58[i].w0 = (D_8004AB58[i].w0 & 0x0FFFFFFF) | 0x40000000;
+        D_8004AB58[i].w4 += D_8004AB58[D_8004AB54].w4;
+        D_8004AB54 = i;
+    }
+}
 
 void func_80037964(s32 arg0, s32 arg1) {
     func_80037988(arg0, arg1, 0xCA, 0xCB);
