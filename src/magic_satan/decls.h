@@ -132,7 +132,6 @@ typedef struct { s16 unk0; s16 unk2; MgSVec pos; u8 padC[8]; s16 unk14; s16 unk1
 M2C_UNK func_800D54EC();
 void func_8003BF8C(MgSVec *, MgMat *);
 s32 func_801B5388(u16 *arg0);
-M2C_UNK func_801B1178();
 M2C_UNK func_801B6060();
 extern MgB8 D_801E07C8[];
 extern s16 D_80151A46[][0x5CE];
@@ -200,5 +199,6 @@ typedef struct { u8 pad0[4]; SaTag *ot; s32 shift; SaPolyFT3 *prim; s32 flags; s
 SaPolyEnt *func_801B11F8(SaShCtx3 *arg0, u8 *arg1, u16 *arg2, s32 arg3);
 typedef struct { u8 pad0[4]; SaTag *ot; s32 shift; SaPolyFT4 *prim; s32 flags; s32 w14; s32 area; u8 pad1C[4]; s32 otz; s32 flag; s32 w28; s32 cnt; MgMat m30; MgMat m50; MgSVec v70; MgSVec v78; MgSVec v80; MgSVec v88; MgSVec v90; } SaShCtx4;
 SaQuadEnt *func_801B1790(SaShCtx4 *arg0, u8 *arg1, s32 *arg2, s32 arg3);
+s32 func_801B1178(SatCtx3 *arg0);
 
 #endif /* MAGIC_SATAN_DECLS_H */

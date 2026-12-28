@@ -132,7 +132,73 @@ void func_800A1B94(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A1EEC);
+s16 func_800A1EEC(s16 *arg0)
+{
+  CondorEnt *p;
+  s16 best;
+  s16 found;
+  s16 i;
+  s16 dx;
+  s16 dy;
+  s32 k;
+  s16 k2;
+  s16 x;
+  int new_var;
+  s16 y;
+  s16 px;
+  s16 py;
+  s32 pad[2];
+  p = (CondorEnt *) D_800BE8C0;
+  found = -1;
+  best = 0x4000;
+  D_8012B85C = 0;
+  i = 0;
+  new_var = 0;
+  x = arg0[new_var];
+  y = arg0[1];
+  do
+  {
+    if ((p->flags != 0) && (p->b05 == 0))
+    {
+      px = p->w48;
+      if ((px > (x - 0xD)) && (px < (x + 0xD)))
+      {
+        py = p->w4A;
+        if ((py > (y - 0xA)) && (py < (y + 0xE)))
+        {
+          k = D_8012B85C;
+          k2 = k + 1;
+          *((s16 *) (&D_8012B75C[k].x)) = 1;
+          D_8012B75C[k].p = (CondorObj *) p;
+          D_8012B85C = k2;
+          dx = px - x;
+          if (dx < 0)
+          {
+            dx = -dx;
+          }
+          dy = py - y;
+          if (dy < 0)
+          {
+            dy = -dy;
+          }
+          if (dx > dy)
+          {
+            dx = dy;
+          }
+          if (dx < best)
+          {
+            best = dx;
+            found = i;
+          }
+        }
+      }
+    }
+    p++;
+    i++;
+  }
+  while (i < 0x28);
+  return found;
+}
 
 s16 func_800A2068(CondorEnt *e, s32 arg1, s32 arg2) {
     CondorEnt *p;

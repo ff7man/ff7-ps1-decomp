@@ -244,5 +244,6 @@ void func_8003AB84(MgMat *, s32 *, s32 *, s32);
 void func_801B3354(HdObj *arg0, s32 arg1);
 MgLineG2 *func_801B0B90(HdPolyCtx *arg0, s32 arg1);
 MgLineG2 *func_801B140C(HdTriCtx *arg0, s32 arg1);
+HdPolyG4 *func_801B1940(HdColCtx *arg0, s32 arg1);
 
 #endif /* MAGIC_HADES_DECLS_H */

@@ -169,7 +169,7 @@ void func_800A6808(CondorEnt *arg0);
 void func_800B5A50(CondorObj *arg0);
 s16 func_800B0604(void *, s32);
 s32 func_800A6430(void);
-s16 func_800A1EEC(u16 *);
+s16 func_800A1EEC(s16 *arg0);
 s32 func_800A71D8(void);
 extern u16 D_8010BCB2;
 extern u16 D_8010BCB4;
