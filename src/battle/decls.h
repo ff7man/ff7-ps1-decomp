@@ -1850,7 +1850,7 @@ typedef struct { A79Slot s[0x88]; } A79Rec;
 extern u8 D_800A0240[];
 extern u8 D_800F692C;
 void func_800ABB0C(s32 arg0, s32 arg1);
-M2C_UNK func_800AC73C(s8);
+void func_800AC73C(s32 arg0);
 void func_800AE82C(void);
 extern s32 D_800F4920;
 extern s8 D_800F494C;
@@ -1980,5 +1980,8 @@ extern s16 D_800F32C4;
 extern s16 D_800F32C6;
 extern s16 D_800F32C8;
 typedef struct { u8 pad0[16]; s16 x10; s16 x12; s16 x14; s16 x16; u8 pad18[0x440 - 0x18]; } BtlE1C;
+typedef struct { u8 q_0[0x3C]; s32 q_3C; u8 q_40[8]; s32 q_48; u8 q_4C[0x20]; s32 q_6C; u8 q_70[0x10]; s32 q_80[3]; u8 q_8C[4]; s32 q_90; u8 q_94[0x16C]; void *q_200; void *q_204; s32 q_208; s32 q_20C; s32 q_210; s32 q_214; s32 q_218; s32 q_21C; s32 q_220; s32 q_224; u32 q_228; s32 q_22C; s32 q_230; s32 q_234; s32 q_238[3]; s32 q_244; s32 q_248; s32 q_24C; s32 q_250; s32 q_254; u32 q_258; s32 q_25C; s32 q_260; } Btl63014;
+extern u8 D_800F8436[];
+s32 func_800ACE88(void);
 
 #endif /* BATTLE_DECLS_H */
