@@ -285,7 +285,43 @@ void func_8003F5F4(void) {
     func_8003D0F0(2, (s32) &func_8003FAAC);
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib2", func_8003F644);
+s32 func_8003F644(void) {
+    func_80042D48("CD_init:");
+    func_80042DC8("addr=%08x\n", &D_80051908);
+    D_80051649 = 0;
+    D_80051648 = 0;
+    D_8005162C = 0;
+    D_80051628 = 0;
+    D_8005163C = 0;
+    *(s32 *)&D_80051638 = 0;
+    func_8003D0C0();
+    func_8003D0F0(2, (s32) func_8003FAAC);
+    *D_800518EC = 1;
+    if (*D_800518F8 & 7) {
+        do {
+            *D_800518EC = 1;
+            *D_800518F8 = 7;
+            *D_800518F4 = 7;
+        } while (*D_800518F8 & 7);
+    }
+    D_80051906 = 0;
+    ((volatile u8 *)&D_80051904)[1] = D_80051906;
+    ((volatile u8 *)&D_80051904)[0] = 2;
+    *D_800518EC = 0;
+    *(volatile u8 *)D_800518F8 = 0;
+    *D_800518FC = 0x1325;
+    func_8003EF30(1, NULL, 0, 0);
+    if (*(s32 *)&D_80051638 & 0x10) {
+        func_8003EF30(1, NULL, 0, 0);
+    }
+    if (func_8003EF30(0xA, NULL, 0, 0) != 0) {
+        return -1;
+    }
+    if (func_8003EF30(0xC, NULL, 0, 0) != 0) {
+        return -1;
+    }
+    return -(func_8003E9DC(0, 0) != 2);
+}
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/lib2", func_8003F830);
 
