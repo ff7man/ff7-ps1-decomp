@@ -1238,7 +1238,7 @@ typedef struct { s32 x; s32 y; s32 z; s32 w; } Sb2Vec4;
 typedef struct { u16 unk0; u16 unk2; u8 pad4[2]; u16 unk6; u16 unk8; u8 padA[6]; u8 *unk10; u8 pad14[0x20]; s16 unk34; u8 pad36[2]; u16 unk38; u8 pad3A[2]; s16 *unk3C; s32 unk40; u8 pad44[4]; s32 unk48; u8 pad4C[4]; s32 unk50; u8 pad54[4]; s32 unk58; } Sb2ScrDa;
 extern u8 D_800BFF28[];
 extern s32 (*D_800BFF68[])();
-void func_800A4488(void);
+void func_800A4488(u8 *arg0);
 extern u16 D_801028E4;
 extern u16 D_801028E8;
 typedef struct { u8 pad0[0x34]; s32 unk34; u8 pad38[4]; s32 unk3C; } Sb2PlDa;
@@ -1417,10 +1417,11 @@ extern s16 D_801027F0;
 typedef struct { u8 pad0[0x12]; s16 f12; u16 f14; u8 pad16[0xE]; s32 f24; s32 f28; s32 f2C; } SbUnkA;
 typedef struct { u8 pad0[0x14]; s32 tx; s32 ty; s32 tz; } SbMatB;
 typedef struct { s16 x; s16 y; s32 z; u8 pad8[8]; s16 vx; s16 vy; s16 vz; u8 pad16[0x2A]; s16 m40[9]; u8 pad52[2]; s32 tx; s32 ty; s32 tz; } SbSpadB;
-typedef struct { s32 tag; s32 c; s32 xy0; s32 uv0; s32 xy1; s32 uv1; s32 xy2; s32 uv2; s32 xy3; s32 uv3; } SbPolyFT4;
+typedef struct { s32 tag; s32 r0; s32 xy0; s32 tpage; s32 xy1; s32 uv1; s32 xy2; s32 uv2; s32 xy3; s32 uv3; } SbPolyFT4;
 extern u16 D_800DBA84;
 void func_800AAB88(SbUnkA *arg0, SbMatB *arg1, SbSpadB *arg2, s32 arg3);
 
+typedef struct { s16 m[3][3]; s16 pad; s32 t[3]; } SbMat;
 typedef struct { s32 z; u16 x; s16 y; u8 pad8[0x38]; SbMat m1; SbMat m2; } SbWork;
 
 void func_800AA7FC(u8 *arg0, SbMat *arg1, SbWork *arg2, s32 arg3);

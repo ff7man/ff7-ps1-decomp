@@ -1,5 +1,6 @@
 #include "common.h"
 #include "snobo/decls.h"
+#include "gte.h"
 
 void func_800A0390(void) {
     s16 *p = &D_8009A000;
@@ -1313,7 +1314,48 @@ s32 func_800A4480(void) {
     return 1;
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800A4488);
+void func_800A4488(u8 *arg0) {
+    s16 v;
+    s32 a;
+    u8 *p;
+
+    if ((*(u8 **)(D_801028D4 + 0xC))[D_801027C4] & 0x80) {
+        func_800A45AC((SbObjD *)arg0);
+        return;
+    }
+    p = (u8 *)&D_800DB1E0;
+    if (*p != 2) {
+        v = *(s16 *)(arg0 + 6);
+        if (v >= 2) {
+            if (D_800DB1E8 >= 0x81) {
+                s32 t = D_801027BC;
+                if (v == 2) {
+                    t += 0x200;
+                } else {
+                    t -= 0x200;
+                }
+                a = t & 0x7FF;
+                goto call;
+            }
+        } else {
+            if (D_800DB1E8 >= 0x81) {
+                a = func_800A45AC((SbObjD *)arg0);
+                if (a >= 0x801) {
+                    a = 0x1000 - a;
+                }
+            call:
+                func_800A8B68(&D_800DB1D4, a);
+                gte_use(p);
+                return;
+            }
+        }
+        D_800DB208.v[0] = 0;
+        D_800DB210 = 0;
+    } else {
+        D_800DB208.v[0] = 0;
+        D_800DB210 = 0;
+    }
+}
 
 s32 func_800A45AC(SbObjD *p) {
     SbTbl *e;
@@ -3631,7 +3673,7 @@ void func_800AAB88(SbUnkA *arg0, SbMatB *arg1, SbSpadB *arg2, s32 arg3) {
         }
         ct = c << 16;
         ck = (c << 8) | 0x2E000000;
-        p->c = ct | ck | c;
+        p->r0 = ct | ck | c;
         arg2->vx = (arg0->f24 >> 12) - (u16)D_8010284C;
         arg2->vy = (arg0->f28 >> 12) - D_80102850;
         arg2->vz = (arg0->f2C >> 12) - D_80102854;
@@ -3660,7 +3702,7 @@ void func_800AAB88(SbUnkA *arg0, SbMatB *arg1, SbSpadB *arg2, s32 arg3) {
         p->xy2 = (c2 << 16) | (xl & 0xFFFF);
         p->xy3 = (c2 << 16) | (x & 0xFFFF);
         u2 = u3 & 0xFFFF;
-        p->uv0 = u2 | 0x78C00000;
+        p->tpage = u2 | 0x78C00000;
         if (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) {
             w = 0xA5001F;
         } else {
