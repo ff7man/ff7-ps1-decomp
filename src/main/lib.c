@@ -1910,7 +1910,46 @@ s32 func_8003D334(void) {
     return func_80042AB0();
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_8003D51C);
+s32 func_8003D51C(s32 arg0, s32 arg1) {
+    s32 *p;
+    s32 old;
+    u32 mask;
+    s32 flag;
+    s32 *cb;
+
+    cb = D_800504AC.cb;
+    p = &cb[arg0];
+    old = *p;
+    if (arg1 != old && D_800504AC.a0 != 0) {
+        mask = *D_8005153C;
+        *D_8005153C = 0;
+        if (arg1 != 0) {
+            *p = arg1;
+            mask |= 1 << arg0;
+            D_800504AC.a30 |= 1 << arg0;
+        } else {
+            *p = 0;
+            mask &= ~(1 << arg0);
+            D_800504DC &= ~(1 << arg0);
+        }
+        if (arg0 == 0) {
+            flag = (arg1 == 0);
+            func_80042BA0(flag);
+            func_80042BB0(3, flag);
+        }
+        if (arg0 == 4) {
+            func_80042BB0(0, arg1 == 0);
+        }
+        if (arg0 == 5) {
+            func_80042BB0(1, arg1 == 0);
+        }
+        if (arg0 == 6) {
+            func_80042BB0(2, arg1 == 0);
+        }
+        *D_8005153C = mask;
+    }
+    return old;
+}
 
 u16 *func_8003D670(void) {
     u16 *p;
@@ -2010,38 +2049,7 @@ M2C_UNK *func_8003D8F8(void) {
     return &func_8003DACC;
 }
 
-void func_8003D948(void) {
-    void (*fn)(void);
-    s32 var_s0;
-    u32 var_s1;
-
-    var_s1 = ((u32)*D_80051570 >> 0x18) & 0x7F;
-    if (var_s1 != 0) {
-        do {
-            var_s0 = 0;
-            while (var_s1 != 0 && var_s0 < 7) {
-                if (var_s1 & 1) {
-                    *D_80051570 &= (1 << (var_s0 + 0x18)) | 0xFFFFFF;
-                    fn = (void (*)(void))D_80051574[var_s0];
-                    if (fn != NULL) {
-                        fn();
-                    }
-                }
-                var_s0 += 1;
-                var_s1 >>= 1;
-            }
-            var_s1 = ((u32)*D_80051570 >> 0x18) & 0x7F;
-        } while (var_s1 != 0);
-    }
-    if (((*D_80051570 & 0xFF000000) == 0x80000000) || (*D_80051570 & 0x8000)) {
-        func_80042DC8("DMA bus error: code=%08x\n", *D_80051570);
-        var_s0 = 0;
-        do {
-            func_80042DC8("MADR[%d]=%08x\n", var_s0, *(volatile s32 *)((u8 *)D_80051594 + var_s0 * 0x10));
-            var_s0 += 1;
-        } while (var_s0 < 7);
-    }
-}
+INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_8003D948);
 
 s32 func_8003DACC(s32 arg0, s32 arg1) {
     s32 old;

@@ -8,8 +8,6 @@ void func_800197B8(u32 arg0);
 void func_80017678(void);
 extern u8 D_8009D302[];
 extern M2C_UNK D_800730D0;
-void func_8001726C(s16 arg0, u16 arg1);
-extern u32 D_8009C778[][0x21];
 
 s32 func_80016F90(s32 *arg0) {
     u32 t;
@@ -121,89 +119,7 @@ void func_80017238(u32 arg0, u32 *arg1, u8 *arg2) {
     func_8001AC9C(*arg2, arg0);
 }
 
-void func_8001726C(s16 arg0, u16 arg1) {
-    u32 sp10;
-    u8 sp14;
-    s32 i;
-    u32 *p;
-    s32 ret;
-    u8 *eq;
-
-    D_80063020 = 0;
-    D_80062F34[arg0] = 0;
-    if (D_8009CBDC[arg0] == 0xFF) {
-        return;
-    }
-    D_80062E60 = func_80025788(arg0);
-    i = 0;
-    p = D_8009C778[D_800491D0[D_8009CBDC[arg0]]];
-    do {
-        s32 next;
-        ret = ((Fn17238)func_80017238)(*p, &sp10, &sp14);
-        if (sp14 != 0xFF && sp14 != 0x2C && sp10 != 0xFFFFFF) {
-            switch (D_80062E60[0x40E]) {
-            case 0:
-                break;
-            case 1:
-            default:
-                sp10 += arg1;
-                break;
-            case 2:
-                sp10 += arg1 * 2;
-                break;
-            case 3:
-                sp10 += arg1 * 3;
-                break;
-            }
-            *p = ((sp10 & 0xFFFFFF) << 8) | sp14;
-            next = ((Fn17238)func_80017238)(*p, &sp10, &sp14);
-            if (ret < next) {
-                D_80062F34[arg0] |= 1 << i;
-                if (next == D_80062FBC) {
-                    func_80025514(sp14);
-                    *p = sp14 | 0xFFFFFF00;
-                }
-            }
-        }
-        i++;
-        p++;
-    } while (i < 8);
-
-    i = 0;
-    eq = func_80025758(D_8009C755[D_800491D0[D_8009CBDC[arg0]]][0]);
-    p = &D_8009C778[D_800491D0[D_8009CBDC[arg0]]][8];
-    do {
-        s32 next;
-        ret = ((Fn17238)func_80017238)(*p, &sp10, &sp14);
-        if (sp14 != 0xFF && sp14 != 0x2C && sp10 != 0xFFFFFF) {
-            switch (eq[0x11]) {
-            case 0:
-                break;
-            case 1:
-            default:
-                sp10 += arg1;
-                break;
-            case 2:
-                sp10 += arg1 * 2;
-                break;
-            case 3:
-                sp10 += arg1 * 3;
-                break;
-            }
-            *p = ((sp10 & 0xFFFFFF) << 8) | sp14;
-            next = ((Fn17238)func_80017238)(*p, &sp10, &sp14);
-            if (ret < next) {
-                D_80062F34[arg0] |= 1 << (i + 8);
-                if (next == D_80062FBC) {
-                    func_80025514(sp14);
-                    *p = sp14 | 0xFFFFFF00;
-                }
-            }
-        }
-        i++;
-        p++;
-    } while (i < 8);
-}
+INCLUDE_ASM("../asm/us/main/nonmatchings/text3", func_8001726C);
 
 void func_80017678(void) {
     s32 i;
