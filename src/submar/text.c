@@ -1479,9 +1479,168 @@ void func_800A7D60(s32 n) {
     D_800AEA18 = e->f28;
 }
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A7FC4);
+void func_800A7FC4(void) {
+    s32 *p;
+    s32 t;
+    s32 v1;
+    s32 a1;
+    s32 a0;
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A8124);
+    gte_copyn(p, &D_801BA30C.f30);
+    t = *p;
+    if (t < 0x1000) {
+        gte_mtc2(8, t);
+        gte_ldsv(&D_801BA30C.c0);
+        gte_gpf1();
+        gte_mfc2(9, v1);
+        gte_mfc2(10, a1);
+        gte_mfc2(11, a0);
+        gte_mtc2(9, p[-4]);
+        gte_mtc2(10, p[-1]);
+        gte_gpf1();
+        D_800AE914 = *(u16 *)(p - 0xC) + v1;
+        D_800AE916 = (u16)D_801BA30C.a1 + a1;
+        D_800AE918 = (u16)D_801BA30C.a2 + a0;
+        gte_mfc2(9, v1);
+        gte_mfc2(10, a1);
+        D_800AE944 = D_801BA30C.f18 + v1;
+        D_800AD40C = D_801BA30C.f24 + a1;
+        *p = t + p[1];
+    } else {
+        s16 b0 = D_801BA30C.b0;
+        s16 b1 = D_801BA30C.b1;
+        s16 b2 = D_801BA30C.b2;
+        s32 f1c = D_801BA30C.f1C;
+        s32 f28 = D_801BA30C.f28;
+        *p = 0;
+        D_801BA30C.f38 = 0;
+        D_800AE914 = b0;
+        D_800AE916 = b1;
+        D_800AE918 = b2;
+        D_800AE944 = f1c;
+        D_800AD40C = f28;
+    }
+}
+
+void func_800A8124(s16 *arg0, s16 *arg1) {
+    s32 *tbl;
+    u8 pad[8];
+
+    asm volatile(
+        "sll $2,%0,2\n\t"
+        "lui $1,%%hi(D_8004BC98)\n\t"
+        "addiu $1,$1,%%lo(D_8004BC98)\n\t"
+        "addu $1,$1,$2\n\t"
+        "lw $12,0($1)"
+        : : "r"((arg0[0] + 0x1000) & 0xFFF) : "$1", "$3", "$12");
+    tbl = D_8004BC98;
+    asm volatile(
+        "srl $13,$12,16\n\t"
+        "andi $14,$12,0xFFFF\n\t"
+        "ori $12,$0,0x1000\n\t"
+        "ctc2 $12,$0\n\t"
+        "ctc2 $0,$1\n\t"
+        "negu $12,$14\n\t"
+        "sll $12,$12,16\n\t"
+        "or $12,$12,$13\n\t"
+        "ctc2 $12,$2\n\t"
+        "sll $12,$14,16\n\t"
+        "ctc2 $12,$3\n\t"
+        "ctc2 $13,$4"
+        : : : "$12", "$13", "$14");
+
+    asm volatile(
+        "lw $12,0(%0)\n\t"
+        "nop\n\t"
+        "srl $13,$12,16\n\t"
+        "andi $14,$12,0xFFFF\n\t"
+        "sll $12,$14,16\n\t"
+        "or $12,$13,$12\n\t"
+        "mtc2 $12,$0\n\t"
+        "mtc2 $0,$1\n\t"
+        "nop\n\tnop\n\t"
+        "cop2 0x0486012\n\t"
+        "negu $14,$14\n\t"
+        "sll $13,$13,16\n\t"
+        "andi $12,$14,0xFFFF\n\t"
+        "or $12,$13,$12\n\t"
+        "mtc2 $12,$2\n\t"
+        "mtc2 $0,$3\n\t"
+        "ori $12,$0,0x1000\n\t"
+        "mtc2 $0,$4\n\t"
+        "mtc2 $12,$5\n\t"
+        "mfc2 $12,$9\n\t"
+        "mfc2 $13,$10\n\t"
+        "mfc2 $14,$11\n\t"
+        "nop\n\tnop\n\t"
+        "cop2 0x048E012\n\t"
+        "andi $12,$12,0xFFFF\n\t"
+        "sll $13,$13,16\n\t"
+        "or $12,$12,$13\n\t"
+        "andi $14,$14,0xFFFF\n\t"
+        "mtc2 $12,$0\n\t"
+        "mtc2 $14,$1\n\t"
+        "mfc2 $12,$9\n\t"
+        "mfc2 $13,$10\n\t"
+        "mfc2 $14,$11\n\t"
+        "nop\n\tnop\n\t"
+        "cop2 0x0496012\n\t"
+        "andi $12,$12,0xFFFF\n\t"
+        "sll $13,$13,16\n\t"
+        "or $12,$12,$13\n\t"
+        "andi $14,$14,0xFFFF\n\t"
+        "mtc2 $12,$2\n\t"
+        "mtc2 $14,$3\n\t"
+        "mfc2 $12,$9\n\t"
+        "mfc2 $13,$10\n\t"
+        "mfc2 $14,$11\n\t"
+        "andi $12,$12,0xFFFF\n\t"
+        "sll $13,$13,16\n\t"
+        "or $12,$12,$13\n\t"
+        "andi $14,$14,0xFFFF\n\t"
+        "mtc2 $12,$4\n\t"
+        "mtc2 $14,$5"
+        : : "r"(&tbl[(arg0[2] + 0x1000) & 0xFFF]) : "$12", "$13", "$14");
+
+    asm volatile(
+        "lw $12,0(%0)\n\t"
+        "nop\n\t"
+        "srl $13,$12,16\n\t"
+        "andi $14,$12,0xFFFF\n\t"
+        "ctc2 $13,$0\n\t"
+        "ctc2 $14,$1\n\t"
+        "ori $12,$0,0x1000\n\t"
+        "ctc2 $12,$2\n\t"
+        "negu $14,$14\n\t"
+        "andi $14,$14,0xFFFF\n\t"
+        "ctc2 $14,$3\n\t"
+        "ctc2 $13,$4\n\t"
+        "nop\n\tnop\n\t"
+        "cop2 0x0486012\n\t"
+        "mfc2 $12,$9\n\t"
+        "mfc2 $13,$10\n\t"
+        "mfc2 $14,$11\n\t"
+        "nop\n\tnop\n\t"
+        "cop2 0x048E012\n\t"
+        "sh $12,0(%1)\n\t"
+        "sh $13,2(%1)\n\t"
+        "sh $14,4(%1)\n\t"
+        "mfc2 $12,$9\n\t"
+        "mfc2 $13,$10\n\t"
+        "mfc2 $14,$11\n\t"
+        "nop\n\tnop\n\t"
+        "cop2 0x0496012\n\t"
+        "sh $12,8(%1)\n\t"
+        "sh $13,10(%1)\n\t"
+        "sh $14,12(%1)\n\t"
+        "mfc2 $12,$9\n\t"
+        "mfc2 $13,$10\n\t"
+        "mfc2 $14,$11\n\t"
+        "sh $12,16(%1)\n\t"
+        "sh $13,18(%1)\n\t"
+        "sh $14,20(%1)"
+        : : "r"(&tbl[(arg0[1] + 0x1000) & 0xFFF]), "r"(arg1) : "$12", "$13", "$14", "memory");
+}
 
 INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A832C);
 

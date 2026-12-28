@@ -328,5 +328,7 @@ extern s16 D_800AD3BC;
 extern s16 a_800AD3B8[];
 extern u8 D_801B7310[];
 extern u8 D_801B8B08[];
+void func_800A7FC4(void);
+void func_800A8124(s16 *arg0, s16 *arg1);
 
 #endif /* SUBMAR_DECLS_H */
