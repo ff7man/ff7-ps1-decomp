@@ -2687,7 +2687,50 @@ void func_800AB5E8(u32 *ot, FdLineF2 *prims, s32 arg2, u32 *tag) {
     *ot = (*ot & 0xFF000000) | ((u32)tag & 0xFFFFFF);
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text2", func_800AB728);
+void func_800AB728(void)
+{
+  s32 i;
+  s32 t2;
+  s32 limit;
+  if (!(D_8009D70B & 0x80))
+  {
+    if (D_800E48D8 != 0)
+    {
+      D_800E48D8--;
+    }
+  }
+  else if (D_800E48D8 != 0xFF)
+  {
+    D_800E48D8++;
+  }
+  limit = D_800E48D8 >> 2;
+  t2 = D_800965E0 * 0x84;
+  for (i = 0; i < 64; i++)
+  {
+    if (D_800E42D8[i].x0 == 0)
+    {
+      if (i < limit)
+      {
+        D_800E42D8[i].x6 = 1;
+        D_800E42D8[i].x2++;
+        D_800E42D8[i].x0 = 7;
+        D_800E42D8[i].b.x = (((*(s32 *)((u8 *)D_80074EB0 + t2)) >> 12) + (D_800E0638[D_800E42D8[i].x2 & 0xFF] * 12)) - 0x600;
+        D_800E42D8[i].b.y = (((((s32 *)((u8 *)D_80074EB0 + t2))[1]) >> 12) + (D_800E0638[(u8) (D_800E42D8[i].x2 * 3)] * 12)) - 0x600;
+        D_800E42D8[i].a.x = D_800E42D8[i].b.x;
+        D_800E42D8[i].a.y = D_800E42D8[i].b.y;
+        D_800E42D8[i].x4 = ((((s32 *)((u8 *)D_80074EB0 + t2))[2]) >> 12) - 0x300;
+      }
+      else
+      {
+        D_800E42D8[i].x0 = 1;
+        D_800E42D8[i].x6 = 0;
+      }
+    }
+    D_800E42D8[i].b.z = D_800E42D8[i].x4 + ((D_800E42D8[i].x0 & 7) << 7);
+    D_800E42D8[i].a.z = D_800E42D8[i].x4 + 0x100 + ((D_800E42D8[i].x0 & 7) << 7);
+    D_800E42D8[i].x0--;
+  }
+}
 
 u8 func_800AB9C8(void) {
     D_8009C540 += 1;

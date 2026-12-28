@@ -1010,4 +1010,8 @@ void func_800B5260(void *, void *, u8, u8);
 
 extern s16 D_800DF122[];
 
+extern u8 D_8009D70B;
+extern u8 D_800E48D8;
+void func_800AB728(void);
+
 #endif /* FIELD_DECLS_H */
