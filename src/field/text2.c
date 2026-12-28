@@ -257,7 +257,34 @@ void func_800A2D5C(s32 unused, u8 *p) {
     func_80043DD8(0);
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text2", func_800A2F78);
+s32 func_800A2F78(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v1;
+    s32 temp_v1_2;
+    s32 temp_v1_4;
+
+    temp_v0 = func_8001C808();
+    temp_v1 = D_8009AC5C;
+    D_80114454 = temp_v0;
+    D_8009AC5C = temp_v0;
+    D_8009AC60 = temp_v1;
+    temp_v1_2 = temp_v0 ^ temp_v1;
+    D_8009AC64 = temp_v1_2 & temp_v0;
+    D_8009AC68 = temp_v1_2 & ~temp_v0;
+    temp_v0_2 = func_8001C8D4();
+    temp_v1 = D_8009AC6C;
+    D_80114454 = temp_v0_2;
+    D_8009AC6C = temp_v0_2;
+    D_8009AC70 = temp_v1;
+    temp_v1_4 = temp_v0_2 ^ temp_v1;
+    do {
+        s32 t = temp_v1_4 & temp_v0_2;
+        D_8009AC74 = t;
+        t = ~temp_v0_2;
+        D_8009AC78 = temp_v1_4 & t;
+    } while (0);
+}
 
 void func_800A3020(FdPrim10 *arg0, FdPrim14 *arg1, u8 *arg2, FdObj12 *arg3) {
     FdMdlHdr *h;

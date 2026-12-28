@@ -989,5 +989,12 @@ extern volatile u16 vol_800E4D44;
 typedef struct { s16 v; } FdS16v;
 extern s32 D_800DEF80;
 extern s32 D_800DEF84;
+s32 func_800A2F78(s32 arg0, s32 arg1);
+extern s32 D_8009AC5C;
+extern s32 D_8009AC60;
+extern s32 D_8009AC64;
+extern s32 D_8009AC68;
+extern s32 D_8009AC74;
+extern s32 D_8009AC78;
 
 #endif /* FIELD_DECLS_H */
