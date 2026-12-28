@@ -196,7 +196,6 @@ extern u16 D_800EE190;
 void func_800A2C50(void);
 s32 func_80039A74(s32);
 M2C_UNK func_8003A63C(u8 *, u8 *, u8 *);
-M2C_UNK func_800A16A4(s32, M2C_UNK, s32 *, u16 *);
 extern u8 D_800A8380;
 extern u16 D_800A83A0;
 extern s16 D_800A83A4;
@@ -337,5 +336,8 @@ extern u8 D_800A0008;
 void func_800A385C(u16 arg0);
 s32 func_800A7730(s32 *arg0, s16 arg1);
 void func_800A3B58(u8 arg0, u8 arg1);
+typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } JetSV8;
+void func_8003A08C(JetV4 *, JetV4 *);
+s32 func_800A16A4(s32 arg0, s32 arg1, JetV4 *arg2, s16 *arg3);
 
 #endif /* JET_DECLS_H */

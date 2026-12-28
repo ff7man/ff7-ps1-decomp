@@ -198,7 +198,106 @@ void func_800A1450(void) {
     gte_SetTransMatrix_m((void *)*g);
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A16A4);
+s32 func_800A16A4(s32 arg0, s32 arg1, JetV4 *arg2, s16 *arg3) {
+    JetV4 v10;
+    JetV4 v20;
+    JetV4 v30;
+    JetV4 v40;
+    JetV4 v50;
+    JetV4 v60;
+    JetV4 v70;
+    JetV4 v80;
+    JetV4 v90;
+    JetV4 vA0;
+    JetV4 vB0;
+    s32 i;
+    s32 frac;
+    JetSV8 *base0;
+    JetSV8 *p0;
+    JetSV8 *p1;
+    JetSV8 *base1;
+    JetSV8 *j1_0;
+    JetSV8 *j1_1;
+    JetSV8 *base2;
+    JetSV8 *j2_0;
+    JetSV8 *j2_1;
+    s32 dx, dy, dz;
+    s32 vx, vy, vz;
+
+    i = (u32)arg0 >> 16;
+    frac = arg0 & 0xFFFF;
+    base0 = (JetSV8 *)D_800EE424;
+    p0 = &base0[i];
+    p1 = &base0[i + 1];
+    dx = p1->vx - p0->vx;
+    dy = p0->vy - p1->vy;
+    dz = p1->vz - p0->vz;
+    if (dx >= 0x801) dx -= 0x1000;
+    if (dy >= 0x801) dy -= 0x1000;
+    if (dz >= 0x801) dz -= 0x1000;
+    if (dx < -0x800) dx += 0x1000;
+    if (dy < -0x800) dy += 0x1000;
+    if (dz < -0x800) dz += 0x1000;
+    dx *= frac;
+    dy *= frac;
+    dz *= frac;
+
+    base1 = (JetSV8 *)D_800D1C58;
+    j1_0 = &base1[i];
+    j1_1 = &base1[i + 1];
+    vA0.x = (j1_1->vx - j1_0->vx) * frac;
+    vA0.y = (j1_1->vy - j1_0->vy) * frac;
+    vA0.z = (j1_1->vz - j1_0->vz) * frac;
+
+    base2 = (JetSV8 *)D_800EE194;
+    j2_0 = &base2[i];
+    j2_1 = &base2[i + 1];
+
+    v10.x = j1_0->vx + (vA0.x >> 16);
+    v10.y = j1_0->vy + (vA0.y >> 16);
+    v10.z = j1_0->vz + (vA0.z >> 16);
+
+    vB0.x = (j2_1->vx - j2_0->vx) * frac;
+    vB0.y = (j2_1->vy - j2_0->vy) * frac;
+    vB0.z = (j2_1->vz - j2_0->vz) * frac;
+
+    v20.x = j2_0->vx + (vB0.x >> 16);
+    v20.y = j2_0->vy + (vB0.y >> 16);
+    v20.z = j2_0->vz + (vB0.z >> 16);
+
+    v30.x = (v20.x + v10.x) >> 1;
+    v30.y = (v20.y + v10.y) >> 1;
+    v30.z = (v20.z + v10.z) >> 1;
+
+    v50.x = (j2_0->vx + j1_0->vx) >> 1;
+    v50.y = (j2_0->vy + j1_0->vy) >> 1;
+    v50.z = (j2_0->vz + j1_0->vz) >> 1;
+
+    v40.x = (j2_1->vx + j1_1->vx) >> 1;
+    v40.y = (j2_1->vy + j1_1->vy) >> 1;
+    v40.z = (j2_1->vz + j1_1->vz) >> 1;
+
+    v70.x = v40.x - v50.x;
+    v70.y = v40.y - v50.y;
+    v60.x = v20.x - v10.x;
+    v60.y = v20.y - v10.y;
+    v60.z = v20.z - v10.z;
+    v70.z = v40.z - v50.z;
+
+    ((void (*)(JetV4 *, JetV4 *, JetV4 *))func_8003BA68)(&v70, &v60, &v80);
+    func_8003A08C(&v80, &v90);
+
+    vx = v90.x; arg2->x = (s16)v30.x + ((vx * arg1) >> 12);
+    vy = v90.y; arg2->y = (s16)v30.y + ((vy * arg1) >> 12);
+    vz = v90.z; arg2->z = (s16)v30.z + ((vz * arg1) >> 12);
+
+    dx >>= 16;
+    arg3[0] = (u16)p0->vx + dx;
+    dy >>= 16;
+    arg3[1] = dy - (u16)p0->vy;
+    dz >>= 16;
+    arg3[2] = (u16)p0->vz + dz;
+}
 
 void func_800A1A64(void) {
     s32 *gp = &D_800D1964;
