@@ -157,5 +157,8 @@ extern u8 D_801D394C[];
 extern s16 D_801D3956;
 void func_801B3C2C(void);
 s32 func_801B0E64(void *, s32, s32, s32, MgMat *, TiPart *);
+extern M2C_UNK D_801D390C;
+extern s32 D_801D3910;
+extern s16 D_801D3916;
 
 #endif /* MAGIC_TITAN_DECLS_H */

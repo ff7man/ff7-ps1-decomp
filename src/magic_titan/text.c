@@ -820,7 +820,56 @@ void func_801B391C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_titan/nonmatchings/text", func_801B3C2C);
+void func_801B3C2C(void) {
+    MgTask *p;
+    s32 v;
+    MgSVec *rot;
+    MgMat *mat = (MgMat *)0x1F800008;
+    MgVec *sc = (MgVec *)0x1F800028;
+
+    p = &D_80162978[D_8015169C];
+    rot = (MgSVec *)0x1F800000;
+    if (D_80062D98 == 0) {
+        ((u8 *)p)[0x18] += ((u8 *)p)[0x1C];
+        ((u8 *)p)[0x19] += ((u8 *)p)[0x1D];
+        ((u8 *)p)[0x1A] += ((u8 *)p)[0x1E];
+        p->unk4 += p->unkC;
+        p->unk6 += p->unkE;
+        if (p->unk6 > 0) {
+            p->unk6 = -p->unk6;
+            p->unkE = -p->unkE >> 2;
+        }
+        p->unkE += 0x14;
+    }
+    v = p->unk2;
+    if (v < 0xA) {
+        D_801D3910 = 0x80;
+        D_801D3916 = 0;
+    } else if ((v -= 0xA) < 5) {
+        D_801D3910 = 0x88;
+        D_801D3916 = ((v << 0xB) / 5) + 0x800;
+    } else {
+        p->unk0 = -1;
+        return;
+    }
+    rot->vx = ((u8 *)p)[0x18] * 0x10;
+    rot->vy = ((u8 *)p)[0x19] * 0x10;
+    rot->vz = ((u8 *)p)[0x1A] * 0x10;
+    func_8003C21C(rot, mat);
+    sc->vx = sc->vy = sc->vz = p->unk14;
+    func_8003B35C(mat, sc);
+    mat->t[0] = p->unk4;
+    mat->t[1] = p->unk6;
+    mat->t[2] = p->unk8;
+    func_8003A63C(&D_800FA63C, mat, mat);
+    func_8003B48C(mat);
+    func_8003B51C(mat);
+    func_8003B69C(0, 0, 0);
+    D_80163C74 = func_800D29D4(&D_801D390C, D_801517C0 + 0x70, 0xC, D_80163C74);
+    if (D_80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 void func_801B3E80(MgSVec *arg0, s32 arg1) {
     MgMat *m1;
