@@ -918,7 +918,7 @@ typedef struct { s16 x; s16 y; s16 z; s16 pad; } W4SV;
 void func_800BBD20(s32 arg0);
 s32 func_800BAE60(s16 arg0);
 extern u8 D_80075E24[];
-M2C_UNK func_800B9B2C(s32);
+void func_800B9B2C(s16);
 extern s16 D_8010CA7C;
 extern s16 D_8010CA80;
 extern s16 D_8010CA84;
