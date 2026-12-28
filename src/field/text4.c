@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field/decls.h"
+#include "gte.h"
 
 /* Declared here otherwise than in the other files (tools/work.py). */
 extern u16 D_8009AC1E;
@@ -5067,7 +5068,70 @@ s32 func_800C5E80(void) {
     return 1;
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800C5FF4);
+s32 func_800C5FF4(void)
+{
+  u8 *p;
+  s16 div;
+  s16 tmp;
+  void *v1;
+  s16 n;
+  u16 off;
+  u8 *frame_ptr;
+  if (D_8009D820 & 3)
+  {
+    func_800BEAD4("canim", 4);
+  }
+  if (D_8007EB98[D_800722C4] == 0xFF)
+  {
+    D_800831FC[D_800722C4] += 5;
+    return 0;
+  }
+  else
+  {
+    switch (D_800756E8[D_8007EB98[D_800722C4]])
+    {
+      case 0:
+      case 1:
+      case 3:
+        p = D_8009C6DC;
+        p += D_800831FC[D_800722C4];
+        div = p[4];
+        ((FdEntI *) D_8009C544)[D_8007EB98[D_800722C4]].b5E = p[1];
+        ((FdEntI *) D_8009C544)[D_8007EB98[D_800722C4]].s60 = D_8009D828[D_8007EB98[D_800722C4]] / div;
+        ((FdEntI *) D_8009C544)[D_8007EB98[D_800722C4]].s62 = ((*(u8 *)(D_800831FC[D_800722C4] + D_8009C6DC + 2)) / div) << 4;
+        off = D_800831FC[D_800722C4];
+        v1 = (void *) (((*((u8 *) (((D_8007EB98[D_800722C4] * 8) + D_8008357C) + 4))) * 0x24) + D_8004A62C[1]);
+        frame_ptr = (*((u8 **) (((u8 *) v1) + 0x1C))) + (*((u16 *) (((u8 *) v1) + 0x1A)));
+        n = (*((u16 *) (frame_ptr + (D_80074F02[D_8007EB98[D_800722C4]].x0 * 0x10)))) - 1;
+        tmp = (*(u8 *)(off + D_8009C6DC + 3)) / div;
+        if (n < tmp)
+        {
+          ((FdEntI *) D_8009C544)[D_8007EB98[D_800722C4]].s64 = n;
+        }
+        else
+        {
+          ((FdEntI *) D_8009C544)[D_8007EB98[D_800722C4]].s64 = tmp;
+        }
+        if (D_8009A058 == 0xB0)
+        {
+          D_800756E8[D_8007EB98[D_800722C4]] = 5;
+          D_800831FC[D_800722C4] += 5;
+          return 0;
+        }
+        D_800756E8[D_8007EB98[D_800722C4]] = 2;
+        goto ret1;
+      case 4:
+        D_800756E8[D_8007EB98[D_800722C4]] = 0;
+        break;
+      default:
+        goto ret1;
+    }
+  }
+  D_800831FC[D_800722C4] += 5;
+  return 0;
+  ret1:
+  return 1;
+}
 
 INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800C63CC);
 
