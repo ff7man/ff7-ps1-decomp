@@ -636,7 +636,125 @@ s32 func_800A2D68() {
     return func_80043DD8(0);
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A2FD4);
+s32 func_800A2FD4(s16 arg0, s16 arg1)
+{
+  u8 buf[2];
+  s32 temp_v0_3;
+  s32 var_a0;
+  s32 var_a0_2;
+  s32 var_a1;
+  s32 var_a2;
+  s32 var_a3;
+  s32 var_s0;
+  s32 var_t0;
+  u32 *temp_a3;
+  u32 *temp_v0;
+  u32 *temp_v0_2;
+  u32 *var_v1;
+  u32 *var_v1_2;
+  u32 *tab0;
+  u32 *tab1;
+  u32 base0;
+  u32 base1;
+  u32 cbase;
+  s32 var_a2_2;
+  u32 *var_a3_2;
+  var_s0 = 0;
+  if (arg0 == (-1))
+  {
+    var_a2 = 0;
+    tab0 = (u32 *) D_80129F3C;
+    base0 = 0x80190040;
+    var_a3 = 0x7000;
+    do
+    {
+      var_a1 = 0;
+      var_a0 = var_a3;
+      do {
+        var_v1 = (u32 *) ((var_s0 * 4) + ((u32) tab0));
+      loop_3:
+        var_s0 += 1;
+        temp_v0 = (u32 *) (var_a0 + base0);
+        var_a0 += 4;
+        var_a1 += 1;
+        *var_v1 = *temp_v0;
+        var_v1++;
+        if (var_a1 < 0xB) { goto loop_3; }
+        var_a2 += 1;
+      } while (0);
+      var_a3 += 0x80;
+    }
+    while (var_a2 < 0x10);
+  }
+  else
+  {
+    if (arg1 == (-1))
+    {
+      buf[0] = 0xB;
+      buf[1] = 0xB;
+    }
+    else
+    {
+      D_8012C53C = (u32) (*(((u8 *) (&D_800BE8E1)) + (arg1 * 0x78)));
+      if (D_8012C3EC == 7)
+      {
+        D_8012C53C = (u32) D_8012BA68[arg0];
+      }
+      D_8012C430 = 0;
+      buf[0] = func_800A3260(0xAU);
+      buf[1] = func_800A3260(1U);
+      if (buf[0] == 0xFF)
+      {
+        buf[0] = 0;
+      }
+    }
+    var_a0_2 = ((((s32) ((arg0 / 6) << 0x10)) >> 0xD) + (((s32) ((arg0 % 6) << 0x10)) >> 7)) * 4;
+    base1 = 0x80199040;
+    cbase = 0x80198080;
+    var_t0 = 0;
+    tab1 = (u32 *) D_80129F3C;
+    var_a3_2 = (u32 *) ((var_s0 * 4) + ((u32) tab1));
+    do
+    {
+      var_a1 = 0;
+      var_a2_2 = var_a0_2;
+      var_v1_2 = (u32 *) ((var_s0 * 4) + ((u32) tab1));
+      do {
+        var_a3_2++;
+        var_s0 += 1;
+        temp_v0_2 = (u32 *) (var_a2_2 + base1);
+        var_a2_2 += 4;
+        var_a1 += 1;
+        *var_v1_2++ = *temp_v0_2;
+      } while (var_a1 < 8);
+      var_s0 += 3;
+      var_a0_2 += 0x80;
+      *(var_a3_2++) = *((u32 *) (((s32) ((buf[0] * 4) + var_t0)) + cbase));
+      *(var_a3_2++) = *((u32 *) (((s32) ((buf[1] * 4) + var_t0)) + cbase));
+      var_t0 += 0x80;
+      *(var_a3_2++) = 0;
+    }
+    while (var_t0 < 0x800);
+  }
+  if (base1)
+  {
+    D_8012AF4C.x = 0x3AA;
+    D_8012AF4E = 3;
+    D_8012AF50 = 0x16;
+    D_8012AF52 = 0x10;
+    func_80044000(&D_8012AF4C, D_80129F3C);
+    return func_80043DD8(0);
+  }
+  else
+  {
+    D_8012AF4C.x = 0x3AA;
+    D_8012AF4E = 3;
+    D_8012AF50 = 0x16;
+    D_8012AF52 = 0x10;
+    func_80044000(&D_8012AF4C, D_80129F3C);
+    return func_80043DD8(0);
+  }
+}
 
 u8 func_800A3260(u32 arg0) {
     u32 q;
