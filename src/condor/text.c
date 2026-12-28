@@ -3999,7 +3999,87 @@ void func_800ABA58(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800ABC18);
+void func_800ABC18(CondorObj *arg0, s16 arg1) {
+    s32 off = arg1 * 0x1524;
+    u8 *t0 = ((u8 *)(&D_80107C2C)) + off;
+    u8 *base = (u8 *)0x801B0000;
+    s32 i = 0;
+    u32 w = ((u16 *)base)[((CondorObjD *)arg0)->w06] & 0xFFFC;
+    s32 x = *((s32 *)(((u8 *)w) + ((((CondorObjX *)arg0)->b2B * 4) + ((u32)base))));
+    u8 *p = base + ((x >> 1) * 2);
+    u8 *a2 = p;
+    s32 t3 = *p;
+    u16 a1_off;
+    s32 off8 = arg1 * 8;
+    u8 *a1;
+    u8 *a3;
+    u8 pad[8];
+    p += 2;
+    a1_off = *((u16 *)p);
+    p += 2;
+    *((u8 **)(((u8 *)(&D_8012C368)) + off8)) = t0;
+    *((s32 *)(((u8 *)(&D_80107C28)) + off)) = t3;
+    *((s16 *)(((u8 *)(&D_8012C36C)) + off8)) = t3;
+    a1 = a2 + a1_off;
+    a3 = p;
+    if (t3 != 0) {
+        s32 flag = arg1;
+        do {
+            if (flag == 0) {
+                u8 v = ((CondorObjB *)arg0)->b05;
+                u8 *e = t0 + (D_8012C3F0 * 0x28);
+                e[0x1E] = 0;
+                e[0x1D] = 0;
+                e[0x12] = 0;
+                e[0x11] = 0;
+                e[0x06] = 0;
+                e[0x05] = 0;
+                e[0x1C] = v;
+                e[0x10] = v;
+                e[0x04] = v;
+            } else {
+                t0[0x1C] = 0x40;
+                t0[0x10] = 0x40;
+                t0[0x04] = 0x40;
+                t0[0x1E] = 0;
+                t0[0x1D] = 0;
+                t0[0x12] = 0;
+                t0[0x11] = 0;
+                t0[0x06] = 0;
+                t0[0x05] = 0;
+                t0[0x44] = 0x40;
+                t0[0x38] = 0x40;
+                t0[0x2C] = 0x40;
+                t0[0x46] = 0;
+                t0[0x45] = 0;
+                t0[0x3A] = 0;
+                t0[0x39] = 0;
+                t0[0x2E] = 0;
+                t0[0x2D] = 0;
+            }
+            {
+                u16 *u;
+                u = (u16 *)(a1 + (a3[9] * 6));
+                do {
+                    *((u16 *)(t0 + 0x50)) = u[0];
+                    *((u16 *)(t0 + 0x52)) = u[1];
+                    *((u16 *)(t0 + 0x54)) = u[2];
+                    u = (u16 *)(a1 + (a3[10] * 6));
+                    *((u16 *)(t0 + 0x58)) = u[0];
+                    *((u16 *)(t0 + 0x5A)) = u[1];
+                    *((u16 *)(t0 + 0x5C)) = u[2];
+                    u = (u16 *)(a1 + (a3[11] * 6));
+                    *((u16 *)(t0 + 0x60)) = u[0];
+                    *((u16 *)(t0 + 0x62)) = u[1];
+                    *((u16 *)(t0 + 0x64)) = u[2];
+                    t0 += 0x68;
+                    i += 1;
+                    a3 += 0xC;
+                } while (0);
+            }
+        } while (i < t3);
+    }
+}
 
 INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800ABE54);
 
