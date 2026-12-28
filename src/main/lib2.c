@@ -5,6 +5,7 @@ extern char D_800107BC[];
 extern s32 D_8006E138;
 extern s32 D_8006E13C;
 extern char *D_8006E140;
+extern u8 D_8006E130[];
 
 /* Declared here otherwise than in the other files (tools/work.py). */
 M2C_UNK func_80043F6C(Rect16 *, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -215,7 +216,91 @@ INCLUDE_ASM("../asm/us/main/nonmatchings/lib2", func_8003E454);
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/lib2", func_8003E9DC);
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib2", func_8003EC60);
+s32 func_8003EC60(s32 arg0, u8 *arg1) {
+    volatile u8 *s2;
+    u8 *s6;
+    volatile u8 *s3;
+    char **s5;
+    s32 s0;
+    s32 s1;
+    s32 to;
+    s32 a2;
+    u8 *dst;
+    u8 *src;
+    s32 i;
+    char **p140;
+    char *t4;
+    s32 i0;
+
+    D_8006E138 = func_8003CEDC(-1) + 0x3C0;
+    D_8006E13C = 0;
+    D_8006E140 = "CD_ready";
+    s5 = D_800516CC;
+    s2 = (volatile u8 *)&D_80051904;
+    s6 = (u8 *)s2 + 1;
+    s3 = s2 + 2;
+    do {
+        if ((D_8006E138 < func_8003CEDC(-1)) || (D_8006E13C++ > 0x3C0000)) {
+            func_80042D48(D_800107AC);
+            i0 = *s2;
+            p140 = &D_8006E140;
+            t4 = s5[s2[1]];
+            func_80042DC8(D_800107BC, *p140, D_8005164C[D_80051649], s5[i0], t4);
+            func_8003F420();
+            to = -1;
+        } else {
+            to = 0;
+        }
+        if (to != 0) {
+            return -1;
+        }
+        if (((s32 (*)(void))func_8003D214)() != 0) {
+            s1 = *D_800518EC & 3;
+            while (1) {
+                s0 = func_8003E454();
+                if (s0 == 0) {
+                    break;
+                }
+                if (s0 & 4) {
+                    if (D_8005162C != 0) {
+                        ((M2C_UNK (*)(u8, M2C_UNK *))D_8005162C)(*s6, &D_8006E128);
+                    }
+                }
+                if (s0 & 2) {
+                    if (D_80051628 != 0) {
+                        ((M2C_UNK (*)(u8, M2C_UNK *))D_80051628)(*s2, &D_8006E120);
+                    }
+                }
+            }
+            *D_800518EC = s1;
+        }
+        a2 = *s3 & 0xFF;
+        if (a2 != 0) {
+            *s3 = 0;
+            src = D_8006E130;
+            if (arg1 != NULL) {
+                dst = arg1;
+                for (i = 7; i != -1; i--) {
+                    *dst++ = *src++;
+                }
+            }
+            return a2;
+        }
+        a2 = s3[-1] & 0xFF;
+        if (a2 != 0) {
+            s3[-1] = 0;
+            dst = arg1;
+            src = (u8 *)&D_8006E128;
+            if (dst != NULL) {
+                for (i = 7; i != -1; i--) {
+                    *dst++ = *src++;
+                }
+            }
+            return a2;
+        }
+    } while (arg0 == 0);
+    return 0;
+}
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/lib2", func_8003EF30);
 

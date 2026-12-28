@@ -19,10 +19,43 @@ MainTag *func_80044244(MainTag *arg0, M2C_UNK arg1);
 s32 func_800440C8(Rect16 *rect, s32 x, s32 y);
 Spr *func_800443B0(Spr *arg0);
 void func_80044AC0(u32 *p, DrawEnvInfo *env);
+extern u8 D_80062BB8;
+extern u16 D_80062C80[][2];
+extern u16 D_80062C94[][2];
+void func_80042DC8(char *fmt, ...);
+void func_80046530(u8 *arg0, s32 arg1, s32 arg2);
+void func_8003D0C0(void);
+void func_8004655C(u32 arg0);
+s32 func_8004602C(s32 arg0);
 
 INCLUDE_RODATA("../asm/us/main/nonmatchings/lib4", D_80010C98);
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib4", func_80043938);
+s32 func_80043938(s32 arg0) {
+    u8 *p;
+    u16 *w;
+    u16 *h;
+
+    if ((arg0 & 7) == 0) {
+        p = &D_80062C00;
+        func_80042DC8("ResetGraph:jtb=%08x,env=%08x\n", &D_80062BB8, p);
+        func_80046530(p, 0, 0x80);
+        func_8003D0C0();
+        func_8004655C((u32)D_80062BF8 & 0xFFFFFF);
+        *p = func_8004602C(arg0);
+        D_80062C01 = 1;
+        w = &D_80062C80[*p][0];
+        D_80062C04 = *w;
+        h = D_80062C94[*p];
+        D_80062C06 = h[0];
+        func_80046530(p + 0x10, -1, 0x5C);
+        func_80046530(p + 0x6C, -1, 0x14);
+        return *p;
+    }
+    if (D_80062C02 >= 2) {
+        D_80062BFC("ResetGraph(%d)...\n", arg0);
+    }
+    return M2C_FIELD(D_80062BF8, s32 (**)(s32), 0x34)(1);
+}
 
 u8 func_80043A94(s32 arg0) {
     u8 *p;

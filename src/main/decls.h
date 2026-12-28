@@ -611,7 +611,7 @@ extern s32 D_80071A68;
 void func_80044064(void *arg0, M2C_UNK arg1);
 void func_8001171C(void);
 M2C_UNK func_80039EDC();
-M2C_UNK func_80043938(M2C_UNK);
+s32 func_80043938(s32 arg0);
 extern volatile u16 D_80095DD4;
 void func_8001155C(void);
 void func_8001A440(void);
