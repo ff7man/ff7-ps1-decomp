@@ -203,7 +203,25 @@ SaQuadEnt *func_801B0818(SaQuadCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_satan/nonmatchings/text", func_801B0B5C);
+s32 func_801B0B5C(void *arg0, s32 arg1) {
+    u8 *p;
+    s32 off;
+    u32 *q;
+    u8 *sp_addr;
+    SaPolyEnt *r;
+
+    p = *(u8 **)arg0;
+    off = *(s32 *)p;
+    p += 4;
+    q = (u32 *)(p + off);
+    sp_addr = (u8 *)0x1F8003FC;
+    ((SaPolyCtx *)arg0)->w14 = *q & 0xFFFF0000;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    r = func_801B0540((SaPolyCtx *)arg0, p, (u16 *)q, arg1);
+    func_801B0818((SaQuadCtx *)arg0, p, (s32 *)r, arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return (s32)((SaPolyCtx *)arg0)->prim;
+}
 
 void *func_801B0BF8(SatCtx3 *arg0, u8 *arg1, u16 *arg2) {
     u16 *e;
@@ -527,7 +545,26 @@ SaQuadEnt *func_801B1790(SaShCtx4 *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     return r;
 }
 
-INCLUDE_ASM("../asm/us/magic_satan/nonmatchings/text", func_801B1DC0);
+s32 func_801B1DC0(void *arg0, s32 arg1) {
+    u8 *p;
+    s32 off;
+    u32 *q;
+    u8 *sp_addr;
+    SaPolyEnt *r;
+
+    p = *(u8 **)arg0;
+    off = *(s32 *)p;
+    p += 4;
+    q = (u32 *)(p + off);
+    sp_addr = (u8 *)0x1F8003FC;
+    ((SaShCtx3 *)arg0)->w14 = *q & 0xFFFF0000;
+    ((SaShCtx3 *)arg0)->cnt = 0;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    r = func_801B11F8((SaShCtx3 *)arg0, p, (u16 *)q, arg1);
+    func_801B1790((SaShCtx4 *)arg0, p, (s32 *)r, arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return (s32)((SaShCtx3 *)arg0)->prim;
+}
 
 u8 *func_801B1E60(SatMdl *m, u8 *base, u8 *blk) {
     u16 *p;
@@ -1618,7 +1655,7 @@ void func_801B5884(void *arg0) {
     M2C_SFIELD(arg0, s32 *, 0x10) = 0;
     M2C_SFIELD(arg0, s32 *, 4) = (s32) (D_801517C0 + 0x70);
     M2C_SFIELD(arg0, s32 *, 0xC) = (s32) D_801E07AC;
-    D_801E07AC = func_801B0B5C();
+    D_801E07AC = ((s32 (*)(void))func_801B0B5C)();
 }
 
 void func_801B58DC(SatCtx *ctx, s32 amp) {
