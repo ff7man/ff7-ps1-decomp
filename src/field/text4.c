@@ -4515,7 +4515,41 @@ s32 func_800C3A20(void) {
 
 INCLUDE_RODATA("../asm/us/field/nonmatchings/text4", D_800A0810);
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800C3C34);
+s32 func_800C3C34(void) {
+    u8 hi;
+    u16 lo;
+    u8 *base;
+    u8 idx;
+
+    if (D_8009D820 & 3) {
+        func_800BEAD4("retto", 1);
+    }
+    hi = (D_8009C6DC + D_800831FC[D_800722C4])[1] >> 5;
+    lo = (D_8009C6DC + D_800831FC[D_800722C4])[1] & 0x1F;
+    while (((s32)D_8009A1C4[D_800722C4]) < (hi - 1)) {
+        if (D_8009A1C4[D_800722C4] >= 7) {
+            break;
+        }
+        if (D_800833F8[D_800722C4][D_8009A1C4[D_800722C4]] == 1) {
+            D_800833F8[D_800722C4][D_8009A1C4[D_800722C4]] = 2;
+        }
+        D_8009A1C4[D_800722C4]++;
+        D_80071748[D_800722C4][idx = D_8009A1C4[D_800722C4]] = 0;
+    }
+
+    D_801142D4[D_800722C4][hi] = lo;
+    {
+        s16 off = (*((u16 *)(D_8009C6DC + 6))) * 4;
+        D_800831FC[D_800722C4] = *(D_8009C6DC + (((((D_8009C6DC[2] * 8) + (D_800722C4 * 0x40)) + (lo * 2)) + off) + 0x20));
+        base = ((D_800722C4 * 0x40) + (D_8009C6DC[2] * 8)) + D_8009C6DC;
+        D_800831FC[D_800722C4] |= (*((((lo * 2) + base) + off) + 0x21)) << 8;
+    }
+    D_8009A1C4[D_800722C4] = hi;
+    if (D_8009D820 & 3) {
+        func_800BECA4(&D_800A0810, D_8009A1C4[D_800722C4], 2);
+    }
+    return 0;
+}
 
 s32 func_800C3EA0(void) {
     u16 *p;
