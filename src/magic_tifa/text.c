@@ -658,9 +658,115 @@ void func_801B1CD8(s32 n, s32 r, MgSVec *d) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_tifa/nonmatchings/text", func_801B1DB0);
+void func_801B1DB0(MgRing *r, MgSVec *dst, MgSVec *end, MgSVec *org, s32 step) {
+    u8 pad[24];
+    MgVec d1;
+    MgVec d2;
+    MgVec axis;
+    MgVec v;
+    MgMat m;
+    s32 len1;
+    s32 len2;
+    s32 n;
+    s32 i;
+    s32 dlen;
+    s32 cur_ang;
+    MgSVec *src;
+    MgMat *new_var;
 
-INCLUDE_ASM("../asm/us/magic_tifa/nonmatchings/text", func_801B2094);
+    if (r->count != 0) {
+        src = (MgSVec *)r->buf[r->last];
+        d1.vx = src->vx - org->vx;
+        d1.vy = src->vy - org->vy;
+        d1.vz = src->vz - org->vz;
+        len1 = func_80039F5C(func_8003A08C(&d1, &d1));
+        d2.vx = end->vx - org->vx;
+        d2.vy = end->vy - org->vy;
+        d2.vz = end->vz - org->vz;
+        len2 = func_80039F5C(func_8003A08C(&d2, &d2));
+        n = func_801B0190(&d1, &d2, &axis) / step;
+        if (n >= 2) {
+            i = 1;
+            if (n >= 4) {
+                n--;
+            }
+            cur_ang = (len2 - len1) / n;
+            dlen = cur_ang;
+            if (i < n) {
+                new_var = &m;
+                cur_ang = step;
+                do {
+                    func_801B026C(cur_ang, new_var, &axis);
+                    func_8003AB84(new_var, &d1, &v);
+                    len1 += dlen;
+                    dst[r->head].vx = ((len1 * v.vx) >> 12) + org->vx;
+                    dst[r->head].vy = ((len1 * v.vy) >> 12) + org->vy;
+                    dst[r->head].vz = ((len1 * v.vz) >> 12) + org->vz;
+                    func_801B11D8(r, (s32)&dst[r->head]);
+                    cur_ang += step;
+                    i++;
+                } while (i < n);
+            }
+        }
+    }
+    dst[r->head] = *end;
+    func_801B11D8(r, (s32)&dst[r->head]);
+}
+
+void func_801B2094(MgRing *r, MgSVec *dst, MgSVec *end, MgSVec *org, s32 step) {
+    u8 pad[24];
+    MgVec d1;
+    MgVec d2;
+    MgVec axis;
+    MgVec v;
+    MgMat m;
+    s32 len1;
+    s32 len2;
+    s32 n;
+    s32 i;
+    s32 dlen;
+    s32 cur_ang;
+    MgSVec *src;
+    MgMat *new_var;
+
+    if (r->count != 0) {
+        src = (MgSVec *)r->buf[r->last];
+        d1.vx = src->vx - org->vx;
+        d1.vy = src->vy - org->vy;
+        d1.vz = src->vz - org->vz;
+        len1 = func_80039F5C(func_8003A08C(&d1, &d1));
+        d2.vx = end->vx - org->vx;
+        d2.vy = end->vy - org->vy;
+        d2.vz = end->vz - org->vz;
+        len2 = func_80039F5C(func_8003A08C(&d2, &d2));
+        n = func_801B0190(&d1, &d2, &axis) / step;
+        if (n >= 2) {
+            i = 1;
+            if (n >= 4) {
+                n--;
+            }
+            cur_ang = (len2 - len1) / n;
+            dlen = cur_ang;
+            if (i < n) {
+                new_var = &m;
+                cur_ang = step;
+                do {
+                    func_801B026C(cur_ang, new_var, &axis);
+                    func_8003AB84(new_var, &d1, &v);
+                    len1 += dlen;
+                    dst[r->head].vx = ((len1 * v.vx) >> 12) + org->vx;
+                    dst[r->head].vy = ((len1 * v.vy) >> 12) + org->vy;
+                    dst[r->head].vz = ((len1 * v.vz) >> 12) + org->vz;
+                    func_801B11D8(r, (s32)&dst[r->head]);
+                    cur_ang += step;
+                    i++;
+                } while (i < n);
+            }
+        }
+    }
+    dst[r->head] = *end;
+    func_801B11D8(r, (s32)&dst[r->head]);
+}
 
 void func_801B2378(s32 arg0) {
     u16 v[3];
