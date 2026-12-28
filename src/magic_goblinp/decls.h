@@ -45,6 +45,9 @@ extern u8 D_801BA3B0[];
 void func_800D3994(s32, u8, s16 *);
 extern s16 D_801518F6[][0x5CE];
 extern u8 D_8015190F[][0xB9C];
+void func_8003A08C(s32 *, s32 *);
+s32 func_80042DA8(void);
+void func_800D5774(s32);
 void func_801B05E4(void);
 
 #endif /* MAGIC_GOBLINP_DECLS_H */
