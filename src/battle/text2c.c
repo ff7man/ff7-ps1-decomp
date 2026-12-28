@@ -198,7 +198,48 @@ void func_800D9F80(void) {
     D_800FAFF0 = -0x100;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800D9FA4);
+void func_800D9FA4(s32 *arg0, s16 arg1, s16 arg2) {
+    s32 clut_y;
+    s32 *tp;
+    BtlSprt *spr;
+    u8 pad[16];
+
+    D_800F516C[D_800F1994].len = 4;
+    D_800F516C[D_800F1994].code = 0x64;
+    spr = D_800F516C;
+    spr[D_800F1994].code |= 2;
+    spr[D_800F1994].code |= 1;
+    D_800F516C[D_800F1994].x = arg1;
+    D_800F516C[D_800F1994].y = arg2;
+    if (D_800FAFE4 != 0) {
+        if (D_800FAFE4 == 2) {
+            D_800F516C[D_800F1994].u = 0x28;
+            D_800F516C[D_800F1994].v = 0x10;
+            D_800F516C[D_800F1994].clut = func_80046634(0x100, 0x1E7);
+        } else {
+            D_800F516C[D_800F1994].u = 0xE0;
+            D_800F516C[D_800F1994].v = 8;
+            D_800F516C[D_800F1994].clut = func_80046634(0x100, 0x1E1);
+        }
+    } else {
+        D_800F516C[D_800F1994].u = 0xC8;
+        D_800F516C[D_800F1994].v = 8;
+        D_800F516C[D_800F1994].clut = func_80046634(0x100, 0x1E1);
+    }
+    D_800F516C[D_800F1994].w = 0x18;
+    D_800F516C[D_800F1994].h = 0x10;
+    ((BtlTag *)&D_800F516C[D_800F1994])->addr = ((BtlTag *)arg0)->addr;
+    ((BtlTag *)arg0)->addr = (u32)&D_800F516C[D_800F1994];
+    func_80043814((Spr *)&D_800F551C[D_800F1994], 0, (D_800F8368 == 0) ? 0xF0 : 0, 0x140, 0xA6);
+    D_800F551C[D_800F1994].x += 8;
+    D_800F551C[D_800F1994].y -= 8;
+    D_800F551C[D_800F1994].f18 = 0;
+    D_800F551C[D_800F1994].f17 = 1;
+    D_800F551C[D_800F1994].f14 = 0x5F;
+    func_80044AC0(D_800F531C[D_800F1994], &D_800F551C[D_800F1994]);
+    ((BtlTag *)D_800F531C[D_800F1994])->addr = ((BtlTag *)arg0)->addr;
+    ((BtlTag *)arg0)->addr = (u32)D_800F531C[D_800F1994];
+}
 
 void func_800DA380(s32 *arg0, s32 arg1, s32 arg2) {
     BtlTile60 *pl3;

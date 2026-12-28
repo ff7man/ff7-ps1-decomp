@@ -204,5 +204,11 @@ void func_800B8E48(s32);
 void func_800D5138(s32, s32);
 void func_800D51D4(s32);
 void func_801B2D88(void *, s32);
+extern s16 D_801517B4;
+extern s16 *D_801F1D04;
+extern MgSVec D_801F5E94;
+extern MgSVec D_801F5E9C;
+extern s16 D_801518F6[];
+void func_800D5774(s32);
 
 #endif /* MAGIC_ODIN2_DECLS_H */

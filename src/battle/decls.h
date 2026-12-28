@@ -1958,7 +1958,7 @@ typedef struct { s32 z0; s16 z4; s16 z6; s16 z8; s16 z10; } S800F169C;
 extern S800F169C D_800F169C;
 void func_800B46B4(void);
 
-void func_800D9FA4(s32, s16, s16);
+void func_800D9FA4(s32 *arg0, s16 arg1, s16 arg2);
 extern s16 D_800FAFE4;extern u8 D_80151233[][0x74];
 extern s8 D_800F692E[];
 extern s8 D_800F692F;
@@ -1970,5 +1970,8 @@ typedef struct { u8 p[0x94]; u16 f94; u8 p2[4]; u16 f9A; } A23E0Obj;
 void func_800D3418(void);
 void func_800D3474(void);
 void func_800D34C8(void);
+M2C_UNK func_80044AC0(void *, BtlWinR *);
+extern BtlSprt D_800F516C[];
+extern u8 D_800F531C[][0x40];
 
 #endif /* BATTLE_DECLS_H */
