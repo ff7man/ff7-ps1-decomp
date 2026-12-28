@@ -1504,7 +1504,54 @@ void func_801B46C0(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_satan/nonmatchings/text", func_801B4B98);
+void func_801B4B98(void) {
+    MgTask *s7;
+    s32 s5;
+    s32 s1;
+    MgSVec sp10;
+    MgVec sp18;
+    MgTask *t;
+
+    if (D_80062D98 == 0) {
+        s7 = &D_80162978[D_8015169C];
+        if ((u16)s7->unk2 < 10) {
+            s1 = D_801E11EC;
+            for (s5 = 0; s5 < 8; s5++) {
+                if (D_801C8454[s5].s_0 == s7->unk2) {
+                    D_801C8454[s5].s_0 = -1;
+                    t = &D_80162978[func_800BBEAC((void *)func_801B46C0)];
+                    t->unkC = 0x1B85;
+                    t->unkE = s5;
+                    t->unk14 = 0;
+                    t->unk16 = s1;
+                    D_801E11F0[s1].s_0 |= 0x04000000;
+                    func_8003B2CC(&D_801E0824, &D_801C8454[s5].s_4, &sp10);
+                    D_801E11F0[s1].s_4.vx = sp10.vx + D_801E0838;
+                    D_801E11F0[s1].s_4.vy = sp10.vy + D_801E083C;
+                    D_801E11F0[s1].s_4.vz = sp10.vz + D_801E0840;
+                    func_8003B2CC(&D_801E0824, &D_801C8454[s5].s_C, &sp10);
+                    D_801E11F0[s1].s_34 = sp10.vx + D_801E0838;
+                    D_801E11F0[s1].s_36 = sp10.vy + D_801E083C;
+                    D_801E11F0[s1].s_38 = sp10.vz + D_801E0840;
+                    func_8003A08C((MgVec *)&D_801C8454[s5].s_1C, &sp18);
+                    func_8003AB84(&D_801E0824, &sp18, &D_801E11F0[s1].s_14);
+                    D_801E11F0[s1].s_4C = D_801C8454[s5].s_2C;
+                    D_801E11F0[s1].s_58 = D_801C8454[s5].s_30;
+                    D_801E11F0[s1].s_64 = 0x4B0;
+                    func_8003AB84(&D_801E0824, (MgVec *)&D_801C8614, &D_801E11F0[s1].s_68);
+                    D_801E1810[s1].v[0] = D_801E11F0[s1].s_4;
+                    func_801B43B0(&D_801E16B0[s1], &D_801E1810[s1].v[0]);
+                    s1++;
+                }
+            }
+            D_801E11EC = s1;
+        }
+        if (s7->unk2 >= 12) {
+            s7->unk0 = -1;
+        }
+        s7->unk2++;
+    }
+}
 
 void func_801B4F68(void) {
     MgSVec rot;
