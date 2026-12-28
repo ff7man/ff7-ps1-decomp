@@ -2535,7 +2535,266 @@ s32 func_800A8454(CondorEnt *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A85DC);
+s32 func_800A85DC(void *arg0, s32 arg1, s16 arg2) {
+    s32 r1;
+    s32 r2;
+    s32 w;
+    u16 x1;
+    u16 x2;
+    u16 y1;
+    u16 y2;
+    u8 h1;
+    u8 h2;
+    s32 cond;
+
+    r1 = arg2 & 3;
+    r2 = arg2 & 0xC;
+    w = (u32)(M2C_FIELD(arg0, u8 *, 0x22) + M2C_FIELD(arg1, u8 *, 0x22)) >> 1;
+    x1 = M2C_FIELD(arg0, u16 *, 0x48);
+    y1 = M2C_FIELD(arg0, u16 *, 0x4A);
+    x2 = M2C_FIELD(arg1, u16 *, 0x48);
+    y2 = M2C_FIELD(arg1, u16 *, 0x4A);
+    h1 = M2C_FIELD(arg0, u8 *, 0x23);
+    h2 = M2C_FIELD(arg1, u8 *, 0x23);
+
+    switch ((s16)(arg2 - 1)) {
+    case 0:
+        if ((s16)y1 > (s16)y2) {
+            r1 = 1;
+            if ((s16)y2 == (s16)y1 - h1) {
+                if ((s16)x1 >= (s16)x2) {
+                    cond = (s16)x1 - w < (s16)x2;
+                } else {
+                    cond = (s16)x2 - w < (s16)x1;
+                }
+                if (cond) {
+                    r1 = 0;
+                    break;
+                }
+                goto case0_fail;
+            }
+        } else {
+case0_fail:
+            r1 = 1;
+        }
+        break;
+    case 1:
+        if ((s16)y1 < (s16)y2) {
+            r1 = 2;
+            if ((s16)y1 == (s16)y2 - h2) {
+                if ((s16)x1 >= (s16)x2) {
+                    cond = (s16)x1 - w < (s16)x2;
+                } else {
+                    cond = (s16)x2 - w < (s16)x1;
+                }
+                if (cond) {
+                    r1 = 0;
+                    break;
+                }
+                goto case1_fail;
+            }
+        } else {
+case1_fail:
+            r1 = 2;
+        }
+        break;
+    case 3:
+        if ((s16)x1 > (s16)x2) {
+            r1 = 4;
+            if ((s16)x2 == (s16)x1 - w) {
+                if ((s16)y1 >= (s16)y2) {
+                    cond = (s16)y1 - h1 < (s16)y2;
+                } else {
+                    cond = (s16)y2 - h2 < (s16)y1;
+                }
+                if (cond) {
+                    r1 = 0;
+                    break;
+                }
+                goto case3_fail;
+            }
+        } else {
+case3_fail:
+            r1 = 4;
+        }
+        break;
+    case 7:
+        if ((s16)x1 < (s16)x2) {
+            r1 = 8;
+            if ((s16)x1 == (s16)x2 - w) {
+                if ((s16)y1 >= (s16)y2) {
+                    cond = (s16)y1 - h1 < (s16)y2;
+                } else {
+                    cond = (s16)y2 - h2 < (s16)y1;
+                }
+                if (cond) {
+                    r1 = 0;
+                    break;
+                }
+                goto case7_fail;
+            }
+        } else {
+case7_fail:
+            r1 = 8;
+        }
+        break;
+    case 4:
+        if ((s16)y1 > (s16)y2) {
+            r1 = 1;
+            if ((s16)y2 == (s16)y1 - h1) {
+                if ((s16)x1 >= (s16)x2) {
+                    cond = (s16)x1 - w < (s16)x2;
+                } else {
+                    cond = (s16)x2 - w < (s16)x1;
+                }
+                if (cond) {
+                    r1 = 0;
+                    goto case4_x;
+                }
+                goto case4_fail1;
+            }
+        } else {
+case4_fail1:
+            r1 = 1;
+        }
+case4_x:
+        if ((s16)x1 > (s16)x2) {
+            r2 = 4;
+            if ((s16)x2 == (s16)x1 - w) {
+                if ((s16)y1 >= (s16)y2) {
+                    if ((s16)y1 - h1 >= (s16)y2) {
+                        goto case4_fail2;
+                    }
+                } else {
+                    if ((s16)y2 - h2 >= (s16)y1) {
+                        goto case4_fail2;
+                    }
+                }
+                r2 = 0;
+                break;
+            }
+        } else {
+case4_fail2:
+            r2 = 4;
+        }
+        break;
+    case 8:
+        if ((s16)y1 > (s16)y2) {
+            r1 = 1;
+            if ((s16)y2 == (s16)y1 - h1) {
+                if ((s16)x1 >= (s16)x2) {
+                    cond = (s16)x1 - w < (s16)x2;
+                } else {
+                    cond = (s16)x2 - w < (s16)x1;
+                }
+                if (cond) {
+                    r1 = 0;
+                    goto case8_x;
+                }
+                goto case8_fail1;
+            }
+        } else {
+case8_fail1:
+            r1 = 1;
+        }
+case8_x:
+        if ((s16)x1 < (s16)x2) {
+            if ((s16)x1 == (s16)x2 - w) {
+                if ((s16)y1 >= (s16)y2) {
+                    cond = (s16)y1 - h1 < (s16)y2;
+                } else {
+                    cond = (s16)y2 - h2 < (s16)y1;
+                }
+                if (cond) {
+                    r2 = 0;
+                    break;
+                }
+            }
+            r2 = 8;
+        } else {
+            r2 = 8;
+        }
+        break;
+    case 5:
+        if ((s16)y1 < (s16)y2) {
+            r1 = 2;
+            if ((s16)y1 == (s16)y2 - h2) {
+                if ((s16)x1 >= (s16)x2) {
+                    cond = (s16)x1 - w < (s16)x2;
+                } else {
+                    cond = (s16)x2 - w < (s16)x1;
+                }
+                if (cond) {
+                    r1 = 0;
+                    goto case5_x;
+                }
+                goto case5_fail1;
+            }
+        } else {
+case5_fail1:
+            r1 = 2;
+        }
+case5_x:
+        if ((s16)x1 > (s16)x2) {
+            r2 = 4;
+            if ((s16)x2 == (s16)x1 - w) {
+                if ((s16)y1 >= (s16)y2) {
+                    if ((s16)y1 - h1 >= (s16)y2) {
+                        goto case5_fail2;
+                    }
+                } else {
+                    if ((s16)y2 - h2 >= (s16)y1) {
+                        goto case5_fail2;
+                    }
+                }
+                r2 = 0;
+                break;
+            }
+        } else {
+case5_fail2:
+            r2 = 4;
+        }
+        break;
+    case 9:
+        if ((s16)y1 < (s16)y2) {
+            r1 = 2;
+            if ((s16)y1 == (s16)y2 - h2) {
+                if ((s16)x1 >= (s16)x2) {
+                    cond = (s16)x1 - w < (s16)x2;
+                } else {
+                    cond = (s16)x2 - w < (s16)x1;
+                }
+                if (cond) {
+                    r1 = 0;
+                    goto case9_x;
+                }
+                goto case9_fail1;
+            }
+        } else {
+case9_fail1:
+            r1 = 2;
+        }
+case9_x:
+        if ((s16)x1 < (s16)x2) {
+            if ((s16)x1 == (s16)x2 - w) {
+                if ((s16)y1 >= (s16)y2) {
+                    cond = (s16)y1 - h1 < (s16)y2;
+                } else {
+                    cond = (s16)y2 - h2 < (s16)y1;
+                }
+                if (cond) {
+                    r2 = 0;
+                    break;
+                }
+            }
+            r2 = 8;
+        } else {
+            r2 = 8;
+        }
+        break;
+    }
+    return r1 | r2;
+}
 
 s32 func_800A8AA8(void *arg0) {
     s16 i;
