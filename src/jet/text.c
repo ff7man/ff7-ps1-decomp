@@ -1037,7 +1037,25 @@ void func_800A372C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A385C);
+void func_800A385C(u16 arg0) {
+    JetLink *cur = &D_800E2608[arg0];
+    JetLink *base = D_800E2608;
+    u16 *p = &D_800D1C78;
+    u16 cnt = *p;
+    if (cnt == 0) {
+        D_800A8A60 = arg0;
+        D_800D9930 = arg0;
+        *p = 1;
+    } else {
+        u16 *q = &D_800D9930;
+        u16 prev = *q;
+        u16 next_cnt = cnt + 1;
+        cur->prev = prev;
+        base[prev].next = arg0;
+        *q = arg0;
+        *p = next_cnt;
+    }
+}
 
 void func_800A38D4(u16 arg0) {
     JetLink *tbl;

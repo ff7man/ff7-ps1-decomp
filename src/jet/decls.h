@@ -334,5 +334,6 @@ extern s32 D_800D1C00;
 extern s32 *D_800D1C04;
 extern s32 *D_800D1C08;
 extern u8 D_800A0008;
+void func_800A385C(u16 arg0);
 
 #endif /* JET_DECLS_H */
