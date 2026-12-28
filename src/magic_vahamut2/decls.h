@@ -137,7 +137,7 @@ extern u16 D_801F1AE0;
 extern s32 D_801F1AF4;
 extern s32 D_801F1AF8;
 extern s32 D_801F1AFC;
-extern s32 func_801B7340;
+void func_801B7340(void);
 void func_801B7610(void);
 void func_801B5A48(void);
 typedef struct { u8 b[8]; } MgB8;
@@ -264,5 +264,12 @@ extern s16 D_801EF424;
 extern s16 D_801EF42C;
 extern s16 D_801EF434;
 extern MgMat *D_801EF444;
+extern u16 D_801EEDEC;
+extern u16 D_801EEDF0;
+extern MgSVec D_801EF49C;
+extern s16 D_801EF49E;
+extern s16 D_801EF4A0;
+extern void *D_801EF4A4;
+extern MgSVec *D_801EF4A8;
 
 #endif /* MAGIC_VAHAMUT2_DECLS_H */
