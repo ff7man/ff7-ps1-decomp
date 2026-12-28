@@ -76,7 +76,23 @@ s16 func_801B03A8(MgSVec *p, MgSVec *q, MgVec *n) {
 
 INCLUDE_ASM("../asm/us/magic_night/nonmatchings/text", func_801B048C);
 
-INCLUDE_ASM("../asm/us/magic_night/nonmatchings/text", func_801B0948);
+s32 func_801B0948(NtScr2 *arg0) {
+    u8 *p;
+    s32 off;
+    s32 *q;
+    u8 *sp_addr;
+
+    p = arg0->f0;
+    off = *(s32 *)p;
+    p += 4;
+    q = (s32 *)(p + off);
+    sp_addr = (u8 *)0x1F8003FC;
+    arg0->f10 = (u32)(*q) & 0xFFFF0000;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    func_801B048C(arg0, p, q + 1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return arg0->fC;
+}
 
 NtG4Ent *func_801B09B8(NtColCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     s32 n;
@@ -178,7 +194,23 @@ NtG4Ent *func_801B09B8(NtColCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_night/nonmatchings/text", func_801B0E58);
+s32 func_801B0E58(NtScr2 *arg0, s32 arg1) {
+    u8 *p;
+    s32 off;
+    s32 *q;
+    u8 *sp_addr;
+
+    p = arg0->f0;
+    off = *(s32 *)p;
+    p += 4;
+    q = (s32 *)(p + off);
+    sp_addr = (u8 *)0x1F8003FC;
+    arg0->f10 = (u32)(*q) & 0xFFFF0000;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    func_801B09B8(arg0, p, q + 3, arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return arg0->fC;
+}
 
 void func_801B0ECC(MgRing *r, s32 v) {
     s32 head;

@@ -42,7 +42,6 @@ typedef struct { s16 v; } MgHalf;
 extern MgHalf D_801C3EDE;
 extern s32 D_801DBEE0;
 void func_800D3994(s32, s32, void *);
-void func_801B0948(void *);
 extern s16 D_801518F6[][0x5CE];
 extern u8 D_8015190F[][0xB9C];
 extern M2C_UNK D_801C3350;
@@ -61,7 +60,6 @@ extern MgMat D_800FA63C;
 void func_801B14C8(void);
 typedef struct { void *unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad10[0xCC]; u8 unkDC; u8 unkDD; u8 unkDE; u8 padDF; u8 unkE0; u8 unkE1; u8 unkE2; } NtScr;
 void func_8003B16C(MgMat *, MgMat *);
-s32 func_801B0E58(NtScr *, s32);
 extern M2C_UNK D_801C3964;
 typedef struct { u8 b[8]; } MgB8;
 typedef struct { s32 w[26]; } NtFx;
@@ -83,5 +81,8 @@ typedef struct { u8 pad0[4]; MgTag *ot; s32 shift; NtPolyG4 *prim; u8 pad10[4]; 
 typedef struct { u16 idx[4]; u8 k0; u8 pad9[3]; u8 k1; u8 padD[3]; u8 k2; u8 pad11[3]; u8 k3; u8 pad15[3]; } NtG4Ent;
 void func_8003B69C(u8, u8, u8);
 NtG4Ent *func_801B09B8(NtColCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3);
+typedef struct { u8 *f0; s32 f4; s32 f8; s32 fC; u32 f10; } NtScr2;
+s32 func_801B0948(NtScr2 *arg0);
+s32 func_801B0E58(NtScr2 *arg0, s32 arg1);
 
 #endif /* MAGIC_NIGHT_DECLS_H */
