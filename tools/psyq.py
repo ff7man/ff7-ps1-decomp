@@ -20,13 +20,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = Path(os.environ.get('FF7_TOOLCHAIN', ROOT.parent / 'toolchain'))
-CPP = TOOLS / 'build-gcc' / 'gcc-2.6.3' / 'cpp.exe'
-CC1 = TOOLS / 'build-gcc' / 'gcc-2.6.3' / 'cc1.exe'
+EXE = '.exe' if os.name == 'nt' else ''
+CPP = TOOLS / 'build-gcc' / 'gcc-2.6.3' / f'cpp{EXE}'
+CC1 = TOOLS / 'build-gcc' / 'gcc-2.6.3' / f'cc1{EXE}'
 
 
 def cc1_of(version):
     """cc1 of a GCC built by tools/gcc-win32/build.sh (2.6.3 by default)."""
-    return TOOLS / 'build-gcc' / f'gcc-{version}' / 'cc1.exe'
+    return TOOLS / 'build-gcc' / f'gcc-{version}' / f'cc1{EXE}'
 MASPSX = TOOLS / 'maspsx' / 'maspsx.py'
 PREFIX = os.environ.get('MIPSEL_PREFIX', str(TOOLS / 'mipsel' / 'bin' / 'mipsel-none-elf-'))
 AS_FLAGS = ['-EL', '-march=r3000', '-mtune=r3000', '-mabi=32', '-no-pad-sections', '-G0',

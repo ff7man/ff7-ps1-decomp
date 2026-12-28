@@ -161,7 +161,8 @@ def build(config, disc, packed, split, jobs):
                 sys.exit(f'failed: {src}\n{e}')
         elif src.suffix == '.bin':
             # Raw bytes splat kept as they are (a 'bin' subsegment), as .data.
-            run([PREFIX + 'objcopy', '-I', 'binary', '-O', 'elf32-littlemips', '-B', 'mips',
+            bfd = 'elf32-tradlittlemips' if 'linux-gnu' in os.path.realpath(PREFIX + 'objcopy') else 'elf32-littlemips'
+            run([PREFIX + 'objcopy', '-I', 'binary', '-O', bfd, '-B', 'mips',
                  '--rename-section', '.data=.data,alloc,load,data,contents', str(src), str(obj)])
         else:
             run([PREFIX + 'as', *AS_FLAGS, '-o', str(obj), str(src)])
