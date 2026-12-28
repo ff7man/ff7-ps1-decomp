@@ -74,7 +74,6 @@ typedef struct { void *unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad10[0x1C]; MgMat
 void func_8003BF8C(MgSVec *, MgMat *);
 void func_8003B69C(s32, s32, s32);
 void func_800D5774(s32);
-s32 func_801B15A8(void *, s32);
 void func_801B16B0(void);
 typedef struct { void *unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad10[0x18]; s32 unk28; MgMat unk2C; u8 pad4C[0x20]; s32 unk6C; s32 unk70; s32 unk74; u8 pad78[0x34]; BzB8 unkAC; } BzScr2;
 s32 func_801B0DD0(void *arg0, s32 arg1);
@@ -92,6 +91,7 @@ typedef struct { u8 pad0[4]; BzTag *ot; s32 shift; BzPolyG3 *prim; u8 pad10[4]; 
 typedef struct { u16 idx[3]; u16 pad6; s32 c0; s32 c1; s32 c2; } BzG3Ent;
 BzG3Ent *func_801B116C(BzDCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3);
 typedef struct { u8 pad0[4]; BzTag *ot; s32 shift; BzPolyG3 *prim; s32 w10; s32 area; u8 pad18[4]; s32 otz; u8 pad20[4]; s32 cnt; s32 thr; MgMat m2C; MgMat m4C; s32 scale; u8 pad70[0x3C]; MgSVec vAC; MgSVec vB4; MgSVec vBC; MgSVec vC4; u8 padCC[8]; MgSVec vD4; } BzShCtx;
+s32 func_801B15A8(BzShCtx *, s32);
 BzG3Ent *func_801B03C0(BzShCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3);
 void func_801B0368(BzCtx2 *arg0);
 void func_801B1114(BzCtx *arg0);

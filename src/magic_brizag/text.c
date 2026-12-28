@@ -411,7 +411,46 @@ BzG3Ent *func_801B116C(BzDCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag/nonmatchings/text", func_801B15A8);
+s32 func_801B15A8(BzShCtx *arg0, s32 arg1)
+{
+  u8 *p;
+  s32 off;
+  int new_var;
+  s32 *q;
+  u16 scale;
+  MgMat *m;
+  u8 *sp_addr;
+  p = *((u8 **) arg0);
+  off = *((s32 *) p);
+  p += 4;
+  sp_addr = (s32 *) (p + off);
+  q = sp_addr;
+  arg0->w10 = (*q) & 0xFFFF0000;
+  scale = arg0->scale;
+  m = &arg0->m4C;
+  m->m[2][2] = scale;
+  m->m[1][1] = scale;
+  m->m[0][0] = scale;
+  arg0->cnt = 0;
+  m->m[2][1] = 0;
+  m->m[2][0] = 0;
+  new_var = 2;
+  m->m[1][new_var] = 0;
+  m->m[1][0] = 0;
+  m->m[0][2] = 0;
+  m->m[0][1] = 0;
+  m->t[0] = arg0->vAC.vx;
+  m->t[1] = arg0->vAC.vy;
+  m->t[new_var] = arg0->vAC.vz;
+  func_8003A63C(&arg0->m2C, m, m);
+  func_8003B48C(m);
+  func_8003B51C(m);
+  sp_addr = (u8 *) 0x1F8003FC;
+  asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+  func_801B116C((BzDCtx *) arg0, p, q + 2, arg1);
+  asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+  return (s32) arg0->prim;
+}
 
 void func_801B16B0(void) {
     MgSVec rot;
