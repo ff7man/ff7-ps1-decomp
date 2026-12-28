@@ -1421,4 +1421,8 @@ typedef struct { s32 tag; s32 c; s32 xy0; s32 uv0; s32 xy1; s32 uv1; s32 xy2; s3
 extern u16 D_800DBA84;
 void func_800AAB88(SbUnkA *arg0, SbMatB *arg1, SbSpadB *arg2, s32 arg3);
 
+typedef struct { s32 z; u16 x; s16 y; u8 pad8[0x38]; SbMat m1; SbMat m2; } SbWork;
+
+void func_800AA7FC(u8 *arg0, SbMat *arg1, SbWork *arg2, s32 arg3);
+
 #endif /* SNOBO_DECLS_H */

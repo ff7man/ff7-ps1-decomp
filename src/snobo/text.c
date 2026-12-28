@@ -3514,7 +3514,95 @@ void func_800AA69C(SbObjX *arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800AA7FC);
+void func_800AA7FC(u8 *arg0, SbMat *arg1, SbWork *arg2, s32 arg3) {
+    SbSlotQ *var_s4;
+    SbSlotQ *var_s0;
+    s32 var_s6;
+    SbPolyFT4 *var_s3;
+    SbMat *temp_s1;
+    SbMat *temp_s0;
+    s32 top;
+    s32 bot;
+    u16 left;
+    u16 right;
+    s16 c;
+    SbTag *ot;
+
+    arg2->m1 = *arg1;
+    temp_s1 = &arg2->m1;
+    temp_s0 = &arg2->m2;
+    arg2->m2.m[0][0] = 0x1000;
+    arg2->m2.m[0][1] = 0;
+    arg2->m2.m[0][2] = 0;
+    arg2->m2.m[1][0] = 0;
+    arg2->m2.m[1][1] = 0x1000;
+    arg2->m2.m[1][2] = 0;
+    arg2->m2.m[2][0] = 0;
+    arg2->m2.m[2][1] = 0;
+    arg2->m2.m[2][2] = 0x1000;
+    arg2->m2.t[0] = (*(s32 *)(arg0 + 0x24) >> 12) - D_8010284C;
+    arg2->m2.t[1] = (*(s32 *)(arg0 + 0x28) >> 12) - D_80102850;
+    arg2->m2.t[2] = (*(s32 *)(arg0 + 0x2C) >> 12) - D_80102854;
+    func_8003A63C(temp_s1, temp_s0, temp_s0);
+    func_8003B48C(temp_s0);
+    func_8003B51C(temp_s0);
+    var_s4 = D_800FFC40;
+    var_s6 = 7;
+    var_s3 = (SbPolyFT4 *)D_80102798;
+    var_s0 = D_800FFC40;
+    do {
+        if (var_s4->unk0 != 0) {
+            gte_ldv0(&var_s4->unk4);
+            gte_rtps();
+            gte_stsxy_m(&arg2->x);
+            gte_stszotz_m(&arg2->z);
+            left = arg2->x - (u16)var_s0->unk18;
+            right = arg2->x + (u16)var_s0->unk18;
+            bot = arg2->y + (u16)var_s0->unkA;
+            top = bot - (u16)var_s0->unk1C;
+            if ((s16)top < -0x78 || (s16)bot >= 0x79) {
+                var_s4->unk0 = 0;
+            } else {
+                var_s3->xy0 = ((s16)top << 16) | (left & 0xFFFF);
+                var_s3->xy1 = ((s16)top << 16) | (right & 0xFFFF);
+                var_s3->xy2 = ((s16)bot << 16) | (left & 0xFFFF);
+                var_s3->xy3 = ((s16)bot << 16) | (right & 0xFFFF);
+                var_s3->tag = 0x09000000;
+                c = var_s0->unk14;
+                var_s3->r0 = ((c << 16) | 0x2E000000) | (c << 8) | c;
+                var_s3->tpage = 0x78C08000;
+                if (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) {
+                    var_s3->uv1 = 0xA5801F;
+                } else {
+                    var_s3->uv1 = 0x35801F;
+                }
+                var_s3->uv2 = 0x8F00;
+                var_s3->uv3 = 0x8F1F;
+                ot = (SbTag *)D_80102794 + 1;
+                ((SbTag *)var_s3)->addr = ot->addr;
+                ot->addr = (u32)var_s3;
+                var_s3++;
+                if (arg3 != 0) {
+                    var_s0->unk14 -= var_s0->unk16;
+                    if (var_s0->unk14 < 8) {
+                        var_s4->unk0 = 0;
+                    } else {
+                        var_s0->unk4 += var_s0->unkC;
+                        var_s0->unk6 += var_s0->unkE;
+                        var_s0->unk8 += var_s0->unk10;
+                        var_s0->unk18 += var_s0->unk1A;
+                        var_s0->unk1C += var_s0->unk1E;
+                        var_s0->unkA += 4;
+                    }
+                }
+            }
+        }
+        var_s0++;
+        var_s6--;
+        var_s4++;
+    } while (var_s6 != -1);
+    D_80102798 = (u8 *)var_s3;
+}
 
 void func_800AAB88(SbUnkA *arg0, SbMatB *arg1, SbSpadB *arg2, s32 arg3) {
     SbPolyFT4 *p;
