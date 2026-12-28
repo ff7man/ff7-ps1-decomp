@@ -109,5 +109,7 @@ extern MgSVec D_801BE61C;
 extern DeathTrail D_801D667C[];
 extern u8 D_801BE638[];
 void func_8003BF8C(MgSVec *, MgMat *);
+void func_801B05A4(s32 *arg0, MgSVec *arg1, MgSVec *arg2);
+extern MgSVec D_801D7518[9];
 
 #endif /* MAGIC_DEATH_DECLS_H */

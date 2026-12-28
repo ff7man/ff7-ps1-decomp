@@ -105,7 +105,40 @@ void func_801B0494(DeathRing *r, s32 arg1, s32 arg2) {
     D_801D6658 = (MgLineG2 *)p;
 }
 
-INCLUDE_ASM("../asm/us/magic_death/nonmatchings/text", func_801B05A4);
+void func_801B05A4(s32 *arg0, MgSVec *arg1, MgSVec *arg2) {
+
+    s32 i;
+    s32 x0, z0, x8, z8;
+
+    D_801D7518[0] = *arg1;
+    D_801D7518[8] = *arg2;
+
+    x0 = D_801D7518[0].vx;
+    x8 = D_801D7518[8].vx;
+    z0 = D_801D7518[0].vz;
+    z8 = D_801D7518[8].vz;
+
+    D_801D7518[4].vx = (x0 + x8) >> 1;
+    D_801D7518[4].vz = (z0 + z8) >> 1;
+    D_801D7518[2].vx = (x0 + D_801D7518[4].vx) >> 1;
+    D_801D7518[2].vz = (z0 + D_801D7518[4].vz) >> 1;
+    D_801D7518[6].vx = (D_801D7518[4].vx + x8) >> 1;
+    D_801D7518[6].vz = (D_801D7518[4].vz + z8) >> 1;
+    D_801D7518[1].vx = (x0 + D_801D7518[2].vx) >> 1;
+    D_801D7518[1].vz = (z0 + D_801D7518[2].vz) >> 1;
+    D_801D7518[3].vx = (D_801D7518[2].vx + D_801D7518[4].vx) >> 1;
+    D_801D7518[3].vz = (D_801D7518[2].vz + D_801D7518[4].vz) >> 1;
+    D_801D7518[5].vx = (D_801D7518[4].vx + D_801D7518[6].vx) >> 1;
+    D_801D7518[5].vz = (D_801D7518[4].vz + D_801D7518[6].vz) >> 1;
+    D_801D7518[7].vx = (D_801D7518[6].vx + x8) >> 1;
+    D_801D7518[7].vz = (D_801D7518[6].vz + z8) >> 1;
+
+    for (i = 0; i < 9; i++) {
+        D_801D7518[i].vy = arg1->vy;
+        arg0[0x16 + i] = func_8003BBDC(&D_801D7518[i], &arg0[0xC + i], &arg0[1], &arg0[3]);
+    }
+
+}
 
 void func_801B07A8(DeathQuad *q, s32 arg1, s32 arg2) {
     MgTag *p;
