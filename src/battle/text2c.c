@@ -483,7 +483,60 @@ s32 func_800DB818(arg0, arg1, arg2) {
     return *(s32 *)arg0;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800DBC18);
+s32 func_800DBC18(s32 arg0, s16 arg1) {
+    u8 pad[8];
+    u8 sp18[8] = {0};
+    s16 var_s0;
+    s16 var_s1;
+
+    if (*(s16 *)&D_801518FC[arg1] == 0) {
+        var_s0 = D_801516FC[arg1].a.a - 0x18;
+        D_800FAFE4 = 1;
+    } else {
+        var_s0 = D_801516FC[arg1].a.a;
+        D_800FAFE4 = 0;
+    }
+    var_s0 &= ~1;
+    var_s1 = D_801516FC[arg1].a.b;
+    var_s1 &= ~1;
+    if (D_800FAFDC != 0 || D_800F310E != 0) {
+        var_s0 = 0x20;
+        var_s1 = 0x86;
+        if (D_800F1998 & 8) {
+            D_800FAFE4 = 2;
+        } else {
+            D_800FAFE4 = 1;
+        }
+    }
+    if (D_800F311C == 0) {
+        if ((u16)var_s0 < 0x128U) {
+            if ((u16)(var_s1 - 0x10) < 0x96U) {
+                func_800D9FA4(arg0, var_s0, var_s1);
+            }
+        }
+        if ((u16)var_s0 < 0x128U) {
+            if ((u16)(var_s1 - 0x10) < 0x96U) {
+                func_800DA380((s32 *)arg0, var_s0, var_s1);
+            }
+        }
+        D_800FAFEC = var_s0;
+        D_800FAFF0 = var_s1;
+        D_800F311C = 1;
+        return;
+    }
+    if ((u16)var_s0 < 0x128U && (u16)(var_s1 - 0x10) < 0x96U) {
+        func_800D9FA4(arg0, var_s0, var_s1);
+    }
+    if ((u16)var_s0 < 0x128U && (u16)(var_s1 - 0x10) < 0x96U) {
+        func_800DA380((s32 *)arg0, var_s0, var_s1);
+    }
+    if ((u32)D_800FAFEC < 0x128U && (u32)(D_800FAFF0 - 0x10) < 0x96U) {
+        func_800DB818(arg0, D_800FAFEC, D_800FAFF0);
+    }
+    D_800FAFEC = var_s0;
+    D_800FAFF0 = var_s1;
+}
+
 
 void func_800DBEA4(s32 arg0, s16 arg1) {
     func_800DBC18(arg0, arg1);
