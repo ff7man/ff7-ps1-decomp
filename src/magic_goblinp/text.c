@@ -112,7 +112,29 @@ void func_801B0518(void) {
 
 INCLUDE_ASM("../asm/us/magic_goblinp/nonmatchings/text", func_801B05E4);
 
-INCLUDE_ASM("../asm/us/magic_goblinp/nonmatchings/text", func_801B0D14);
+void func_801B0D14(void) {
+    MgTask *p;
+    MgTask *t;
+    s32 v;
+    s32 y;
+
+    t = D_80162978;
+    p = &t[D_8015169C];
+    p->unk0 = -1;
+    p = &t[func_800BBEAC(func_801B05E4)];
+    func_800D3994(D_801D23D0, D_8015190F[D_801D23D0][0], &p->unk4);
+    v = D_801518F6[D_801D23D0][0] + 0xE0;
+    if (v >= 0x4F3) {
+        v = 0x4F2;
+    }
+    p->unkC = v;
+    p->unkE = v * 2;
+    y = -(p->unk6 >> 1);
+    p->unk10 = y;
+    p->unk12 = y * 3;
+    p->unk14 = (v / 10) + 0x8C;
+    p->unk16 = (v / 8) + 0x37;
+}
 
 INCLUDE_RODATA("../asm/us/magic_goblinp/nonmatchings/text", D_801B0000);
 
