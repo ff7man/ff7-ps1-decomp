@@ -8939,261 +8939,6 @@ done:
     }
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800BA804);
-
-void func_800BAC4C(s32 arg0, s16 arg1) {
-    CondorAnim *anim;
-    CondorTag *ot;
-    CondorSprt *prim;
-    s32 col;
-    s32 row;
-    u16 *off;
-    s32 t;
-    u16 dx;
-    u16 dy;
-    u8 pad[16];
-
-    *(s16 *)&D_8010BB9C[(s16)arg0 * 0x1C] = D_8012C438 + arg1;
-    ot = (CondorTag *)((u8 *)D_80129F34 + 0x70);
-    anim = &D_8010BB94[(u16)arg0];
-    off = M2C_FIELD(anim, u16 **, 0xC);
-    if (off != NULL) {
-        M2C_FIELD(anim, u16 *, 6) += off[0];
-        M2C_FIELD(anim, u16 *, 8) += off[1];
-    }
-    row = 0;
-    t = (anim->a << 4) + 0x4070;
-    col = t + (u32)D_80129F34;
-    prim = (CondorSprt *)col;
-    if (anim->h != 0) {
-        dx = D_8012C434;
-        dy = D_8012C438;
-        do {
-            col = 0;
-            if (anim->w != 0) {
-                do {
-                    prim->x = M2C_FIELD(anim, u16 *, 6) + col - dx;
-                    col += 0x10;
-                    prim->y = M2C_FIELD(anim, u16 *, 8) + row - dy;
-                    prim->tag.addr = ot->addr;
-                    ot->addr = (u32)prim;
-                    prim++;
-                } while (col < anim->w * 0x10);
-            }
-            row += 0x10;
-        } while (row < anim->h * 0x10);
-    }
-    func_80046794(ot, (u8 *)anim + 0x10);
-}
-
-void func_800BADD8(s16 arg0, s32 arg1, s32 arg2) {
-    CondorTag *ot;
-    s32 x;
-    CondorXY *par;
-    s32 j;
-    s32 y;
-    CondorAnimX *a;
-    s32 i;
-    CondorTile *p;
-
-    x = D_8012C434;
-    y = D_8012C438;
-    *(u16 *)(D_8010BB9A + arg0 * 0x1C) = x + arg1;
-    *(u16 *)(D_8010BB9C + arg0 * 0x1C) = y + arg2;
-    a = (CondorAnimX *)D_8010BB94 + (u16)arg0;
-    ot = (CondorTag *)((u8 *)D_80129F34 + 0x70);
-    par = a->par;
-    if (par != 0) {
-        a->x += par->x;
-        a->y += par->y;
-    }
-    p = (CondorTile *)((u8 *)D_80129F34 + 0x4070) + a->a;
-    for (j = 0; j < a->h * 0x10; j += 0x10) {
-        for (i = 0; i < a->w * 0x10; i += 0x10) {
-            p->x = a->x + i - D_8012C434;
-            p->y = a->y + j - D_8012C438;
-            p->tag.addr = ot->addr;
-            ot->addr = (u32)p;
-            p++;
-        }
-    }
-    func_80046794(ot, (u8 *)a + 0x10);
-}
-
-void func_800BAF80(s32 arg0) {
-    s16 *px;
-    s32 x0;
-    s32 y0;
-
-    if ((D_8012C5BC >> 4) & 1) {
-        CondorWinL *w;
-        CondorSprt *p;
-        CondorSprt *q;
-        s32 x;
-        s32 y;
-        s32 n;
-
-        n = D_8010BDE0 << 4;
-        p = (CondorSprt *)(D_80120C2C + n);
-        q = (CondorSprt *)(D_80120C2C + 0x69BC + n);
-        w = (CondorWinL *)&D_8010BDE0;
-        for (y = 0; y < w->h * 0x10; y += 0x10) {
-            for (x = 0; x < w->w * 0x10; x += 0x10) {
-                q->u = x - 0x10;
-                p->u = x - 0x10;
-                q->v = y - 0x58;
-                p->v = y - 0x58;
-                p++;
-                q++;
-            }
-        }
-    } else {
-        CondorWinL *w;
-        CondorSprt *p;
-        CondorSprt *q;
-        s32 x;
-        s32 y;
-        s32 n;
-
-        n = D_8010BDE0 << 4;
-        p = (CondorSprt *)(D_80120C2C + n);
-        q = (CondorSprt *)(D_80120C2C + 0x69BC + n);
-        w = (CondorWinL *)&D_8010BDE0;
-        for (y = 0; y < w->h * 0x10; y += 0x10) {
-            for (x = 0; x < w->w * 0x10; x += 0x10) {
-                q->u = x - 0x10;
-                p->u = x - 0x10;
-                q->v = y - 0x48;
-                p->v = y - 0x48;
-                p++;
-                q++;
-            }
-        }
-    }
-    if ((D_8012C5BC >> 4) & 1) {
-        CondorWinL *w;
-        CondorSprt *p;
-        CondorSprt *q;
-        s32 x;
-        s32 y;
-        s32 n;
-
-        n = D_8010C128 << 4;
-        p = (CondorSprt *)(D_80120C2C + n);
-        q = (CondorSprt *)(D_80120C2C + 0x69BC + n);
-        w = (CondorWinL *)&D_8010C128;
-        for (y = 0; y < w->h * 0x10; y += 0x10) {
-            for (x = 0; x < w->w * 0x10; x += 0x10) {
-                q->u = x - 0x20;
-                p->u = x - 0x20;
-                q->v = y - 0x48;
-                p->v = y - 0x48;
-                p++;
-                q++;
-            }
-        }
-    } else {
-        CondorWinL *w;
-        CondorSprt *p;
-        CondorSprt *q;
-        s32 x;
-        s32 y;
-        s32 n;
-
-        n = D_8010C128 << 4;
-        p = (CondorSprt *)(D_80120C2C + n);
-        q = (CondorSprt *)(D_80120C2C + 0x69BC + n);
-        w = (CondorWinL *)&D_8010C128;
-        for (y = 0; y < w->h * 0x10; y += 0x10) {
-            for (x = 0; x < w->w * 0x10; x += 0x10) {
-                q->u = x - 0x20;
-                p->u = x - 0x20;
-                q->v = y - 0x58;
-                p->v = y - 0x58;
-                p++;
-                q++;
-            }
-        }
-    }
-    {
-        CondorSprt *pk;
-        CondorWinL *w;
-        CondorTag *ot;
-        s32 x;
-        s32 y;
-        s32 n;
-        s32 tx;
-        s32 ty;
-
-        x0 = D_8012C434;
-        y0 = D_8012C438;
-        ot = (CondorTag *)((u8 *)D_80129F34 + 0x70);
-        px = &D_8010BDE6;
-        w = (CondorWinL *)((u8 *)px - 6);
-        ty = arg0 + y0;
-        tx = x0 + 0x88;
-        *px = tx;
-        D_8010BDE8 = ty;
-        if (D_8010BDEC != NULL) {
-            *px = tx + D_8010BDEC->x;
-            do {
-                D_8010BDE8 = ty + D_8010BDEC->y;
-            } while (0);
-        }
-        n = (w->a << 4) + 0x4070;
-        pk = (CondorSprt *)((u8 *)D_80129F34 + n);
-        for (y = 0; y < w->h * 0x10; y += 0x10) {
-            for (x = 0; x < w->w * 0x10; x += 0x10) {
-                pk->x = w->x + x - x0;
-                pk->y = w->y + y - y0;
-                pk->tag.addr = ot->addr;
-                ot->addr = (u32)pk;
-                pk++;
-            }
-        }
-        func_80046794(ot, w + 1);
-    }
-    {
-        CondorSprt *pk;
-        CondorWinL *w;
-        CondorTag *ot;
-        s32 x;
-        s32 y;
-        s32 n;
-        s32 tx;
-        s32 ty;
-        u8 *g;
-
-        x0 = D_8012C434;
-        y0 = D_8012C438;
-        px = &D_8010C12E;
-        w = (CondorWinL *)((u8 *)px - 6);
-        g = (u8 *)D_80129F34;
-        tx = x0 + 0x98;
-        gte_use(arg0);
-        ty = arg0 + y0;
-        ot = (CondorTag *)(g + 0x70);
-        *px = tx;
-        D_8010C130 = ty;
-        if (D_8010C134 != NULL) {
-            *px = tx + D_8010C134->x;
-            D_8010C130 = ty + D_8010C134->y;
-        }
-        n = (w->a << 4) + 0x4070;
-        pk = (CondorSprt *)((u8 *)D_80129F34 + n);
-        for (y = 0; y < w->h * 0x10; y += 0x10) {
-            for (x = 0; x < w->w * 0x10; x += 0x10) {
-                pk->x = w->x + x - x0;
-                pk->y = w->y + y - y0;
-                pk->tag.addr = ot->addr;
-                ot->addr = (u32)pk;
-                pk++;
-            }
-        }
-        func_80046794(ot, w + 1);
-    }
-}
-
 static inline void CondorHudTiles(CondorWin *w, u8 *g, CondorTag *ot) {
     CondorTile *tile;
     s32 x;
@@ -9499,6 +9244,283 @@ static inline void CondorHudUvHeld(CondorWin *w, u16 idx, u8 u0, s32 v0) {
             }
             off += 0x10;
         } while (off < p->rows * 0x10);
+    }
+}
+
+void func_800BA804(s16 arg0) {
+    u8 pad[56];
+    u8 *p;
+    CondorWin *w1;
+    CondorWin *w2;
+
+    D_8012C4DC = arg0;
+    p = (u8 *)&D_8010BD76;
+    w1 = (CondorWin *)(p - 6);
+    w2 = &D_8010BD8C;
+    w2->cols = 0x10;
+    w1->cols = 0x10;
+    w1->rows = 2;
+    w2->rows = 1;
+    *(u16 *)p = D_8012C434 + 0x20;
+    w1->y = D_8012C438 + *(u16 *)&D_8012C4B8 - 8;
+    w2->x = D_8012C434 + 0x20;
+    w2->y = D_8012C438 + *(u16 *)&D_8012C4B8 + 6;
+    CondorHudUv(w1, D_8010BD70.idx, 0, 0x88);
+    CondorHudUv(&D_8010BD8C, D_8010BD8C.idx, 0, 0xE0);
+    CondorHudStay(&D_8010BD8C);
+    CondorHudStay(&D_8010BD70);
+}
+
+void func_800BAC4C(s32 arg0, s16 arg1) {
+    CondorAnim *anim;
+    CondorTag *ot;
+    CondorSprt *prim;
+    s32 col;
+    s32 row;
+    u16 *off;
+    s32 t;
+    u16 dx;
+    u16 dy;
+    u8 pad[16];
+
+    *(s16 *)&D_8010BB9C[(s16)arg0 * 0x1C] = D_8012C438 + arg1;
+    ot = (CondorTag *)((u8 *)D_80129F34 + 0x70);
+    anim = &D_8010BB94[(u16)arg0];
+    off = M2C_FIELD(anim, u16 **, 0xC);
+    if (off != NULL) {
+        M2C_FIELD(anim, u16 *, 6) += off[0];
+        M2C_FIELD(anim, u16 *, 8) += off[1];
+    }
+    row = 0;
+    t = (anim->a << 4) + 0x4070;
+    col = t + (u32)D_80129F34;
+    prim = (CondorSprt *)col;
+    if (anim->h != 0) {
+        dx = D_8012C434;
+        dy = D_8012C438;
+        do {
+            col = 0;
+            if (anim->w != 0) {
+                do {
+                    prim->x = M2C_FIELD(anim, u16 *, 6) + col - dx;
+                    col += 0x10;
+                    prim->y = M2C_FIELD(anim, u16 *, 8) + row - dy;
+                    prim->tag.addr = ot->addr;
+                    ot->addr = (u32)prim;
+                    prim++;
+                } while (col < anim->w * 0x10);
+            }
+            row += 0x10;
+        } while (row < anim->h * 0x10);
+    }
+    func_80046794(ot, (u8 *)anim + 0x10);
+}
+
+void func_800BADD8(s16 arg0, s32 arg1, s32 arg2) {
+    CondorTag *ot;
+    s32 x;
+    CondorXY *par;
+    s32 j;
+    s32 y;
+    CondorAnimX *a;
+    s32 i;
+    CondorTile *p;
+
+    x = D_8012C434;
+    y = D_8012C438;
+    *(u16 *)(D_8010BB9A + arg0 * 0x1C) = x + arg1;
+    *(u16 *)(D_8010BB9C + arg0 * 0x1C) = y + arg2;
+    a = (CondorAnimX *)D_8010BB94 + (u16)arg0;
+    ot = (CondorTag *)((u8 *)D_80129F34 + 0x70);
+    par = a->par;
+    if (par != 0) {
+        a->x += par->x;
+        a->y += par->y;
+    }
+    p = (CondorTile *)((u8 *)D_80129F34 + 0x4070) + a->a;
+    for (j = 0; j < a->h * 0x10; j += 0x10) {
+        for (i = 0; i < a->w * 0x10; i += 0x10) {
+            p->x = a->x + i - D_8012C434;
+            p->y = a->y + j - D_8012C438;
+            p->tag.addr = ot->addr;
+            ot->addr = (u32)p;
+            p++;
+        }
+    }
+    func_80046794(ot, (u8 *)a + 0x10);
+}
+
+void func_800BAF80(s32 arg0) {
+    s16 *px;
+    s32 x0;
+    s32 y0;
+
+    if ((D_8012C5BC >> 4) & 1) {
+        CondorWinL *w;
+        CondorSprt *p;
+        CondorSprt *q;
+        s32 x;
+        s32 y;
+        s32 n;
+
+        n = D_8010BDE0 << 4;
+        p = (CondorSprt *)(D_80120C2C + n);
+        q = (CondorSprt *)(D_80120C2C + 0x69BC + n);
+        w = (CondorWinL *)&D_8010BDE0;
+        for (y = 0; y < w->h * 0x10; y += 0x10) {
+            for (x = 0; x < w->w * 0x10; x += 0x10) {
+                q->u = x - 0x10;
+                p->u = x - 0x10;
+                q->v = y - 0x58;
+                p->v = y - 0x58;
+                p++;
+                q++;
+            }
+        }
+    } else {
+        CondorWinL *w;
+        CondorSprt *p;
+        CondorSprt *q;
+        s32 x;
+        s32 y;
+        s32 n;
+
+        n = D_8010BDE0 << 4;
+        p = (CondorSprt *)(D_80120C2C + n);
+        q = (CondorSprt *)(D_80120C2C + 0x69BC + n);
+        w = (CondorWinL *)&D_8010BDE0;
+        for (y = 0; y < w->h * 0x10; y += 0x10) {
+            for (x = 0; x < w->w * 0x10; x += 0x10) {
+                q->u = x - 0x10;
+                p->u = x - 0x10;
+                q->v = y - 0x48;
+                p->v = y - 0x48;
+                p++;
+                q++;
+            }
+        }
+    }
+    if ((D_8012C5BC >> 4) & 1) {
+        CondorWinL *w;
+        CondorSprt *p;
+        CondorSprt *q;
+        s32 x;
+        s32 y;
+        s32 n;
+
+        n = D_8010C128 << 4;
+        p = (CondorSprt *)(D_80120C2C + n);
+        q = (CondorSprt *)(D_80120C2C + 0x69BC + n);
+        w = (CondorWinL *)&D_8010C128;
+        for (y = 0; y < w->h * 0x10; y += 0x10) {
+            for (x = 0; x < w->w * 0x10; x += 0x10) {
+                q->u = x - 0x20;
+                p->u = x - 0x20;
+                q->v = y - 0x48;
+                p->v = y - 0x48;
+                p++;
+                q++;
+            }
+        }
+    } else {
+        CondorWinL *w;
+        CondorSprt *p;
+        CondorSprt *q;
+        s32 x;
+        s32 y;
+        s32 n;
+
+        n = D_8010C128 << 4;
+        p = (CondorSprt *)(D_80120C2C + n);
+        q = (CondorSprt *)(D_80120C2C + 0x69BC + n);
+        w = (CondorWinL *)&D_8010C128;
+        for (y = 0; y < w->h * 0x10; y += 0x10) {
+            for (x = 0; x < w->w * 0x10; x += 0x10) {
+                q->u = x - 0x20;
+                p->u = x - 0x20;
+                q->v = y - 0x58;
+                p->v = y - 0x58;
+                p++;
+                q++;
+            }
+        }
+    }
+    {
+        CondorSprt *pk;
+        CondorWinL *w;
+        CondorTag *ot;
+        s32 x;
+        s32 y;
+        s32 n;
+        s32 tx;
+        s32 ty;
+
+        x0 = D_8012C434;
+        y0 = D_8012C438;
+        ot = (CondorTag *)((u8 *)D_80129F34 + 0x70);
+        px = &D_8010BDE6;
+        w = (CondorWinL *)((u8 *)px - 6);
+        ty = arg0 + y0;
+        tx = x0 + 0x88;
+        *px = tx;
+        D_8010BDE8 = ty;
+        if (D_8010BDEC != NULL) {
+            *px = tx + D_8010BDEC->x;
+            do {
+                D_8010BDE8 = ty + D_8010BDEC->y;
+            } while (0);
+        }
+        n = (w->a << 4) + 0x4070;
+        pk = (CondorSprt *)((u8 *)D_80129F34 + n);
+        for (y = 0; y < w->h * 0x10; y += 0x10) {
+            for (x = 0; x < w->w * 0x10; x += 0x10) {
+                pk->x = w->x + x - x0;
+                pk->y = w->y + y - y0;
+                pk->tag.addr = ot->addr;
+                ot->addr = (u32)pk;
+                pk++;
+            }
+        }
+        func_80046794(ot, w + 1);
+    }
+    {
+        CondorSprt *pk;
+        CondorWinL *w;
+        CondorTag *ot;
+        s32 x;
+        s32 y;
+        s32 n;
+        s32 tx;
+        s32 ty;
+        u8 *g;
+
+        x0 = D_8012C434;
+        y0 = D_8012C438;
+        px = &D_8010C12E;
+        w = (CondorWinL *)((u8 *)px - 6);
+        g = (u8 *)D_80129F34;
+        tx = x0 + 0x98;
+        gte_use(arg0);
+        ty = arg0 + y0;
+        ot = (CondorTag *)(g + 0x70);
+        *px = tx;
+        D_8010C130 = ty;
+        if (D_8010C134 != NULL) {
+            *px = tx + D_8010C134->x;
+            D_8010C130 = ty + D_8010C134->y;
+        }
+        n = (w->a << 4) + 0x4070;
+        pk = (CondorSprt *)((u8 *)D_80129F34 + n);
+        for (y = 0; y < w->h * 0x10; y += 0x10) {
+            for (x = 0; x < w->w * 0x10; x += 0x10) {
+                pk->x = w->x + x - x0;
+                pk->y = w->y + y - y0;
+                pk->tag.addr = ot->addr;
+                ot->addr = (u32)pk;
+                pk++;
+            }
+        }
+        func_80046794(ot, w + 1);
     }
 }
 

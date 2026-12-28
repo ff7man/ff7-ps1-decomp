@@ -420,7 +420,7 @@ M2C_UNK func_800A46E4(u8 *);
 void func_800B0D50(void);
 void func_800B7EC0(s16 arg0, s16 arg1);
 s32 func_800B8954(void);
-M2C_UNK func_800BA804(s16);
+void func_800BA804(s16);
 void func_800BAF80(s32 arg0);
 void func_800BB4EC(void);
 extern u16 D_8010BBB0;
