@@ -1838,7 +1838,114 @@ void func_800A8944(void) {
     D_800AE96C |= sc->hit;
 }
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A9130);
+extern u8 D_801C5100[];
+extern u32 D_801B730C[];
+
+typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } SubVec;
+
+void func_800A9130(void) {
+    u8 *pkt;
+    u32 *ot;
+    u32 vz;
+    s32 y;
+    s32 lim;
+    s32 step;
+    s32 base;
+    s32 x;
+    u32 ux;
+    s32 flg;
+    s32 sz1;
+    s32 sz2;
+    u32 sxy1;
+    SubVec v;
+
+    s32 idx = D_800AD3B8;
+    u8 *p0 = D_801C5100;
+    u8 *o0;
+    pkt = p0 + idx * 0x300;
+    vz = (u32)D_800AE8D8 >> 12;
+    o0 = (u8 *)D_801B730C;
+    ot = (u32 *)(o0 + idx * 0x1800);
+    gte_clob_v0();
+    gte_mtc2(1, vz);
+    gte_mtc2(3, vz);
+    gte_mtc2(5, vz);
+    y = (u16)D_800B5F4C[D_800AE960].f0;
+    lim = D_800AE8D4 >> 12;
+    step = y / 64;
+    base = step << 6;
+    step = y - base;
+    if (base < lim) {
+        step = y - lim;
+    }
+    x = D_800AE8D0[0] >> 12;
+    if (lim < y) {
+        ux = x & 0xFFFF;
+        do {
+            gte_mtc2(0, (y << 16) | ux);
+            y -= step;
+            step = y - lim;
+            if (step >= 0x41) {
+                step = 0x40;
+            }
+            if (y <= lim) {
+                y = lim;
+            }
+            gte_mtc2(2, (y << 16) | ux);
+            gte_mtc2(4, (y << 16) | ux);
+            gte_rtpt();
+            if (y != lim) {
+                *(u32 *)(pkt + 4) = (((y / 4) << 8) & 0xFF00) | 0x4A000000;
+                do { *(u32 *)(pkt + 20) = 0x55555555; } while (0);
+                gte_cfc2n(31, flg);
+                if (flg >= 0) {
+                    gte_stsxy0_8(pkt);
+                    gte_mfc2n(13, sxy1);
+                    gte_clob_v0();
+                    *(u32 *)(pkt + 12) = sxy1;
+                    sxy1 = ((sxy1 >> 16) << 16) | (((s16)sxy1 + 2) & 0xFFFF);
+                    *(u32 *)(pkt + 16) = sxy1;
+                    gte_mfc2(17, sz1);
+                    gte_mfc2n(18, sz2);
+                    if (sz1 < sz2) {
+                        sz2 = sz1;
+                    }
+                    sz2 >>= 2;
+                    if (sz2 >= 0x600) {
+                        break;
+                    }
+                    {
+                        u32 *ot_ent = ot + sz2;
+                        *(u32 *)pkt = ((*ot_ent << 8) >> 8) | 0x05000000;
+                        *ot_ent = ((u32)pkt << 8) >> 8;
+                    }
+                    pkt += 0x18;
+                }
+            } else {
+                *(u32 *)(pkt + 4) = (((y / 4) << 8) & 0xFF00) | 0x42000000;
+                gte_cfc2n(31, flg);
+                if (flg >= 0) {
+                    gte_stsxy01_8(pkt);
+                    gte_mfc2(17, sz1);
+                    gte_mfc2n(18, sz2);
+                    if (sz1 < sz2) {
+                        sz2 = sz1;
+                    }
+                    sz2 >>= 2;
+                    if (sz2 >= 0x600) {
+                        break;
+                    }
+                    {
+                        u32 *ot_ent = ot + sz2;
+                        *(u32 *)pkt = ((*ot_ent << 8) >> 8) | 0x03000000;
+                        *ot_ent = ((u32)pkt << 8) >> 8;
+                    }
+                    pkt += 0x10;
+                }
+            }
+        } while (lim < y);
+    }
+}
 
 INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A93B4);
 

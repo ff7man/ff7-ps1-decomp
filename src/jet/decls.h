@@ -324,7 +324,7 @@ M2C_UNK func_8003C4AC(u8 *, u8 *);
 u16 func_8003CC1C(s32, s32);
 s32 func_8003CEDC(s32);
 void func_800A0874(s32 arg0, JetNode *arg1, u16 arg2, s32 arg3, JetObjA *arg4);
-M2C_UNK func_800A0D78(s32, JetNode *, u16, s32, JetObjA *);
+void func_800A0D78(s32 arg0, JetNode *arg1, u16 arg2, s32 arg3, JetObjA *arg4);
 M2C_UNK func_800A3E58();
 extern u32 D_800A8954;
 extern s32 D_800A8984;

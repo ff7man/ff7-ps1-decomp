@@ -189,7 +189,108 @@ void func_800A0874(s32 arg0, JetNode *arg1, u16 arg2, s32 arg3, JetObjA *arg4) {
     }
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A0D78);
+extern s16 D_800A895C;
+extern s16 D_800A8960;
+extern s16 D_800A8964;
+extern s16 D_800A896C;
+extern s16 D_800A8970;
+extern s16 D_800A8974;
+extern s16 D_800A8978;
+extern s16 D_800A8980;
+extern void *D_800D186C;
+
+void func_800A0D78(s32 arg0, JetNode *arg1, u16 arg2, s32 arg3, JetObjA *arg4) {
+    s32 sp10[4];
+    s16 sp20[8];
+    s16 sp30[8];
+    u32 sp40[12];
+    s32 *g;
+    JetMat *d;
+    JetMat *s;
+    u8 *m;
+    JetNode *parent;
+
+    g = &D_800D1BD0;
+    d = (JetMat *)*g;
+    s = (JetMat *)&arg1->pad0[4];
+    d->m[0] = s->m[0];
+    d->m[1] = s->m[1];
+    d->m[2] = s->m[2];
+    d->m[3] = s->m[3];
+    d->m[4] = s->m[4];
+    d->m[5] = s->m[5];
+    d->m[6] = s->m[6];
+    d->m[7] = s->m[7];
+    d->m[8] = s->m[8];
+    d->t[0] = s->t[0];
+    d->t[1] = s->t[1];
+    d->t[2] = s->t[2];
+    parent = arg1->parent;
+    if (parent != &D_800D16E4) {
+        func_8003A63C(&parent->pad0[4], (u8 *)d, (u8 *)d);
+    }
+    { JetMat *t = (JetMat *)*g;
+    t->t[0] -= ((JetV3 *)&D_800A83A8)->x;
+    t->t[1] -= ((JetV3 *)&D_800A83A8)->y;
+    t->t[2] -= ((JetV3 *)&D_800A83A8)->z; }
+    m = &D_800EE404;
+    gte_SetRotMatrix(m);
+    gte_ldmcol_m((void *)*g);
+    gte_mvmva_m(1, 0, 3, 3, 0);
+    gte_stir3h_m((void *)*g);
+    gte_ldmcol_m((u16 *)*g + 1);
+    gte_mvmva_m(1, 0, 3, 3, 0);
+    gte_stir3h_m((u16 *)*g + 1);
+    gte_ldmcol_m((u16 *)*g + 2);
+    gte_mvmva_m(1, 0, 3, 3, 0);
+    gte_stir3h_m((u16 *)*g + 2);
+    gte_SetTransMatrix_m(m);
+    gte_ldv0w_m(&((JetMat *)*g)->t[0]);
+    gte_mvmva_m(1, 0, 0, 0, 0);
+    gte_stir3_m(&((JetMat *)*g)->t[0]);
+    gte_SetRotMatrix_mm((void *)*g);
+    gte_SetTransMatrix_m((void *)*g);
+
+    {
+    s32 k = (s16)arg2 * 4 + 0x4098;
+    sp10[0] = *(s32 *)(*(s32 *)arg1 + 0xC);
+    sp10[1] = *(s32 *)(arg0 + 0x4370);
+    sp10[2] = arg0 + k;
+    sp10[3] = *(s32 *)arg1;
+    *(s32 *)(arg0 + 0x4370) = func_800A84DC(sp10);
+    }
+
+    {
+    s32 *h = (s32 *)&D_800D186C;
+    u32 *buf = sp40;
+    {
+        u32 a, b;
+        u8 *cam, *p2;
+        s32 *p = *(s32 **)((u8 *)*h + 0xC);
+        gte_use(buf);
+        func_800A84A4(p, (s32 *)buf);
+        a = buf[1];
+        cam = (u8 *)*h;
+        D_800A8964 = (s16)(a >> 16);
+        gte_clob_a0();
+        D_800A895C = (s16)a;
+        b = buf[2];
+        p2 = *(u8 **)(cam + 0xC);
+        D_800A896C = (s16)(b >> 16);
+        D_800A8960 = (s16)b;
+        func_800A84A4((s32 *)(p2 + 0x24), (s32 *)buf);
+    }
+    {
+        u32 c, d;
+        c = buf[1];
+        d = buf[2];
+        D_800A8978 = (s16)(c >> 16);
+        D_800A8970 = (s16)c;
+        D_800A8980 = (s16)(d >> 16);
+        D_800A8974 = (s16)d;
+    }
+    }
+}
 
 s32 func_800A1198(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     JetMat *d;
