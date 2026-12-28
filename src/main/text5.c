@@ -26,6 +26,7 @@ s32 func_80028CA0(s16 arg0, s16 arg1, s8 arg2, s8 arg3, u16 arg4, u16 arg5, s16 
 void func_80028E00(s32 arg0, s16 arg1, u32 value, s32 n, u8 clut);
 void func_800285AC(s16 arg0, s16 arg1, s32 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6);
 void func_80027408(MainGauge *arg0);
+void func_80029114(s32 arg0, s32 arg1, u32 value, s32 n, u8 clut);
 
 void func_80026A00(s32 arg0) {
     D_80062FC4 = arg0;
@@ -789,7 +790,53 @@ void func_80028E00(s32 arg0, s16 arg1, u32 value, s32 n, u8 clut) {
     *((void * volatile *)(&D_80062F24)) = (*((void * volatile *)(&D_80062F24))) + 0x14;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/text5", func_80029114);
+void func_80029114(s32 arg0, s32 arg1, u32 value, s32 n, u8 clut) {
+    u32 rem;
+    u32 div;
+    s16 i;
+    s32 x;
+    s32 y;
+    s32 new_var2;
+    u32 digit;
+
+    div = 1;
+    x = arg0;
+    y = arg1;
+    new_var2 = n;
+    for (i = 1; i < (new_var2 & 0xFF); i++) {
+        div = div * 10;
+    }
+    rem = value;
+    for (i = 1; i < (new_var2 & 0xFF); i++) {
+        *((s8 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 3)) = 4;
+        *((s8 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 7)) = 0x64;
+        func_80046870(*(void *volatile *)&D_80062F24, 1);
+        digit = rem / div;
+        *((s16 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 8)) = x + ((i - 1) * 7);
+        *((s16 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 0xA)) = y;
+        *((s8 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 0xC)) = (digit * 8) + 0x88;
+        *((s8 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 0xD)) = 0;
+        *((s16 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 0x10)) = 7;
+        *((s16 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 0x12)) = 8;
+        *((s16 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 0xE)) = func_80046634(0x100, clut + 0x1E0);
+        func_80046794(*(const s32 *)&D_80062FC4, *(void *volatile *)&D_80062F24);
+        *(void *volatile *)&D_80062F24 = (*(void *volatile *)&D_80062F24) + 0x14;
+        rem = rem % div;
+        div = div / 10;
+    }
+    *((s8 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 3)) = 4;
+    *((s8 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 7)) = 0x64;
+    func_80046870(*(void *volatile *)&D_80062F24, 1);
+    *((s16 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 8)) = x + (((new_var2 & 0xFF) - 1) * 7);
+    *((s16 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 0xA)) = y;
+    *((s8 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 0xC)) = (rem * 8) + 0x88;
+    *((s8 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 0xD)) = 0;
+    *((s16 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 0x10)) = 7;
+    *((s16 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 0x12)) = 8;
+    *((s16 *)(((s8 *)(*(void *volatile *)&D_80062F24)) + 0xE)) = func_80046634(0x100, clut + 0x1E0);
+    func_80046794(*(const s32 *)&D_80062FC4, *(void *volatile *)&D_80062F24);
+    *(void *volatile *)&D_80062F24 = (*(void *volatile *)&D_80062F24) + 0x14;
+}
 
 void func_800293D0(void) {
     func_80038FEC(0);
