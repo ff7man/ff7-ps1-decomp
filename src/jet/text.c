@@ -1170,7 +1170,25 @@ void func_800A3AAC(void) {
     D_800EE42C = 0;
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A3B58);
+void func_800A3B58(u8 arg0, u8 arg1) {
+    s32 tmp;
+    s32 *p1;
+    s32 *p2;
+    if (arg1 == 0) {
+        p1 = D_800D1C04;
+        p2 = D_800D1C08;
+        tmp = p1[arg0];
+        D_800A8984 = p2[arg0];
+        D_800A8954 = D_800D1C00 - (-tmp);
+    }
+    if (arg1 == 1) {
+        p1 = (s32 *)D_800D1BE8;
+        p2 = (s32 *)D_800D1BEC;
+        tmp = p1[arg0];
+        D_800A8984 = p2[arg0];
+        D_800A8954 = D_800D1BE4 - (-tmp);
+    }
+}
 
 void func_800A3C04(u32 arg0, u32 arg1, JetV3 *arg2, s32 arg3) {
     JetSV a;
