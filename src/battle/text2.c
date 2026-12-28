@@ -635,7 +635,39 @@ void func_800B45F0(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800B46B4);
+void func_800B46B4(void) {
+    BtlE18 *p;
+    s32 off;
+    s32 mode;
+    s16 *q;
+
+    p = D_801518E4;
+    do { off = 0; } while (0);
+    mode = D_800FA6D0;
+    q = D_800E8F94[mode];
+loop:
+    do {
+        *(u16 *)((u8 *)D_801518FC + off) = *q;
+    } while (0);
+    if (mode == 2) {
+        *(u16 *)((u8 *)D_80151A46 + off) = 0;
+        p->f164 = 0;
+    } else if (D_800707BC == 0x3D6) {
+        p->f162 = 0;
+        *(u16 *)((u8 *)D_801518FC + off) = 0;
+        p->f164 = 0;
+    } else {
+        *(u16 *)((u8 *)D_80151A46 + off) = *q;
+        p->f164 = 0;
+    }
+    p = (BtlE18 *)((u8 *)p + 0xB9C);
+    *(u16 *)((u8 *)D_80151A44 + off) = 0;
+    off += 0xB9C;
+    q++;
+    if (off < 0x22D4) {
+        goto loop;
+    }
+}
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800B4794);
 
@@ -1149,7 +1181,63 @@ void func_800B677C(void) {
     D_801620AC[D_801590D0][2] -= 1;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800B6B98);
+void func_800B6B98(s32 arg0, s32 arg1)
+{
+  s32 i;
+  s32 off74;
+  s32 offB9C;
+  s32 offC;
+  u8 *p922;
+  s32 c1;
+  s32 c1000;
+  BtlE74 *q;
+  i = arg0;
+  if (i < arg1)
+  {
+    c1 = 1;
+    c1000 = 0x1000;
+    off74 = i * 0x74;
+    p922 = ((u8 *) D_80151922) + (i * 0xB9C);
+    offB9C = i * 0xB9C;
+    offC = (i * 0xC) - 0x30;
+    loop:
+    *(((u8 *) D_80151908) + offB9C) = 0x1F;
+    *((&D_80151909) + offB9C) = 0x80;
+    *((s16 *) (((u8 *) D_801518F8) + offB9C)) = 0;
+    *(((u8 *) D_8015190C) + offB9C) = 0;
+    *((&D_8015190D) + offB9C) = 0;
+    *((&D_8015190E) + offB9C) = 0;
+    if (i >= 4)
+    {
+      if (!((*((s32 *) (((u8 *) D_800F7E10) + offC))) & 4))
+      {
+        *((&D_80151909) + offB9C) = 0;
+      }
+      if (!((*((s32 *) (((u8 *) D_800F7E10) + offC))) & 1))
+      {
+        *((&D_80151909) + offB9C) |= 4;
+      }
+    }
+    q = (BtlE74 *) (((u8 *) D_80151200) + off74);
+    *p922 = c1;
+    *((s16 *) (((u8 *) D_801518E6) + offB9C)) = 0;
+    *((s16 *) (((u8 *) D_801518EA) + offB9C)) = c1000;
+    q->x3C = c1000;
+    q->x3A = c1000;
+    *((s16 *) (((u8 *) D_80151238) + off74)) = c1000;
+    do { D_8015190A[offB9C] = c1; } while (0);
+    *((&D_80151233) + off74) = 0;
+    off74 += 0x74;
+    p922 += 0xB9C;
+    offB9C += 0xB9C;
+    i++;
+    offC += 0xC;
+    if (i < arg1)
+    {
+      goto loop;
+    }
+  }
+}
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800B6D6C);
 
