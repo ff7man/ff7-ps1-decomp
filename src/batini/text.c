@@ -1,7 +1,153 @@
 #include "common.h"
 #include "batini/decls.h"
 
-INCLUDE_ASM("../asm/us/batini/nonmatchings/text", func_801B0050);
+extern u8 D_800F6934[];
+extern s8 D_800F6B86[];
+extern s32 D_801620A8;
+extern s8 D_800F83E8[];
+extern u8 D_800F83F3[];
+extern u16 D_800F7DAA;
+extern u16 D_800F7DE8;
+extern s32 D_80075D04;
+extern s32 D_80075D08[];
+extern u16 D_800F83D4;
+
+
+void func_801B0050(s32 arg0) {
+    s32 i;
+    s32 off;
+    u8 *p;
+    BiActI *act;
+
+    func_80014C44(func_8003CEDC(-1));
+    func_8003CEDC(-1);
+    for (i = 0; i < 3; i++) {
+        func_80020058(i);
+        func_8001786C(i);
+    }
+    func_80017678();
+    p = ((u8 *(*)(s32))func_8001521C)(0x7E);
+    D_800FAFD0 = p[0];
+    D_800F7ED0 = p[1];
+    func_800A3278();
+    func_800A283C();
+    func_800AD480();
+    {
+        u8 ff = 0xFF;
+        s32 k;
+        for (k = 0x1F8; k >= 0; k -= 8) {
+            D_800F6934[k] = ff;
+        }
+    }
+    {
+        u8 ff = 0xFF;
+        s32 k;
+        for (k = 0x48; k >= 0; k -= 8) {
+            ((u8 *)D_800F6B34)[k] = ff;
+        }
+    }
+    {
+        s8 m1_b = -1;
+        s32 k;
+        for (k = 8; k >= 0; k -= 8) {
+            D_800F6B86[k] = m1_b;
+        }
+    }
+    func_800A71F4();
+    D_801620A8 = -1;
+    func_800DCF94(-1);
+    {
+        s8 m1_b = -1;
+        u8 c10 = 0x10;
+        s32 off2 = 0;
+        for (i = 0; i < 10; i++) {
+            D_800F83E8[off2] = m1_b;
+            D_800F83F3[off2] = c10;
+            off2 += 0x68;
+        }
+    }
+    func_800A55BC();
+    func_801B08C0();
+    func_801B1CB0();
+    func_801B23E0(arg0, 0);
+    func_801B1E0C();
+    func_801B085C(D_8009D7BC.unk0);
+    D_800F7DAA = (D_8009D7BC.unk2 & 0xC0) >> 6;
+    for (i = 0; i < 10; i++) {
+        func_800AE954(i);
+        if (((BiActI *)D_800F83AE.e)[i].b8 != -1) {
+            D_800F83AE.mask |= 1 << i;
+        }
+    }
+    D_800F83CC = arg0;
+    D_800F83A8 = D_80163626;
+    func_801B19AC();
+    func_800A4540();
+    func_801B1120();
+    func_801B2308();
+    func_800A61D4();
+    func_800A4540();
+    func_801B0668();
+    func_800A4480();
+    D_800F7DE8 |= 1;
+    for (i = 0; i < 3; i++) {
+        func_800A5BC8(i, 1);
+    }
+    if (D_800F83D0[0] & 8) {
+        func_801B085C(0x80);
+        D_800F7DAA = 0;
+        for (i = 0; i < 3; i++) {
+            func_801B137C(i);
+        }
+    } else {
+        func_800A2894();
+    }
+    if (D_800F83D0[0] & 4) {
+        s32 idx;
+        u32 bit;
+        s32 *tp;
+        s32 *p75d;
+        s32 *p75d4;
+        s32 *tp0;
+        s32 m1;
+
+        if (!(D_80062F88 & 4)) {
+            D_80062F88 |= 4;
+            D_80075D04 = -1;
+        }
+        i = 0;
+        p75d = D_80075D08;
+        p75d4 = p75d - 1;
+        idx = D_800F83D4 * 3;
+        bit = 1 << (idx * 2);
+        *p75d = D_800F83D4;
+        tp0 = p75d + 1;
+        m1 = -1;
+        tp = tp0 + idx * 2;
+        off = 0x1A0;
+    loop_6:
+        if (*p75d4 & bit) {
+            *p75d4 &= ~bit;
+        } else if (*(s8 *)((u8 *)D_800F83E8 + off) != m1) {
+            s32 w = *tp;
+            *(u32 *)((u8 *)D_800F840C + off) = w;
+            if (w == 0) {
+                *(u32 *)((u8 *)D_800F83E0 + off) |= 1;
+                *(u32 *)((u8 *)D_800F8424 + off) |= 1;
+                *(u32 *)((u8 *)D_800F83E4 + off) &= ~0x18;
+            }
+        }
+        bit <<= 1;
+        tp++;
+        i++;
+        off += 0x68;
+        if (i < 6) {
+            goto loop_6;
+        }
+        func_800A4540();
+    }
+}
+
 
 void func_801B0490(s32 arg0) {
     s32 i;
@@ -633,7 +779,7 @@ void func_801B2308(void) {
     }
 }
 
-INCLUDE_RODATA("../asm/us/batini/nonmatchings/text", D_801B0044);
+static const u8 D_801B0044[] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x03, 0x03, 0x03, 0x05, 0x6E, 0x64, 0x62 };
 
 void func_801B23E0(s32 arg0, void (*arg1)()) {
     u8 pad10[0x100];

@@ -2,7 +2,16 @@
 #ifndef BATINI_DECLS_H
 #define BATINI_DECLS_H
 
+#define D_800F5BE1 _main_D_800F5BE1
+#define D_800F83E4 _main_D_800F83E4
+#define D_800F8410 _main_D_800F8410
 #include "main/decls.h"
+#undef D_800F5BE1
+#undef D_800F83E4
+#undef D_800F8410
+extern u8 D_800F5BE1[][0x44];
+extern volatile u32 D_800F83E4[][0x1A];
+extern u32 D_800F8410[][0x1A];
 s32 func_801B14E8(u32 arg0);
 s32 func_801B2738(s32 arg0);
 extern u8 D_80083184[];
@@ -17,7 +26,6 @@ extern BiInv D_801671B8[];
 extern u8 D_80166F74;
 void func_801B11BC(s32 arg0);
 extern u8 D_800707C5[][8];
-extern u8 D_800F5BE1[][0x44];
 extern u8 D_800F5EFC[][0x18];
 s32 func_801B2770(s32 arg0);
 void func_801B085C(s32 arg0);
@@ -36,7 +44,6 @@ typedef struct { s16 a; u8 pad[0xE]; } BiT16;
 extern BiT16 D_80163658[];
 extern volatile u32 D_80163624[][4];
 extern volatile u8 D_801636B9[][0x10];
-extern volatile u32 D_800F83E4[][0x1A];
 extern volatile u8 D_800F83F0[][0x68];
 extern volatile u32 D_800F8424[][0x1A];
 void func_801B1598(s32 arg0, s32 arg1);
@@ -97,7 +104,6 @@ extern BiB1C D_800F6178[];
 s32 func_801B1734(s32 arg0);
 extern volatile u32 D_800F5BEC[][0x11];
 extern u32 D_800F840C[][0x1A];
-extern u32 D_800F8410[][0x1A];
 extern volatile u8 D_800F9DA0;
 extern u32 D_801B001C[];
 extern u32 D_801B002C[];
@@ -111,6 +117,5 @@ extern s16 D_80163614;
 extern s8 D_80163627;
 extern u16 D_8016376A;
 extern u32 D_801C0000[];
-static u8 D_801B0044[];
 
 #endif /* BATINI_DECLS_H */
