@@ -247,5 +247,10 @@ MgLineG2 *func_801B140C(HdTriCtx *arg0, s32 arg1);
 HdPolyG4 *func_801B1940(HdColCtx *arg0, s32 arg1);
 extern u8 D_801DD4B0[];
 extern s32 D_801F0E28[];
+extern s32 D_801F1014[];
+extern s32 D_801F101C;
+extern s32 D_801F1020;
+extern s32 D_801F1024;
+extern s32 D_801F1028;
 
 #endif /* MAGIC_HADES_DECLS_H */

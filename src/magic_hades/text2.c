@@ -1161,7 +1161,113 @@ void func_801B4CAC(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_hades/nonmatchings/text2", func_801B4DFC);
+void func_801B4DFC(void)
+{
+  MgTask *p;
+  s32 id;
+  HdBlk *h;
+  HdTrail *tr;
+  HdSc3 *sc;
+  s32 s0;
+  s32 n;
+  s32 i;
+  s32 last;
+  p = (MgTask *) (&D_80162978[D_8015169C]);
+  id = p->unk1C;
+  ((HdSc3 *) 0x1F800000)->vC8.vx = 0;
+  sc = (HdSc3 *) 0x1F800000;
+  ((HdSc3 *) 0x1F800000)->vC8.vy = D_801F1014[id] + p->unkE;
+  ((HdSc3 *) 0x1F800000)->vC8.vz = 0;
+  h = &D_801F1250[id];
+  tr = &D_801F34D0[id];
+  func_8003BF8C(&((HdSc3 *) 0x1F800000)->vC8, &((HdSc3 *) 0x1F800000)->mD0);
+  if (D_80062D98 == 0)
+  {
+    ((HdSc3 *) 0x1F800000)->v28.vx = 0;
+    sc->v28.vy = 0;
+    ((HdSc3 *) 0x1F800000)->v28.vz = -0xBB8;
+    func_8003B2CC(&((HdSc3 *) 0x1F800000)->mD0, &((HdSc3 *) 0x1F800000)->v28, &tr->v[h->cur]);
+    func_801B35F0(h, &tr->v[h->cur]);
+  }
+  if (p->unk2 == 0)
+  {
+    p->unk2++;
+    return;
+  }
+  func_8003B48C(&D_801F78D8);
+  func_8003B51C(&D_801F78D8);
+  ((HdSc3 *) 0x1F800000)->wA8 = D_801F1020;
+  ((HdSc3 *) 0x1F800000)->wAC = (((HdSc3 *) 0x1F800000)->wB0 = D_801F101C);
+  ((HdSc3 *) 0x1F800000)->wB8 = D_801F1028;
+  ((HdSc3 *) 0x1F800000)->wBC = (((HdSc3 *) 0x1F800000)->wC0 = D_801F1024);
+  s0 = h->start;
+  last = h->num - 1;
+  ((HdSc3 *) 0x1F800000)->v48 = *h->pos[s0];
+  ((HdSc3 *) 0x1F800000)->v50.vx = ((HdSc3 *) 0x1F800000)->v48.vx;
+  ((HdSc3 *) 0x1F800000)->v50.vy = ((HdSc3 *) 0x1F800000)->v48.vy - 0x3E8;
+  ((HdSc3 *) 0x1F800000)->v50.vz = ((HdSc3 *) 0x1F800000)->v48.vz;
+  func_801B32FC((s32 *) 0x1F800000, (s32 *) (&((HdSc3 *) 0x1F800000)->v48), (s32 *) (&((HdSc3 *) 0x1F800000)->v50), (s32 *) (&((HdSc3 *) 0x1F800000)->v48));
+  i = 1;
+  if (last > 0)
+  {
+    sc = (HdSc3 *) 0x1F800000;
+    do
+    {
+      if (s0 >= h->wrap)
+      {
+        s0 = 0;
+      }
+      n = s0 + 1;
+      if (n >= h->wrap)
+      {
+        n = 0;
+      }
+      sc->w88 = sc->w68;
+      sc->w8C = sc->w6C;
+      sc->w20 = sc->w1C;
+      sc->wB4 = sc->wB0;
+      sc->wC4 = sc->wC0;
+      sc->v48 = *h->pos[n];
+      sc->v50.vx = sc->v48.vx;
+      sc->v50.vy = sc->v48.vy - 0x3E8;
+      sc->v50.vz = sc->v48.vz;
+      func_801B32FC((s32 *) sc, (s32 *) (&sc->v48), (s32 *) (&sc->v50), (s32 *) (&sc->v48));
+      func_801B2B80((HdObj2 *) sc, i, last);
+      i++;
+      s0++;
+    }
+    while (i <= last);
+  }
+  if (p->unk2 >= 0x3C)
+  {
+    p->unk0 = -1;
+  }
+  if (D_80062D98 == 0)
+  {
+    if (p->unk2 >= 0x28)
+    {
+      for (s0 = 0; s0 < 2; s0++)
+      {
+        h->start++;
+        if (h->start >= h->wrap)
+        {
+          h->start = 0;
+        }
+        h->num--;
+        if (h->num < 3)
+        {
+          p->unk0 = -1;
+          goto inc;
+        }
+      }
+
+    }
+    inc:
+    p->unkE += 0x50;
+
+    p->unk2++;
+  }
+}
 
 void func_801B51F0(void) {
     MgObj20 *p;
