@@ -1174,7 +1174,7 @@ void func_800E010C(void);
 typedef struct { s16 w0; s16 w2; u8 pad[0x240 - 4]; } BtlY240;
 extern s16 D_800F3894;
 extern BtlY240 D_800F910C[];
-void func_800C3068(u8);
+void func_800C3068(u8 arg0);
 void func_800C7340(void);
 void func_800C70AC(void);
 extern u8 D_800F8364;
@@ -1959,5 +1959,13 @@ extern S800F169C D_800F169C;
 void func_800B46B4(void);
 
 void func_800D9FA4(s32, s16, s16);
-extern s16 D_800FAFE4;
+extern s16 D_800FAFE4;extern u8 D_80151233[][0x74];
+extern s8 D_800F692E[];
+extern s8 D_800F692F;
+extern u8 D_800F6B96;
+extern u8 D_800F6B9D;
+typedef struct { u32 a; u8 pad[0x40]; } U68_5BF0_a23e0;
+extern U68_5BF0_a23e0 D_800F5BF0[];
+typedef struct { u8 p[0x94]; u16 f94; u8 p2[4]; u16 f9A; } A23E0Obj;
+
 #endif /* BATTLE_DECLS_H */

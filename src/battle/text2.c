@@ -636,34 +636,29 @@ void func_800B45F0(void) {
 }
 
 void func_800B46B4(void) {
-    BtlE18 *p;
+    s32 k;
+    s16 *p;
+    BtlE18 *e;
     s32 off;
-    s32 mode;
-    s16 *q;
 
-    p = D_801518E4;
-    do { off = 0; } while (0);
-    mode = D_800FA6D0;
-    q = D_800E8F94[mode];
+    do { e = D_801518E4; off = 0; } while (0);
+    k = D_800FA6D0;
+    p = (s16 *)D_800E8F94[k];
 loop:
-    do {
-        *(u16 *)((u8 *)D_801518FC + off) = *q;
-    } while (0);
-    if (mode == 2) {
-        *(u16 *)((u8 *)D_80151A46 + off) = 0;
-        p->f164 = 0;
+    *(s16 *)((u8 *)D_801518FC + off) = *p;
+    if (k == 2) {
+        *(s16 *)((u8 *)D_80151A46 + off) = 0;
     } else if (D_800707BC == 0x3D6) {
-        p->f162 = 0;
-        *(u16 *)((u8 *)D_801518FC + off) = 0;
-        p->f164 = 0;
+        e->f162 = 0;
+        *(s16 *)((u8 *)D_801518FC + off) = 0;
     } else {
-        *(u16 *)((u8 *)D_80151A46 + off) = *q;
-        p->f164 = 0;
+        *(s16 *)((u8 *)D_80151A46 + off) = *p;
     }
-    p = (BtlE18 *)((u8 *)p + 0xB9C);
-    *(u16 *)((u8 *)D_80151A44 + off) = 0;
+    e->f164 = 0;
+    e++;
+    *(s16 *)((u8 *)D_80151A44 + off) = 0;
     off += 0xB9C;
-    q++;
+    p++;
     if (off < 0x22D4) {
         goto loop;
     }
@@ -1181,63 +1176,7 @@ void func_800B677C(void) {
     D_801620AC[D_801590D0][2] -= 1;
 }
 
-void func_800B6B98(s32 arg0, s32 arg1)
-{
-  s32 i;
-  s32 off74;
-  s32 offB9C;
-  s32 offC;
-  u8 *p922;
-  s32 c1;
-  s32 c1000;
-  BtlE74 *q;
-  i = arg0;
-  if (i < arg1)
-  {
-    c1 = 1;
-    c1000 = 0x1000;
-    off74 = i * 0x74;
-    p922 = ((u8 *) D_80151922) + (i * 0xB9C);
-    offB9C = i * 0xB9C;
-    offC = (i * 0xC) - 0x30;
-    loop:
-    *(((u8 *) D_80151908) + offB9C) = 0x1F;
-    *((&D_80151909) + offB9C) = 0x80;
-    *((s16 *) (((u8 *) D_801518F8) + offB9C)) = 0;
-    *(((u8 *) D_8015190C) + offB9C) = 0;
-    *((&D_8015190D) + offB9C) = 0;
-    *((&D_8015190E) + offB9C) = 0;
-    if (i >= 4)
-    {
-      if (!((*((s32 *) (((u8 *) D_800F7E10) + offC))) & 4))
-      {
-        *((&D_80151909) + offB9C) = 0;
-      }
-      if (!((*((s32 *) (((u8 *) D_800F7E10) + offC))) & 1))
-      {
-        *((&D_80151909) + offB9C) |= 4;
-      }
-    }
-    q = (BtlE74 *) (((u8 *) D_80151200) + off74);
-    *p922 = c1;
-    *((s16 *) (((u8 *) D_801518E6) + offB9C)) = 0;
-    *((s16 *) (((u8 *) D_801518EA) + offB9C)) = c1000;
-    q->x3C = c1000;
-    q->x3A = c1000;
-    *((s16 *) (((u8 *) D_80151238) + off74)) = c1000;
-    do { D_8015190A[offB9C] = c1; } while (0);
-    *((&D_80151233) + off74) = 0;
-    off74 += 0x74;
-    p922 += 0xB9C;
-    offB9C += 0xB9C;
-    i++;
-    offC += 0xC;
-    if (i < arg1)
-    {
-      goto loop;
-    }
-  }
-}
+INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800B6B98);
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800B6D6C);
 
@@ -4173,7 +4112,27 @@ void func_800C2FD4(u8 arg0, s16 arg1, u8 arg2) {
     }
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C3068);
+void func_800C3068(u8 arg0) {
+    s32 s;
+    s32 i;
+
+    s = D_8016297A[arg0].e;
+    if (D_8016297A[arg0].c == 0) {
+        D_80162978[arg0].a = -1;
+        D_80151908[s].a &= 0x7F;
+        D_8015120C[s][0] &= 0xFFDF;
+        D_80151908[s].b = 1;
+        D_80151233[s][0] = 0;
+        func_800B5AAC(s);
+    } else {
+        D_801518F8[s].w += 0x80;
+        D_8015190C[s].r += 0xF0;
+        for (i = 0; i < D_801518F4[s].n; i++) {
+            D_80151A6C[s].c[i].b += 0x40;
+        }
+        D_8016297A[arg0].c--;
+    }
+}
 
 void func_800C328C(void) {
     s32 i;
@@ -4305,25 +4264,7 @@ void func_800C3950(void) {
     }
 }
 
-void func_800C3AA0(u8 arg0) {
-    s32 i = arg0;
-    s32 s = s16_80162980[i].a;
-
-    if (s16_8016297C[i].a == 0) {
-        D_80162978[i].a = -1;
-        do { u8_80151909[s].a &= 0x7F; } while (0);
-        do { D_8015120C[s][0] &= 0xFFDF; } while (0);
-        u8_8015190A[s].a = 1;
-        func_800B5AAC(s);
-    } else {
-        D_801518F8[s].w += 0x80;
-        D_8015190C[s].r += 0xF0;
-        D_8015120C[s][0x16] += 0x100;
-        D_8015120C[s][0x17] -= 0x100;
-        D_8015120C[s][0x18] += 0x100;
-        s16_8016297C[i].a--;
-    }
-}
+INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C3AA0);
 
 void func_800C3CA8(void) {
     s32 i;

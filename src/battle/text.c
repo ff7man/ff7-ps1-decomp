@@ -13,7 +13,7 @@ extern u16 D_800F7DCE;
 extern u16 D_80163616;
 extern u16 D_800F5E6C[][0x1A];
 void func_801B0490(s32);
-s32 func_800A23E0(s32);
+s32 func_800A23E0(s32 arg0);
 s32 func_800AF65C(void);
 void func_800A4540(void);
 
@@ -203,7 +203,122 @@ void func_800A23BC(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text", func_800A23E0);
+s32 func_800A23E0(s32 arg0) {
+    s32 loop;
+    s32 i;
+    s32 j;
+    u8 *p;
+    s32 idx;
+    E8s *dst;
+    s8 *p92e;
+    A23E0Obj *obj;
+    s32 flag;
+    u32 flags;
+    s32 arg;
+    s32 neg1;
+    s32 pad[2];
+
+    neg1 = -1;
+    p92e = D_800F692E;
+    dst = (E8s *)(p92e - 2);
+    do {
+        loop = 0;
+        i = 0;
+        if (arg0 > 0) {
+            p = &D_800F6B94;
+            do {
+                D_800F7DBA = i;
+                if (*p != D_800F6B9B[i]) {
+                    for (j = 0; j < 0x40; j++) {
+                        if (D_800F6934[j].a == i && D_800F6934[j].b == *p) {
+                            E8s *q = dst + 1;
+                            *dst = q[j];
+                            D_800F6934[j].a = 0xFF;
+                            break;
+                        }
+                    }
+                    (*p)++;
+                    if (j != 0x40) {
+                        idx = *p92e;
+                        if (idx == neg1) {
+                            break;
+                        }
+                        if (idx != 3) {
+                            if (D_800F83E8[idx].a == neg1) {
+                                break;
+                            }
+                            if (i > 0 && (D_800F83E0[idx].a & 1)) {
+                                break;
+                            }
+                            if (i >= 5) {
+                                if (D_800F5BBA[idx].a == 0) {
+                                    E8s *q = (E8s *)(p92e + 0x206);
+                                    q[idx] = *(E8s *)(p92e - 2);
+                                    break;
+                                }
+                                func_800A22C0(idx);
+                            }
+                        }
+                        if (D_800F692F == neg1) {
+                            flag = 0;
+                            arg = 0;
+                            if (idx >= 4) {
+                                obj = (A23E0Obj *)D_800F5BF0[idx].a;
+                                flags = D_800F83E0[idx].a;
+                                if (flags & 0x80) {
+                                    if (!(obj->f9A & 1)) {
+                                        flag = 1;
+                                    }
+                                }
+                                if (flags & 0x800000) {
+                                    flag = 1;
+                                }
+                                if (flag) {
+                                    arg = obj->f94;
+                                }
+                            }
+                            if (D_800F83E0[idx].a & 0x400000) {
+                                break;
+                            }
+                            if (flag) {
+                                func_800A3E98(idx, 2, 0x20, func_800B11B4(arg), 0);
+                            } else if (D_800F83E4[idx][0] & 0x10) {
+                                func_800A32C0(1);
+                                func_800A6000(idx, 1, 2);
+                                if (D_800F6B96 == D_800F6B9D) {
+                                    func_800A22C0(idx);
+                                }
+                                loop = 1;
+                            }
+                        } else {
+                            if (D_800F83D0[0] & 8) {
+                                s32 k;
+                                for (k = 0; k < 3; k++) {
+                                    func_800A7254(0, k, 4, 0);
+                                }
+                            }
+                            if (idx < 3 && dst->a >= 5 && (D_800F83E0[idx].a & 0x800000)) {
+                                *((u8 *)dst + 3) = func_800A4CA8(idx);
+                                *(u16 *)((u8 *)dst + 4) = 0;
+                                *(u16 *)((u8 *)dst + 6) = 0;
+                                func_800B1304(idx, 6);
+                            }
+                            func_800A1798(&D_800F692C);
+                        }
+                        func_800A61D4();
+                        break;
+                    }
+                }
+                i++;
+                p++;
+            } while (i < arg0);
+        }
+    } while (loop != 0);
+    if (i == arg0) {
+        func_800A22C0(-1);
+    }
+    return i == arg0;
+}
 
 void func_800A283C(void) {
     u32 i;
