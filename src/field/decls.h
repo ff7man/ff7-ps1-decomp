@@ -344,7 +344,6 @@ extern char D_800A10DC[];
 void func_800D7970(u16 val, u8 *buf);
 extern u8 D_800E0738[];
 s32 func_800B0EDC(u8 *arg0, u8 *arg1);
-s32 func_800B0FB0(s32, s32, s32, s32);
 s32 func_800AA514(u8 *p, u8 op);
 extern u8 D_8009ACE6[];
 void func_800AA870(u8 *p);
@@ -999,5 +998,6 @@ extern s32 D_8009AC78;
 extern const char D_800A0810[];
 extern u16 D_800E1036[][0x158][8];
 void func_800D0B4C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4);
+void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3);
 
 #endif /* FIELD_DECLS_H */
