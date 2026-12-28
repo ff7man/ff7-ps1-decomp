@@ -3140,7 +3140,51 @@ s32 func_800ACC88(s32 arg0, s32 arg1, s32 arg2) {
     return ((arg0 >> 2) * D_80110AAC) + ((arg1 >> 2) * D_80110AB0) + ((arg2 >> 2) * D_80110AB4) + D_800BDFA8;
 }
 
-INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800ACCDC);
+s32 func_800ACCDC(s32 *arg0, s16 arg1)
+{
+  s32 d0;
+  s32 d1;
+  s32 ok0;
+  s32 ok1;
+  s32 t;
+  ok0 = 0;
+  ok1 = 0;
+  d0 = ((((arg0[0] >> 2) * D_80110A98) + ((arg0[1] >> 2) * D_80110A9C)) + ((arg0[2] >> 2) * D_80110AA0)) + D_800BDFA4;
+  if ((D_800BC674 > 0) && (d0 >= 0))
+  {
+    ok0 = 1;
+  }
+  if ((D_800BC674 < 0) && (d0 <= 0))
+  {
+    ok0 = 1;
+  }
+  if (ok0 == 0)
+  {
+    t = ((d0 >= 0) ? (d0) : (-d0)) / D_800C4C40;
+    if (arg1 > t)
+    {
+      ok0 = 1;
+    }
+  }
+  d1 = ((((arg0[0] >> 2) * D_80110AAC) + ((arg0[1] >> 2) * D_80110AB0)) + ((arg0[2] >> 2) * D_80110AB4)) + D_800BDFA8;
+  if ((D_800BC6AC > 0) && (d1 >= 0))
+  {
+    ok1 = 1;
+  }
+  if ((D_800BC6AC < 0) && (d1 <= 0))
+  {
+    ok1 = 1;
+  }
+  if (ok1 == 0)
+  {
+    t = ((d1 >= 0) ? (d1) : (-d1)) / D_800C4C48;
+    if (arg1 > t)
+    {
+      ok1 = 1;
+    }
+  }
+  return ok0 & ok1;
+}
 
 u32 func_800ACED4(s32 arg0, s32 arg1, s32 arg2, s16 arg3) {
     s32 v;

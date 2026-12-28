@@ -430,7 +430,7 @@ M2C_UNK func_8003BA68(HwV4 *, HwV4 *, s32 *);
 extern struct { u8 pad[0x1C]; s16 unk1C; } *D_800BDA20;
 void func_800A2ADC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_800A31C8(s32 arg0, s32 arg1, HwEntX *arg2);
-s32 func_800ACCDC(void *, s16);
+s32 func_800ACCDC(s32 *arg0, s16 arg1);
 void func_800AA438(s16 arg0, s16 arg1, s32 arg2);
 s32 func_80039A74(s32);
 s32 func_80039B40(s32);
