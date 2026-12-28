@@ -271,5 +271,7 @@ extern s16 D_801EF49E;
 extern s16 D_801EF4A0;
 extern void *D_801EF4A4;
 extern MgSVec *D_801EF4A8;
+s32 func_80039B40(s32);
+extern void *D_801EF1C0;
 
 #endif /* MAGIC_VAHAMUT2_DECLS_H */

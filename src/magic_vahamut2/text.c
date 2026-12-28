@@ -1197,7 +1197,77 @@ void func_801B3904(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut2/nonmatchings/text", func_801B3B84);
+void func_801B3B84(void) {
+    MgTask *temp_s2;
+    MgTask *temp_s6;
+    s16 var_s7;
+    s32 t;
+    s32 temp_lo;
+    s32 temp_ret;
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 var_s3;
+    s32 var_s4;
+    s32 var_s5;
+    s32 var_v0_2;
+    s32 temp_v1_4;
+    u8 pad[8];
+
+    temp_s6 = &D_80162978[D_8015169C];
+    if (D_80062D98 != 0) {
+        return;
+    }
+    t = temp_s6->unk2;
+    if (t < 0x19) {
+        var_s4 = t * -0x6F;
+        var_s5 = 5;
+        var_s7 = 0;
+    } else if ((t -= 0x19) < 0x14) {
+        temp_s6->unk2++;
+        return;
+    } else {
+        t -= 0x14;
+        if (t >= 0x4B) {
+            temp_s6->unk0 = -1;
+            return;
+        }
+        var_s4 = -(t * 0xC8);
+        var_s5 = 1;
+        var_s7 = 0x200;
+    }
+    var_s3 = 0;
+    if (var_s5 != 0) {
+        do {
+            s32 x;
+            temp_s2 = &D_80162978[func_800BBEAC((s32 *)func_801B3904)];
+            temp_ret = func_80042DA8();
+            temp_s2->unk0 = temp_ret % 3;
+            temp_s1 = func_80042DA8(temp_ret / 3) & 0xFFF;
+            M2C_FIELD(D_801EF1C0, s16 *, 0) = (s16)((u32)(func_80039A74(temp_s1) * 0x7D) >> 7);
+            M2C_FIELD(D_801EF1C0, s16 *, 4) = (s16)((u32)(func_80039B40(temp_s1) * 0x7D) >> 7);
+            temp_s1 = func_80042DA8() & 0xFFF;
+            x = M2C_FIELD(D_801EF1C0, s16 *, 0) * temp_s1;
+            temp_s2->unk6 = var_s4 + ((s32)((0x1000 - temp_s1) * 0xFA0) >> 0xC);
+            temp_s2->unk4 = (s16)(x >> 0xC);
+            temp_s2->unk8 = (s16)((s32)(M2C_FIELD(D_801EF1C0, s16 *, 4) * temp_s1) >> 0xC);
+            temp_s0 = func_80042DA8((s32)D_801EF1C0) % 100;
+            temp_lo = temp_s0 * func_80039A74(temp_s1);
+            temp_s2->unkE = 0;
+            temp_s2->unkC = (s16)(temp_lo >> 0xC);
+            temp_s2->unk10 = (s16)((s32)(temp_s0 * func_80039B40(temp_s1)) >> 0xC);
+            var_v0_2 = func_80042DA8();
+            temp_v1_4 = var_v0_2;
+            if (temp_v1_4 < 0) {
+                var_v0_2 = temp_v1_4 + 0xFF;
+            }
+            temp_s2->unk18 = (temp_v1_4 - ((var_v0_2 >> 8) << 8)) + 0x100;
+            M2C_FIELD(temp_s2, s32 *, 0x14) = (s32)(func_80042DA8() & 0xFFFFFF);
+            temp_s2->unk1A = var_s7;
+            var_s3 += 1;
+        } while (var_s3 < var_s5);
+    }
+    temp_s6->unk2 = (u16)temp_s6->unk2 + 1;
+}
 
 void func_801B3E50(void) {
     MgTask *p;
