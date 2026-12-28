@@ -1,7 +1,137 @@
 #include "common.h"
 #include "submar/decls.h"
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text2", func_800ACA40);
+void func_800ACA40(SubClipV *arg0, SubClipV *arg1, SubClipV *arg2) {
+    SubScratch *sc;
+    SubClipPrim *prim;
+    SubClipPrim *prim2;
+    u32 *ot;
+    s32 flag;
+    s32 z0;
+    s32 z1;
+    s32 z2;
+    s32 nearz;
+    u32 mask;
+    s32 maxz;
+    s32 opz;
+    s32 sx;
+    s32 sy;
+    s32 sz;
+    u32 c0;
+    u32 c1;
+    u32 c2;
+
+    gte_clob_t01();
+    gte_ldv3(arg0, arg1, arg2);
+    sc = (SubScratch *)0x1F800000;
+    gte_cmd0(0x0280030);
+    prim = sc->prim;
+    gte_use(prim);
+    gte_use(prim);
+    gte_use(prim);
+    gte_use(prim);
+    c0 = sc->f0C;
+    c1 = arg0->c;
+    c2 = arg1->c;
+    c0 |= c1;
+    prim->f4 = c0;
+    gte_clob_a0();
+    c0 = arg2->c;
+    prim->fC = c2;
+    prim->f14 = c0;
+    gte_cfc2(31, flag);
+    gte_mfc2(17, z0);
+    gte_mfc2(18, z1);
+    gte_mfc2(19, z2);
+    gte_cmd0(0x1400006);
+    if (flag >= 0 || !(flag & 0x7FF9EFFF)) {
+        nearz = sc->nearz;
+        mask = z0 < nearz;
+        if (z1 < nearz) {
+            mask |= 2;
+        }
+        if (z2 < nearz) {
+            mask |= 4;
+        }
+        if (mask != 7) {
+            maxz = z0;
+            if (maxz < z1) {
+                maxz = z1;
+            }
+            if (maxz < z2) {
+                maxz = z2;
+            }
+            maxz >>= 2;
+            sc->otz = maxz;
+            if (maxz < 0x600) {
+                sc->mask = mask;
+                switch (mask) {
+                case 0:
+                    break;
+                case 7:
+                    return;
+                case 3:
+                case 4:
+                    sc->z0 = z2;
+                    sc->z1 = z0;
+                    sc->z2 = z1;
+                    break;
+                case 2:
+                case 5:
+                    sc->z0 = z1;
+                    sc->z1 = z2;
+                    sc->z2 = z0;
+                    break;
+                case 1:
+                case 6:
+                    sc->z0 = z0;
+                    sc->z1 = z1;
+                    sc->z2 = z2;
+                    break;
+                }
+                gte_mfc2n(24, opz);
+                if (opz > 0) {
+                    switch (sc->mask) {
+                    case 0:
+                        prim2 = sc->prim;
+                        gte_mfc2(12, sx);
+                        gte_mfc2(13, sy);
+                        gte_mfc2(14, sz);
+                        prim2->f8 = sx;
+                        prim2->f10 = sy;
+                        prim2->f18 = sz;
+                        { u8 *ob = sc->ot_base; ot = (u32 *)(ob + sc->otz * 4); }
+                        *(u32 *)prim2 = ((*ot << 8) >> 8) | 0x06000000;
+                        *ot = ((u32)prim2 << 8) >> 8;
+                        prim2++;
+                        sc->prim = prim2;
+                        break;
+                    case 1:
+                        func_800ACF6C(arg0, arg1, arg2);
+                        break;
+                    case 2:
+                        func_800ACF6C(arg1, arg2, arg0);
+                        break;
+                    case 3:
+                        func_800ACCA8(arg2, arg0, arg1);
+                        break;
+                    case 4:
+                        func_800ACF6C(arg2, arg0, arg1);
+                        break;
+                    case 5:
+                        func_800ACCA8(arg1, arg2, arg0);
+                        break;
+                    case 6:
+                        func_800ACCA8(arg0, arg1, arg2);
+                        break;
+                    case 7:
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
 
 void func_800ACCA8(SubClipV *arg0, SubClipV *arg1, SubClipV *arg2) {
     s32 d;
