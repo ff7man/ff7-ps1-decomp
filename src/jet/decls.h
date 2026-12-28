@@ -323,7 +323,7 @@ M2C_UNK func_8003C21C(u8 *, u8 *);
 M2C_UNK func_8003C4AC(u8 *, u8 *);
 u16 func_8003CC1C(s32, s32);
 s32 func_8003CEDC(s32);
-M2C_UNK func_800A0874(s32, JetNode *, u16, s32, JetObjA *);
+void func_800A0874(s32 arg0, JetNode *arg1, u16 arg2, s32 arg3, JetObjA *arg4);
 M2C_UNK func_800A0D78(s32, JetNode *, u16, s32, JetObjA *);
 M2C_UNK func_800A3E58();
 extern u32 D_800A8954;
@@ -339,5 +339,6 @@ void func_800A3B58(u8 arg0, u8 arg1);
 typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } JetSV8;
 void func_8003A08C(JetV4 *, JetV4 *);
 s32 func_800A16A4(s32 arg0, s32 arg1, JetV4 *arg2, s16 *arg3);
+s32 func_800A84DC(s32 *);
 
 #endif /* JET_DECLS_H */

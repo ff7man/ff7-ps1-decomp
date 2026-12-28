@@ -86,7 +86,108 @@ u16 func_800A0450(void) {
     return (u16) D_800D16D8;
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A0874);
+void func_800A0874(s32 arg0, JetNode *arg1, u16 arg2, s32 arg3, JetObjA *arg4) {
+    s32 sp10[4];
+    s16 sp20[8];
+    s16 sp30[8];
+    volatile s32 *g;
+    JetMat *d;
+    JetMat *s;
+    u8 *m;
+    JetNode *parent;
+    s16 minx, maxx, miny, maxy;
+    s16 i;
+
+    g = &D_800D1BD0;
+    d = (JetMat *)*g;
+    s = (JetMat *)&arg1->pad0[4];
+    d->m[0] = s->m[0];
+    d->m[1] = s->m[1];
+    d->m[2] = s->m[2];
+    d->m[3] = s->m[3];
+    d->m[4] = s->m[4];
+    d->m[5] = s->m[5];
+    d->m[6] = s->m[6];
+    d->m[7] = s->m[7];
+    d->m[8] = s->m[8];
+    d->t[0] = s->t[0];
+    d->t[1] = s->t[1];
+    d->t[2] = s->t[2];
+    parent = arg1->parent;
+    if (parent != &D_800D16E4) {
+        func_8003A63C(&parent->pad0[4], (u8 *)d, (u8 *)d);
+    }
+    { JetMat *t = (JetMat *)*g;
+    t->t[0] -= ((JetV3 *)&D_800A83A8)->x;
+    t->t[1] -= ((JetV3 *)&D_800A83A8)->y;
+    t->t[2] -= ((JetV3 *)&D_800A83A8)->z; }
+    m = &D_800EE404;
+    gte_SetRotMatrix(m);
+    gte_ldmcol_m((void *)*g);
+    gte_mvmva_m(1, 0, 3, 3, 0);
+    gte_stir3h_m((void *)*g);
+    gte_ldmcol_m((u16 *)*g + 1);
+    gte_mvmva_m(1, 0, 3, 3, 0);
+    gte_stir3h_m((u16 *)*g + 1);
+    gte_ldmcol_m((u16 *)*g + 2);
+    gte_mvmva_m(1, 0, 3, 3, 0);
+    gte_stir3h_m((u16 *)*g + 2);
+    gte_SetTransMatrix_m(m);
+    gte_ldv0w_m(&((JetMat *)*g)->t[0]);
+    gte_mvmva_m(1, 0, 0, 0, 0);
+    gte_stir3_m(&((JetMat *)*g)->t[0]);
+    gte_SetRotMatrix((void *)*g);
+    gte_SetTransMatrix_m((void *)*g);
+
+    { s32 k;
+    sp10[0] = *(s32 *)(*(s32 *)arg1 + 0xC);
+    sp10[1] = *(s32 *)(arg0 + 0x4370);
+    k = (s16)arg2 * 4 + 0x70;
+    sp10[2] = arg0 + k;
+    sp10[3] = *(s32 *)arg1; }
+    *(s32 *)(arg0 + 0x4370) = func_800A84DC(sp10);
+    func_800A83F0((s32 *)arg4->padDC, (s32 *)&arg4->padDC[0x40]);
+
+    {
+    s32 v;
+    sp30[0] = (*(u32 *)&arg4->padDC[0x40] & 0xFFFF0000) >> 16;
+    miny = sp30[0];
+    maxy = miny;
+    v = *(s32 *)&arg4->padDC[0x40];
+    sp20[0] = v;
+    minx = v;
+    maxx = minx;
+    for (i = 1; i < 6; i++) {
+        sp30[i] = (*(u32 *)&arg4->padDC[0x40 + i * 4] & 0xFFFF0000) >> 16;
+        {
+            s32 w = *(s32 *)&arg4->padDC[0x40 + i * 4];
+            s16 x;
+            sp20[i] = w;
+            x = w;
+            if (minx > x) {
+                minx = w;
+            }
+            if (maxx < x) {
+                maxx = w;
+            }
+        }
+        if (miny > sp30[i]) {
+            miny = sp30[i];
+        }
+        if (maxy < sp30[i]) {
+            maxy = sp30[i];
+        }
+    }
+    }
+    if (func_800A7414(&((JetMat *)D_800D1BD0)->t[0]) != 0) {
+        arg4->st.f2C = 0;
+        if ((s16)D_800E25EC < maxx && minx < (s16)D_800E25EC && (s16)D_800E25F0 < maxy && miny < (s16)D_800E25F0) {
+            if ((u8)D_800D1C4C == 1) {
+                arg4->st.f2C = (u8)D_800D1C4C;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A0D78);
 
