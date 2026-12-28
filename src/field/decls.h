@@ -999,5 +999,7 @@ extern const char D_800A0810[];
 extern u16 D_800E1036[][0x158][8];
 void func_800D0B4C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4);
 void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3);
+s32 func_800B86D8(FdSkH *arg0, u8 *arg1);
+void func_800B8CF0(FdSkRec *arg0);
 
 #endif /* FIELD_DECLS_H */

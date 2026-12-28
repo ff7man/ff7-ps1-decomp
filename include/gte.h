@@ -84,9 +84,19 @@
 #define gte_SetRotMatrix_d(m) \
     asm volatile("lw $12,0(%0)\n\tlw $13,4(%0)\n\tctc2 $12,$0\n\tctc2 $13,$1\n\tlw $12,8(%0)\n\tlw $13,12(%0)\n\t" \
                  "lw $14,16(%0)\n\tctc2 $12,$2\n\tctc2 $13,$3\n\tctc2 $14,$4" : : "r"(m) : "$12", "$13", "$14")
+#define gte_SetRotMatrix_dm(m) \
+    asm volatile("lw $12,0(%0)\n\tlw $13,4(%0)\n\tctc2 $12,$0\n\tctc2 $13,$1\n\tlw $12,8(%0)\n\tlw $13,12(%0)\n\t" \
+                 "lw $14,16(%0)\n\tctc2 $12,$2\n\tctc2 $13,$3\n\tctc2 $14,$4" : : "r"(m) : "$12", "$13", "$14", "memory")
 #define gte_SetTransMatrix(m) \
     asm volatile("lw $12,20(%0)\n\tlw $13,24(%0)\n\tctc2 $12,$5\n\tlw $14,28(%0)\n\tctc2 $13,$6\n\tctc2 $14,$7" \
                  : : "r"(m) : "$12", "$13", "$14")
+#define gte_SetTransMatrix_dm(m) \
+    asm volatile("lw $12,20(%0)\n\tlw $13,24(%0)\n\tctc2 $12,$5\n\tlw $14,28(%0)\n\tctc2 $13,$6\n\tctc2 $14,$7" \
+                 : : "r"(m) : "$12", "$13", "$14", "memory")
+#define gte_SetTransMatrix_o(m, off) \
+    asm volatile("lw $11," #off "(%0)\n\tlw $15," #off "(%0)\n\tlw $24," #off "(%0)\n\t" \
+                 "ctc2 $11,$5\n\tctc2 $15,$6\n\tctc2 $24,$7" \
+                 : : "r"(m) : "$11", "$15", "$24")
 
 /* vector 0 / vector 1 from a pointer register (xy word, z word) */
 #define gte_ldv0c(v) asm volatile("lwc2 $0,0(%0)\n\tlwc2 $1,4(%0)" : : "r"(v))
@@ -565,4 +575,27 @@
 #define gte_clob_a1() asm volatile("" : : : "$5")
 
 
+
+#define gte_stsv(v) \
+    asm volatile("mfc2 $12,$9\n\tmfc2 $13,$10\n\tmfc2 $14,$11\n\tsh $12,0(%0)\n\tsh $13,2(%0)\n\tsh $14,4(%0)" \
+                 : : "r"(v) : "$12", "$13", "$14", "memory")
+#define gte_stsz(p) asm volatile("swc2 $19,0(%0)" : : "r"(p) : "memory")
+#define gte_stopz_r(v) asm volatile("mfc2 %0,$24\n\tnop" : "=r"(v))
+#define gte_stotz_r(v) asm volatile("mfc2 %0,$7\n\tnop" : "=r"(v))
+#define gte_ldsz3_d(a, b, c) \
+    asm volatile("mtc2 %0,$17\n\tmtc2 %1,$18\n\tmtc2 %2,$19" : : "r"(a), "r"(b), "r"(c))
+
 #endif /* GTE_H */
+
+
+#define gte_clob_t9() asm volatile("" : : : "$25")
+
+#define gte_stir3h_sc(reg, off) \
+    asm volatile("lui " reg ",0x1f80\n\tori " reg "," reg ",%0\n\t" \
+                 "mfc2 $12,$9\n\tmfc2 $13,$10\n\tmfc2 $14,$11\n\t" \
+                 "sh $12,0(" reg ")\n\tsh $13,6(" reg ")\n\tsh $14,12(" reg ")" \
+                 : : "i"(off) : reg, "$12", "$13", "$14", "memory")
+#define gte_stir3_sc(reg, off) \
+    asm volatile("lui " reg ",0x1f80\n\tori " reg "," reg ",%0\n\t" \
+                 "swc2 $9,0(" reg ")\n\tswc2 $10,4(" reg ")\n\tswc2 $11,8(" reg ")" \
+                 : : "i"(off) : reg, "memory")

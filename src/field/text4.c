@@ -1463,7 +1463,157 @@ INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800B6B4C);
 
 INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800B79B8);
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800B86D8);
+s32 func_800B86D8(FdSkH *arg0, u8 *arg1) {
+    s16 v[4];
+    u8 pad[0x30];
+    FdSlotB *r;
+    u8 *row;
+    FdSkRec *b;
+    FdSkRec *p;
+    u8 cnt;
+    s32 *sc;
+    s32 t;
+    s16 *vp;
+    u32 f;
+
+    r = &D_800DFE3C[arg1[1]];
+    switch (arg1[0]) {
+    case 0:
+        r->p[0] = arg1[2] | (arg1[3] << 8);
+        r->p[1] = arg1[4] | (arg1[5] << 8);
+        r->p[2] = arg1[6] | (arg1[7] << 8);
+        r->p[3] = arg1[8] | (arg1[9] << 8);
+        r->t[0] = arg1[10] | (arg1[11] << 8);
+        r->t[1] = arg1[12] | (arg1[13] << 8);
+        r->t[2] = arg1[14] | (arg1[15] << 8);
+        r->t[3] = arg1[16] | (arg1[17] << 8);
+        *(u8 *)&r->s[0] = arg1[0x12];
+        if (((u16)r->s[0] & 0x18) == 0x18) {
+            r->p[3] = -r->p[3];
+            r->t[3] = -r->t[3];
+        }
+        return 1;
+    case 1:
+        cnt = arg0->cnt;
+        *(u16 *)0x1F8003F0 = r->p[0];
+        *(u16 *)0x1F8003F2 = r->p[1];
+        *(u16 *)0x1F8003F4 = r->p[2];
+        *(u16 *)0x1F8003F6 = r->p[3];
+        *(u16 *)0x1F8003F8 = r->t[0];
+        *(u16 *)0x1F8003FA = r->t[1];
+        *(u16 *)0x1F8003FC = r->t[2];
+        *(u16 *)0x1F8003FE = r->t[3];
+        *(s32 *)0x1F8003EC = *(u8 *)&r->s[0];
+        b = (FdSkRec *)(arg0->f18 + arg0->f1C);
+        if (cnt != 0) {
+            sc = (s32 *)0x1F800000;
+            vp = v;
+            p = b;
+            do {
+                gte_copy(p, p);
+                if (*(s32 *)0x1F8003EC & 0x10) {
+                    u8 *m;
+                    m = arg0->f20;
+                    gte_clob_v0();
+                    gte_clob_va();
+                    gte_clob_t01();
+                    gte_clob_t2();
+                    gte_clob_t3();
+                    gte_SetRotMatrix_dm(m);
+                    row = arg0->f20 + p->f1 * 0x20;
+                    gte_ldmcol4(row, 0);
+                    gte_mvmva(1, 0, 3, 3, 0);
+                    gte_stir3h(sc);
+                    row = arg0->f20 + p->f1 * 0x20;
+                    gte_ldmcol4(row + 2, 0);
+                    gte_mvmva(1, 0, 3, 3, 0);
+                    gte_stir3h_sc("$24", 2);
+                    row = arg0->f20 + p->f1 * 0x20;
+                    gte_ldmcol4(row + 4, 0);
+                    gte_mvmva(1, 0, 3, 3, 0);
+                    gte_stir3h_sc("$11", 4);
+                    m = arg0->f20;
+                    gte_clob_v0();
+                    gte_clob_va();
+                    gte_clob_t01();
+                    gte_clob_t2();
+                    gte_clob_t3();
+                    gte_SetTransMatrix_dm(m);
+                    row = arg0->f20 + p->f1 * 0x20;
+                    gte_ldv0w(row + 0x14);
+                    gte_mvmva(1, 0, 0, 0, 0);
+                    gte_stir3_sc("$24", 0x14);
+                } else {
+                    s32 *src = (s32 *)(arg0->f20 + p->f1 * 0x20);
+                    sc[0] = src[0];
+                    gte_clob_a0();
+                    *(s32 *)0x1F800004 = src[1];
+                    gte_clob_a0();
+                    *(s32 *)0x1F800008 = src[2];
+                    gte_clob_a0();
+                    *(s32 *)0x1F80000C = src[3];
+                    gte_clob_a0();
+                    *(s32 *)0x1F800010 = src[4];
+                    gte_clob_a0();
+                    *(s32 *)0x1F800014 = src[5];
+                    gte_clob_a0();
+                    *(s32 *)0x1F800018 = src[6];
+                    gte_clob_a0();
+                    *(s32 *)0x1F80001C = src[7];
+                }
+                f = *(u32 *)0x1F8003EC;
+                switch (f & 0xC) {
+                case 0:
+                    v[0] = ((s16 *)sc)[0];
+                    v[1] = ((s16 *)sc)[1];
+                    v[2] = ((s16 *)sc)[2];
+                    t = sc[5] - *(s16 *)0x1F8003F6;
+                    sc[5] = t;
+                    gte_ldv0c(vp);
+                    gte_ctc2(5, t);
+                    gte_ctc2(6, t);
+                    gte_ctc2(7, t);
+                    break;
+                case 4:
+                    if (!(f & 0x10)) {
+                        sc[6] -= *(s16 *)0x1F8003F6;
+                    } else {
+                        ((s16 *)sc)[3] = -((s16 *)sc)[3];
+                        ((s16 *)sc)[4] = -((s16 *)sc)[4];
+                        ((s16 *)sc)[5] = -((s16 *)sc)[5];
+                        sc[6] = -sc[6] - *(s16 *)0x1F8003F6;
+                    }
+                    v[0] = ((s16 *)sc)[3];
+                    v[1] = ((s16 *)sc)[4];
+                    v[2] = ((s16 *)sc)[5];
+                    gte_ldv0c(vp);
+                    gte_SetTransMatrix_o(sc, 24);
+                    break;
+                case 8:
+                    if (!(f & 0x10)) {
+                        sc[7] -= *(s16 *)0x1F8003F6;
+                    } else {
+                        ((s16 *)sc)[6] = -((s16 *)sc)[6];
+                        ((s16 *)sc)[7] = -((s16 *)sc)[7];
+                        ((s16 *)sc)[8] = -((s16 *)sc)[8];
+                        sc[7] = -sc[7] - *(s16 *)0x1F8003F6;
+                    }
+                    v[0] = ((s16 *)sc)[6];
+                    v[1] = ((s16 *)sc)[7];
+                    v[2] = ((s16 *)sc)[8];
+                    gte_ldv0c(vp);
+                    gte_SetTransMatrix_o(sc, 28);
+                    break;
+                }
+                func_800B8CF0(p);
+                p++;
+            } while ((u32)p < (cnt << 5) + (u32)b);
+        }
+        return 0;
+    default:
+        return 1;
+    }
+}
 
 INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800B8CF0);
 
