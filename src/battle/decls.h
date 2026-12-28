@@ -107,7 +107,7 @@ extern s8 D_80166F64;
 void func_800B3D88(void);
 void func_800B36B4(void);
 s32 func_800B588C(void);
-M2C_UNK func_800B6B98(M2C_UNK, M2C_UNK);
+void func_800B6B98(s32 arg0, s32 arg1);
 void func_800B8234(s32 arg0);
 void func_800D0C80(u8 arg0);
 extern s8 D_801517BC;
@@ -1974,4 +1974,6 @@ M2C_UNK func_80044AC0(void *, BtlWinR *);
 extern BtlSprt D_800F516C[];
 extern u8 D_800F531C[][0x40];
 
+extern u8 D_8015190D;
+extern u8 D_8015190E;
 #endif /* BATTLE_DECLS_H */
