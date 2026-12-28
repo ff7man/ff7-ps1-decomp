@@ -7740,7 +7740,115 @@ void func_800B39B4(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     }
 }
 
-INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800B3C40);
+void func_800B3C40(WmFt4 *arg0, u8 *arg1, W4SVec *arg2, s16 arg3) {
+    W4SVec sp10;
+    W4SVec sp18;
+    W4SVec sp20;
+    W4SVec sp28;
+    W4SVec sp30;
+    W4Vec sp38;
+    W4Vec sp48;
+    W4Mat sp58;
+    s32 sz[3];
+    s32 t;
+    s32 u;
+    s32 x;
+    s32 w;
+    u16 tpage;
+
+    sp38.vx = sp38.vy = sp38.vz = 0;
+    func_8003B32C(&sp58, &sp38);
+    func_8003B51C((M2C_UNK *)&sp58);
+    sp10.vx = -(s32)arg1[2] << 3;
+    if (arg3 != 0) {
+        sp10.vy = 0;
+        sp10.vz = -(s32)arg1[3] << 3;
+    } else {
+        sp10.vy = -(s32)arg1[3] << 3;
+        sp10.vz = 0;
+    }
+    gte_ldv0(&sp10);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stlvnl(&sp48);
+    sp18.vx = sp48.vx;
+    sp18.vy = sp48.vy;
+    sp18.vz = sp48.vz;
+
+    sp10.vx += arg1[2] << 4;
+    gte_ldv0(&sp10);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stlvnl(&sp48);
+    sp20.vx = sp48.vx;
+    sp20.vy = sp48.vy;
+    sp20.vz = sp48.vz;
+
+    if (arg3 != 0) {
+        sp10.vz += arg1[3] << 4;
+    } else {
+        sp10.vy += arg1[3] << 4;
+    }
+    gte_ldv0(&sp10);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stlvnl(&sp48);
+    sp30.vx = sp48.vx;
+    sp30.vy = sp48.vy;
+    sp30.vz = sp48.vz;
+
+    sp10.vx -= arg1[2] << 4;
+    gte_ldv0(&sp10);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stlvnl(&sp48);
+    sp28.vx = sp48.vx;
+    sp28.vy = sp48.vy;
+    sp28.vz = sp48.vz;
+
+    arg0->u0 = arg0->u2 = arg1[4];
+    arg0->u1 = arg0->u3 = arg1[6];
+    arg0->v0 = arg0->v1 = arg1[5];
+    arg0->v2 = arg0->v3 = arg1[7];
+    arg0->clut = *(u16 *)(arg1 + 8);
+    if (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) {
+        tpage = ((arg1[1] & 3) << 7) | 0x2A;
+    } else {
+        tpage = ((arg1[1] & 3) << 5) | 0x1A;
+    }
+    arg0->tpage = tpage;
+    arg0->code |= 2;
+    func_800A2040();
+    gte_ldv0(arg2);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stlvnl(&sp48);
+    func_8003B32C(&sp58, &sp48);
+    func_8003B51C((M2C_UNK *)&sp58);
+    gte_ldv3_m(&sp18, &sp20, &sp28);
+    gte_rtpt();
+    gte_stsxy3_m(&arg0->x0, &arg0->x1, &arg0->x2);
+    gte_stsz3_m3(&sz[0], &sz[1], &sz[2]);
+    t = sz[0];
+    u = sz[1];
+    if (u < t) {
+        t = u;
+    }
+    x = sz[2];
+    if (x < t) {
+        t = x;
+    }
+    sz[0] = t;
+    gte_ldv0(&sp30);
+    gte_rtps();
+    gte_stsxy_m(&arg0->x3);
+    gte_stsz_m(&sz[1]);
+    w = sz[0];
+    if (sz[1] < w) {
+        w = sz[1];
+    }
+    w >>= 4;
+    sz[0] = w;
+    if ((u32)w < 0x1000) {
+        ((WmTag *)arg0)->addr = ((WmTag *)D_800BD130)[w].addr;
+        ((WmTag *)D_800BD130)[w].addr = (u32)arg0;
+    }
+}
 
 void func_800B40B4(void) {
     WQuad32 pos;

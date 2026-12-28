@@ -776,7 +776,7 @@ typedef struct WmEnt74 { struct WmEnt74 *next; s32 x; s32 y; s32 z; u8 pad10[0xA
 void func_8003BF8C(W4SVec *, W4Mat *);
 void func_8003C21C(W4SVec *, W4Mat *);
 s32 func_800AA8F8(s32 arg0, s32 arg1);
-void func_800B3C40(void *, W4Ent0Cb *, W4SVec *, s32);
+void func_800B3C40(WmFt4 *arg0, u8 *arg1, W4SVec *arg2, s16 arg3);
 extern s16 D_8009D63E;
 extern s32 D_8009D67C;
 extern s16 D_8009D680;
