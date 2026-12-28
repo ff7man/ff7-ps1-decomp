@@ -28,7 +28,7 @@ extern MgMat D_800FA63C;
 extern s32 D_801517C0;
 extern s32 D_801EA264;
 typedef struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; s16 unk18; s16 unk1A; s16 unk1C; s16 unk1E; } MgTask;
-M2C_UNK func_800BBEAC(M2C_UNK *);
+s32 func_800BBEAC(void *);
 M2C_UNK func_800D2980(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK);
 extern MgTask D_80162978[];
 extern M2C_UNK D_801B0000;
@@ -142,5 +142,14 @@ extern u16 D_801D9240[];
 extern u16 D_801D924C[];
 extern u16 D_801D9258[];
 void func_801B1AD0(BzCtx *arg0);
+extern MgTask D_801D8EB0[];
+extern u8 D_800F5B70[3];
+extern s16 D_800F5B74;
+extern M2C_UNK *D_1F80002C;
+extern s16 D_1F8000B4;
+extern s16 D_1F8000B6;
+extern s16 D_1F8000B8;
+void func_800D5774(s32);
+void func_801B498C(void);
 
 #endif /* MAGIC_BRIZAG2_DECLS_H */
