@@ -147,7 +147,23 @@ TfG3Ent *func_801B05A8(TfG3Ctx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_tifa/nonmatchings/text", func_801B0750);
+MgLineG2 *func_801B0750(void *arg0, s32 arg1) {
+    u8 *p;
+    u8 *sp_addr;
+    s32 *q;
+    u8 *a;
+
+    p = *(u8 **)((u8 *)arg0 + 4);
+    sp_addr = (u8 *)0x1F8003FC;
+    q = (s32 *)(*(s32 *)p + 4);
+    q = (s32 *)((s32)q + (s32)p);
+    *(u32 *)((u8 *)arg0 + 0x18) = (u32)(*q) & 0xFFFF0000;
+    a = *(u8 **)arg0;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    func_801B05A8((TfG3Ctx *)arg0, a, q + 2, arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return *(MgLineG2 **)((u8 *)arg0 + 0x10);
+}
 
 TfFT3Ent *func_801B07C8(TfFT3Ctx *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
     TfFT3Ent *e;

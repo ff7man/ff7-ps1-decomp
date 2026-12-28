@@ -126,7 +126,7 @@ void func_801B8128(void);
 extern u8 D_801C76EC[];
 void func_801B7294(void);
 typedef struct { s32 unk0; void *unk4; s32 unk8; s32 unkC; MgLineG2 *unk10; } TfScratch;
-MgLineG2 *func_801B0750(void *, s32);
+MgLineG2 *func_801B0750(void *arg0, s32 arg1);
 extern u16 D_80151A46[][0x5CE];
 extern u8 D_801BD138[];
 extern s32 D_801F3B00[];
