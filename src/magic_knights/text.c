@@ -2,7 +2,7 @@
 #include "magic_knights/decls.h"
 
 void func_801B0050(void) {
-    func_801BE87C();
+    ((void (*)(void))func_801BE87C)();
 }
 
 MgMat *func_801B0070(MgSVec *v, s16 scale, s32 dist) {
@@ -4959,4 +4959,78 @@ void func_801BD870(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_knights/nonmatchings/text", func_801BE87C);
+void func_801BE87C(s16 arg0, s32 arg1)
+{
+  MgSVec sp10;
+  s32 temp_a1;
+  s32 temp_a1_2;
+  s32 temp_a1_3;
+  s32 temp_v0;
+  s32 var_a1;
+  s32 var_a2;
+  s32 var_t1;
+  s32 var_a3;
+  void *temp_s0;
+  void *temp_s1;
+  s32 *p = (s32 *) (&D_801CBB28);
+  s32 a0 = p[0] * 4;
+  temp_s1 = ((u8 *) p) - 4;
+  func_800D2980(a0 + temp_s1, 0, 0, 0);
+  temp_s0 = ((u8 *) p) + 4;
+  temp_a1 = p[1] * 4;
+  func_800D2538(temp_a1 + temp_s1, temp_a1 + temp_s0);
+  temp_a1_2 = D_801CBB30 * 4;
+  func_800D2538(temp_a1_2 + temp_s1, temp_a1_2 + temp_s0);
+  temp_a1_3 = D_801CBB34;
+  temp_a1_3 = temp_a1_3 * 4;
+  func_800D2538(temp_a1_3 + temp_s1, temp_a1_3 + temp_s0);
+  D_801EE9CC = arg0;
+  func_800D54EC(arg0, &sp10);
+  if (sp10.vz < (*((s16 *) (((u8 *) (&D_80151A50)) + (arg1 * 0xB9C)))))
+  {
+    D_801EC32E = 0x800;
+  }
+  func_8003C21C(&D_801EC32C, (MgMat *) (&D_801EC334));
+  var_a3 = 4;
+  D_801EE9D4 = 0;
+  D_801EC350 = (s32) sp10.vz;
+  D_801EE9D0 = (s16) ((u16) D_801EE9CC);
+  var_t1 = 0x2E70;
+  do
+  {
+    D_801FA730[var_a3] = D_80151909[var_t1];
+    if (((((s16) D_801EE9CC) >> var_a3) & 1) && (!((((s16) D_801EE9D4) >> var_a3) & 1)))
+    {
+      var_a1 = 4;
+      {
+      s32 o = var_t1;
+      var_a2 = 0x2E70;
+      do
+      {
+        if (((var_a3 != var_a1) && ((*((s16 *) (((u8 *) (&D_80151A4C)) + o))) == (*((s16 *) (((u8 *) (&D_80151A4C)) + var_a2))))) && ((*((s16 *) (((u8 *) (&D_80151A50)) + o))) == (*((s16 *) (((u8 *) (&D_80151A50)) + var_a2)))))
+        {
+          do
+          {
+            temp_v0 = 1;
+            temp_v0 = temp_v0 << var_a1;
+            D_801FA73C[var_a1] = var_a3;
+            D_801EE9D0 = ((u16) D_801EE9D0) | temp_v0;
+            D_801EE9D4 = ((u16) D_801EE9D4) | temp_v0;
+          }
+          while (0);
+        }
+        var_a1 += 1;
+        var_a2 += 0xB9C;
+      }
+      while (var_a1 < 0xA);
+      }
+    }
+    var_a3 += 1;
+    var_t1 += 0xB9C;
+  }
+  while (((s32) var_a3) < 0xA);
+  func_800BBEAC((s32 *) func_801BD870);
+  ((void (*)(s32, s32, s32)) func_801B3154)((s32) (&D_801EC4E8), (s32) (&D_801EC334), arg1);
+  D_800F8380 |= 8;
+  ((void (*)(void *, void *)) func_8001C3C4)(((u8 *) (&D_80151A4C)) + 0x2E70, (((u8 *) (&D_80151A4C)) + 0x2E70) + 0xB9C);
+}
