@@ -2406,7 +2406,83 @@ void func_801B9960(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_hades/nonmatchings/text2", func_801B9A04);
+void func_801B9A04(void) {
+    MgSVec rot;
+    MgMat mat;
+    MgVec scale;
+    MgTask *task;
+    HdColCtx *ctx;
+    s32 t;
+    s32 next;
+    s32 rem;
+    s32 k;
+    s32 idx;
+
+    rot.vx = 0;
+    task = &D_80162978[D_8015169C];
+    rot.vy = task->unkE;
+    rot.vz = 0;
+    func_8003BF8C(&rot, &mat);
+    mat.t[0] = task->unk4;
+    mat.t[1] = task->unk6;
+    mat.t[2] = task->unk8;
+    scale.vx = scale.vy = scale.vz = task->unk14;
+    func_8003B35C(&mat, &scale);
+    func_8003A63C(&D_800FA63C, (s32 *)&mat, &mat);
+    func_8003B48C(&mat);
+    func_8003B51C(&mat);
+
+    ctx = (HdColCtx *)0x1F800000;
+    *(u8 **)ctx = D_801DD4B0;
+    ctx->shift = 0xC;
+    ctx->ot = (MgTag *)(D_801517C0 + 0x70);
+    ctx->prim = (HdPolyG4 *)D_80163C74;
+
+    if (task->unk2 < 0x16) {
+        idx = task->unk18;
+        k = task->unk1A;
+        next = idx + 1;
+        rem = task->unk2 % k;
+        if (next >= 4) {
+            next = 0;
+        }
+        t = (0x1000 / k) * rem;
+        ctx->w138 = D_801F0E28[idx];
+        *(s32 *)&ctx->b13C = D_801F0E28[next];
+        if (rem == (task->unk1A - 1) && D_80062D98 == 0) {
+            task->unk18++;
+            if (task->unk18 >= 4) {
+                task->unk18 = 0;
+            }
+        }
+    } else {
+        idx = task->unk18;
+        k = task->unk1A;
+        next = idx + 1;
+        rem = 0x16 % k;
+        if (next >= 4) {
+            next = 0;
+        }
+        t = (0x1000 / k) * rem;
+        ctx->w138 = D_801F0E28[idx];
+        *(s32 *)&ctx->b13C = D_801F0E28[next];
+        func_8003B69C(ctx->b13C, ctx->b13D, ctx->b13E);
+        func_8003B710(&ctx->w138, t, &ctx->w138);
+        ctx->b13E = 0;
+        ctx->b13D = 0;
+        ctx->b13C = 0;
+        t = (task->unk2 - 0x16) * 0x2AA;
+    }
+    D_80163C74 = (MgLineG2 *)func_801B1940(ctx, t);
+    if (task->unk2 >= 0x1C) {
+        task->unk0 = -1;
+    }
+    if (D_80062D98 == 0) {
+        task->unkE += task->unk12;
+        task->unk14 += task->unk16;
+        task->unk2++;
+    }
+}
 
 void func_801B9DD4(s32 arg0) {
     MgB8 tmp;

@@ -130,7 +130,7 @@ typedef struct { void *unk0; s32 unk4; s16 unk8; s16 unkA; s16 unkC; s16 unkE; }
 extern u8 D_801DAD8C[];
 MgLineG2 *func_800D29D4(void *, s32, s32, MgLineG2 *);
 typedef struct { u8 b[8]; } MgB8;
-void func_801B9A04();
+void func_801B9A04(void);
 void func_801B2D04(HdObj *o, s32 arg1, s32 arg2, s32 n);
 typedef struct { u8 pad0[0x1C]; s32 w1C; s32 w20; u8 pad24[0x44]; s32 w68; s32 w6C; s32 w70; u8 pad74[0x14]; s32 w88; s32 w8C; s32 w90; u8 pad94[0x14]; u8 bA8; u8 bA9; u8 bAA; u8 padAB; s32 wAC; s32 wB0; s32 wB4; u8 bB8; u8 bB9; u8 bBA; u8 padBB; s32 wBC; s32 wC0; s32 wC4; } HdObj3;
 void func_801B2ED4(HdObj3 *o, s32 arg1, s32 arg2);
@@ -245,5 +245,7 @@ void func_801B3354(HdObj *arg0, s32 arg1);
 MgLineG2 *func_801B0B90(HdPolyCtx *arg0, s32 arg1);
 MgLineG2 *func_801B140C(HdTriCtx *arg0, s32 arg1);
 HdPolyG4 *func_801B1940(HdColCtx *arg0, s32 arg1);
+extern u8 D_801DD4B0[];
+extern s32 D_801F0E28[];
 
 #endif /* MAGIC_HADES_DECLS_H */
