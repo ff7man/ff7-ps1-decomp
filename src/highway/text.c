@@ -2040,7 +2040,48 @@ void func_800A9A9C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800A9B60);
+void func_800A9B60(s32 arg0) {
+    s32 temp_a1;
+    s32 temp_s1;
+    s32 temp_v1;
+    s32 temp_v1_2;
+    s32 temp_v1_3;
+
+    u8 *temp_s0;
+
+    temp_s1 = arg0 * 0x180;
+    temp_s0 = (u8 *)&D_800B4F8C + temp_s1;
+    temp_v1 = M2C_FIELD(temp_s0, s32 *, 4);
+    switch (temp_v1) {
+    case 0:
+        if (M2C_FIELD(temp_s0, s32 *, 0xF0) != 0) {
+            temp_v1_3 = --M2C_FIELD(temp_s0, s32 *, 0xF0);
+            (*(HwT **)((u8 *)D_800B4F70 + temp_s1))->unk0 = D_800BD81C[D_800BC4E0 - temp_v1_3];
+            func_800A2ADC(D_80110A90, *(s32 **)((u8 *)D_800B4F70 + temp_s1), M2C_FIELD(temp_s0, s32 *, 0x54) + D_800BD558, 0);
+        }
+        if (M2C_FIELD(temp_s0, s32 *, 0xF4) != 0) {
+            ((struct { s32 x; } *)(temp_s0 + 0xF4))->x = 0;
+            ((struct { s32 x; } *)(temp_s0 + 0xF8))->x = (M2C_FIELD(temp_s0, s32 *, 0xF8) + 1) % 3;
+            (*(HwT **)((u8 *)D_800B4F6C + temp_s1))->unk0 = D_800BD81C[((struct { s32 x; } *)&D_800BC4E4)->x + M2C_FIELD(temp_s0, s32 *, 0xF8)];
+            func_800A2ADC(D_80110A90, *(s32 **)((u8 *)D_800B4F6C + temp_s1), M2C_FIELD(temp_s0, s32 *, 0x50) + D_800BD558, 0);
+        }
+        break;
+    case 2:
+        if (M2C_FIELD(temp_s0, s32 *, 0xF0) != 0) {
+            temp_v1_3 = --M2C_FIELD(temp_s0, s32 *, 0xF0);
+            (*(HwT **)((u8 *)D_800B4F6C + temp_s1))->unk0 = D_800BD81C[D_800BC4E8 - temp_v1_3];
+            func_800A2ADC(D_80110A90, *(s32 **)((u8 *)D_800B4F6C + temp_s1), M2C_FIELD(temp_s0, s32 *, 0x50) + D_800BD558, 0);
+        }
+        break;
+    case 10:
+        if (M2C_FIELD(temp_s0, s32 *, 0x10C) != 0) {
+            temp_v1_3 = --M2C_FIELD(temp_s0, s32 *, 0x10C);
+            (*(HwT **)((u8 *)D_800B4F68 + temp_s1))->unk0 = D_800BD81C[D_800BC4EC - temp_v1_3];
+            func_800A2ADC(D_80110A90, *(s32 **)((u8 *)D_800B4F68 + temp_s1), M2C_FIELD(temp_s0, s32 *, 0x50) + D_800BD558, 0);
+        }
+        break;
+    }
+}
 
 void func_800A9DE8(void *arg0, void *arg1) {
     s32 temp_a2;
