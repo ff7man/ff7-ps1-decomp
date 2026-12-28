@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle/decls.h"
+#include "gte.h"
 
 /* Declared here otherwise than in the other files (tools/work.py). */
 extern u8 D_8015190B[][0xB9C];
@@ -17,6 +18,8 @@ extern u16 D_800F9F40[];
 extern u16 D_800F9F46[];
 extern u16 D_800F9F48[];
 void func_800B54B8(u8 arg0);
+extern u8 D_800EA230[];
+extern u8 D_80151240[];
 extern u16 D_800F7DE8[];
 void func_800D3520(s32, s16);
 extern u8 D_800F5B70;
@@ -4209,7 +4212,75 @@ void func_800C2864(u8 arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C2928);
+void func_800C2928(void) {
+    u8 *s2;
+    s16 *s1;
+    s16 v1;
+
+    s2 = (u8 *)D_801621F0;
+    s1 = (s16 *)(s2 + D_801590D4 * 0x20);
+    v1 = D_801621F0[D_801590D4][1];
+    switch (v1) {
+    case 0: {
+        s32 a0;
+        u8 a1;
+        u8 *base;
+        s32 off;
+        do { s1[1] = 1; } while (0);
+        s1[2] = 0xB;
+        a0 = *(s32 *)(s1 + 8);
+        s1[6] = 0;
+        base = D_80151240;
+        a1 = D_8015190F[*(s32 *)(s1 + 8)][0];
+        *(s32 *)0x1F800000 = a1;
+        func_800D3994(a0, a1, (base + a0 * 0x74) + 0x28);
+        base -= 0x40;
+        off = *(s32 *)(s1 + 8) * 0x74;
+        base += off;
+        *(s16 *)(base + 0x64) = 0;
+        *(s16 *)(base + 0x62) = 0;
+        *(s16 *)(D_80151240 + off + 0x20) = 0;
+        *(void **)(D_80151240 + *(s32 *)(s1 + 8) * 0x74 + 0x30) = &D_800F8158;
+        break;
+    }
+    case 1: {
+        u8 *p;
+        s32 v0;
+        struct { u16 x; s16 y; } *spad;
+        s32 y;
+        if (s1[2] == 0) {
+            s1[0] = -1;
+            return;
+        }
+        p = D_80151240 + *(s32 *)(s1 + 8) * 0x74;
+        func_8003C21C(p + 0x20, p);
+        func_800BAF34(D_80151240 + *(s32 *)(s1 + 8) * 0x74);
+        v0 = func_8003BBDC(D_800E7D08, (void *)0x1F800004, (s32 *)0x1F800008, (s32 *)0x1F80000C);
+        gte_copy(spad, (void *)0x1F800004);
+        s1[3] = spad->x;
+        y = spad->y;
+        gte_use(v0);
+        *(s32 *)0x1F800010 = v0;
+        s1[5] = y;
+        s1[4] = y - D_800EA230[s1[6]];
+        if (s1[3] < 0x18) {
+            s1[3] = 0x18;
+        }
+        if (s1[3] >= 0x129) {
+            s1[3] = 0x128;
+        }
+        if (s1[4] < 0x10) {
+            s1[4] = 0x10;
+        }
+        if (s1[4] >= 0x97) {
+            s1[4] = 0x96;
+        }
+        func_800C2C1C(s1[3], s1[4], s1[7], D_800EA230[s1[6]++], s1[10]);
+        *(s16 *)(s2 + (D_801590D4 << 5) + 4) = D_801621F0[D_801590D4][2] - 1;
+        break;
+    }
+    }
+}
 
 void func_800C2C1C(s32 arg0, s32 arg1, s16 arg2, s32 arg3, s16 arg4) {
     s16 *p;
