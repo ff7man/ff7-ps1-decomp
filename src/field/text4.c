@@ -3705,7 +3705,35 @@ void func_800C32CC(void) {
 
 INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800C33B4);
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800C3A20);
+s32 func_800C3A20(void) {
+    u8 idx;
+
+    if (D_8009D820 & 3) {
+        func_800BEAD4("ret", 0);
+    }
+    idx = D_8009A1C4[D_800722C4];
+    if (idx >= 7) {
+        return 1;
+    }
+    if (D_800833F8[D_800722C4][idx] == 1) {
+        D_800833F8[D_800722C4][idx] = 2;
+    }
+    {
+        u16 v;
+        do {
+            D_8009A1C4[D_800722C4]++;
+            v = (D_800831FC[D_800722C4] = D_80071748[D_800722C4][D_8009A1C4[D_800722C4]]);
+            if (v != 0) {
+                break;
+            }
+        } while (D_8009A1C4[D_800722C4] < 7);
+    }
+    D_80071748[D_800722C4][D_8009A1C4[D_800722C4]] = 0;
+    if (D_8009D820 & 3) {
+        func_800BECA4(&D_800A0810, D_8009A1C4[D_800722C4], 2);
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("../asm/us/field/nonmatchings/text4", D_800A0810);
 
