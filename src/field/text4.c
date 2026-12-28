@@ -1617,7 +1617,262 @@ s32 func_800B86D8(FdSkH *arg0, u8 *arg1) {
 
 INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800B8CF0);
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800B9B0C);
+s32 func_800B9B0C(u8 *arg0, u8 *arg1) {
+    FdSlotB *slot;
+    u8 *q;
+    s16 *sp0;
+    u16 *sp8;
+    u8 *sp10;
+    s32 scale;
+    s32 base;
+    s16 v;
+    s32 lo;
+    u8 a2;
+    u8 a3;
+    u8 *s7;
+    u8 pad[0x40];
+
+    slot = &D_800DFE3C[arg1[1]];
+    switch (arg1[0]) {
+    case 0:
+        {
+            s32 i;
+            s32 mask;
+            u8 *p;
+            u8 t;
+            p = (u8 *)(M2C_FIELD(arg0, u16 *, 0x18) + M2C_FIELD(arg0, s32 *, 0x1C));
+            for (i = 0; i < (s32)arg0[3]; i++) {
+                p[i * 0x20] = 0;
+            }
+            slot->p[0] = 0;
+            slot->p[1] = 0;
+            slot->p[2] = 0;
+            slot->t[0] = 0;
+            slot->t[1] = 0;
+            slot->t[2] = 0;
+            slot->p[3] = 0x10;
+            slot->t[3] = 0x64;
+            slot->s[0] = 0x800;
+            slot->s[1] = 4;
+            slot->s[2] = 4;
+            slot->s[3] = 5;
+            M2C_FIELD(slot, s16 *, 0x18) = 0;
+            M2C_FIELD(slot, s16 *, 0x1A) = 0;
+            if (arg0[3] == 1) {
+                if (p[2] == 0x36 && p[0xB] == 0x30) {
+                    slot->p[3] = 0x20;
+                    slot->s[0] = 0x400;
+                    slot->t[3] = 0x10;
+                    slot->s[3] = 9;
+                } else if (p[2] == 0x1E && p[0xB] >= 0x1B) {
+                    slot->s[0] = 0x200;
+                    slot->s[1] = 7;
+                    slot->s[2] = 7;
+                    slot->s[3] = 6;
+                    M2C_FIELD(slot, s16 *, 0x1A) = 0x10;
+                } else if (((t = p[2]) == 0x22 && (p[0xA] == 0x3E || p[0xA] == 0x3F || p[0xA] == 0x3B)) || (t == 0x21 && p[0xA] == 0x36)) {
+                    slot->s[0] = 0xE0;
+                    slot->s[1] = 6;
+                    slot->s[2] = 6;
+                    slot->s[3] = 7;
+                } else if (p[2] == 0x48 && p[0xA] == 0x8C) {
+                    slot->p[3] = 0x20;
+                } else {
+                    if (p[2] != 0x28 || p[0xA] != 0x24) {
+                        return 1;
+                    }
+                    slot->p[3] = 0xC;
+                    slot->s[0] = 0x400;
+                    slot->s[1] = 7;
+                    slot->s[2] = 7;
+                    slot->s[3] = 7;
+                }
+            } else if (arg0[3] == 4) {
+                if (p[2] == 0x18 && p[0x22] == 0x20) {
+                    slot->p[3] = 0x18;
+                    slot->s[0] = 0x400;
+                    slot->s[3] = 6;
+                    slot->s[1] = 5;
+                    slot->s[2] = 5;
+                    M2C_FIELD(slot, s16 *, 0x1A) = 0x28;
+                } else if (p[2] == 0x10 && p[0x22] == 0x22) {
+                    slot->p[3] = 0x10;
+                    slot->s[0] = 0x400;
+                    slot->s[1] = 6;
+                    slot->s[2] = 6;
+                    slot->s[3] = 5;
+                    M2C_FIELD(slot, s16 *, 0x1A) = 0x10;
+                } else {
+                    if (p[2] != 0x24 || p[0x22] != 0x24) {
+                        return 1;
+                    }
+                    slot->p[3] = 8;
+                    slot->s[0] = 0x800;
+                    slot->s[1] = 6;
+                    slot->s[2] = 6;
+                    slot->s[3] = 5;
+                    M2C_FIELD(slot, s16 *, 0x1A) = 0x40;
+                }
+            } else if (arg0[3] == 2 || arg0[3] == 3) {
+                slot->p[3] = 0x18;
+                slot->s[0] = 0x400;
+                slot->s[1] = 5;
+                slot->s[2] = 5;
+                slot->s[3] = 5;
+                M2C_FIELD(slot, s16 *, 0x1A) = 0x10;
+            }
+            return 1;
+        }
+    case 1:
+        {
+            s32 i;
+            s32 mask;
+            u8 *p;
+            s7 = (u8 *)D_800DFE3C - 0x20;
+        if (arg0[0] != 0) {
+            p = (u8 *)(M2C_FIELD(arg0, u16 *, 0x18) + M2C_FIELD(arg0, s32 *, 0x1C));
+            base = M2C_FIELD(arg0, s32 *, 0x20);
+            for (i = 0; i < (s32)arg0[3]; i++) {
+                q = p + i * 0x20;
+                {
+                    void *m = (void *)(base + (q[1] << 5));
+                    gte_SetRotMatrix_d(m);
+                    gte_SetTransMatrix(m);
+                    func_800AE4DC(q);
+                }
+            }
+            sp0 = (s16 *)0x1F800200;
+            sp8 = (u16 *)0x1F800208;
+            sp10 = (u8 *)0x1F800210;
+            v = M2C_FIELD(arg0, s16 *, 0x16);
+            if (v >= 0x201) {
+                scale = v / 0x200;
+            } else {
+                scale = 1;
+            }
+            sp0[0] = (D_800DF122[((u8 *)slot)[0] * 2] >> slot->s[1]) * scale;
+            sp0[1] = (-D_800DF120[((u8 *)slot)[0]].a >> slot->s[2]) * scale;
+            sp0[2] = ((D_800DF120[(slot->p[0] >> M2C_FIELD(slot, s16 *, 0x18)) & 0xFF].a >> slot->s[3]) + M2C_FIELD(slot, s16 *, 0x1A)) * scale;
+            sp0[0] += M2C_FIELD(arg0, u16 *, 8);
+            sp0[1] += M2C_FIELD(arg0, u16 *, 0xC);
+            sp0[2] += M2C_FIELD(arg0, u16 *, 0x10);
+            mask = 0xFF0000;
+            ((s16 *)sp10)[0] = arg1[2] | (arg1[3] << 8);
+            ((s16 *)sp10)[1] = arg1[4] | (arg1[5] << 8);
+            ((s16 *)sp10)[2] = arg1[6] | (arg1[7] << 8);
+            ((s16 *)sp10)[3] = arg1[8] | (arg1[9] << 8);
+            ((s16 *)sp10)[4] = arg1[10] | (arg1[11] << 8);
+            ((s16 *)sp10)[5] = arg1[12] | (arg1[13] << 8);
+            ((s16 *)sp10)[6] = arg1[14] | (arg1[15] << 8);
+            ((s16 *)sp10)[7] = arg1[16] | (arg1[17] << 8);
+            ((s16 *)sp10)[8] = arg1[18] | (arg1[19] << 8);
+            ((s32 *)sp10)[5] = (arg1[0x17] << 0x18) | (arg1[0x16] << 0x10) | (arg1[0x15] << 8) | arg1[0x14];
+            ((s32 *)sp10)[6] = (arg1[0x1B] << 0x18) | ((arg1[0x1A] << 0x10) & mask) | (arg1[0x19] << 8) | arg1[0x18];
+            ((s32 *)sp10)[7] = (arg1[0x1F] << 0x18) | ((arg1[0x1E] << 0x10) & mask) | (arg1[0x1D] << 8) | arg1[0x1C];
+            gte_clob_a1();
+            gte_SetRotMatrix_d(sp10);
+            gte_SetTransMatrix(sp10);
+            gte_ldv0c(sp0);
+            gte_mvmva(1, 0, 0, 0, 0);
+            gte_stsv(sp8);
+            v = (u8)sp8[0];
+            a2 = sp8[1];
+            lo = slot->s[0] * scale;
+            a3 = sp8[2];
+            s7[0] = v;
+            s7[1] = (u16)sp8[0] >> 8;
+            s7[2] = a2;
+            s7[3] = (u16)sp8[1] >> 8;
+            s7[4] = a3;
+            s7[5] = (u16)sp8[2] >> 8;
+            gte_use(sp8);
+            s7[6] = lo;
+            s7[7] = lo >> 8;
+            s7[8] = (u8)slot->t[0];
+            s7[9] = (u16)slot->t[0] >> 8;
+            s7[0xA] = (u8)slot->t[1];
+            s7[0xB] = (u16)slot->t[1] >> 8;
+            s7[0xC] = (u8)slot->t[2];
+            s7[0xD] = (u16)slot->t[2] >> 8;
+            s7[0xE] = 0xC0;
+            s7[0xF] = 0;
+            s7[0x10] = 0xC0;
+            s7[0x11] = 0;
+            s7[0x12] = 0xC0;
+            s7[0x13] = 0;
+            for (i = 0; i < (s32)arg0[3]; i++) {
+                p[i * 0x20] = 1;
+            }
+            if (arg0[3] == 4) {
+                if (p[2] == 0x18 && p[0x22] == 0x20) {
+                    p[0x60] = 0;
+                    p[0] = 0;
+                } else if (p[2] == 0x10 && p[0x22] == 0x22) {
+                    p[0x40] = 0;
+                    p[0] = 0;
+                } else if (p[2] == 0x24 && p[0x22] == 0x24) {
+                    p[0x20] = 0;
+                    p[0] = 0;
+                }
+            }
+            func_800B5260(arg0, s7, a2, a3);
+            for (i = 0; i < (s32)arg0[3]; i++) {
+                p[i * 0x20] = 0;
+            }
+            switch (slot->p[2]) {
+            case 0:
+                slot->p[1] += 1;
+                if (slot->p[1] >= slot->t[3]) {
+                    slot->t[0] = 0x400;
+                    slot->t[1] = 0x400;
+                    slot->t[2] = 0x400;
+                    slot->p[0] = 0;
+                    slot->p[2] = 1;
+                }
+                break;
+            case 1:
+                slot->p[0] += slot->p[3];
+                if (slot->p[0] >= 0x120) {
+                    slot->p[1] = 0;
+                    slot->t[0] = 0;
+                    slot->t[1] = 0;
+                    slot->t[2] = 0;
+                    slot->p[2] = 2;
+                    break;
+                }
+                return 0;
+            case 2:
+                slot->p[1] += 1;
+                if (slot->p[1] >= 0xA) {
+                    slot->t[0] = 0x400;
+                    slot->t[1] = 0x400;
+                    slot->t[2] = 0x400;
+                    slot->p[0] = 0;
+                    slot->p[2] = 3;
+                    break;
+                }
+                return 0;
+            case 3:
+                slot->p[0] += slot->p[3];
+                if (slot->p[0] >= 0x120) {
+                    slot->p[1] = 0;
+                    slot->t[0] = 0;
+                    slot->t[1] = 0;
+                    slot->t[2] = 0;
+                    slot->p[2] = 0;
+                    break;
+                }
+                return 0;
+            default:
+                return 0;
+            }
+        }
+        return 0;
+        }
+    default:
+        return 0;
+    }
+}
 
 void func_800BA534(u8 *arg0, u8 *arg1, u8 *arg2) {
     s32 f;

@@ -1002,4 +1002,12 @@ void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3);
 s32 func_800B86D8(FdSkH *arg0, u8 *arg1);
 void func_800B8CF0(FdSkRec *arg0);
 
+s32 func_800B9B0C(u8 *arg0, u8 *arg1);
+
+void func_800AE4DC(u8 *);
+
+void func_800B5260(void *, void *, u8, u8);
+
+extern s16 D_800DF122[];
+
 #endif /* FIELD_DECLS_H */
