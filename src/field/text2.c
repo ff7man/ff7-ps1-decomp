@@ -863,7 +863,46 @@ void func_800A4430(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text2", func_800A45D4);
+void func_800A45D4(u8 *arg0, FdBgVec *arg1) {
+    s32 pad[2];
+    s32 num, den;
+
+    if (*((u8 *)(((s8 *)arg0) + 0x14)) == 1) {
+        s32 t0 = *((s16 *)(((s8 *)arg0) + 0xC));
+        s32 x = ((s16)arg1->x) - 0xA0;
+        s32 dx1 = t0 - x;
+        s32 right = (*((s16 *)(((s8 *)arg0) + 0xC))) + 0x140;
+        s32 a2 = (*((s16 *)(((s8 *)arg0) + 0x10))) - right;
+        s32 v0 = *((s16 *)(((s8 *)arg0) + 0xE));
+        s32 y = ((s16)arg1->y) - 0x78;
+        s32 dy1 = v0 - y;
+        s32 bot = v0 + 0xF0;
+        s32 a0 = (*((s16 *)(((s8 *)arg0) + 0x12))) - bot;
+
+        num = -((dx1 * a2) + (dy1 * a0));
+        den = ((a2 * a2) + (a0 * a0)) >> 8;
+        arg1->x = ((((num * a2) / den) >> 8) + 0xA0) + (*((s16 *)(((s8 *)arg0) + 0xC)));
+        arg1->y = ((((num * a0) / den) >> 8) + 0x78) + (*((u16 *)(((s8 *)arg0) + 0xE)));
+    }
+    if (*((u8 *)(((s8 *)arg0) + 0x14)) == 2) {
+        s32 t1 = *((s16 *)(((s8 *)arg0) + 0xC));
+        s32 x = ((s16)arg1->x) - 0xA0;
+        s32 dx1 = t1 - x;
+        s32 right = t1 + 0x140;
+        s32 t0_2 = (*((s16 *)(((s8 *)arg0) + 0x10))) - right;
+        s32 a2_3 = *((s16 *)(((s8 *)arg0) + 0x12));
+        s32 y = ((s16)arg1->y) + 0x78;
+        s32 v1 = *((s16 *)(((s8 *)arg0) + 0xE));
+        s32 dy1 = a2_3 - y;
+        s32 bot = a2_3 - 0xF0;
+        s32 a1 = v1 - bot;
+
+        num = -((dx1 * t0_2) + (dy1 * a1));
+        den = ((t0_2 * t0_2) + ((v1 - a2_3) * a1)) >> 8;
+        arg1->x = ((((num * t0_2) / den) >> 8) + 0xA0) + t1;
+        arg1->y = ((((num * a1) / den) >> 8) - 0x78) + (*((u16 *)(((s8 *)arg0) + 0x12)));
+    }
+}
 
 void func_800A47F8(void *arg0) {
     s16 temp_v0;
