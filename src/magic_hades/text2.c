@@ -1559,7 +1559,77 @@ void func_801B60A0(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_hades/nonmatchings/text2", func_801B62E0);
+extern s32 D_801F10EC[];
+extern s32 D_801F10CC[];
+extern s32 D_801F10FC[];
+extern s32 D_801F10DC[];
+extern s32 D_801F10BC[];
+extern s32 D_801F10F8;
+typedef struct { u8 b[8]; } HdB8;
+
+void func_801B62E0(void) {
+    s32 i;
+    MgTask *t;
+    MgTask *base;
+    MgTask *t3;
+    MgTask *task;
+    s32 off;
+    s32 j;
+    s32 idx;
+    if (D_80062D98 != 0) {
+        return;
+    }
+    i = 0;
+    task = &D_80162978[D_8015169C];
+    base = D_80162978;
+    off = 0x1C20;
+    idx = 1;
+    do {
+        if (task->unk2 == D_801F10EC[i]) {
+            t = (MgTask *)((u8 *)base - (-func_800BBEAC((M2C_UNK *)func_801B60A0) * 32));
+            t->unk4 = D_801F10CC[i];
+            t->unk6 = D_801F10FC[i];
+            {
+                s16 v = D_801F10DC[i];
+                t->unk18 = -0xAF5;
+                t->unk1A = 0x190;
+                t->unk1C = i;
+                t->unk8 = v;
+            }
+            t->unkE = -(t->unk6 / 7);
+            t->unk1E = D_801F10BC[i];
+            t3 = (MgTask *)((u8 *)base - (-func_800BBEAC((M2C_UNK *)func_801B5C1C) * 32));
+            *((HdB8 *)(&t3->unk4)) = *((HdB8 *)(&t->unk4));
+            t3->unk6 = -0x46;
+            t3->unkE = 0x6E;
+            t3->unk12 = -8;
+            t3->unk18 = 2;
+            t3->unk1C = idx;
+            {
+                u8 *p;
+                s32 cur;
+                p = (u8 *)D_801F1240;
+                j = 0;
+                cur = off;
+loop:
+                *((s16 *)(p + cur)) = 0;
+
+                cur += 0x18;
+                j++;
+                if (j < 0x12C) {
+                    goto loop;
+                }
+            }
+        }
+        off += 0x1C20;
+        i++;
+        idx++;
+    } while (i < 4);
+    if (task->unk2 >= D_801F10F8) {
+        task->unk0 = -1;
+    }
+    task->unk2++;
+}
 
 void func_801B64FC(void) {
     MgSVec rot;
