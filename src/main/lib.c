@@ -594,7 +594,39 @@ void func_80037964(s32 arg0, s32 arg1) {
     func_80037988(arg0, arg1, 0xCA, 0xCB);
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_80037988);
+u32 func_80037988(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+    u32 ret;
+
+    if (D_8004AAEC & 1) {
+        ret = ((D_80077DA0[arg3] & 0xFF) << 16) | D_80077DA0[arg2];
+    } else {
+        ret = ((D_8004AAF4[arg3] & 0xFF) << 16) | D_8004AAF4[arg2];
+    }
+    if (arg0 != 0) {
+        if (arg0 == 1) {
+            if (D_8004AAEC & 1) {
+                D_80077DA0[arg2] |= arg1;
+                D_80077DA0[arg3] |= (arg1 >> 16) & 0xFF;
+                D_8004A6B8 |= arg0 << ((arg2 - 0xC6) >> 1);
+            } else {
+                D_8004AAF4[arg2] |= arg1;
+                D_8004AAF4[arg3] |= (arg1 >> 16) & 0xFF;
+            }
+            ret |= arg1 & 0xFFFFFF;
+        }
+    } else {
+        if (D_8004AAEC & 1) {
+            D_80077DA0[arg2] &= ~arg1;
+            D_80077DA0[arg3] &= ~((arg1 >> 16) & 0xFF);
+            D_8004A6B8 |= 1 << ((arg2 - 0xC6) >> 1);
+        } else {
+            D_8004AAF4[arg2] &= ~arg1;
+            D_8004AAF4[arg3] &= ~((arg1 >> 16) & 0xFF);
+        }
+        ret &= ~(arg1 & 0xFFFFFF);
+    }
+    return ret & 0xFFFFFF;
+}
 
 s32 func_80037B90(s32 arg0) {
     s32 v;
