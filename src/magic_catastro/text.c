@@ -825,7 +825,80 @@ void func_801B2ECC(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_catastro/nonmatchings/text", func_801B3184);
+s32 func_801B3184(MgSVec *arg0)
+{
+  MgSVec sp10;
+  s32 temp_v0;
+  s32 t;
+  s32 inv;
+  if (D_801C86A4 == 0)
+  {
+    while (!((D_801C8820 >> D_801C86AC) & 1))
+    {
+      D_801C86AC++;
+    }
+
+    func_800D3994(D_801C86AC, D_8015190F[D_801C86AC][0], &sp10);
+    t = 0x3E8;
+    arg0->vx = (sp10.vx - t) + (func_80042DA8() % 2000);
+    arg0->vy = 0;
+    arg0->vz = (sp10.vz - t) + (func_80042DA8() % 2000);
+    D_801C87E8 = 0;
+    D_801C86A4++;
+  }
+  if (D_801C87E8 == 0)
+  {
+    D_801C86A8 = D_801C86AC;
+    temp_v0 = D_801C86AC + 1;
+    D_801C86AC = temp_v0;
+    if (D_801C8820 < (1 << temp_v0))
+    {
+      D_801C86AC = -1;
+    }
+    else
+    {
+      while (!((D_801C8820 >> D_801C86AC) & 1))
+      {
+        D_801C86AC++;
+      }
+
+    }
+    func_800D3994(D_801C86A8, D_8015190F[D_801C86A8][0], &sp10);
+    D_801C87F4.vx = sp10.vx - arg0->vx;
+    D_801C87F4.vy = 0;
+    D_801C87F4.vz = sp10.vz - arg0->vz;
+    D_801C87EC = func_80039F5C(func_8003A08C(&D_801C87F4, &D_801C87F4)) / D_801D88C4;
+    D_801C87E8 = D_801D88C8;
+  }
+  if (D_801C87E8 > D_801D88C0)
+  {
+    arg0->vx += (D_801C87F4.vx * D_801C87EC) >> 0xC;
+    arg0->vz += (D_801C87F4.vz * D_801C87EC) >> 0xC;
+  }
+  else
+    if (D_801C86AC != (-1))
+  {
+    func_800D3994(D_801C86AC, D_8015190F[D_801C86AC][0], &sp10);
+    D_801C8804.vx = sp10.vx - arg0->vx;
+    D_801C8804.vy = 0;
+    D_801C8804.vz = sp10.vz - arg0->vz;
+    D_801C87F0 = func_80039F5C(func_8003A08C(&D_801C8804, &D_801C8804)) / D_801D88C0;
+    t = func_801B0B7C((D_801C87E8 << 0xC) / D_801D88C0, 0x130);
+    inv = 0x1000 - t;
+    temp_v0 = ((t * D_801C87F4.vx) + (inv * D_801C8804.vx)) >> 0xC;
+    arg0->vx += (temp_v0 * (((t * D_801C87EC) + (inv * D_801C87F0)) >> 0xC)) >> 0xC;
+    temp_v0 = ((t * D_801C87EC) + (inv * D_801C87F0)) >> 0xC;
+    arg0->vz += ((((t * D_801C87F4.vz) + (inv * D_801C8804.vz)) >> 0xC) * temp_v0) >> 0xC;
+  }
+  else
+  {
+    arg0->vx += (D_801C87F4.vx * D_801C87EC) >> 0xC;
+    arg0->vz += (D_801C87F4.vz * D_801C87EC) >> 0xC;
+    D_801C87E8++;
+  }
+  D_801C87E8--;
+  return 0;
+}
 
 void func_801B36E4(void)
 {
