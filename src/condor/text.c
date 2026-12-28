@@ -3776,9 +3776,49 @@ s32 func_800AC498(arg0) {
     return r;
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800AC5C0);
+s16 func_800AC5C0(s16 arg0, CondorPos *arg1) {
+    CondorEnt3 sp10;
+    u8 *p;
+    u16 *hdr;
+    CondorEnt3 *ep;
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800AC68C);
+    ep = &sp10;
+    sp10.x = arg1->x;
+    sp10.y = 0x400 - arg1->y;
+    sp10.w4C = D_8012C388;
+    hdr = (u16 *)0x80180000;
+    p = (u8 *)hdr + *hdr;
+    p += arg0 * 0x20;
+    sp10.x2 = arg1->x - 0x100;
+    sp10.y2 = 0x200 - arg1->y;
+    sp10.w54 = D_8012C388;
+    sp10.b22 = p[13];
+    sp10.b23 = p[14];
+    func_800A2414(ep, 0, 0x27);
+    if (D_8012B85C == 0) {
+        return ~func_800A8004(ep) == 0;
+    }
+    return 1;
+}
+
+s16 func_800AC68C(s16 arg0, CondorPos *arg1) {
+    CondorEnt3 sp10;
+    u8 *p;
+    u16 *hdr;
+
+    sp10.x = arg1->x;
+    sp10.y = 0x400 - arg1->y;
+    sp10.w4C = D_8012C388;
+    hdr = (u16 *)0x80180000;
+    p = (u8 *)hdr + *hdr;
+    p += arg0 * 0x20;
+    sp10.x2 = arg1->x - 0x100;
+    sp10.y2 = 0x200 - arg1->y;
+    sp10.w54 = D_8012C388;
+    sp10.b22 = p[13];
+    sp10.b23 = p[14];
+    return ~func_800A8004(&sp10) == 0;
+}
 
 INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800AC72C);
 
