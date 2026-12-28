@@ -1161,7 +1161,103 @@ void func_801B4CAC(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_hades/nonmatchings/text2", func_801B4DFC);
+void func_801B4DFC(void) {
+    HdSc3 *sc = (HdSc3 *)0x1F800000;
+    MgTask *t = &D_80162978[D_8015169C];
+    s32 idx = t->unk1C;
+    HdBlk *blk = &D_801F1250[idx];
+    HdTrail *tr = &D_801F34D0[idx];
+    s32 i;
+    s32 cur;
+    s32 next;
+    s32 n;
+
+    sc->vC8.vx = 0;
+    sc->vC8.vy = D_801F1014[idx * 2] + (u16)t->unkE;
+    sc->vC8.vz = 0;
+    func_8003BF8C(&sc->vC8, &sc->mD0);
+    if (!D_80062D98) {
+        sc->v28.vx = 0;
+        sc->v28.vy = 0;
+        sc->v28.vz = -0xBB8;
+        func_8003B2CC(&sc->mD0, &sc->v28, &tr->v[blk->cur]);
+        func_801B35F0(blk, &tr->v[blk->cur]);
+    }
+
+    if (t->unk2 == 0) {
+        t->unk2++;
+        return;
+    }
+
+    func_8003B48C(&D_801F78D8);
+    func_8003B51C(&D_801F78D8);
+    {
+        s32 d20 = D_801F1020;
+        s32 d1C = D_801F101C;
+        s32 d28 = D_801F1028;
+        s32 d24 = D_801F1024;
+        sc->wA8 = d20;
+        sc->wB0 = d1C;
+        sc->wAC = d1C;
+        sc->wB8 = d28;
+        sc->wC0 = d24;
+        sc->wBC = d24;
+    }
+    cur = blk->start;
+    n = blk->num - 1;
+    {
+        MgSVec *pv = &sc->v48;
+        *pv = *blk->pos[cur];
+        sc->v50.vx = pv->vx;
+        sc->v50.vy = pv->vy - 0x3E8;
+        sc->v50.vz = pv->vz;
+    }
+    func_801B32FC(sc, &sc->v48, &sc->v50, &sc->v48);
+
+    for (i = 1; i <= n; i++, cur++) {
+            if (cur >= blk->wrap) {
+                cur = 0;
+            }
+            next = cur + 1;
+            if (next >= blk->wrap) {
+                next = 0;
+            }
+            sc->w88 = sc->w68;
+            sc->w8C = sc->w6C;
+            sc->w20 = sc->w1C;
+            sc->wB4 = sc->wB0;
+            sc->wC4 = sc->wC0;
+            sc->v48 = *blk->pos[next];
+            sc->v50.vx = sc->v48.vx;
+            sc->v50.vy = sc->v48.vy - 0x3E8;
+            sc->v50.vz = sc->v48.vz;
+            func_801B32FC(sc, &sc->v48, &sc->v50, &sc->v48);
+            func_801B2B80(sc, i, n);
+    }
+
+    if (t->unk2 >= 0x3C) {
+        t->unk0 = -1;
+    }
+    if (D_80062D98) {
+        return;
+    }
+    if (t->unk2 >= 0x28) {
+        for (cur = 0; cur < 2; cur++) {
+            blk->start++;
+            if (blk->start >= blk->wrap) {
+                blk->start = 0;
+            }
+            blk->num--;
+            if (blk->num < 3) {
+                t->unk0 = -1;
+                goto step;
+            }
+        }
+    }
+step:
+    t->unkE += 0x50;
+    t->unk2++;
+}
 
 void func_801B51F0(void) {
     MgObj20 *p;
@@ -1864,115 +1960,7 @@ void func_801B79A4(void) {
     }
 }
 
-void func_801B7A70(void)
-{
-  MgMat sp10;
-  HdPart *s7;
-  HdPart *s0;
-  HdPart *s2;
-  MgTask *fp;
-  s32 s3;
-  int new_var;
-  s32 s6;
-  s32 v1;
-  s32 s0_ang;
-  s32 s1;
-  s32 r;
-  u16 t0;
-  u16 *p88;
-  MgMat *mat;
-  fp = &D_80162978[D_8015169C];
-  new_var = 0xE38;
-  s7 = (HdPart *) (((u8 *) D_801F1240) + 0x8CA0);
-  s3 = 0;
-  p88 = &D_801F1188;
-  mat = &D_801F118C;
-  do
-  {
-    s0 = &s7[s3];
-    if (s0->on != 0)
-    {
-      *p88 = (u16) s0->age;
-      *(((s32 *) p88) - 1) = D_801F0CA8[s0->pad14];
-      t0 = (u16) s0->sc;
-      mat->m[2][2] = t0;
-      mat->m[1][1] = t0;
-      mat->m[0][0] = t0;
-      mat->t[0] = s0->x;
-      (*mat).t[1] = s0->y;
-      mat->t[2] = s0->z;
-      func_8003A63C(&D_801F7958, mat, &sp10);
-      func_8003B48C(mat);
-      func_8003B51C(&sp10);
-      D_80163C74 = func_800D4D90(((u8 *) p88) - 8, D_801517C0 + 0x70, 0xC, D_80163C74);
-      if (D_80062D98 == 0)
-      {
-        s0->x += s0->vx;
-        s0->y += s0->vy;
-        s0->z += s0->vz;
-        s0->vx -= s0->vx >> 4;
-        s0->vz -= s0->vz >> 4;
-        s0->sc -= s0->padA;
-        s0->vy += s0->pad12;
-        if (s0->age < 5)
-        {
-          s0->pad12++;
-        }
-        if ((s0->age >= 0xF) || (s0->sc < 0))
-        {
-          s0->on = 0;
-        }
-        s0->age++;
-      }
-    }
-    s3++;
-  }
-  while (s3 < 0xC8);
-  if (D_80062D98 == 0)
-  {
-    func_800D2538(D_801F11AC, (((fp->unk2 % 15) << 16) >> 11) + (u8 *)D_801F7978);
-    if (D_801F78D4 < 0)
-    {
-      fp->unk0 = -1;
-    }
-    s6 = (func_80042DA8() % 6) + 6;
-    for (s3 = 0; s3 < s6; s3++)
-    {
-      for (v1 = 0; v1 < 0xC8; v1++)
-      {
-        if (s7[v1].on == 0)
-        {
-          break;
-        }
-      }
-
-      if (v1 >= 0xC8)
-      {
-        break;
-      }
-      s2 = (HdPart *) ((v1 * 0x18) + ((u32) s7));
-      s2->on = 1;
-      s2->age = 0;
-      s0_ang = func_80042DA8() % 0x1000;
-      s1 = (func_80042DA8() % 90) + 0xB4;
-      s2->x = (func_80039B40(s0_ang) * s1) >> 12;
-      s2->y = -((func_80042DA8() % 30) + 0x1C);
-      s2->z = -((func_80039A74(s0_ang) * s1) >> 12);
-      s2->padA = (func_80042DA8() % 16) + 8;
-      s1 = (func_80042DA8() % 26) + 0x37;
-      s2->vx = (func_80039B40(s0_ang) * s1) >> 12;
-      s2->vy = -((func_80042DA8() % 12) + 0x18);
-      s2->vz = -((func_80039A74(s0_ang) * s1) >> 12);
-      s2->pad12 = (func_80042DA8() % 6) + 4;
-      s2->pad14 = func_80042DA8() % 16;
-      r = new_var;
-      s0_ang = (func_80042DA8() % 1664) + 0x840;
-      s2->sc = (r * (-(-s0_ang))) >> 12;
-    }
-
-    fp->unk2++;
-  }
-}
+INCLUDE_ASM("../asm/us/magic_hades/nonmatchings/text2", func_801B7A70);
 
 void func_801B8014(void) {
     HdCell *q;
@@ -2514,83 +2502,7 @@ void func_801B9960(void) {
     }
 }
 
-void func_801B9A04(void) {
-    MgSVec rot;
-    MgMat mat;
-    MgVec scale;
-    MgTask *task;
-    HdColCtx *ctx;
-    s32 t;
-    s32 next;
-    s32 rem;
-    s32 k;
-    s32 idx;
-
-    rot.vx = 0;
-    task = &D_80162978[D_8015169C];
-    rot.vy = task->unkE;
-    rot.vz = 0;
-    func_8003BF8C(&rot, &mat);
-    mat.t[0] = task->unk4;
-    mat.t[1] = task->unk6;
-    mat.t[2] = task->unk8;
-    scale.vx = scale.vy = scale.vz = task->unk14;
-    func_8003B35C(&mat, &scale);
-    func_8003A63C(&D_800FA63C, (s32 *)&mat, &mat);
-    func_8003B48C(&mat);
-    func_8003B51C(&mat);
-
-    ctx = (HdColCtx *)0x1F800000;
-    *(u8 **)ctx = D_801DD4B0;
-    ctx->shift = 0xC;
-    ctx->ot = (MgTag *)(D_801517C0 + 0x70);
-    ctx->prim = (HdPolyG4 *)D_80163C74;
-
-    if (task->unk2 < 0x16) {
-        idx = task->unk18;
-        k = task->unk1A;
-        next = idx + 1;
-        rem = task->unk2 % k;
-        if (next >= 4) {
-            next = 0;
-        }
-        t = (0x1000 / k) * rem;
-        ctx->w138 = D_801F0E28[idx];
-        *(s32 *)&ctx->b13C = D_801F0E28[next];
-        if (rem == (task->unk1A - 1) && D_80062D98 == 0) {
-            task->unk18++;
-            if (task->unk18 >= 4) {
-                task->unk18 = 0;
-            }
-        }
-    } else {
-        idx = task->unk18;
-        k = task->unk1A;
-        next = idx + 1;
-        rem = 0x16 % k;
-        if (next >= 4) {
-            next = 0;
-        }
-        t = (0x1000 / k) * rem;
-        ctx->w138 = D_801F0E28[idx];
-        *(s32 *)&ctx->b13C = D_801F0E28[next];
-        func_8003B69C(ctx->b13C, ctx->b13D, ctx->b13E);
-        func_8003B710(&ctx->w138, t, &ctx->w138);
-        ctx->b13E = 0;
-        ctx->b13D = 0;
-        ctx->b13C = 0;
-        t = (task->unk2 - 0x16) * 0x2AA;
-    }
-    D_80163C74 = (MgLineG2 *)func_801B1940(ctx, t);
-    if (task->unk2 >= 0x1C) {
-        task->unk0 = -1;
-    }
-    if (D_80062D98 == 0) {
-        task->unkE += task->unk12;
-        task->unk14 += task->unk16;
-        task->unk2++;
-    }
-}
+INCLUDE_ASM("../asm/us/magic_hades/nonmatchings/text2", func_801B9A04);
 
 void func_801B9DD4(s32 arg0) {
     MgB8 tmp;
