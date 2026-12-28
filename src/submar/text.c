@@ -1903,7 +1903,153 @@ s32 func_800A99D4(s32 *arg0) {
 
 INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A9AD4);
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A9CB0);
+void func_800A9CB0(u8 *arg0) {
+    s32 a, b, diff, step;
+    s32 *tbl;
+    s32 x, z, sum;
+    s32 d1, d2, diff2;
+    s16 *p48;
+
+    a = (*(s16 *)(arg0 + 0x40) + 0x1000) & 0xFFF;
+    b = (*(s16 *)(arg0 + 0x20) + 0x1000) & 0xFFF;
+    diff = a - b;
+    step = 0;
+    if (diff >= 0x801) {
+        diff -= 0x1000;
+    }
+    if (diff < -0x800) {
+        diff += 0x1000;
+    }
+    if (diff > 0) {
+        step = diff >> 4;
+        if (step == 0) {
+            step = diff >> 3;
+            if (step == 0) {
+                step = diff >> 2;
+                if (step == 0) {
+                    step = diff / 2;
+                    if (step == 0) {
+                        step = diff;
+                    }
+                }
+            }
+        }
+    } else if (diff < 0) {
+        step = diff / 16;
+        if (step == 0) {
+            step = diff / 8;
+            if (step == 0) {
+                step = diff / 4;
+                if (step == 0) {
+                    step = diff / 2;
+                    if (step == 0) {
+                        step = diff;
+                    }
+                }
+            }
+        }
+    }
+    b += step;
+    if (b >= 0x801) {
+        b -= 0x1000;
+    }
+    if (b < -0x800) {
+        b += 0x1000;
+    }
+    *(s16 *)(arg0 + 0x20) = b;
+
+    a = (*(s16 *)(arg0 + 0x42) + 0x1000) & 0xFFF;
+    b = (*(s16 *)(arg0 + 0x22) + 0x1000) & 0xFFF;
+    diff = a - b;
+    if (diff >= 0x801) {
+        diff -= 0x1000;
+    } else if (diff < -0x800) {
+        diff += 0x1000;
+    }
+    if (diff > 0) {
+        step = diff >> 4;
+        if (step == 0) {
+            step = diff >> 3;
+            if (step == 0) {
+                step = diff >> 2;
+                if (step == 0) {
+                    step = diff / 2;
+                    if (step == 0) {
+                        step = diff;
+                    }
+                }
+            }
+        }
+    } else if (diff < 0) {
+        step = diff / 16;
+        if (step == 0) {
+            step = diff / 8;
+            if (step == 0) {
+                step = diff / 4;
+                if (step == 0) {
+                    step = diff / 2;
+                    if (step == 0) {
+                        step = diff;
+                    }
+                }
+            }
+        }
+    }
+    b += step;
+    if (b >= 0x801) {
+        b -= 0x1000;
+    }
+    if (b < -0x800) {
+        b += 0x1000;
+    }
+    *(s16 *)(arg0 + 0x22) = b;
+
+    *(u16 *)(arg0 + 0x24) = (*(u16 *)(arg0 + 0x24) + 0x100) & 0xFFF;
+    func_800A9AD4((s16 *)(arg0 + 0x20), (s16 *)(arg0 + 0x28));
+
+    tbl = D_8004BC98;
+    p48 = (s16 *)(arg0 + 0x48);
+    {
+        s16 *p0 = (s16 *)&tbl[(*(s16 *)(arg0 + 0x40) + 0x1000) & 0xFFF];
+        s16 *p1 = (s16 *)&tbl[(*(s16 *)(arg0 + 0x42) + 0x1000) & 0xFFF];
+        s32 c1_0 = p0[1];
+        s32 c2_0 = p1[0];
+        s32 s2_0 = (s16)*(volatile u16 *)(p1 + 1);
+        s32 v1 = c1_0 * c2_0;
+        s32 a3 = c1_0 * s2_0;
+        *(s16 *)(arg0 + 0x4A) = -*(u16 *)p0;
+        *(s16 *)(arg0 + 0x48) = v1 >> 12;
+        *(s16 *)(arg0 + 0x4C) = a3 >> 12;
+    }
+
+    {
+        s32 c0 = *(u16 *)(arg0 + 0x38) | (*(s16 *)(arg0 + 0x3A) << 16);
+        u32 c1 = *(u16 *)(arg0 + 0x3C);
+        gte_ctc2(8, c0);
+        gte_ctc2(9, c1);
+    }
+    gte_ldv0c(p48);
+    gte_mvmva(1, 1, 0, 3, 0);
+    gte_nop();
+    gte_mfc2n(25, diff2);
+    *(s32 *)(arg0 + 0x68) = diff2;
+
+    x = ((*(s32 *)(arg0 + 0x0) >> 12) + 0x800) / 64;
+    z = (0x800 - (*(s32 *)(arg0 + 0x8) >> 12)) / 64;
+    *(s32 *)(arg0 + 0x80) = x + (z << 6);
+
+    d1 = *(s32 *)(arg0 + 0x70);
+    d2 = *(s32 *)(arg0 + 0x6C);
+    diff2 = d2 - d1;
+    if (diff2 >= 5) {
+        d1 += diff2 / 4;
+    } else if (diff2 > 0) {
+        d1 += 1;
+    } else if (diff2 < 0) {
+        d1 -= 1;
+    }
+    *(s32 *)(arg0 + 0x70) = d1;
+}
 
 void func_800A9FD0(SubDirIn *arg0) {
     s32 x;
