@@ -4217,7 +4217,25 @@ void func_800C3950(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C3AA0);
+void func_800C3AA0(u8 arg0) {
+    s32 i = arg0;
+    s32 s = s16_80162980[i].a;
+
+    if (s16_8016297C[i].a == 0) {
+        D_80162978[i].a = -1;
+        do { u8_80151909[s].a &= 0x7F; } while (0);
+        do { D_8015120C[s][0] &= 0xFFDF; } while (0);
+        u8_8015190A[s].a = 1;
+        func_800B5AAC(s);
+    } else {
+        D_801518F8[s].w += 0x80;
+        D_8015190C[s].r += 0xF0;
+        D_8015120C[s][0x16] += 0x100;
+        D_8015120C[s][0x17] -= 0x100;
+        D_8015120C[s][0x18] += 0x100;
+        s16_8016297C[i].a--;
+    }
+}
 
 void func_800C3CA8(void) {
     s32 i;

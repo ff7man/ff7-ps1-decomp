@@ -1148,7 +1148,7 @@ extern BtlT20b D_8016297A[];
 void func_800C428C(u8 arg0);
 void func_800C45EC(u8 arg0);
 void func_800C33F0(u8 arg0);
-void func_800C3AA0(u8);
+void func_800C3AA0(u8 arg0);
 typedef struct { u16 b; s16 c; s16 d; s16 e; u8 f; u8 pad[0x17]; } BtlT20c;
 typedef struct { u16 w; u8 pad[0xB9A]; } BtlB9CW;
 typedef struct { u8 r; u8 g; u8 bl; u8 pad[0xB99]; } BtlB9CRGB;
@@ -1947,5 +1947,10 @@ u8 *func_800C5040(u8 arg0, u8 arg1, u8 arg2, s32 arg3, BtlTag *arg4);
 extern u8 D_800EA264[];
 s32 func_8003BC9C(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
 u8 *func_800C59B8(BtlTag *arg0, s16 arg1);
+extern struct { s16 a; u8 pad[0x1E]; } s16_8016297C[];
+extern struct { s16 a; u8 pad[0x1E]; } s16_80162980[];
+extern struct { u16 a; u8 pad[0x72]; } u16_8015123A[];
+extern struct { u8 a; u8 pad[0xB9B]; } u8_80151909[];
+extern struct { u8 a; u8 pad[0xB9B]; } u8_8015190A[];
 
 #endif /* BATTLE_DECLS_H */
