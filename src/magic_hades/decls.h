@@ -54,7 +54,7 @@ void func_801B9820(void);
 typedef struct { s16 unk0; u8 pad2[0x16]; } HdCell;
 void func_801B8888(void);
 void func_801B8014(void);
-void func_801B7A70();
+void func_801B7A70(void);
 M2C_UNK func_800D2980(MgObj20 *, M2C_UNK, M2C_UNK, M2C_UNK);
 extern MgObj20 D_801BA9FC;
 extern s32 D_801F1244;
@@ -247,10 +247,10 @@ MgLineG2 *func_801B140C(HdTriCtx *arg0, s32 arg1);
 HdPolyG4 *func_801B1940(HdColCtx *arg0, s32 arg1);
 extern u8 D_801DD4B0[];
 extern s32 D_801F0E28[];
-extern s32 D_801F1014[];
-extern s32 D_801F101C;
-extern s32 D_801F1020;
-extern s32 D_801F1024;
-extern s32 D_801F1028;
+s32 func_800D2538(void *, s32);
+extern s32 D_801F0CA8[];
+extern u16 D_801F1188;
+extern MgMat D_801F118C;
+extern u8 D_801F11AC[];
 
 #endif /* MAGIC_HADES_DECLS_H */
