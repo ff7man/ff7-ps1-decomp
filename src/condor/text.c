@@ -6541,16 +6541,17 @@ void func_800B37B8(CondorActor *arg0) {
 void func_800B3A48(CondorEntX *p, s32 arg1) {
     u8 pad[16];
     u8 fy;
+    CondorView *v = (CondorView *)&D_8012C58C;
 
-    D_8012C58C.fx = M2C_FIELD(p, u8 *, 0x3A);
+    v->fx = M2C_FIELD(p, u8 *, 0x3A);
     fy = p->fy;
-    D_8012C58C.x = p->x;
-    D_8012C58C.y = p->y;
-    D_8012C58C.z = p->w4C;
-    D_8012C58C.x2 = M2C_FIELD(p, u16 *, 0x50);
-    D_8012C58C.y2 = M2C_FIELD(p, u16 *, 0x52);
+    v->x = p->x;
+    v->y = p->y;
+    v->z = p->w4C;
+    v->x2 = M2C_FIELD(p, u16 *, 0x50);
+    v->y2 = M2C_FIELD(p, u16 *, 0x52);
     D_8012C590 = fy;
-    D_8012C58C.z2 = p->w54;
+    v->z2 = p->w54;
     if (p->b41 == 0xFF) {
         switch (p->kind) {
         case 0:
@@ -6582,7 +6583,7 @@ void func_800B3A48(CondorEntX *p, s32 arg1) {
 
 static inline void step(u8 *arg0, s32 off) {
     u16 x, y;
-    arg0[0x3A] = D_8012C58C.fx;
+    arg0[0x3A] = ((CondorView *)&D_8012C58C)->fx;
     arg0[0x3B] = D_8012C590;
     *(u16 *)(arg0 + 0x48) = D_8012C594;
     *(u16 *)(arg0 + 0x4A) = D_8012C596;
@@ -6637,7 +6638,61 @@ s16 func_800B3B84(u8 *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800B4060);
+void func_800B4060(void *arg0) {
+    CondorBox *box;
+    s16 idx;
+    u8 fx, fy;
+    u16 w54, rb;
+
+    func_800B4720();
+    func_800B4720(arg0);
+    idx = func_800A8158(arg0);
+    if (idx != -1) {
+        M2C_FIELD(arg0, s16 *, 0xA) = idx;
+        box = &D_8010C33C[M2C_FIELD(arg0, u16 *, 0xA)];
+        M2C_FIELD(arg0, u16 *, 0x60) = box->ra;
+        fx = D_8012C58C;
+        rb = box->rb;
+        w54 = D_8012C388;
+        M2C_FIELD(arg0, u8 *, 0x3A) = fx;
+        fy = D_8012C590;
+        M2C_FIELD(arg0, u16 *, 0x54) = w54;
+        M2C_FIELD(arg0, u16 *, 0x64) = rb;
+        M2C_FIELD(arg0, u8 *, 0x3B) = fy;
+        M2C_FIELD(arg0, u16 *, 0x48) = D_8012C594;
+        M2C_FIELD(arg0, u16 *, 0x4A) = D_8012C596;
+        M2C_FIELD(arg0, u16 *, 0x4C) = D_8012C598;
+        M2C_FIELD(arg0, u16 *, 0x50) = D_8012C59C;
+        M2C_FIELD(arg0, u16 *, 0x52) = D_8012C59E;
+        M2C_FIELD(arg0, u16 *, 0x54) = D_8012C5A0;
+        func_800B4720(arg0);
+        return;
+    }
+    if (1) {
+        M2C_FIELD(arg0, u8 *, 0x3A) = D_8012C58C;
+        fy = D_8012C590;
+        M2C_FIELD(arg0, u16 *, 0) |= 0x20;
+        M2C_FIELD(arg0, u8 *, 0x3B) = fy;
+        M2C_FIELD(arg0, u16 *, 0x48) = D_8012C594;
+        M2C_FIELD(arg0, u16 *, 0x4A) = D_8012C596;
+        M2C_FIELD(arg0, u16 *, 0x4C) = D_8012C598;
+        M2C_FIELD(arg0, u16 *, 0x50) = D_8012C59C;
+        M2C_FIELD(arg0, u16 *, 0x52) = D_8012C59E;
+        M2C_FIELD(arg0, u16 *, 0x54) = D_8012C5A0;
+        if ((s16)func_800A8454((CondorEnt *)arg0) == 0 && func_800B3B84(arg0) == 0) {
+            M2C_FIELD(arg0, u8 *, 0x3A) = D_8012C58C;
+            M2C_FIELD(arg0, u8 *, 0x3B) = D_8012C590;
+            M2C_FIELD(arg0, u16 *, 0x48) = D_8012C594;
+            M2C_FIELD(arg0, u16 *, 0x4A) = D_8012C596;
+            M2C_FIELD(arg0, u16 *, 0x4C) = D_8012C598;
+            M2C_FIELD(arg0, u16 *, 0x50) = D_8012C59C;
+            M2C_FIELD(arg0, u16 *, 0x52) = D_8012C59E;
+            M2C_FIELD(arg0, u16 *, 0x54) = D_8012C5A0;
+            return;
+        }
+        func_800B4720(arg0);
+    }
+}
 
 s32 func_800B42AC(CondorMover *arg0) {
     CondorBox *box;
