@@ -1867,7 +1867,7 @@ extern s8 D_80163799[];
 void func_800AABBC(void);
 typedef struct { s32 w[0x40]; } BtlWk;
 extern u16 D_800F4924[];
-u8 func_800E6DCC(u8, u8, s16);
+s32 func_800E6DCC(s16, s16, s16);
 extern u16 D_80163770;
 M2C_UNK func_8001786C(s32);
 M2C_UNK func_80020058(s32);
