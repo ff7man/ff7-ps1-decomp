@@ -262,7 +262,23 @@ void func_801B0BCC(s16 *arg0, s16 *arg1, s32 *arg2) {
     arg1[8] = m8;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag/nonmatchings/text", func_801B0DD0);
+s32 func_801B0DD0(void *arg0, s32 arg1) {
+    s32 *p;
+    u8 *p1;
+    u32 *p2;
+    s32 x;
+
+    p = M2C_FIELD(arg0, s32 **, 0);
+    p1 = (u8 *)(p + 1);
+    p2 = (u32 *)(p1 + *p);
+    x = *p2 & 0xFFFF0000;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = x;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    func_801B03C0((BzShCtx *) arg0, p1, (u16 *)((u8 *)p2 + 8), arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return M2C_FIELD(arg0, s32 *, 0xC);
+}
 
 u16 *func_801B0E48(BzCtx *arg0, u8 *arg1, s32 *arg2) {
     u16 *d;
@@ -308,7 +324,19 @@ u16 *func_801B0E48(BzCtx *arg0, u8 *arg1, s32 *arg2) {
     return d;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag/nonmatchings/text", func_801B1114);
+void func_801B1114(BzCtx *arg0) {
+    s32 *p;
+    u8 *p1;
+    s32 *p2;
+
+    p = M2C_FIELD(arg0, s32 **, 0);
+    p1 = (u8 *)(p + 1);
+    p2 = (s32 *)(p1 + *p);
+    arg0->unk24 = 0;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    func_801B0E48(arg0, p1, p2 + 2);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+}
 
 BzG3Ent *func_801B116C(BzDCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     BzG3Ent *e;
