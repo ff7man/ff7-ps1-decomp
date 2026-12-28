@@ -1840,7 +1840,65 @@ void func_801B6D74(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_hades/nonmatchings/text2", func_801B7270);
+extern s32 D_801F125C[];
+
+void func_801B7270(void)
+{
+  HdBlk *b;
+  MgTask *t;
+  MgTask *task;
+  s32 limit;
+  s32 i;
+  s32 r;
+  if (D_80062D98 != 0)
+  {
+    return;
+  }
+  task = &D_80162978[D_8015169C];
+  if (task->unk2 == 0)
+  {
+    task->unk1E = 1;
+  }
+  if (((u16) (task->unk2 - 2)) < 0x11U)
+  {
+    limit = task->unk1E;
+    if (((task->unk2 % 3) << 0x10) == 0)
+    {
+      limit = task->unk1E++;
+    }
+    if (limit >= 6)
+    {
+      limit = 5;
+    }
+    for (i = 0; (i < limit) && (D_801F124C < 0x1F); i++)
+    {
+      t = &D_80162978[func_800BBEAC((s32 *) func_801B6D74)];
+      t->unk8 = 0;
+      t->unk4 = 0;
+      t->unk6 = 0;
+      r = func_80042DA8();
+      t->unkE = (r % 0x800) + (D_801F124C * 0x12C);
+      r = ((func_80042DA8() % 370) + 0x82) + task->unk2;
+      t->unk14 = (t->unk16 = r / 2);
+      t->unk18 = (func_80042DA8() % 1250) + 0x60E;
+      t->unk1A = -((func_80042DA8() % 0xFA) + 0xFA);
+      t->unk1C = D_801F124C;
+      t->unk1E = (func_80042DA8() % 4) + 4;
+      b = &D_801F1250[D_801F124C];
+      b->num = 0;
+      b->start = 0;
+      D_801F125C[D_801F124C * 0x45] = 0xE;
+      D_801F1250[D_801F124C].cur = 0;
+      D_801F124C++;
+    }
+
+  }
+  if (task->unk2 >= 0x12)
+  {
+    task->unk0 = -1;
+  }
+  task->unk2++;
+}
 
 void func_801B7594(void) {
     MgTask *p;
