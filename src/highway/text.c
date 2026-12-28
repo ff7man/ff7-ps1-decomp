@@ -1207,7 +1207,147 @@ void func_800A714C(s32 arg0) {
     p[0] = 5;
 }
 
-INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800A71E8);
+s32 func_800A71E8(void)
+{
+  s32 i;
+  s32 *p;
+  void *t;
+  s32 *q;
+  D_800B4F4C[0].unk0 = 0;
+  D_800B4F4C[0].unk4 = 0;
+  D_800B4F4C[0].unk8 = 0;
+  D_800B4F4C[0].unk10 = 0;
+  D_800B4F4C[0].unk12 = 0;
+  D_800B4F4C[0].unk14 = 0;
+  i = 0x4F;
+  p = &D_800B4F8C;
+  for (; i >= 0; i--)
+  {
+    p[i] = 0;
+  }
+
+  p[0] = 5;
+  q = &D_800B4F8C;
+  *q = 0;
+  D_800B4F4C[0].unk40[5] = 4;
+  D_800B4F4C[0].unk40[4] = 2;
+  D_800B4F4C[0].unk40[1] = 0;
+  D_800B4F4C[0].unk40[2] = 1;
+  D_800B4F4C[0].unk40[0x13] = 0x46;
+  D_800B4F4C[0].unk40[0x14] = 0x46;
+  D_800B4F4C[0].unk40[0x15] = 0x46;
+  D_800B4F4C[0].unk40[0x18] = 0x14;
+  D_800B4F4C[0].unk40[0x19] = 0x64;
+  D_800B4F4C[0].unk40[0x1A] = 0x24;
+  D_800B4F4C[0].unk40[0x1B] = 0x24;
+  D_800B4F4C[0].unk40[0x1F] = 0x30;
+  D_800B4F4C[0].unk40[0x20] = 0x30;
+  D_800B4F4C[0].unk40[3] = 0;
+  D_800B4F4C[0].unk40[6] = 0;
+  D_800B4F4C[0].unk40[8] = 0x3E800;
+  D_800B4F4C[0].unk40[0xB] = 0xDAC00;
+  D_800B4F4C[0].unk40[0xE] = 0x1F400;
+  D_800B4F4C[0].unk40[0x12] = 0;
+  D_800B4F4C[0].unk40[0x28] = 1;
+  t = (void *) func_800A3C18(0x61, 0, 0, 1, &D_8010EB90, 0, 0, 0, 0, 0, 0);
+  D_800B4F4C[0].unk18[0] = t;
+  D_800B4F4C[0].unk18[1] = (void *) func_800A3C18(0x9B, 0, 0, 1, t, 0, -0xA, 0x55, 0, 0, 0);
+  D_800B4F4C[0].unk18[2] = (void *) func_800A3C18(0x95, 0, 0, 1, D_800B4F4C[0].unk18[0], -0x50, 0, -0x28, 0, 0, 0);
+  D_800B4F4C[0].unk18[3] = (void *) func_800A3C18(0x61, 0, 0, 1, D_800B4F4C[0].unk18[0], 0, 0, 0, 0, 0, 0);
+  {
+    s32 *p1;
+    D_800B4F4C[1].unk0 = 0;
+    D_800B4F4C[1].unk4 = 0;
+    D_800B4F4C[1].unk8 = 0;
+    D_800B4F4C[1].unk10 = 0;
+    D_800B4F4C[1].unk12 = 0;
+    D_800B4F4C[1].unk14 = 0;
+    {
+      s32 i1;
+      p1 = (s32 *) (((u8 *) q) + 0x180);
+      for (i1 = 0x4F; i1 >= 0; i1--)
+      {
+        p1[i1] = 0;
+      }
+
+    }
+    p1[0] = 5;
+  }
+  q = &D_800B510C;
+  *q = 0;
+  q[1] = 1;
+  q[5] = 3;
+  q[4] = 3;
+  if (D_800BC4D4 == 0)
+  {
+    q[2] = 2;
+    q[3] = 0xD;
+  }
+  else
+  {
+    q[2] = 0x11;
+    q[3] = 0x13;
+  }
+  q[8] = 0x9C400;
+  q[0xB] = 0x9C400;
+  q[0xE] = 0x5DC00;
+  q[0x13] = 0x46;
+  q[6] = 0;
+  q[0x12] = 0;
+  q[0x14] = 0x4B;
+  q[0x28] = 1;
+  q[0x1E] = 0x800;
+  q[0x1F] = 0x1F4;
+  q[0x18] = -0x1E;
+  q[0x19] = 0x64;
+  q[0x1A] = 0x4B;
+  q[0x1B] = 0x4B;
+  t = (void *) func_800A3C18(0x61, 0, 0, 1, &D_8010EB90, 0, 0, 0, 0, 0, 0);
+  D_800B4F4C[1].unk18[0] = t;
+  D_800B4F4C[1].unk18[1] = (void *) func_800A3C18(0x99, 0, 0, 1, t, 0, 0, 0, 0, 0, 0);
+  D_800B4F4C[1].unk18[2] = (void *) func_800A3C18(0x9A, 0, 0, 1, D_800B4F4C[1].unk18[0], 0, 3, -6, 0, 0, 0);
+  D_800B4F4C[5].unk0 = 0;
+  D_800B4F4C[5].unk4 = 0;
+  D_800B4F4C[5].unk8 = 0;
+  D_800B4F4C[5].unk10 = 0;
+  D_800B4F4C[5].unk12 = 0;
+  D_800B4F4C[5].unk14 = 0;
+  p = D_800B4F4C[5].unk40;
+  for (i = 0x4F; i >= 0; i--)
+  {
+    p[i] = 0;
+  }
+
+  p[0] = 5;
+  D_800B4F4C[5].unk40[0] = 5;
+  D_800B4F4C[5].unk40[1] = 0xA;
+  D_800B4F4C[5].unk40[5] = 2;
+  D_800B4F4C[5].unk40[4] = 1;
+  D_800B4F4C[5].unk40[2] = 0xC;
+  D_800B4F4C[5].unk40[3] = 0x13;
+  D_800B4F4C[5].unk40[8] = -0x1B58;
+  D_800B4F4C[5].unk40[6] = 0x3E800;
+  D_800B4F4C[5].unk40[0x13] = 0x46;
+  D_800B4F4C[5].unk40[0x14] = 0x46;
+  D_800B4F4C[5].unk40[0x18] = -0x50;
+  D_800B4F4C[5].unk40[0x19] = 0x4B;
+  D_800B4F4C[5].unk40[0x1A] = 0x84;
+  D_800B4F4C[5].unk40[0x1B] = 0xF0;
+  D_800B4F4C[5].unk40[0x1E] = 0x100;
+  D_800B4F4C[5].unk40[0x20] = 0x1000;
+  D_800B4F4C[5].unk40[0x1F] = 0xFA;
+  D_800B4F4C[5].unk40[0x21] = 0x1E;
+  D_800B4F4C[5].unk40[0x22] = 0x270F;
+  D_800B4F4C[5].unk40[0x23] = 0x270F;
+  D_800B4F4C[5].unk40[0xB] = 0x5DC00;
+  D_800B4F4C[5].unk40[0xE] = 0x1F400;
+  D_800B4F4C[5].unk40[0x12] = 0;
+  D_800B4F4C[5].unk40[0x28] = 1;
+  t = (void *) func_800A3C18(0x61, 0, 0, 1, &D_8010EB90, 0, 0, 0, 0, 0, 0);
+  D_800B4F4C[5].unk18[0] = t;
+  D_800B4F4C[5].unk18[1] = (void *) func_800A3C18(0x61, 0, 0, 1, t, 0, 0, 0, 0, 0, 0);
+  return (s32) D_800B4F4C[5].unk18[1];
+}
 
 void func_800A780C(s32 arg0, s32 *arg1) {
     s32 *p;
@@ -2040,48 +2180,7 @@ void func_800A9A9C(void) {
     }
 }
 
-void func_800A9B60(s32 arg0) {
-    s32 temp_a1;
-    s32 temp_s1;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-
-    u8 *temp_s0;
-
-    temp_s1 = arg0 * 0x180;
-    temp_s0 = (u8 *)&D_800B4F8C + temp_s1;
-    temp_v1 = M2C_FIELD(temp_s0, s32 *, 4);
-    switch (temp_v1) {
-    case 0:
-        if (M2C_FIELD(temp_s0, s32 *, 0xF0) != 0) {
-            temp_v1_3 = --M2C_FIELD(temp_s0, s32 *, 0xF0);
-            (*(HwT **)((u8 *)D_800B4F70 + temp_s1))->unk0 = D_800BD81C[D_800BC4E0 - temp_v1_3];
-            func_800A2ADC(D_80110A90, *(s32 **)((u8 *)D_800B4F70 + temp_s1), M2C_FIELD(temp_s0, s32 *, 0x54) + D_800BD558, 0);
-        }
-        if (M2C_FIELD(temp_s0, s32 *, 0xF4) != 0) {
-            ((struct { s32 x; } *)(temp_s0 + 0xF4))->x = 0;
-            ((struct { s32 x; } *)(temp_s0 + 0xF8))->x = (M2C_FIELD(temp_s0, s32 *, 0xF8) + 1) % 3;
-            (*(HwT **)((u8 *)D_800B4F6C + temp_s1))->unk0 = D_800BD81C[((struct { s32 x; } *)&D_800BC4E4)->x + M2C_FIELD(temp_s0, s32 *, 0xF8)];
-            func_800A2ADC(D_80110A90, *(s32 **)((u8 *)D_800B4F6C + temp_s1), M2C_FIELD(temp_s0, s32 *, 0x50) + D_800BD558, 0);
-        }
-        break;
-    case 2:
-        if (M2C_FIELD(temp_s0, s32 *, 0xF0) != 0) {
-            temp_v1_3 = --M2C_FIELD(temp_s0, s32 *, 0xF0);
-            (*(HwT **)((u8 *)D_800B4F6C + temp_s1))->unk0 = D_800BD81C[D_800BC4E8 - temp_v1_3];
-            func_800A2ADC(D_80110A90, *(s32 **)((u8 *)D_800B4F6C + temp_s1), M2C_FIELD(temp_s0, s32 *, 0x50) + D_800BD558, 0);
-        }
-        break;
-    case 10:
-        if (M2C_FIELD(temp_s0, s32 *, 0x10C) != 0) {
-            temp_v1_3 = --M2C_FIELD(temp_s0, s32 *, 0x10C);
-            (*(HwT **)((u8 *)D_800B4F68 + temp_s1))->unk0 = D_800BD81C[D_800BC4EC - temp_v1_3];
-            func_800A2ADC(D_80110A90, *(s32 **)((u8 *)D_800B4F68 + temp_s1), M2C_FIELD(temp_s0, s32 *, 0x50) + D_800BD558, 0);
-        }
-        break;
-    }
-}
+INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800A9B60);
 
 void func_800A9DE8(void *arg0, void *arg1) {
     s32 temp_a2;
@@ -3805,126 +3904,7 @@ void func_800AEB88(s32 arg0) {
     }
 }
 
-
-
-extern u16 D_80110B8C;
-extern u16 D_80116368;
-extern struct { u16 v; u8 pad[0x12]; } D_80110CD8[];
-extern struct { u16 v; u8 pad[0x12]; } D_80110CDA[];
-extern struct { u16 v; u8 pad[0x12]; } D_80110CDC[];
-extern struct { u16 v; u8 pad[0x12]; } D_80110CDE[];
-extern struct { u8 u[4]; u8 v[4]; u8 pad[0xC]; } D_80110CE0[];
-extern struct { u8 v; u8 pad[0x13]; } D_80110CE8[];
-extern struct { u8 v; u8 pad[0x13]; } D_80110CE9[];
-extern struct { u8 v; u8 pad[0x13]; } D_80110CEA[];
-extern struct { u8 v; u8 pad[0x13]; } D_80110CEB[];
-
-
-void func_800AECE4(arg0, arg1, arg2, arg3)
-    HwDrawCtx *arg0;
-    s16 arg1;
-    s32 arg2;
-    u8 arg3;
-{
-    s32 w;
-    u8 r, g, b;
-    s32 c_g, c_r;
-    u16 h;
-    HwPolyFT4 *p;
-
-    h = D_80110044[arg1].h;
-    if (h == 0 || (w = ((s32)(D_80110046[arg1].h << 6) / h) - 1) < 0) {
-        w = 0;
-    }
-    do { c_r = arg2 * 2; c_g = 0x80 - arg2; } while (0);
-    if (D_80110046[arg1].h == 0) {
-        r = 0x30;
-        g = 0x30;
-        b = 0x30;
-    } else {
-        r = 0x80;
-        g = 0x80;
-        b = 0x80;
-    }
-
-    p = arg0->prim;
-    p->x0 = D_80110CDC[arg1].v;
-    p->y0 = D_80110CDE[arg1].v;
-    p->x1 = D_80110CDC[arg1].v + w;
-    p->y1 = D_80110CDE[arg1].v;
-    p->x2 = D_80110CDC[arg1].v;
-    p->y2 = D_80110CDE[arg1].v + 4;
-    p->x3 = D_80110CDC[arg1].v + w;
-    p->y3 = D_80110CDE[arg1].v + 4;
-    p->r0 = c_r;
-    p->g0 = c_g;
-    p->b0 = 0;
-    p->u0 = 0;
-    p->v0 = 0x38;
-    p->u1 = 0;
-    p->v1 = 0x38;
-    p->u2 = 0;
-    p->v2 = 0x3D;
-    p->u3 = 0;
-    p->v3 = 0x3D;
-    p->tpage = D_80116368;
-    p->clut = D_80110B8C;
-    p->tag.addr = arg0->ot.addr;
-    arg0->ot.addr = (u32)p;
-    p++;
-
-    p->x0 = D_80110CEB[arg1].v + D_80110CD8[arg1].v;
-    p->y0 = D_80110CDA[arg1].v + 1;
-    p->x1 = D_80110CEA[arg1].v + (D_80110CEB[arg1].v + D_80110CD8[arg1].v);
-    p->y1 = D_80110CDA[arg1].v + 1;
-    p->x2 = D_80110CEB[arg1].v + D_80110CD8[arg1].v;
-    p->y2 = D_80110CDA[arg1].v + (D_80110CEA[arg1].v + 1);
-    p->x3 = D_80110CEA[arg1].v + (D_80110CEB[arg1].v + D_80110CD8[arg1].v);
-    p->y3 = D_80110CDA[arg1].v + (D_80110CEA[arg1].v + 1);
-    p->r0 = r;
-    p->g0 = g;
-    p->b0 = b;
-    p->u0 = D_80110CE0[arg1].u[arg3];
-    p->v0 = D_80110CE0[arg1].v[arg3];
-    p->u1 = D_80110CE0[arg1].u[arg3] + D_80110CEA[arg1].v;
-    p->v1 = D_80110CE0[arg1].v[arg3];
-    p->u2 = D_80110CE0[arg1].u[arg3];
-    p->v2 = D_80110CE0[arg1].v[arg3] + D_80110CEA[arg1].v;
-    p->u3 = D_80110CE0[arg1].u[arg3] + D_80110CEA[arg1].v;
-    p->v3 = D_80110CE0[arg1].v[arg3] + D_80110CEA[arg1].v;
-    p->tpage = D_80116368;
-    p->clut = D_80110B8C;
-    p->tag.addr = arg0->ot.addr;
-    arg0->ot.addr = (u32)p;
-    p++;
-
-    p->x0 = D_80110CD8[arg1].v;
-    p->y0 = D_80110CDA[arg1].v;
-    p->x1 = D_80110CE8[arg1].v + D_80110CD8[arg1].v;
-    p->y1 = D_80110CDA[arg1].v;
-    p->x2 = D_80110CD8[arg1].v;
-    p->y2 = D_80110CE9[arg1].v + D_80110CDA[arg1].v;
-    p->x3 = D_80110CE8[arg1].v + D_80110CD8[arg1].v;
-    p->y3 = D_80110CE9[arg1].v + D_80110CDA[arg1].v;
-    p->r0 = 0x80;
-    p->g0 = 0x80;
-    p->b0 = 0x80;
-    p->u0 = D_80110CE0[arg1].u[0];
-    p->v0 = D_80110CE0[arg1].v[0];
-    p->u1 = D_80110CE0[arg1].u[0] + D_80110CE8[arg1].v;
-    p->v1 = D_80110CE0[arg1].v[0];
-    p->u2 = D_80110CE0[arg1].u[0];
-    p->v2 = D_80110CE0[arg1].v[0] + D_80110CE9[arg1].v;
-    p->u3 = D_80110CE0[arg1].u[0] + D_80110CE8[arg1].v;
-    p->v3 = D_80110CE0[arg1].v[0] + D_80110CE9[arg1].v;
-    p->tpage = D_80116368;
-    p->clut = D_80110B8C;
-    p->tag.addr = arg0->ot.addr;
-    arg0->ot.addr = (u32)p;
-    p++;
-    arg0->prim = p;
-}
-
+INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800AECE4);
 
 void func_800AF41C(HwDrawCtx *arg0, s32 arg1, u16 arg2, s32 arg3, s16 arg4) {
     HwPolyFT4 *p;
