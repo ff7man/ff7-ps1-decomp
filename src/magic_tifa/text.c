@@ -1129,7 +1129,98 @@ void func_801B36F4(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_tifa/nonmatchings/text", func_801B3B84);
+void func_801B3B84(void) {
+    MgTask *t;
+    MgTask *t2;
+    TfTr *r;
+    u8 *s;
+    s32 k;
+    MgSVec *sv;
+    s32 v;
+    s32 scale;
+
+    if (D_80062D98 == 0) {
+        t = &D_80162978[D_8015169C];
+        s = (u8 *)0x1F800000;
+        if (t->unk2 == 5 || t->unk2 == 9 || t->unk2 == 0xC) {
+            t2 = &D_80162978[func_800BBEAC(func_801B24A8)];
+            sv = (MgSVec *)(s + 0x34);
+            sv->vx = 0;
+            sv->vy = 0;
+            sv->vz = -0x12C;
+            func_801B1258((MgTask *)((D_801F3D5C * 0xB9C) + D_801520D8), sv, (MgSVec *)&t2->unk4);
+            t2->unk4 += (func_80042DA8() % 100) - 0x32;
+            t2->unk6 += (func_80042DA8() % 100) - 0x32;
+            t2->unk8 += (func_80042DA8() % 100) - 0x32;
+            scale = 0x1400;
+            if (t->unk2 == 0xC) {
+                v = (func_80042DA8() % 1536) + 0x1000;
+            } else {
+                v = (func_80042DA8() % 0x800) + 0xA00;
+            }
+            t2->unk18 = 2;
+            t2->unkC = (scale * v) >> 12;
+            func_800D55F4(0x20, func_800D56A8(&t2->unk4), 0x15B);
+        }
+        if (t->unk2 == 1) {
+            t2 = &D_80162978[func_800BBEAC(func_801B36F4)];
+            t2->unk1A = 4;
+            t2->unk18 = D_801F3D70;
+            D_801F3D30[D_801F3D70].a = ((TfTr *)D_801F3D74)[D_801F3D70].b = ((TfTr *)D_801F3D74)[D_801F3D70].c = 0;
+            D_801F3D80[D_801F3D70].d = 5;
+            D_801F3D70++;
+            if (D_801F3D70 >= 8) {
+                D_801F3D70 = 0;
+            }
+            D_801F3D30[D_801F3D70].a = ((TfTr *)D_801F3D74)[D_801F3D70].b = ((TfTr *)D_801F3D74)[D_801F3D70].c = 0;
+            D_801F3D80[D_801F3D70].d = 5;
+            D_801F3D70++;
+            if (D_801F3D70 >= 8) {
+                D_801F3D70 = 0;
+            }
+            D_801F3D30[D_801F3D70].a = ((TfTr *)D_801F3D74)[D_801F3D70].b = ((TfTr *)D_801F3D74)[D_801F3D70].c = 0;
+            D_801F3D80[D_801F3D70].d = 5;
+            D_801F3D70++;
+            if (D_801F3D70 >= 8) {
+                D_801F3D70 = 0;
+            }
+        }
+        k = t->unk2;
+        if (k == 7) {
+            t2 = &D_80162978[func_800BBEAC(func_801B36F4)];
+            t2->unk1A = 6;
+            t2->unk18 = D_801F3D70;
+            D_801F3D30[D_801F3D70].a = ((TfTr *)D_801F3D74)[D_801F3D70].b = ((TfTr *)D_801F3D74)[D_801F3D70].c = 0;
+            D_801F3D80[D_801F3D70].d = k;
+            D_801F3D70++;
+            if (D_801F3D70 >= 8) {
+                D_801F3D70 = 0;
+            }
+            D_801F3D30[D_801F3D70].a = ((TfTr *)D_801F3D74)[D_801F3D70].b = ((TfTr *)D_801F3D74)[D_801F3D70].c = 0;
+            D_801F3D80[D_801F3D70].d = k;
+            D_801F3D70++;
+            if (D_801F3D70 >= 8) {
+                D_801F3D70 = 0;
+            }
+            D_801F3D30[D_801F3D70].a = ((TfTr *)D_801F3D74)[D_801F3D70].b = ((TfTr *)D_801F3D74)[D_801F3D70].c = 0;
+            D_801F3D80[D_801F3D70].d = k;
+            D_801F3D70++;
+            if (D_801F3D70 >= 8) {
+                D_801F3D70 = 0;
+            }
+        }
+        if (t->unk2 == 5 || t->unk2 == 0xC) {
+            func_800D3E8C(D_801F3D5C);
+            if (t->unk2 == 0xC) {
+                func_800D5774(t->unk14);
+            }
+        }
+        if (t->unk2 >= 0x14) {
+            t->unk0 = -1;
+        }
+        t->unk2++;
+    }
+}
 
 void func_801B416C(void) {
     MgTask *p;

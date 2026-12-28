@@ -30,7 +30,41 @@ void func_801B0020(s32 arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_timedmg/nonmatchings/text", func_801B0124);
+void func_801B0124(s32 arg0, s32 arg1) {
+    s32 i;
+    s32 j;
+    s32 a0;
+    s32 a1;
+
+    for (i = 0; i < 16; i++) {
+        for (j = 0; j < 16; j++) {
+            D_801B31E8[i][j].poly[D_800F8368].px0 = D_801B31E8[i][j].pts[0]->x + arg0;
+            D_801B31E8[i][j].poly[D_800F8368].py0 = D_801B31E8[i][j].pts[0]->y + arg1;
+            D_801B31E8[i][j].poly[D_800F8368].px1 = D_801B31E8[i][j].pts[1]->x + arg0;
+            D_801B31E8[i][j].poly[D_800F8368].py1 = D_801B31E8[i][j].pts[1]->y + arg1;
+            D_801B31E8[i][j].poly[D_800F8368].px2 = D_801B31E8[i][j].pts[2]->x + arg0;
+            D_801B31E8[i][j].poly[D_800F8368].py2 = D_801B31E8[i][j].pts[2]->y + arg1;
+            D_801B31E8[i][j].poly[D_800F8368].px3 = D_801B31E8[i][j].pts[3]->x + arg0;
+            D_801B31E8[i][j].poly[D_800F8368].py3 = D_801B31E8[i][j].pts[3]->y + arg1;
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        a0 = j << 8;
+        a1 = (j + 1) << 8;
+        D_801B9A6C[D_800F8368][i].px0 = arg0;
+        D_801B9A6C[D_800F8368][i].py0 = arg1;
+        D_801B9A6C[D_800F8368][i].px1 = ((func_80039A74(a0) * D_801B3164) >> 12) + arg0;
+        D_801B9A6C[D_800F8368][i].py1 = ((func_80039B40(a0) * D_801B3164) >> 12) + arg1;
+        D_801B9A6C[D_800F8368][i].px2 = ((func_80039A74(a1) * D_801B3164) >> 12) + arg0;
+        D_801B9A6C[D_800F8368][i].py2 = ((func_80039B40(a1) * D_801B3164) >> 12) + arg1;
+    }
+    func_800467D0((MainTag *)(D_801517C0 + 0x4088), (u32)&D_801B31E8[0][0].poly[D_800F8368], (MainTag *)&D_801B31E8[15][15].poly[D_800F8368]);
+    func_800467D0((MainTag *)(D_801517C0 + 0x4088), (u32)&D_801B9A6C[D_800F8368][0], (MainTag *)&D_801B9A6C[D_800F8368][15]);
+    func_80046A80(&D_801B9CEC[D_800F8368]);
+    D_801B9CEC[D_800F8368].sx = arg0 - (u16)D_801B3164;
+    D_801B9CEC[D_800F8368].sy = (arg1 - (u16)D_801B3164) + ((D_800F8368 ^ 1) * 0xF0);
+    func_80046794(D_801517C0 + 0x4088, &D_801B9CEC[D_800F8368]);
+}
 
 void func_801B06E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     MgSVec v;
