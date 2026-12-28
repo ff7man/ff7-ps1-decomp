@@ -209,7 +209,115 @@ s32 func_801B0068(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return (s32)pk;
 }
 
-INCLUDE_ASM("../asm/us/magic_titan/nonmatchings/text", func_801B0830);
+s32 func_801B0830(void *arg0, s32 arg1, s32 arg2, s32 arg3, MgMat *arg4, TiPart *arg5) {
+    s32 i;
+    s32 n;
+    u16 tpage;
+    u8 *base;
+    s16 *list;
+    s32 pk;
+    u8 *q;
+    u8 *s4;
+    s16 *s6;
+    s32 flag;
+    s32 otz;
+    s32 rgb;
+    u32 *ot;
+    MgSVec *scr0;
+    MgMat *scr1;
+    void **pp;
+    s32 k;
+    s32 vx, vy, vz;
+
+    base = ((TiModel *)arg0)->data + 4;
+    list = (s16 *)(base + *(u32 *)((TiModel *)arg0)->data);
+    n = *list++;
+    tpage = ((TiModel *)arg0)->fC | (*(u16 *)list++ & 0x19F);
+    scr0 = (MgSVec *)0x1F800200;
+    scr1 = (MgMat *)0x1F800228;
+    pp = (void **)0x1F800248;
+    pp[0] = base + list[0];
+    pp[1] = base + list[1];
+    pp[2] = base + list[2];
+    pk = arg3;
+    for (i = 0; i < n; i++, list += 8) {
+        s4 = (u8 *)(list + 3);
+        s6 = &arg5->unkE;
+        vx = ((s16 *)pp[0])[0] + ((s16 *)pp[1])[0] + ((s16 *)pp[2])[0];
+        scr0[4].vx = vx / 3;
+        vy = ((s16 *)pp[0])[1] + ((s16 *)pp[1])[1] + ((s16 *)pp[2])[1];
+        scr0[4].vy = vy / 3;
+        vz = ((s16 *)pp[0])[2] + ((s16 *)pp[1])[2] + ((s16 *)pp[2])[2];
+        scr0[4].vz = vz / 3;
+        for (k = 0; k < 3; k++) {
+            scr0[k].vx = ((s16 *)pp[k])[0] - scr0[4].vx;
+            scr0[k].vy = ((s16 *)pp[k])[1] - scr0[4].vy;
+            scr0[k].vz = ((s16 *)pp[k])[2] - scr0[4].vz;
+        }
+        func_8003C21C((MgSVec *)&arg5->unk14, scr1);
+        scr1->t[0] = scr0[4].vx + s6[-5];
+        scr1->t[1] = scr0[4].vy + s6[-4];
+        scr1->t[2] = scr0[4].vz + s6[-3];
+        if (scr1->t[1] > 0) {
+            s6[-1] = 0;
+            s6[0] = 0;
+            scr1->t[1] = 0;
+        }
+        func_8003B35C(scr1, &D_801D35BC);
+        gte_SetRotMatrix(arg4);
+        gte_ldmcol_m((u8 *)scr1);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h_m((u8 *)scr1);
+        gte_ldmcol_m((u8 *)scr1 + 2);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h_m((u8 *)scr1 + 2);
+        gte_ldmcol_m((u8 *)scr1 + 4);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h_m((u8 *)scr1 + 4);
+        gte_SetTransMatrix_m(arg4);
+        gte_ldv0w_m((u8 *)scr1 + 0x14);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stir3_m((u8 *)scr1 + 0x14);
+        gte_SetRotMatrix(scr1);
+        gte_SetTransMatrix_m(scr1);
+        gte_ldv3_mk(scr0, scr0 + 1, scr0 + 2);
+        gte_rtpt();
+        pp[0] = base + *(s16 *)(s4 + 0xA);
+        pp[1] = base + *(s16 *)(s4 + 0xC);
+        pp[2] = base + *(s16 *)(s4 + 0xE);
+        gte_stflg_m(&flag);
+        if ((flag & 0x60000) == 0 && arg5->unk0 < 0x1000) {
+            gte_avsz3();
+            *(u32 *)pk = 0x07000000;
+            gte_stotz_m(&otz);
+            ot = (u32 *)((otz >> (14 - arg2)) * 4 + arg1);
+            ((TiTag *)pk)->addr = ((TiTag *)ot)->addr;
+            ((TiTag *)ot)->addr = (u32)pk;
+            gte_stsxy3_m((u8 *)pk + 8, (u8 *)pk + 0x10, (u8 *)pk + 0x18);
+            q = (u8 *)pk + 7;
+            *(u32 *)(q + 5) = *(u32 *)(s4 + 2);
+            *(u16 *)(q + 0xD) = *(u16 *)(s4 + 6);
+            *(u16 *)(q + 0x15) = *(u16 *)(s4 + 8);
+            *(u16 *)(q + 0xF) = tpage;
+            {
+                rgb = *(s16 *)s4;
+                rgb |= (rgb << 16) | (rgb << 8);
+            }
+            if (arg5->unk0 < 0x800) {
+                *(u32 *)(q - 3) = rgb | 0x24000000;
+            } else {
+                gte_ldrgb_m(&rgb);
+                gte_mv12((u16)arg5->unk0); gte_mtir0_t();
+                gte_dpcs();
+                gte_strgb_m((u8 *)pk + 4);
+                *(u8 *)q = 0x26;
+            }
+            pk += 0x20;
+        }
+        arg5++;
+    }
+    return pk;
+}
 
 INCLUDE_ASM("../asm/us/magic_titan/nonmatchings/text", func_801B0E64);
 

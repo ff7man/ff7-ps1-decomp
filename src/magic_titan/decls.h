@@ -135,7 +135,7 @@ s32 func_800D29D4(void *, s32, s32, s32);
 void func_800D4484(s32, s32);
 void func_8003B69C(s32, s32, s32);
 void func_8003A3AC(void *, void *, s32, s32, void *);
-s32 func_801B0830(void *, s32, s32, s32, MgMat *, TiPart *);
+s32 func_801B0830(void *arg0, s32 arg1, s32 arg2, s32 arg3, MgMat *arg4, TiPart *arg5);
 extern u8 D_801BD4AC[];
 extern u8 D_801D3A64[];
 extern u8 D_801D38A0[];
@@ -172,5 +172,6 @@ extern u8 D_801D35CC;
 extern s32 D_801D3DD4[];
 void func_800D2538(void *, void *);
 void func_800D54EC(s32, void *);
+extern MgVec D_801D35BC;
 
 #endif /* MAGIC_TITAN_DECLS_H */
