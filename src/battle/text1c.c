@@ -5,6 +5,7 @@
 extern u16 D_800F7DE8;
 extern u16 D_800F7DDE[];
 s32 func_800AF65C(void);
+extern u16 D_800F7DCE;
 
 s32 func_800A3828(void) {
     s32 r;
@@ -1036,7 +1037,7 @@ s32 func_800A6000(s32 arg0, s32 arg1, s32 arg2) {
             buf[i][1] = D_800F83F0[i][0];
             buf[i][2] = D_800F83F1[i][0];
         }
-        func_800B2A2C(arg0, arg2);
+        ((void (*)(s32, s32))func_800B2A2C)(arg0, arg2);
         func_800B1D48(arg0, r, id);
         for (i = 0; i < 10; i++) {
             if (buf[i][0] != D_800F83F3[i][0]) {
@@ -1054,7 +1055,7 @@ void func_800A61D4(void) {
     u8 *p;
     u16 *m;
 
-    func_800B2A2C(-1, 0);
+    ((void (*)(s32, s32))func_800B2A2C)(-1, 0);
     i = 0;
     m = &D_800F7DBC;
 loop:
@@ -6304,7 +6305,44 @@ void func_800B1D48(s32 arg0, u8 *arg1, s32 arg2) {
     } while (stop == 0);
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text1c", func_800B2A2C);
+void func_800B2A2C(s32 arg0, s32 arg1, s32 arg2) {
+    u16 a, d, b, c;
+    u16 m1, m2;
+    u32 inv, mask;
+    u16 t;
+
+    D_800F4AC8 = arg1;
+    D_800F4ACC = arg2;
+    if (arg0 < 0) {
+        return;
+    }
+    t = D_800F83BC;
+    m1 = D_8016375E & t;
+    mask = D_80163766;
+    inv = ~mask;
+    a = m1 & inv;
+    d = m1 & mask;
+    m2 = D_8016375E & D_800F83BE;
+    b = m2 & inv;
+    c = m2 & mask;
+    if (func_800B0EB4(arg0) != 0) {
+        u16 t1 = a;
+        u16 t2 = d;
+        a = b;
+        b = t1;
+        d = c;
+        c = t2;
+    }
+    D_800F83B0 = 1 << arg0;
+    D_800F83B4 = b;
+    D_800F83B6 = c;
+    D_800F83BA = d;
+    a &= ~D_800F7DCE;
+    D_800F83B8 = a;
+    D_800F83B2 = a;
+    D_800F83C0 = D_8016375A & D_800F83AE[0];
+    *(s32 *)D_800F83DC = D_8009D260[0];
+}
 
 void func_800B2B5C(s16 arg0, s16 arg1, s16 arg2) {
     Q8 q;
