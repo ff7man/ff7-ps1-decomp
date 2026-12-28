@@ -1462,7 +1462,37 @@ inc:
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_odin2/nonmatchings/text", func_801B4B98);
+void func_801B4B98(void) {
+    u16 *p;
+    u16 *new_var2;
+    s16 t;
+    s32 end;
+    u16 a3;
+    s16 new_var;
+    s32 v;
+    u16 res;
+
+    p = (u16 *)D_801F6260;
+    end = (s32)(D_801F6260 + 0x1000);
+loop:
+    a3 = (*p) & 0x8000;
+    new_var2 = p;
+    new_var = (*new_var2) >> 10;
+    t = (((((*p) & 0x1F) * 3) + ((((*p) >> 5) & 0x1F) * 4)) + (new_var & 0x1F));
+    v = (t + 4) / 8;
+    res = v;
+    if (res != 0) {
+        res = 0x1F - v;
+    } else if (a3 != 0) {
+        res = 0x1F;
+    }
+    *p = res | ((a3 | (res << 10)) | (res << 5));
+    p++;
+    res = ((s32)p) < end;
+    if (res) {
+        goto loop;
+    }
+}
 
 void func_801B4C38(void) {
     MgTask *p;
