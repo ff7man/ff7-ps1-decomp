@@ -1203,7 +1203,162 @@ void func_80039010(s32 arg0, s32 arg1) {
     func_80037988(arg0, arg1, 0xC8, 0xC9);
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_80039034);
+typedef struct {
+    u32 mask;
+    s16 volL;
+    s16 volR;
+    s16 modeL;
+    s16 modeR;
+    s16 padC;
+    s16 padE;
+    u16 pitch;
+    u16 unk12;
+    s32 reverb;
+    s32 pmon;
+    u16 adsr1;
+    u16 adsr2;
+    s32 noise;
+    s32 flag24;
+} MainSpuVoiceAttr;
+
+void func_80039034(void *attr) {
+    MainSpuVoiceAttr *arg0 = attr;
+    u16 volL;
+    s32 mode;
+    u16 volR;
+    u32 mask;
+    s32 all;
+    u16 t;
+
+    volL = 0;
+    volR = 0;
+    mask = arg0->mask;
+    all = (mask == 0);
+    if (all || (mask & 1)) {
+        if (all || (mask & 4)) {
+            switch (arg0->modeL) {
+                case 1: mode = 0x8000; break;
+                case 2: mode = 0x9000; break;
+                case 3: mode = 0xA000; break;
+                case 4: mode = 0xB000; break;
+                case 5: mode = 0xC000; break;
+                case 6: mode = 0xD000; break;
+                case 7: mode = 0xE000; break;
+                case 0:
+                    volL = arg0->volL;
+                    mode = 0;
+                    break;
+                default:
+                    volL = arg0->volL;
+                    mode = 0;
+                    break;
+            }
+        } else {
+            volL = arg0->volL;
+            mode = 0;
+        }
+        if (mode != 0) {
+            if (arg0->volL >= 0x80) {
+                volL = 0x7F;
+            } else if (arg0->volL < 0) {
+                volL = 0;
+            } else {
+                volL = arg0->volL;
+            }
+        }
+        D_8004AAF4[0xC0] = (volL & 0x7FFF) | mode;
+    }
+    if (all || (mask & 2)) {
+        if (all || (mask & 8)) {
+            switch (arg0->modeR) {
+                case 1: mode = 0x8000; break;
+                case 2: mode = 0x9000; break;
+                case 3: mode = 0xA000; break;
+                case 4: mode = 0xB000; break;
+                case 5: mode = 0xC000; break;
+                case 6: mode = 0xD000; break;
+                case 7: mode = 0xE000; break;
+                case 0:
+                    volR = arg0->volR;
+                    mode = 0;
+                    break;
+                default:
+                    volR = arg0->volR;
+                    mode = 0;
+                    break;
+            }
+        } else {
+            volR = arg0->volR;
+            mode = 0;
+        }
+        if (mode != 0) {
+            if (arg0->volR >= 0x80) {
+                volR = 0x7F;
+            } else if (arg0->volR < 0) {
+                volR = 0;
+            } else {
+                volR = arg0->volR;
+            }
+        }
+        D_8004AAF4[0xC1] = (volR & 0x7FFF) | mode;
+    }
+    if (all || (mask & 0x40)) {
+        D_8004AAF4[0xD8] = arg0->pitch;
+    }
+    if (all || (mask & 0x80)) {
+        D_8004AAF4[0xD9] = arg0->unk12;
+    }
+    if (all || (mask & 0x400)) {
+        D_8004AAF4[0xDA] = arg0->adsr1;
+    }
+    if (all || (mask & 0x800)) {
+        D_8004AAF4[0xDB] = arg0->adsr2;
+    }
+    if (all || (mask & 0x100)) {
+        if (arg0->reverb == 0) {
+            t = D_8004AAF4[0xD5];
+            t &= 0xFFFB;
+            D_8004AAF4[0xD5] = t;
+        } else {
+            t = D_8004AAF4[0xD5];
+            t |= 4;
+            D_8004AAF4[0xD5] = t;
+        }
+    }
+    if (all || (mask & 0x200)) {
+        if (arg0->pmon == 0) {
+            t = D_8004AAF4[0xD5];
+            t &= 0xFFFE;
+            D_8004AAF4[0xD5] = t;
+        } else {
+            t = D_8004AAF4[0xD5];
+            t |= 1;
+            D_8004AAF4[0xD5] = t;
+        }
+    }
+    if (all || (mask & 0x1000)) {
+        if (arg0->noise == 0) {
+            t = D_8004AAF4[0xD5];
+            t &= 0xFFF7;
+            D_8004AAF4[0xD5] = t;
+        } else {
+            t = D_8004AAF4[0xD5];
+            t |= 8;
+            D_8004AAF4[0xD5] = t;
+        }
+    }
+    if (all || (mask & 0x2000)) {
+        if (arg0->flag24 == 0) {
+            t = D_8004AAF4[0xD5];
+            t &= 0xFFFD;
+            D_8004AAF4[0xD5] = t;
+        } else {
+            t = D_8004AAF4[0xD5];
+            t |= 2;
+            D_8004AAF4[0xD5] = t;
+        }
+    }
+}
 
 void func_800393C8(s32 arg0, s32 arg1, s32 arg2) {
     volatile s32 i;

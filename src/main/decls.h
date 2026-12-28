@@ -1668,7 +1668,7 @@ extern volatile u32 *D_80062D2C;
 extern MainDrPrim5 D_800965F0;
 typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } MainSVec;
 typedef struct { u8 pad0[0x20]; MainSVec v[4]; MainSVec n[4]; s32 vtab; s32 ntab; u16 vi[4]; u16 ni[4]; } MainTmdPrim;
-s32 func_80047318(s32, void *);
+s32 func_80047318(void *arg0, void *arg1);
 void *func_80046DB4(MainTmdPrim *arg0);
 s32 func_80045654(Rect16 *arg0, u32 *arg1);
 s32 func_80045400(Rect16 *arg0, u32 *arg1);
