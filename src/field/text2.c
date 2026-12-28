@@ -2745,7 +2745,140 @@ u8 func_800ABA34(void) {
     return D_800E0638[D_80071C20];
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text2", func_800ABA70);
+extern u8 D_8009C6D8;
+extern u8 D_8009D58E[];
+extern u8 D_8009AC2F;
+extern s16 D_800965E0;
+extern u8 D_80062F1B;
+extern u8 D_80062F19;
+extern u8 D_800716D0;
+extern u8 D_8007EBC8;
+extern s16 D_8007E774;
+typedef struct { u16 f0; u16 a[5]; u16 fC; u16 fE; u16 f10; u16 f12; u16 f14; } FdEnc;
+
+void func_800ABA70(void) {
+    FdEnc *p;
+    u16 val;
+    u8 r;
+    s32 sum;
+    s32 tmp;
+    s32 i;
+    s16 *sp;
+
+    if (((u8 *)D_8009AC30)[0] == 0) {
+        p = (FdEnc *)D_80071A54;
+    } else {
+        p = (FdEnc *)(D_80071A54 + 0x18);
+    }
+
+    D_8009C6D8 += 0x20;
+    if (D_8009C6D8 != 0) {
+        return;
+    }
+
+    func_800262D8();
+    D_8009D58E[0] += 1;
+    if (D_8009D58E[0] == 0) {
+        if (D_8009D58E[1] != 0xFF) {
+            D_8009D58E[1] += 1;
+        }
+    }
+
+    val = p->f0;
+    if (!(val & 1)) {
+        return;
+    }
+    if (D_80114488 != 0) {
+        return;
+    }
+    if (D_8009AC2F != 0) {
+        return;
+    }
+
+    D_8007173C += (s32)D_80074F14[D_800965E0 * 66] / (s32)(val >> 8);
+    r = func_800AB9C8();
+    if (r < (D_80062F1B & 0x7F)) {
+        D_800716D0 = 4;
+    } else {
+        D_800716D0 = 0;
+    }
+
+    r = func_800AB9C8();
+    if (r >= ((u32)((u16)D_8007173C * D_80062F19) >> 12)) {
+        return;
+    }
+
+    func_800A1498();
+    D_8009ABF5 = 2;
+    D_8007EBC8 = 1;
+    r = func_800ABA34() >> 2;
+
+    if ((D_80062F1B & 0x80) == 0) {
+        sum = (s16)p->fE >> 10;
+    } else {
+        sum = (s16)p->fE >> 11;
+    }
+    if (r < (u8)sum) {
+        D_800716D0 = 0;
+        D_8009ABF6 = p->fE & 0x3FF;
+        return;
+    }
+
+    if ((D_80062F1B & 0x80) == 0) {
+        sum += (s16)p->f10 >> 10;
+    } else {
+        sum += (s16)p->f10 >> 11;
+    }
+    if (r < (u8)sum) {
+        D_800716D0 = 0;
+        D_8009ABF6 = p->f10 & 0x3FF;
+        return;
+    }
+
+    tmp = sum + ((s16)p->f12 >> 10);
+    if (r < (u8)tmp) {
+        D_8009ABF6 = p->f12 & 0x3FF;
+        return;
+    }
+
+    if ((D_80062F1B & 0x80) == 0) {
+        sum = tmp + ((s16)p->f14 >> 10);
+    } else {
+        sum = tmp + ((s16)p->f14 >> 11);
+    }
+    if (r < (u8)sum) {
+        D_8009ABF6 = p->f14 & 0x3FF;
+        return;
+    }
+
+    sum = 0;
+    r = func_800ABA34() >> 2;
+    D_8009ABF6 = p->fC & 0x3FF;
+    for (i = 0; i < 5; i++) {
+        sum += (s16)p->a[i] >> 10;
+        if (r < (u8)sum) {
+            D_8009ABF6 = p->a[i] & 0x3FF;
+            break;
+        }
+    }
+
+    sp = (s16 *)&D_8009ABF6;
+    if (*sp != D_8007E774) {
+        D_8007E774 = *sp;
+        return;
+    }
+    sum = 0;
+    r = func_800ABA34() >> 2;
+    *sp = p->fC & 0x3FF;
+    for (i = 0; i < 5; i++) {
+        sum += (s16)p->a[i] >> 10;
+        if (r < (u8)sum) {
+            D_8009ABF6 = p->a[i] & 0x3FF;
+            D_8007E774 = D_8009ABF6;
+            return;
+        }
+    }
+}
 
 void func_800ABF0C(SPRT16 *p, void *arg1) {
     s16 i;
