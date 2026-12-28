@@ -69,7 +69,7 @@ extern s16 D_801C8650[];
 extern s16 D_801C864E;
 extern u8 D_801C864C[];
 M2C_UNK func_801B2278();
-M2C_UNK func_801B24C8();
+s32 func_801B24C8(MgSVec *arg0);
 void func_801B2C64(void);
 typedef struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; s16 unk18; s16 unk1A; s16 unk1C; s16 unk1E; } MgTask;
 M2C_UNK func_800D4484(s32, M2C_UNK);
@@ -192,5 +192,12 @@ extern s32 D_801C87EC;
 extern s32 D_801C87F0;
 extern MgVec D_801C87F4;
 extern MgVec D_801C8804;
+typedef struct { u32 tag; u32 r0; s32 xy0; u32 uv0; u32 r1; s32 xy1; u32 uv1; u32 r2; s32 xy2; u32 uv2; u32 r3; s32 xy3; u32 uv3; } CatPoly;
+typedef struct { MgSVec *v[4]; CatPoly poly[2]; } CatCell;
+typedef struct { u8 pad[0x2C]; s32 flag; } CatMat;
+extern s32 D_801C8638[3];
+extern CatMat *D_801C8644;
+extern s32 D_801C8648;
+extern CatCell D_801D9A90[0x20][0x10];
 
 #endif /* MAGIC_CATASTRO_DECLS_H */

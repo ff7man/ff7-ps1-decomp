@@ -683,7 +683,57 @@ void func_801B2020(MgSVec *arg0, u16 *arg1) {
 
 INCLUDE_ASM("../asm/us/magic_catastro/nonmatchings/text", func_801B2278);
 
-INCLUDE_ASM("../asm/us/magic_catastro/nonmatchings/text", func_801B24C8);
+s32 func_801B24C8(MgSVec *arg0) {
+    s32 i;
+    s32 j;
+    s32 row_off;
+    s32 cell_off;
+    CatCell *p;
+    CatCell *base;
+    u32 poly_base;
+    CatCell *cell;
+    CatPoly *poly;
+    u32 *ot;
+    u32 mask;
+    u32 t;
+
+    D_801C8638[0] = arg0->vx;
+    D_801C8638[1] = arg0->vy;
+    D_801C8638[2] = arg0->vz;
+    func_8003A63C(D_800FA63C, D_801C8638 - 5, (MgMat *)D_801C8644);
+    func_8003B48C((MgMat *)D_801C8644);
+    func_8003B51C((MgMat *)D_801C8644);
+
+    i = 0;
+    base = D_801D9A90[0];
+    poly_base = (u32)base + 0x10;
+    mask = 0xFFFFFF;
+    row_off = 0;
+    for (; i < 0x20; i++, row_off += sizeof(CatCell) * 0x10) {
+        j = 0;
+        cell_off = row_off;
+        p = base;
+        for (; j < 0x10; j++, cell_off += sizeof(CatCell), p++) {
+            gte_ldv3_m(*(MgSVec **)((u8 *)D_801D9A90 + cell_off), *(MgSVec **)((u8 *)D_801D9A90 + cell_off + 4), *(MgSVec **)((u8 *)D_801D9A90 + cell_off + 8));
+            gte_rtpt();
+            gte_stflg_mk(&D_801C8644->flag);
+            if (!(D_801C8644->flag & 0x60000)) {
+                cell = (CatCell *)((u32)row_off + (u32)p);
+                gte_stsxy3_mm(&cell->poly[D_801C8648].xy0, &cell->poly[D_801C8648].xy1, &cell->poly[D_801C8648].xy2);
+                gte_ldv0(*(MgSVec **)((u8 *)D_801D9A90 + cell_off + 0xC));
+                gte_rtps();
+                gte_stsxy_m(&cell->poly[D_801C8648].xy3);
+                poly = (CatPoly *)((cell_off + D_801C8648 * sizeof(CatPoly)) + poly_base);
+                ot = (u32 *)(D_801517C0 + 0x4078);
+                t = *ot;
+                poly->tag = (poly->tag & 0xFF000000) | (t & mask);
+                *ot = (*ot & 0xFF000000) | ((u32)&cell->poly[D_801C8648] & mask);
+            }
+        }
+    }
+    D_801C8648 ^= 1;
+    return D_801C8648;
+}
 
 INCLUDE_ASM("../asm/us/magic_catastro/nonmatchings/text", func_801B27BC);
 
