@@ -14,6 +14,14 @@ extern s32 D_80062E40;
 extern struct { s16 id; s16 qty; u16 flag; } D_8009D808[];
 extern struct { s8 a; s8 pad[0xF]; } D_801636B8[];
 extern struct { s16 a; s8 pad[0xE]; } D_80163658[];
+extern u8 D_800F5BC7[];
+extern u8 D_800F5BE1[];
+extern u16 D_800F5BF4[];
+extern struct { u8 pad[0x20]; } D_800F652C[];
+extern u32 D_800F83E4[];
+extern u32 D_800F8410[];
+u8 *func_800A5E0C(u8 *, u8 *, u16 *);
+u8 *func_800A5F90(s32);
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/text2", func_80013C9C);
 
