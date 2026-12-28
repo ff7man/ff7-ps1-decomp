@@ -1325,7 +1325,7 @@ extern BtlGB D_800F83DC[];
 extern MgMat D_800A0D98;
 extern s8 D_800F021C;
 void func_800E3E10(void);
-void func_800D9BF4(s32);
+void func_800D9BF4(s16);
 void func_800E368C(s32 arg0, s32 arg1, s32 arg2);
 void func_800BE86C(s16 arg0, u8 arg1, u8 *arg2);
 extern u8 D_800F4B00;
@@ -1976,4 +1976,9 @@ extern u8 D_800F531C[][0x40];
 
 extern u8 D_8015190D;
 extern u8 D_8015190E;
+extern s16 D_800F32C4;
+extern s16 D_800F32C6;
+extern s16 D_800F32C8;
+typedef struct { u8 pad0[16]; s16 x10; s16 x12; s16 x14; s16 x16; u8 pad18[0x440 - 0x18]; } BtlE1C;
+
 #endif /* BATTLE_DECLS_H */
