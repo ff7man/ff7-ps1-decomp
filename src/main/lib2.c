@@ -1,5 +1,10 @@
 #include "common.h"
 #include "main/decls.h"
+extern char D_800107AC[];
+extern char D_800107BC[];
+extern s32 D_8006E138;
+extern s32 D_8006E13C;
+extern char *D_8006E140;
 
 /* Declared here otherwise than in the other files (tools/work.py). */
 M2C_UNK func_80043F6C(Rect16 *, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -323,7 +328,44 @@ s32 func_8003F644(void) {
     return -(func_8003E9DC(0, 0) != 2);
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib2", func_8003F830);
+s32 func_8003F830(arg0)
+s32 arg0;
+{
+    s32 ret;
+    char *t4;
+    char **p140;
+    s32 i0, i1;
+    s32 to;
+    char **tb;
+
+    D_8006E138 = func_8003CEDC(-1) + 0x3C0;
+    D_8006E13C = 0;
+    D_8006E140 = "CD_datasync";
+    tb = D_8005164C;
+    do {
+        if ((D_8006E138 < func_8003CEDC(-1)) || (D_8006E13C++ > 0x3C0000)) {
+            func_80042D48(D_800107AC);
+            p140 = &D_8006E140;
+            i0 = ((volatile u8 *)&D_80051904)[0];
+            i1 = ((volatile u8 *)&D_80051904)[1];
+            t4 = D_800516CC[i1];
+            func_80042DC8(D_800107BC, *p140, tb[D_80051649], D_800516CC[i0], t4);
+            func_8003F420();
+            to = -1;
+        } else {
+            to = 0;
+        }
+        if (to != 0) {
+            return -1;
+        }
+        if (*D_80051930 & 0x01000000) {
+            ret = 1;
+        } else {
+            return 0;
+        }
+    } while (arg0 == 0);
+    return ret;
+}
 
 s32 func_8003F99C(arg0, arg1) {
     volatile u8 *q;
