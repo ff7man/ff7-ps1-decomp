@@ -1,6 +1,11 @@
 #include "common.h"
 #include "battle/decls.h"
 
+/* Declared here otherwise than in the other files (tools/work.py). */
+extern s16 D_801516FC[];
+s32 func_800E6DCC(s16 arg0, s16 arg1, s16 arg2);
+extern s16 D_801516FE[];
+
 s32 func_800E5F30(void) {
     s32 i;
     s32 ret;
@@ -368,7 +373,98 @@ void func_800E6B94(void) {
     D_800F38A9 = D_800F38A7;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text3", func_800E6DCC);
+s32 func_800E6DCC(s16 arg0, s16 arg1, s16 arg2) {
+    s16 sp00[12];
+    s16 sp18[12];
+    s16 sp30[12];
+    s16 best;
+    s16 t6;
+    s16 t5;
+    s16 t4, t3;
+    s16 t1, t2;
+    s16 i;
+
+
+    t6 = 0;
+    t5 = 0;
+    t4 = D_801516FC[arg0 * 4];
+    t3 = D_801516FE[arg0 * 4];
+    for (i = 0; i < 12; i++) {
+        if (i != arg0 && !(arg1 == 1 && i >= 3) && !(arg1 == 2 && i < 3) && ((D_801516F8 >> i) & 1)) {
+            s16 ok;
+            t1 = D_801516FC[i * 4];
+            t2 = D_801516FE[i * 4];
+            switch (arg2) {
+            case 0: {
+                s32 dx = abs(t4 - t1);
+                s32 dy = abs(t3 - t2);
+                ok = 0;
+                if (dy >= dx) ok = (t3 >= t2);
+                break;
+            }
+            case 4: {
+                s32 dx = abs(t4 - t1);
+                s32 dy = abs(t3 - t2);
+                ok = 0;
+                if (dy >= dx) ok = (t2 >= t3);
+                break;
+            }
+            case 2: {
+                s32 dx = abs(t4 - t1);
+                s32 dy = abs(t3 - t2);
+                ok = 0;
+                if (dx >= dy) ok = (t1 >= t4);
+                break;
+            }
+            case 6: {
+                s32 dx = abs(t4 - t1);
+                s32 dy = abs(t3 - t2);
+                ok = 0;
+                if (dx >= dy) ok = (t4 >= t1);
+                break;
+            }
+            case 1:
+                ok = 0;
+                if (t3 >= t2) ok = (t1 >= t4);
+                break;
+            case 7:
+                ok = 0;
+                if (t3 >= t2) ok = (t4 >= t1);
+                break;
+            case 3:
+                ok = 0;
+                if (t2 >= t3) ok = (t1 >= t4);
+                break;
+            case 5:
+                ok = 0;
+                if (t2 >= t3) ok = (t4 >= t1);
+                break;
+            }
+            if (ok) {
+                sp00[t6] = i;
+                sp18[t6] = t1;
+                sp30[t6] = t2;
+                t6++;
+            }
+        }
+    }
+    if (t6 == 0) {
+        return arg0;
+    } else {
+        s16 min_d = 0x7D00;
+        for (i = 0; i < t6; i++) {
+            s32 dx = abs(t4 - sp18[i]);
+            s32 dy = abs(t3 - sp30[i]);
+            s16 d;
+            d = (dx + dy) >> 1;
+            if (d < min_d) {
+                min_d = d;
+                best = sp00[i];
+            }
+        }
+        return best;
+    }
+}
 
 void func_800E7170(void) {
     s16 s0;
