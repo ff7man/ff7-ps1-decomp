@@ -63,7 +63,7 @@ void func_8003B35C(MgMat *, MgVec *);
 MgMat *func_8003A63C(MgMat *, MgMat *, MgMat *);
 void func_8003B48C(MgMat *);
 void func_8003B51C(MgMat *);
-s32 func_801B115C(void *, s32);
+s32 func_801B115C(void *arg0, s32 arg1);
 void func_800D5138(s32);
 void func_800D51D4(s32);
 void func_800D5774(s32);

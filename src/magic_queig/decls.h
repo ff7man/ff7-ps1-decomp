@@ -81,7 +81,7 @@ extern u16 D_801CD50C[];
 s32 func_80042DA8(void);
 void func_8003A28C(MgSVec *, MgSVec *, s32, s32);
 void func_800D5774(s32);
-s32 func_801B1898(void *, s32);
+s32 func_801B1898(void *arg0, s32 arg1);
 typedef struct { u32 addr : 24; u32 len : 8; } QgTag;
 typedef struct { QgTag tag; u8 r0; u8 g0; u8 b0; u8 code; s32 xy0; s32 uvclut0; s32 xy1; s32 uvtp1; s32 xy2; u16 uv2; u16 pad; } QgPolyFT3;
 typedef struct { u16 idx[3]; u16 pad6; u32 w8; u16 uv1; u16 uv2; } QgShEnt;

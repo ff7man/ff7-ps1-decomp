@@ -424,7 +424,26 @@ QgShEnt4 *func_801B1100(QgShCtx4 *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
     return r;
 }
 
-INCLUDE_ASM("../asm/us/magic_queig/nonmatchings/text", func_801B1898);
+s32 func_801B1898(void *arg0, s32 arg1) {
+    u8 *p;
+    s32 off;
+    u32 *q;
+    u8 *sp_addr;
+    QgShEnt *ret;
+
+    p = *(u8 **)arg0;
+    off = *(s32 *)p;
+    p += 4;
+    q = (u32 *)(p + off);
+    ((QgShCtx *)arg0)->w10 = *q & 0xFFFF0000;
+    ((QgShCtx *)arg0)->cnt = 0;
+    sp_addr = (u8 *)0x1F8003FC;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    ret = func_801B06B8((QgShCtx *)arg0, p, (u16 *)q, arg1);
+    func_801B1100((QgShCtx4 *)arg0, p, (u16 *)ret, arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return (s32)((QgShCtx *)arg0)->prim;
+}
 
 void func_801B1938(void) {
     MgSVec rot;
