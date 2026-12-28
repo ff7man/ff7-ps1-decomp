@@ -281,5 +281,15 @@ extern s32 D_800B7468;
 extern s32 D_800B746C;
 extern s32 D_800B7470;
 extern s32 D_800B7474;
+void func_800AAF1C(s32 arg0);
+void func_8003BF8C(s16 *, ChoMat *);
+void func_800AE534(ChoPrim *);
+extern s32 D_800B14A8;
+extern s32 D_800B14AC;
+extern s32 D_800B14B0;
+extern s32 D_800B15A4;
+extern s32 D_800B7444;
+extern s32 D_800B7448;
+extern s32 D_800B744C;
 
 #endif /* CHOCOBO_DECLS_H */

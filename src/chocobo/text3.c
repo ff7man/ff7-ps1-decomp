@@ -646,7 +646,136 @@ void func_800AAC00(u32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("../asm/us/chocobo/nonmatchings/text3", func_800AAF1C);
+void func_800AAF1C(s32 arg0) {
+    ChoMat sp10;
+    s16 sp30[3];
+    ChoVec sp38;
+    ChoPrimB *p;
+    ChoRacer *r;
+    s32 flag;
+    u32 pad;
+    u8 *base;
+    s32 *p44;
+    s32 *pA4;
+    ChoGfx **pg;
+
+    {
+        ChoRacer *tbl = D_800B75CC;
+        sp30[2] = 0x800;
+        sp30[0] = 0;
+        sp30[1] = 0;
+        r = &tbl[arg0];
+    }
+    func_8003BF8C(sp30, &sp10);
+    p44 = &D_800B7444;
+    sp38.vx = D_800B744C;
+    sp38.vy = D_800B7448;
+    sp38.vz = *p44;
+    func_8003B32C(&sp10, &sp38);
+    func_8003B48C(&sp10);
+    func_8003B51C(&sp10);
+    func_8003AE38();
+
+    flag = (r->f4C == 2);
+    p = (ChoPrimB *) &D_800B1254->prims[r->f92];
+    base = p->f1C + p->f1A;
+
+    if ((D_800B7534 & 2) != 0) {
+        pad = (u32) D_800B7534 >> 16;
+        if (pad & 0x8000) {
+            s32 *t = &D_800B14AC;
+            (*t)++;
+        }
+        if (pad & 0x2000) {
+            s32 *t = &D_800B14AC;
+            (*t)--;
+        }
+        if (pad & 0x1000) {
+            s32 *t = &D_800B14A8;
+            (*t)++;
+        }
+        if (pad & 0x4000) {
+            s32 *t = &D_800B14A8;
+            (*t)--;
+        }
+        if (pad & 4) {
+            s32 *t = &D_800B14B0;
+            (*t)++;
+        }
+        if (pad & 1) {
+            s32 *t = &D_800B14B0;
+            (*t)--;
+        }
+        if (pad & 8) {
+            *p44 -= 20;
+            if (*p44 < 150) {
+                *p44 = 150;
+            }
+        }
+        if (pad & 2) {
+            s32 *t = &D_800B7444;
+            *t += 20;
+            if (*t > 0x800) {
+                *t = 0x800;
+            }
+        }
+        if (pad & 0x80) {
+            s32 *t = &D_800B744C;
+            *t -= 20;
+            if (*t < -0x400) {
+                *t = -0x400;
+            }
+        }
+        if (pad & 0x20) {
+            s32 *t = &D_800B744C;
+            *t += 20;
+            if (*t > 0x400) {
+                *t = 0x400;
+            }
+        }
+        if (pad & 0x10) {
+            s32 *t = &D_800B7448;
+            *t -= 20;
+            if (*t < -0x400) {
+                *t = -0x400;
+            }
+        }
+        if (pad & 0x40) {
+            s32 *t = &D_800B7448;
+            *t += 20;
+            if (*t > 0x400) {
+                *t = 0x400;
+            }
+        }
+        if (pad & 0x100) {
+            D_800B7444 = 900;
+            D_800B7448 = 240;
+            D_800B744C = 320;
+        }
+    } else if (D_800B7538 & 2) {
+        s32 *t = &D_800B14AC;
+        (*t)++;
+    }
+
+    pg = &D_800B1254;
+    pA4 = &D_800B15A4;
+    (*pg)->prims[r->f90].r = p->r = -D_800B14A8;
+    (*pg)->prims[r->f90].g = p->g = -D_800B14AC;
+    (*pg)->prims[r->f90].b = p->b = -D_800B14B0;
+
+    *pA4 += 0x100;
+    if ((*pA4 >> 8) >= *(u16 *)(base + (flag * 16))) {
+        *pA4 &= 0xFF;
+    }
+
+    *(s32 *)0x1F800000 = 3;
+    func_800AF11C(p, &sp10, flag, *pA4 >> 8);
+    func_800AE534((ChoPrim *) p);
+    *(s32 *)0x1F800000 = 3;
+    func_800AF11C((ChoPrimB *) &(*pg)->prims[r->f90], &sp10, flag, *pA4 >> 8);
+    func_800AE534(&(*pg)->prims[r->f90]);
+    func_8003AED8();
+}
 
 void func_800AB410(void) {
     s32 t[2][16];
