@@ -12,7 +12,7 @@ s32 func_80036FFC();
 s32 func_800373AC();
 s32 func_80038FB8();
 void func_800297A4(u32 *arg0, u32 *arg1);
-s32 func_800294BC();
+void func_800294BC(void);
 s32 func_80042BC0();
 s32 func_80042C98();
 extern void func_80030234();
@@ -27,6 +27,7 @@ void func_80028E00(s32 arg0, s16 arg1, u32 value, s32 n, u8 clut);
 void func_800285AC(s16 arg0, s16 arg1, s32 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6);
 void func_80027408(MainGauge *arg0);
 void func_80029114(s32 arg0, s32 arg1, u32 value, s32 n, u8 clut);
+extern s32 D_80083338;
 
 void func_80026A00(s32 arg0) {
     D_80062FC4 = arg0;
@@ -863,7 +864,112 @@ void func_800294A4(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/text5", func_800294BC);
+void func_800294BC(void) {
+    u8 *ch;
+    u8 *p;
+    u16 i;
+
+    D_8009A104->unk0 = 1;
+    D_80062F5C = 0x7F0000;
+    D_80062FD4 = 0x7FFF0000;
+    D_800833DE = 0;
+    D_8008337E = 0;
+    D_8009A1AE = 0;
+    D_8009A14E = 0;
+    D_80083398 = 0;
+    D_80083338 = 0;
+    D_80099FCC = 0;
+    D_8009A168 = 0;
+    D_8009A108 = 0;
+    D_80062F68 = 0;
+    D_80062F00 = 0;
+    D_80099FDC = 0;
+    D_8009A118 = 0;
+    D_80062FCC = 0;
+    D_80062F44 = 0;
+    D_80062F40 = 0;
+    D_80062FE4 = 0;
+    D_80062F48 = 0;
+    D_80062FE8 = 0;
+    D_80099FF4 = 0;
+    D_8009A138 = 0;
+    D_80099FF0 = 0;
+    D_8009A134 = 0;
+    D_80099FEC = 0;
+    D_8009A130 = 0;
+    *(s16 *)D_80081DC8 = 0;
+    D_8009A15E = 0;
+    D_8009A15C = 0;
+    D_8009A15A = 0;
+    D_8009A162 = 0;
+    D_8009A154 = 0;
+    D_8009A144 = 0;
+    D_8009A140 = 0;
+    {
+        u32 *c578 = D_8009C578;
+        *c578 = 0x3FCF;
+    }
+    D_8009C57E = 0x3FFF;
+    D_8009C57C = 0x3FFF;
+    D_8009C580 = 0;
+    D_8009C582 = 0;
+    D_8009C58A = 0x7FFF;
+    D_8009C588 = 0x7FFF;
+    D_8009C58C = 0;
+    D_8009C590 = 1;
+    D_8009C596 = 0;
+    D_8009C594 = 0;
+    D_8009C598 = 0;
+    D_8009C59C = 0;
+    func_80039034(D_8009C578);
+    p = (u8 *)D_8009C5A0;
+    ch = (u8 *)D_80096608;
+    D_80062FB8 = 0;
+    D_80062F78 = 0;
+    D_80062F8C = 0;
+    D_80063010 = 0;
+    D_80062FD8 = 0;
+    D_80062F68 = 0;
+    D_80062FF8 = 0;
+    D_80062F70 = 0x40;
+    i = 0;
+    do {
+        *(s16 *)(p + 8) = 0;
+        *(s32 *)(p + 4) = 0;
+        *(s32 *)(ch + 0x50) = 0;
+        *(s32 *)(ch + 0x38) = 0;
+        *(s32 *)(ch + 0xDC) = i;
+        *(s16 *)(ch + 0x54) = 0;
+        func_80039450(i, 0U, 0, 0, 0U);
+        i++;
+        ch += sizeof(AkaoChannel);
+        *(s32 *)p = 0x7F0000;
+        p += 12;
+    } while (i < 24);
+    ch = (u8 *)&D_80099788;
+    i = 16;
+    do {
+        *(s16 *)(ch + 0x5A) = 0;
+        *(s32 *)(ch + 0x3C) = 0;
+        *(s16 *)(ch + 0x5E) = 0;
+        *(s32 *)(ch + 0x50) = 0;
+        *(s32 *)(ch + 0x38) = 0;
+        *(s32 *)(ch + 0x28) = i;
+        *(s32 *)(ch + 0xDC) = i;
+        i++;
+        *(s16 *)(ch + 0x54) = 1;
+        *(s16 *)(ch + 0xC6) = 0x7F00;
+        ch += sizeof(AkaoChannel);
+    } while (i < 24);
+    D_80099FE8 = 1;
+    D_80099FD8 = 0;
+    D_80099FD4 = 0;
+    D_80099FD0 = 0;
+    D_8009A114 = 0;
+    D_8009A110 = 0;
+    D_8009A10C = 0;
+    D_80099FE0 = 0x66A80000;
+}
 
 void func_800297A4(u32 *arg0, u32 *arg1) {
     u32 *d;

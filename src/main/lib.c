@@ -1824,7 +1824,7 @@ void *func_8003D258(void) {
     u8 *b;
     s32 off;
 
-    p = &D_800504AC;
+    p = (u16 *)&D_800504AC;
     if (*p != 0) {
         return 0;
     }
@@ -1859,7 +1859,7 @@ s32 func_8003D334(void) {
     s32 m;
     u32 flags;
 
-    base = &D_800504AC;
+    base = (u16 *)&D_800504AC;
     if (*base == 0) {
         func_80042DC8("unexpected interrupt(%04x)\n", *D_80051538);
         func_80042AB0();
@@ -1957,7 +1957,7 @@ u16 *func_8003D670(void) {
     volatile u16 *s;
     volatile s32 *r;
 
-    p = &D_800504AC;
+    p = (u16 *)&D_800504AC;
     if (*p == 0) {
         return 0;
     }
@@ -1979,7 +1979,7 @@ u16 *func_8003D71C(void) {
     u16 *p;
     u16 *r;
 
-    p = &D_800504AC;
+    p = (u16 *)&D_800504AC;
     if (*p == 0) {
         func_80042AD0((u8 *) p + 0x38);
         *p = 1;
@@ -2049,7 +2049,38 @@ M2C_UNK *func_8003D8F8(void) {
     return &func_8003DACC;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_8003D948);
+void func_8003D948(void) {
+    void (*fn)(void);
+    s32 var_s0;
+    u32 var_s1;
+
+    var_s1 = ((u32)*D_80051570 >> 0x18) & 0x7F;
+    if (var_s1 != 0) {
+        do {
+            var_s0 = 0;
+            while (var_s1 != 0 && var_s0 < 7) {
+                if (var_s1 & 1) {
+                    *D_80051570 &= (1 << (var_s0 + 0x18)) | 0xFFFFFF;
+                    fn = (void (*)(void))D_80051574[var_s0];
+                    if (fn != NULL) {
+                        fn();
+                    }
+                }
+                var_s0 += 1;
+                var_s1 >>= 1;
+            }
+            var_s1 = ((u32)*D_80051570 >> 0x18) & 0x7F;
+        } while (var_s1 != 0);
+    }
+    if (((*D_80051570 & 0xFF000000) == 0x80000000) || (*D_80051570 & 0x8000)) {
+        func_80042DC8("DMA bus error: code=%08x\n", *D_80051570);
+        var_s0 = 0;
+        do {
+            func_80042DC8("MADR[%d]=%08x\n", var_s0, *(volatile s32 *)((u8 *)D_80051594 + var_s0 * 0x10));
+            var_s0 += 1;
+        } while (var_s0 < 7);
+    }
+}
 
 s32 func_8003DACC(s32 arg0, s32 arg1) {
     s32 old;

@@ -237,7 +237,7 @@ extern M2C_UNK D_80116358;
 extern struct { u8 pad[0xAA]; s16 unkAA; s16 unkAC; u8 padAE[4]; s16 unkB2; s16 unkB4; u8 padB6[4]; s16 unkBA; s16 unkBC; u8 padBE[4]; s16 unkC2; s16 unkC4; } *D_801163E8;
 void func_800AEB88(s32 arg0);
 s32 func_80042DA8();
-M2C_UNK func_800AECE4(s32, s32, u8, u8);
+void func_800AECE4();
 extern struct { u16 h; u8 pad[8]; } D_80110046[];
 extern struct { u8 a; u8 b; u8 pad[8]; } D_8011004C[];
 void func_800A7DA0(s32 arg0);
