@@ -5980,7 +5980,88 @@ void func_800B01EC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x70) = (s32) (M2C_FIELD(arg0, s32 *, 0x70) + 0x1000);
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800B027C);
+typedef struct { u16 f0; u16 f2; u8 pad4[0x20]; s32 f24; s32 f28; s32 f2C; s32 f30; void (*f34)(); u8 pad38[0x10]; } Sb2BlockD8;
+extern Sb2BlockD8 D_800DFD28;
+typedef struct { u8 flag; s8 unk1; u16 unk2; Sb2Block48 unk4; u8 pad4C[0x20]; s32 unk6C; s32 unk70; s32 unk74; s32 unk78; u8 pad7C[8]; s16 unk84; s16 unk86; s16 unk88; s16 unk8A; } Sb2SlotB;
+typedef struct { u8 flag; s8 unk1; u16 unk2; u8 pad4[0x24]; s32 unk28; s32 unk2C; s32 unk30; u8 pad34[8]; void *unk3C; void *unk40; void *unk44; u8 pad48[0x28]; s32 unk70; } Sb2ArgB027C;
+void func_800B0788(Sb2Fx *p);
+void func_800B0748(Sb2A *p);
+
+static inline Sb2SlotB *alloc_slot_b027c(u16 id) {
+    u8 one = 1;
+    s32 n = 0x1F;
+    s32 i = D_801050F0;
+    Sb2SlotB *p;
+    Sb2SlotB *s;
+
+    do {
+        p = (Sb2SlotB *)((u8 *)&D_80103F70 + i * 0x8C);
+        if (p->flag == 0) {
+            D_801050F0 = (i + 1) & 0x1F;
+            s = p;
+            goto found;
+        }
+        i = (i + 1) & 0x1F;
+    } while (--n != -1);
+    s = NULL;
+found:
+    if (s != NULL) {
+        s->flag = one;
+        s->unk1 = 0;
+        s->unk2 = id;
+        s->unk4 = *(Sb2Block48 *)&D_800DFD28;
+        s->unk6C = 0;
+        s->unk70 = 0;
+        s->unk74 = 0;
+        s->unk78 = 0;
+        s->unk84 = 0;
+        s->unk86 = 0;
+        s->unk88 = 0;
+        s->unk8A = 0;
+    }
+    return s;
+}
+
+void func_800B027C(Sb2ArgB027C *arg0) {
+    Sb2ArgB027C *s0;
+    Sb2ArgB027C *s1;
+    s32 y;
+
+    D_800DFD28.f0 = 0xD8;
+    D_800DFD28.f2 = 0xD9;
+    D_800DFD28.f24 = arg0->unk28;
+    y = arg0->unk2C;
+    D_800DFD28.f28 = y;
+    D_800DFD28.f2C = arg0->unk30;
+    D_800DFD28.f30 = y + 0x600000;
+    D_800DFD28.f34 = (void (*)())func_800B0788;
+    s0 = (Sb2ArgB027C *)alloc_slot_b027c(arg0->unk2);
+
+    D_800DFD28.f0 = 0;
+    D_800DFD28.f2 = 0;
+    D_800DFD28.f34 = (void (*)())func_800B0748;
+    s1 = (Sb2ArgB027C *)alloc_slot_b027c(arg0->unk2);
+
+    s0->unk3C = s1;
+    D_800DFD28.f0 = 0xDC;
+    D_800DFD28.f2 = 0;
+    D_800DFD28.f24 = arg0->unk28;
+    D_800DFD28.f28 = arg0->unk2C - 0x22000;
+    D_800DFD28.f2C = arg0->unk30 - 0x80000;
+    D_800DFD28.f34 = NULL;
+    s1 = (Sb2ArgB027C *)alloc_slot_b027c(arg0->unk2);
+
+    s0->unk40 = s1;
+    s1->unk70 = 0xFFFE8000;
+
+    D_800DFD28.f0 = 0xDD;
+    D_800DFD28.f2 = 0;
+    D_800DFD28.f34 = NULL;
+    s1 = (Sb2ArgB027C *)alloc_slot_b027c(arg0->unk2);
+
+    s0->unk44 = s1;
+    s1->unk70 = 0xFFFE2000;
+}
 
 void func_800B0748(Sb2A *p) {
     u16 r;
