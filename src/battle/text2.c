@@ -4511,7 +4511,31 @@ void func_800C5004(s32 arg0, s32 arg1, s32 arg2) {
     func_800C5040(arg0 & 0xFF, arg1 & 0xFF, arg2 & 0xFF, 2, D_801517C0 + 0x40EC);
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C5040);
+u8 *func_800C5040(u8 arg0, u8 arg1, u8 arg2, s32 arg3, BtlTag *arg4) {
+    u8 *dm = D_80163C74;
+    u8 *p;
+
+    func_80044A68(dm, 1, 0, (arg3 & 3) << 5, 0);
+    p = dm + 0x120;
+    func_800468E8(p);
+    func_80046848(p, 1);
+    p[4] = arg0;
+    p[5] = arg1;
+    p[6] = arg2;
+    *(u16 *)(p + 0x8) = 0;
+    *(u16 *)(p + 0xA) = 8;
+    *(u16 *)(p + 0xC) = 0x140;
+    *(u16 *)(p + 0xE) = 8;
+    *(u16 *)(p + 0x10) = 0;
+    *(u16 *)(p + 0x12) = 0xA6;
+    *(u16 *)(p + 0x14) = 0x140;
+    *(u16 *)(p + 0x16) = 0xA6;
+    ((BtlTag *)p)->addr = arg4->addr;
+    arg4->addr = (u32)p;
+    ((BtlTag *)dm)->addr = arg4->addr;
+    arg4->addr = (u32)dm;
+    return p + 0x18;
+}
 
 void func_800C5170(u8 arg0) {
     u32 s;
