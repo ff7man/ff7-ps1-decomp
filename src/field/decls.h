@@ -777,7 +777,7 @@ extern u8 D_8007E7BC[];
 extern u8 D_8007E7BD[];
 extern u8 D_8007E7BE[];
 extern u8 D_8009D2A7;
-s32 func_800BBBCC();
+s32 func_800BBBCC(void);
 void func_800BC9FC(s32 arg0, s32 arg1);
 extern volatile u32 D_8009D264;
 extern s8 D_8009D298;
