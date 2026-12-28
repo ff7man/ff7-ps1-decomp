@@ -1068,7 +1068,24 @@ void func_800D6814(s32 arg0) {
     func_800D6734(arg0, 2);
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2b2", func_800D6840);
+void func_800D6840(s32 arg0) {
+    func_8003B69C(0, 0, 0);
+    func_8003B48C((MgMat *)arg0);
+    func_8003B51C((MgMat *)arg0);
+    *(s32 *)((s16 *)&D_800F1698 + 2) &= ~5;
+    D_80163C74 = func_800D29D4(&D_800F1698, D_801517C0 + 0x70, 0xC, D_80163C74);
+    func_8003B48C((MgMat *)arg0);
+    *(s32 *)((s16 *)&D_800F1698 + 2) |= 1;
+    D_80163C74 = func_800D29D4(&D_800F1698, D_801517C0 + 0x70, 0xC, D_80163C74);
+    func_8003B48C((MgMat *)arg0);
+    *(s32 *)((s16 *)&D_800F1698 + 2) |= 4;
+    D_80163C74 = func_800D29D4(&D_800F1698, D_801517C0 + 0x70, 0xC, D_80163C74);
+    func_8003B48C((MgMat *)arg0);
+    *(s32 *)((s16 *)&D_800F1698 + 2) &= ~1;
+    D_80163C74 = func_800D29D4(&D_800F1698, D_801517C0 + 0x70, 0xC, D_80163C74);
+    ((s16 *)&D_800F1698)[4] = 0;
+    ((s16 *)&D_800F1698)[7] = 0;
+}
 
 void func_800D6998(void) {
     u8 *e;
