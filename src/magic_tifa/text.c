@@ -2213,7 +2213,95 @@ void func_801B872C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_tifa/nonmatchings/text", func_801B96B4);
+typedef struct { u8 pad0[0xF6]; s16 unkF6; u8 padF8[0xAA4]; } TfAct180;
+extern TfAct180 D_80151800[];
+
+void func_801B96B4(void) {
+    s32 i;
+    MgTask *p;
+    MgTask *q;
+
+    if (D_80062D98 != 0) {
+        return;
+    }
+    p = &D_80162978[D_8015169C];
+    if (p->unk2 == 0) {
+        q = &D_80162978[func_800BBEAC(func_801B872C)];
+        q->unk14 = p->unk14;
+    }
+    if (p->unk2 == 9) {
+        func_800D55F4(0x20, func_800D56A8(D_801F5360), 0x15);
+    } else if (p->unk2 == 0x1F) {
+        func_800D55F4(0x20, func_800D56A8(D_801F5360), 0x21);
+    }
+    if (p->unk2 == 0x2D) {
+        q = &D_80162978[func_800BBEAC(func_801B8380)];
+        i = D_80151800[p->unk14].unkF6 + 0x2A8;
+        if (i > 0x76C) {
+            i = 0x76C;
+        }
+        q->unkC = p->unkC = i;
+        q->unk14 = p->unk14;
+        q->unk18 = 5;
+    }
+    if (p->unk2 == 0x32) {
+        q = &D_80162978[func_800BBEAC(func_801B8128)];
+        *(MgB8 *)&q->unk4 = *(MgB8 *)&D_801F5334;
+        q->unk6 = 0;
+        q->unkC = q->unkE = (p->unkC << 12) / 2700;
+        q->unk10 = func_80042DA8() % 0x1000;
+        q->unk12 = func_80042DA8() % 180 + 0x106;
+        q->unk16 = 0;
+        q->unk18 = 0x12;
+        q->unk1A = 0xC;
+
+        q = &D_80162978[func_800BBEAC(func_801B8128)];
+        *(MgB8 *)&q->unk4 = *(MgB8 *)&D_801F5334;
+        q->unk6 = 0;
+        q->unkC = q->unkE = (p->unkC << 12) / 3300;
+        q->unk10 = func_80042DA8() % 0x1000;
+        q->unk12 = -(func_80042DA8() % 180 + 0x106);
+        q->unk16 = 0x40;
+        q->unk18 = 0x12;
+        q->unk1A = 0xC;
+
+        q = &D_80162978[func_800BBEAC(func_801B7F28)];
+        *(MgB8 *)&q->unk4 = *(MgB8 *)&D_801F5334;
+        q->unk6 = 0;
+        q->unkC = q->unkE = (p->unkC << 12) / 3390;
+        q->unk18 = 0x12;
+        q->unk1A = 0xC;
+        func_800D55F4(0x20, func_800D56A8(&D_801F5334), 0xFA);
+    }
+    if ((u16)(p->unk2 - 0x32) < 0xB && (p->unk2 & 1)) {
+        q = &D_80162978[func_800BBEAC(func_801B2CEC)];
+        q->unk4 = ((MgSVec *)&D_801F5334)->vx;
+        q->unk8 = ((MgSVec *)&D_801F5334)->vz;
+        i = (p->unk2 - 0x32) * (func_80042DA8() % 0x37 + 0xBE) + 0x122;
+        q->unk6 = -(p->unkC * i / 800);
+        i = 0xDC + func_80042DA8() % 300 + (p->unk2 - 0x32) * (func_80042DA8() % 25);
+        q->unkC = q->unkE = ((p->unkC << 12) / i) / 4;
+        q->unk12 = 5;
+        q->unk18 = 0xA;
+        q->unk1A = 4;
+    }
+    if (p->unk2 == 0x1C || p->unk2 == 0x3A) {
+        func_800D3E8C(D_801F3D5C);
+        func_801B2378(1);
+        func_801B2378(0);
+    }
+    if ((u16)(p->unk2 - 0x31) < 8) {
+        D_800FA666 = (p->unk2 & 1) * 250;
+    }
+    if (p->unk2 == 0x37) {
+        func_800D5774(p->unk14);
+    }
+    if (p->unk2 >= 0x3C) {
+        D_800FA666 = 0;
+        p->unk0 = -1;
+    }
+    p->unk2++;
+}
 
 void func_801B9D18(void) {
     MgTask *p;
