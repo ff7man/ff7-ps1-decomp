@@ -625,7 +625,89 @@ void func_8001521C(s32 arg0) {
     func_800150E4(temp_v0, temp_v0);
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/text2", func_80015248);
+M2C_UNK func_80015248(M2C_UNK, s32, M2C_UNK);
+
+M2C_UNK func_80015248(M2C_UNK arg0, s32 arg1, M2C_UNK arg2) {
+    u8 buf[0x100];
+    u16 sp110[2];
+    u8 *ret;
+    u8 *s0;
+    s32 s1;
+    s32 s2;
+    s32 i;
+
+    ret = D_80062D50;
+    if (arg0 == 4) {
+        for (i = 0; (u32)i < 5; i++) {
+            if (arg1 < D_8001010E[i]) {
+                arg1 -= D_8001010E[i - 1];
+                arg0 = D_80010118[i];
+                break;
+            }
+        }
+    }
+    if (arg0 == 3 && arg1 == 0x7F) {
+        arg1 = 0xFF;
+    }
+    if (arg1 != 0xFF) {
+        if ((u32)arg0 < 4) {
+            s32 tmp = arg1 + D_80010120[arg0];
+            if (tmp < 0xE0) {
+                arg1 = tmp;
+            }
+        }
+        s2 = D_80010124[arg0];
+        if (s2 != 0xFF) {
+            ret = (u8 *)func_80014D9C(s2 + arg2, arg1, 0);
+            if (arg2 == 0) {
+                ret = func_800150E4(ret, ret);
+            }
+        } else {
+            switch (arg0) {
+            case 6:
+                ret = (u8 *)func_80014D9C(arg1 < 0x10 ? 0x11 : 9, arg1, 0);
+                break;
+            case 7:
+                if (arg1 < 6) {
+                    s32 idx;
+                    s1 = arg1 + 4;
+                    s0 = D_80063660;
+                    s0 = func_80014D58(s0, (u8 *)&D_800F5F44[D_80163658[arg1].a], 0x20);
+                    idx = s1 * 0x44;
+                    if (D_800F5BC7[idx] != s2) {
+                        *s0++ = D_800F5BC7[idx] + D_800F7ED0;
+                    }
+                    if (*(u32 *)((u8 *)D_800F83E4 + s1 * 0x68) & 0x40) {
+                        s0 = func_80014D58(s0, ((u8 *(*)(s32))func_8001521C)(0x71), -1);
+                    }
+                    if (D_800F5BE1[idx] & 0x40) {
+                        sp110[0] = *(u16 *)((u8 *)D_800F5BF4 + idx);
+                        sp110[1] = *(u32 *)((u8 *)D_800F8410 + s1 * 0x68);
+                        s0 = func_80014D58(s0, ((u8 *(*)(s32))func_8001521C)(0x7F), -1);
+                        func_800A5E0C(s0, ((u8 *(*)(s32))func_8001521C)(0x72), sp110);
+                        func_80014E74(buf, s0);
+                        s0 = func_80014D58(s0, buf, -1);
+                    }
+                    *s0 = 0xFF;
+                    ret = D_80063660;
+                }
+                break;
+            case 8:
+                if (arg1 >= 0x100) {
+                    s0 = func_800A5F90(arg1 - 0x100);
+                } else {
+                    s0 = (u8 *)func_800151F4(arg1);
+                }
+                ret = func_800150E4(func_80014E74(buf, s0), s0);
+                break;
+            case 9:
+                ret = (u8 *)&D_800F652C[arg1];
+                break;
+            }
+        }
+    }
+    return (M2C_UNK)ret;
+}
 
 void func_800155A4(s32 arg0) {
     D_80062F14 = arg0;
