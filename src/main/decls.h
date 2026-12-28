@@ -1956,5 +1956,6 @@ extern u32 D_800F83E4[];
 extern u32 D_800F8410[];
 u8 *func_800A5E0C(u8 *, u8 *, u16 *);
 u8 *func_800A5F90(s32);
+void func_8002E478(void *arg0, void *arg1, s32 arg2);
 
 #endif /* MAIN_DECLS_H */

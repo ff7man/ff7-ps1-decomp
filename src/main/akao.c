@@ -2146,7 +2146,187 @@ void func_8002E428(void) {
     func_80039034(D_8009C578);
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/akao", func_8002E478);
+void func_8002E478(void *arg0, void *arg1, s32 arg2) {
+    struct ChX {
+        u8 xp0[0x18];
+        s16 *unk18;
+        s16 *unk1C;
+        s16 *unk20;
+        u8 xp24[0x8];
+        s32 unk2C;
+        s32 unk30;
+        s32 unk34;
+        s32 unk38;
+        u8 xp3C[0x8];
+        s32 unk44;
+        s32 unk48;
+        s32 unk4C;
+        u8 xp50[0xC];
+        u16 unk5C;
+        u16 unk5E;
+        u16 unk60;
+        u16 unk62;
+        u16 unk64;
+        u8 xp66[0xE];
+        u16 unk74;
+        u8 xp76[0x2];
+        u16 unk78;
+        u8 xp7A[0x2];
+        u16 unk7C;
+        u16 unk7E;
+        u16 unk80;
+        s16 unk82;
+        u8 xp84[0x4];
+        u16 unk88;
+        u8 xp8A[0x2];
+        u16 unk8C;
+        u8 xp8E[0x2];
+        u16 unk90;
+        u16 unk92;
+        s16 unk94;
+        u8 xp96[0x4];
+        u16 unk9A;
+        u8 xp9C[0x2];
+        u16 unk9E;
+        u16 unkA0;
+        s16 unkA2;
+        u16 unkA4;
+        u16 unkA6;
+        u8 xpA8[0x1E];
+        s16 unkC6;
+        s16 unkC8;
+        s16 unkCA;
+        u8 xpCC[0xA];
+        s16 unkD6;
+        s16 unkD8;
+        s16 unkDA;
+        u8 xpDC[0x4];
+        s32 unkE0;
+    };
+    struct SongX {
+        u8 xp0[0x2C];
+        s32 unk2C;
+        u8 xp30[0x4];
+        s32 unk34;
+    };
+    struct ChX *ch = arg0;
+    struct SongX *song = arg1;
+    s32 mask = arg2;
+    s16 *tbl;
+    s32 tmp;
+    s16 tmp16;
+    u16 tmpu16;
+
+    if (ch->unk5C != 0) {
+        ch->unk5C--;
+        tmp = ch->unk44 + ch->unk48;
+        if ((tmp & 0xFFE00000) != (ch->unk44 & 0xFFE00000)) {
+            ch->unkE0 |= 3;
+        }
+        ch->unk44 = tmp;
+    }
+    if (ch->unk5E != 0) {
+        s32 c6 = ch->unkC6;
+        ch->unk5E--;
+        tmp = c6 + ch->unkC8;
+        if ((ch->unk38 & 0x100) && ((tmp & 0xFF00) != (c6 & 0xFF00))) {
+            ch->unkE0 |= 3;
+        }
+        ch->unkC6 = tmp;
+    }
+    if (ch->unk62 != 0) {
+        ch->unk62--;
+        tmp = ch->unk60 + ch->unkCA;
+        if ((tmp & 0xFF00) != (ch->unk60 & 0xFF00)) {
+            ch->unkE0 |= 3;
+        }
+        ch->unk60 = tmp;
+    }
+    if (ch->unk74 != 0) {
+        ch->unk74--;
+    }
+    if (ch->unk88 != 0) {
+        ch->unk88--;
+    }
+    if (ch->unkA4 != 0) {
+        if (--ch->unkA4 == 0) {
+            do {
+                song->unk2C ^= mask;
+            } while (0);
+            D_8009A13C |= 0x10;
+            func_8002FF4C();
+        }
+    }
+    if (ch->unkA6 != 0) {
+        if (--ch->unkA6 == 0) {
+            song->unk34 ^= mask;
+            func_80030148();
+        }
+    }
+    if (ch->unk80 != 0) {
+        u32 temp_a0;
+        u32 var_lo;
+        ch->unk80--;
+        tmpu16 = ch->unk7E + ch->unk82;
+        ch->unk7E = tmpu16;
+        temp_a0 = (u32)(tmpu16 & 0x7F00) >> 8;
+        tmp16 = ((tmpu16 & 0x8000) ? (temp_a0 * ch->unk30) : (temp_a0 * ((u32)(ch->unk30 * 0xF) >> 8))) >> 7;
+        ch->unk7C = tmp16;
+        if (ch->unk74 == 0 && ch->unk78 != 1) {
+            tbl = ch->unk18;
+            if (tbl[0] == 0 && tbl[1] == 0) {
+                tbl += tbl[2];
+            }
+            tmp = (ch->unk7C * *tbl) >> 16;
+            if (tmp != ch->unkD6) {
+                ch->unkD6 = tmp;
+                ch->unkE0 |= 0x10;
+                if (tmp >= 0) {
+                    ch->unkD6 = tmp * 2;
+                }
+            }
+        }
+    }
+    if (ch->unk92 != 0) {
+        ch->unk92--;
+        ch->unk90 += ch->unk94;
+        if (ch->unk88 == 0 && ch->unk8C != 1) {
+            tbl = ch->unk1C;
+            if (tbl[0] == 0 && tbl[1] == 0) {
+                tbl += tbl[2];
+            }
+            tmp = (s32)((((u32)(*(s16 *)((u8 *)ch + 0x46) * ch->unk2C) >> 7) * (ch->unk90 >> 8)) << 9) >> 16;
+            tmp = (tmp * *tbl) >> 15;
+            if (tmp != ch->unkD8) {
+                ch->unkD8 = tmp;
+                ch->unkE0 |= 3;
+            }
+        }
+    }
+    if (ch->unkA0 != 0) {
+        ch->unkA0--;
+        ch->unk9E += ch->unkA2;
+        if (ch->unk9A != 1) {
+            tbl = ch->unk20;
+            if (tbl[0] == 0 && tbl[1] == 0) {
+                tbl += tbl[2];
+            }
+            tmp = ((ch->unk9E >> 8) * *tbl) >> 15;
+            if (tmp != ch->unkDA) {
+                ch->unkDA = tmp;
+                ch->unkE0 |= 3;
+            }
+        }
+    }
+    if (ch->unk64 != 0) {
+        ch->unk64--;
+        tmp = ch->unk34 + ch->unk4C;
+        if ((tmp & 0xFFFF0000) != (ch->unk34 & 0xFFFF0000)) {
+            ch->unkE0 |= 0x10;
+        }
+        ch->unk34 = tmp;
+    }
+}
 
 void func_8002E954(void *arg0, s32 arg1)
 {
