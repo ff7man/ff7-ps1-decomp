@@ -71,5 +71,17 @@ extern u8 D_80151909[][0xB9C];
 extern u8 D_80151A4C[];
 extern SpB8 D_801E39CC[];
 extern SpRec D_801E3A1C[];
+void func_801B0A38(void);
+extern MgVec D_801CB940;
+extern MgVec D_801CB950;
+extern MgSVec D_80158D00;
+extern s16 D_80158D02;
+extern s16 D_80158D04;
+extern u16 D_801CB98C[];
+extern u16 D_801CB998[];
+s32 func_80039F5C(s32);
+void func_8003B16C(MgMat *, MgMat *);
+void func_8003A63C(MgMat *, MgMat *, MgMat *);
+void func_8003C4AC(MgSVec *, MgMat *);
 
 #endif /* MAGIC_SPARK_DECLS_H */

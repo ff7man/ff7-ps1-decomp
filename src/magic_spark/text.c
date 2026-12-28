@@ -183,7 +183,88 @@ void func_801B0700(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_spark/nonmatchings/text", func_801B0A38);
+void func_801B0A38(void) {
+    MgSVec sv2;
+    MgSVec sv;
+    MgMat m1;
+    MgMat m2;
+    MgVec sc;
+    MgVec v1;
+    MgVec v2;
+    MgVec v3;
+    MgVec v4;
+    MgTask *p;
+    s32 ang1;
+    s32 t;
+
+    p = &D_80162978[D_8015169C];
+    v1.vx = p->unk4 - D_801E39C4.vx;
+    v1.vy = 0;
+    v1.vz = p->unk8 - D_801E39C4.vz;
+    ang1 = ((s32 (*)(MgVec *, MgVec *))func_8003A08C)(&v1, &v1);
+    func_801B0154(func_801B0078(&D_801CB940, &v1, &v2), &m2, &v2);
+
+    v2.vx = p->unk4 - D_801E39C4.vx;
+    v2.vy = p->unk6 - D_801E39C4.vy;
+    v2.vz = p->unk8 - D_801E39C4.vz;
+    func_8003A08C(&v2, &v2);
+    t = func_801B0078(&v1, &v2, &v3);
+    func_801B0154(t, &m1, &v3);
+    func_8003B16C(&m1, &m2);
+
+    v4.vx = p->unk4 - D_801E39C4.vx;
+    v4.vy = p->unk6 - D_801E39C4.vy;
+    v4.vz = p->unk8 - D_801E39C4.vz;
+    v3.vx = D_80158D00.vx - D_801E39C4.vx;
+    v3.vy = D_80158D02 - D_801E39C4.vy;
+    v3.vz = D_80158D04 - D_801E39C4.vz;
+    t = (v4.vx * v3.vx + v4.vy * v3.vy + v4.vz * v3.vz) >> 12;
+
+    sv = D_801E39C4;
+    sv.vx += (t * v2.vx) >> 12;
+    sv.vy += (t * v2.vy) >> 12;
+    sv.vz += (t * v2.vz) >> 12;
+
+    v3.vx = D_80158D00.vx - sv.vx;
+    v3.vy = D_80158D02 - sv.vy;
+    v3.vz = D_80158D04 - sv.vz;
+    func_8003A08C(&v3, &v3);
+    t = func_801B0078(&D_801CB950, &v3, &v4);
+    func_8003BA10(&v2, &v3, &v4);
+    if (v4.vy > 0) {
+        t = -t;
+    }
+    sv2.vx = 0x400;
+    sv2.vy = 0;
+    sv2.vz = t;
+    func_8003C4AC(&sv2, &m1);
+    m1.t[0] = D_801E39C4.vx;
+    m1.t[1] = D_801E39C4.vy;
+    m1.t[2] = D_801E39C4.vz;
+    func_8003B16C(&m2, &m1);
+
+    t = func_80039F5C(ang1) * 2;
+    sc.vy = t + t / 3;
+    sc.vx = sc.vz = p->unk18;
+    func_8003B35C(&m1, &sc);
+    func_8003A63C(&D_800FA63C, &m1, &m1);
+    func_8003B48C(&m1);
+    func_8003B51C(&m1);
+
+    if (p->unk2 < 4) {
+        D_801CB98C[0] = p->unk2;
+        D_801E39B4 = func_800D4D90((u8 *)D_801CB98C - 8, D_801517C0 + 0x70, 0xC, D_801E39B4);
+    } else {
+        D_801CB998[0] = p->unk2 - 4;
+        D_801E39B4 = func_800D4D90((u8 *)D_801CB998 - 8, D_801517C0 + 0x70, 0xC, D_801E39B4);
+    }
+    if (p->unk2 >= 8) {
+        p->unk0 = -1;
+    }
+    if (D_80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 void func_801B0E70(void) {
     MgSVec rot;
