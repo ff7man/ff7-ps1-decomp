@@ -1006,7 +1006,7 @@ s32 func_800B9B0C(u8 *arg0, u8 *arg1);
 
 void func_800AE4DC(u8 *);
 
-void func_800B5260(void *, void *, u8, u8);
+s32 func_800B5260(FdSkH *arg0, u8 *arg1, u8 arg2, u8 arg3);
 
 extern s16 D_800DF122[];
 

@@ -1393,7 +1393,56 @@ s32 func_800B4EAC(void *arg0, u8 *arg1) {
     }
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800B5260);
+void func_800B5504(FdSkRec *, s16 *);
+
+s32 func_800B5260(FdSkH *arg0, u8 *arg1, u8 arg2, u8 arg3) {
+    s16 sp10[4];
+    s32 pad[2];
+    FdSkRec *b;
+    FdSkRec *p;
+    u8 *tbl;
+    FdSkMat *sc;
+    u32 i;
+
+    b = (FdSkRec *)(arg0->f18 + arg0->f1C);
+    tbl = arg0->f20;
+    gte_SetBackColor_k(arg1[0xE] | ((arg1[0xF] << 8) & ~0xFF), arg1[0x10] | ((arg1[0x11] << 8) & ~0xFF), arg1[0x12] | ((arg1[0x13] << 8) & ~0xFF));
+    sc = (FdSkMat *)0x1F800200;
+    sc->m[0] = (arg1[8] | ((arg1[9] << 8) & ~0xFF)) << 4;
+    sc->m[3] = (arg1[0xA] | ((arg1[0xB] << 8) & ~0xFF)) << 4;
+    sc->m[6] = (((arg1[0xD] << 8) & ~0xFF) | arg1[0xC]) << 4;
+    sc->m[1] = 0;
+    sc->m[4] = 0;
+    sc->m[7] = 0;
+    sc->m[2] = 0;
+    sc->m[5] = 0;
+    sc->m[8] = 0;
+    gte_SetColorMatrix_d(sc);
+    sc->m[3] = 0;
+    sc->m[4] = 0;
+    sc->m[5] = 0;
+    sc->m[6] = 0;
+    sc->m[7] = 0;
+    sc->m[8] = 0;
+    gte_SetLightMatrix_d(sc);
+    sp10[0] = arg1[0] | ((arg1[1] << 8) & ~0xFF);
+    sp10[1] = arg1[2] | ((arg1[3] << 8) & ~0xFF);
+    sp10[2] = arg1[4] | ((arg1[5] << 8) & ~0xFF);
+    sp10[3] = arg1[6] | ((arg1[7] << 8) & ~0xFF);
+    i = 0;
+    if (arg0->cnt != 0) {
+        p = b;
+        do {
+            i++;
+            if (p->f0 != 0) {
+                gte_SetRotTrans_d4(tbl + p->f1 * 0x20);
+                func_800B5504(p, sp10);
+            }
+            p++;
+        } while (i < arg0->cnt);
+    }
+    return 1;
+}
 
 INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800B5504);
 
