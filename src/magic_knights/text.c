@@ -1077,7 +1077,58 @@ void func_801B3350(void) {
 
 INCLUDE_ASM("../asm/us/magic_knights/nonmatchings/text", func_801B33E0);
 
-INCLUDE_ASM("../asm/us/magic_knights/nonmatchings/text", func_801B3748);
+void func_801B3748(s32 arg0, s32 arg1, s32 arg2)
+{
+  s32 i;
+  s32 j;
+  s32 temp_a1;
+  s32 temp_a2;
+  s32 temp_v1;
+  s32 var_v1;
+  s32 c4096;
+  s32 a0_scaled;
+  s32 l_arg1;
+  u8 *base;
+  s32 l_arg2;
+  l_arg1 = arg1;
+  l_arg2 = arg2;
+  i = 0;
+  c4096 = 0x1000;
+  a0_scaled = (arg0 << 0xC) / 2500;
+  loop_1:
+  temp_a1 = func_801B1E7C((i << 0xC) / 15, -0x3FF);
+
+  if (l_arg1)
+  {
+    temp_a2 = (arg0 * (c4096 - temp_a1)) >> 0xC;
+    j = 0;
+    base = D_801EC834;
+    var_v1 = i << 8;
+  }
+  else
+  {
+    temp_a2 = (arg0 * (c4096 - temp_a1)) >> 0xC;
+    j = 0;
+    base = D_801EC834;
+    var_v1 = i << 8;
+  }
+  loop_2:
+  *((s16 *) ((base + var_v1) + 2)) = temp_a2;
+
+  j++;
+  var_v1 += 8;
+  if (j < 0x20)
+  {
+    goto loop_2;
+  }
+  temp_v1 = l_arg1 + ((((long) (l_arg2 - l_arg1)) * ((a0_scaled * temp_a1) >> 0xC)) >> 0xC);
+  *((s32 *) ((D_801EC834 + (i * 4)) + 0x10100)) = ((0x3C000000 | temp_v1) | (temp_v1 << 8)) | (temp_v1 << 0x10);
+  i++;
+  if (i < 0x10)
+  {
+    goto loop_1;
+  }
+}
 
 void func_801B3890(void) {
     MgTask *p;

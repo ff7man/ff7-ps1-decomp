@@ -141,7 +141,7 @@ void func_8003BC0C(void *, void *, void *, void *, void *, void *, void *, void 
 s32 func_8003BD7C(s32, s32, s32, s32, void *, void *, void *, void *, void *, void *);
 void func_80046794(s32, void *);
 void func_801B33E0(void);
-void func_801B3748(s32, s32, s32);
+void func_801B3748(s32 arg0, s32 arg1, s32 arg2);
 extern u8 *D_801EC834;
 extern s32 D_801EC880;
 extern u8 *D_801EC884;
