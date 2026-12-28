@@ -3432,7 +3432,77 @@ void func_800AA15C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_SFIELD(D_80102794, s32 *, 4) = (s32) ((M2C_SFIELD(D_80102794, s32 *, 4) & 0xFF000000) | ((s32) arg0 & 0xFFFFFF));
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800AA1D0);
+static inline void SbAddPrim(void *ot, void *p) {
+    ((SbTag *)p)->addr = ((SbTag *)ot)->addr;
+    ((SbTag *)ot)->addr = (u32)p;
+}
+
+static inline void SbPutPrim(u32 *p, s32 u, s32 w, s32 h, s32 xy) {
+    p[0] = 0x04000000;
+    p[1] = 0x65000000;
+    p[2] = xy;
+    p[3] = u | 0x78400000;
+    p[4] = (h << 16) | w;
+    SbAddPrim(D_80102794 + 4, p);
+}
+
+s32 func_800AA1D0(u16 arg0, s32 arg1, s32 arg2) {
+    s32 base;
+    u16 flag;
+    s16 i;
+    u32 *p;
+    u8 v;
+    s32 res;
+    u32 *ot;
+
+    base = (arg2 << 16) | (arg1 & 0xFFFF);
+    p = (u32 *)D_80102798;
+    flag = 0;
+    i = 8;
+    do {
+        v = ((u16)arg0 >> i) & 0xF;
+        if (flag || v != 0) {
+            u32 *cur = p;
+            p += 5;
+            flag = 1;
+            SbPutPrim(cur, v * 8, 8, 11, base);
+        }
+        i -= 4;
+        base += 8;
+    } while (i > 0);
+    {
+        u32 *cur = p;
+        p += 5;
+        SbPutPrim(cur, (arg0 & 0xF) * 8, 8, 11, base);
+    }
+    {
+        u32 *cur = p;
+        p += 5;
+        cur[0] = 0x04000000;
+        cur[1] = 0x65000000;
+        cur[2] = base + 0xA;
+        cur[3] = 0x78400C00;
+        cur[4] = 0xB001E;
+        SbAddPrim(D_80102794 + 4, cur);
+    }
+    {
+        u32 *cur = p;
+        p += 5;
+        cur[0] = 0x04000000;
+        cur[1] = 0x65000000;
+        cur[2] = base - 0x38;
+        cur[3] = 0x78400C20;
+        cur[4] = 0xB0024;
+        SbAddPrim(D_80102794 + 4, cur);
+    }
+    *(S12 *)p = *(S12 *)&D_800FFC34;
+    ot = (u32 *)(D_80102794 + 4);
+    ((SbTag *)p)->addr = ((SbTag *)ot)->addr;
+    res = (*ot & 0xFF000000) | ((u32)p & 0xFFFFFF);
+    D_80102798 = (u8 *)(p + 3);
+    *ot = res;
+    return res;
+}
 
 void func_800AA44C(void) {
     s32 temp_v1;

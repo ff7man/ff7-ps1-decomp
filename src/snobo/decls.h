@@ -291,7 +291,7 @@ void func_800ACF80(void *arg0);
 void func_800A1978(void);
 s32 func_800A9DFC(s32 *arg0, s32 arg1);
 void func_800A9FF8(u32 arg0, s32 arg1, s32 arg2);
-M2C_UNK func_800AA1D0(u16, M2C_UNK, M2C_UNK);
+s32 func_800AA1D0(u16 arg0, s32 arg1, s32 arg2);
 void func_800AA44C(void);
 extern u8 D_801027A4;
 extern s32 D_801028D8;
