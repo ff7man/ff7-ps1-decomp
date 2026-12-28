@@ -107,7 +107,7 @@ extern s8 D_80166F64;
 void func_800B3D88(void);
 void func_800B36B4(void);
 s32 func_800B588C(void);
-M2C_UNK func_800B6B98(M2C_UNK, M2C_UNK);
+void func_800B6B98(s32 arg0, s32 arg1);
 void func_800B8234(s32 arg0);
 void func_800D0C80(u8 arg0);
 extern s8 D_801517BC;
@@ -1952,5 +1952,9 @@ extern struct { s16 a; u8 pad[0x1E]; } s16_80162980[];
 extern struct { u16 a; u8 pad[0x72]; } u16_8015123A[];
 extern struct { u8 a; u8 pad[0xB9B]; } u8_80151909[];
 extern struct { u8 a; u8 pad[0xB9B]; } u8_8015190A[];
+extern u8 D_8015190D;
+extern u8 D_8015190E;
+extern u8 D_80151233;
+void func_800B46B4(void);
 
 #endif /* BATTLE_DECLS_H */
