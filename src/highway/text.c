@@ -3948,7 +3948,124 @@ void func_800AEB88(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800AECE4);
+
+extern u16 D_80110B8C;
+extern u16 D_80116368;
+extern struct { u16 v; u8 pad[0x12]; } D_80110CD8[];
+extern struct { u16 v; u8 pad[0x12]; } D_80110CDA[];
+extern struct { u16 v; u8 pad[0x12]; } D_80110CDC[];
+extern struct { u16 v; u8 pad[0x12]; } D_80110CDE[];
+extern struct { u8 u[4]; u8 v[4]; u8 pad[0xC]; } D_80110CE0[];
+extern struct { u8 v; u8 pad[0x13]; } D_80110CE8[];
+extern struct { u8 v; u8 pad[0x13]; } D_80110CE9[];
+extern struct { u8 v; u8 pad[0x13]; } D_80110CEA[];
+extern struct { u8 v; u8 pad[0x13]; } D_80110CEB[];
+
+
+void func_800AECE4(arg0, arg1, arg2, arg3)
+    HwDrawCtx *arg0;
+    s16 arg1;
+    s32 arg2;
+    u8 arg3;
+{
+    s32 w;
+    u8 r, g, b;
+    s32 c_g, c_r;
+    u16 h;
+    HwPolyFT4 *p;
+
+    h = D_80110044[arg1].h;
+    if (h == 0 || (w = ((s32)(D_80110046[arg1].h << 6) / h) - 1) < 0) {
+        w = 0;
+    }
+    do { c_r = arg2 * 2; c_g = 0x80 - arg2; } while (0);
+    if (D_80110046[arg1].h == 0) {
+        r = 0x30;
+        g = 0x30;
+        b = 0x30;
+    } else {
+        r = 0x80;
+        g = 0x80;
+        b = 0x80;
+    }
+
+    p = arg0->prim;
+    p->x0 = D_80110CDC[arg1].v;
+    p->y0 = D_80110CDE[arg1].v;
+    p->x1 = D_80110CDC[arg1].v + w;
+    p->y1 = D_80110CDE[arg1].v;
+    p->x2 = D_80110CDC[arg1].v;
+    p->y2 = D_80110CDE[arg1].v + 4;
+    p->x3 = D_80110CDC[arg1].v + w;
+    p->y3 = D_80110CDE[arg1].v + 4;
+    p->r0 = c_r;
+    p->g0 = c_g;
+    p->b0 = 0;
+    p->u0 = 0;
+    p->v0 = 0x38;
+    p->u1 = 0;
+    p->v1 = 0x38;
+    p->u2 = 0;
+    p->v2 = 0x3D;
+    p->u3 = 0;
+    p->v3 = 0x3D;
+    p->tpage = D_80116368;
+    p->clut = D_80110B8C;
+    p->tag.addr = arg0->ot.addr;
+    arg0->ot.addr = (u32)p;
+    p++;
+
+    p->x0 = D_80110CEB[arg1].v + D_80110CD8[arg1].v;
+    p->y0 = D_80110CDA[arg1].v + 1;
+    p->x1 = D_80110CEA[arg1].v + (D_80110CEB[arg1].v + D_80110CD8[arg1].v);
+    p->y1 = D_80110CDA[arg1].v + 1;
+    p->x2 = D_80110CEB[arg1].v + D_80110CD8[arg1].v;
+    p->y2 = D_80110CDA[arg1].v + (D_80110CEA[arg1].v + 1);
+    p->x3 = D_80110CEA[arg1].v + (D_80110CEB[arg1].v + D_80110CD8[arg1].v);
+    p->y3 = D_80110CDA[arg1].v + (D_80110CEA[arg1].v + 1);
+    p->r0 = r;
+    p->g0 = g;
+    p->b0 = b;
+    p->u0 = D_80110CE0[arg1].u[arg3];
+    p->v0 = D_80110CE0[arg1].v[arg3];
+    p->u1 = D_80110CE0[arg1].u[arg3] + D_80110CEA[arg1].v;
+    p->v1 = D_80110CE0[arg1].v[arg3];
+    p->u2 = D_80110CE0[arg1].u[arg3];
+    p->v2 = D_80110CE0[arg1].v[arg3] + D_80110CEA[arg1].v;
+    p->u3 = D_80110CE0[arg1].u[arg3] + D_80110CEA[arg1].v;
+    p->v3 = D_80110CE0[arg1].v[arg3] + D_80110CEA[arg1].v;
+    p->tpage = D_80116368;
+    p->clut = D_80110B8C;
+    p->tag.addr = arg0->ot.addr;
+    arg0->ot.addr = (u32)p;
+    p++;
+
+    p->x0 = D_80110CD8[arg1].v;
+    p->y0 = D_80110CDA[arg1].v;
+    p->x1 = D_80110CE8[arg1].v + D_80110CD8[arg1].v;
+    p->y1 = D_80110CDA[arg1].v;
+    p->x2 = D_80110CD8[arg1].v;
+    p->y2 = D_80110CE9[arg1].v + D_80110CDA[arg1].v;
+    p->x3 = D_80110CE8[arg1].v + D_80110CD8[arg1].v;
+    p->y3 = D_80110CE9[arg1].v + D_80110CDA[arg1].v;
+    p->r0 = 0x80;
+    p->g0 = 0x80;
+    p->b0 = 0x80;
+    p->u0 = D_80110CE0[arg1].u[0];
+    p->v0 = D_80110CE0[arg1].v[0];
+    p->u1 = D_80110CE0[arg1].u[0] + D_80110CE8[arg1].v;
+    p->v1 = D_80110CE0[arg1].v[0];
+    p->u2 = D_80110CE0[arg1].u[0];
+    p->v2 = D_80110CE0[arg1].v[0] + D_80110CE9[arg1].v;
+    p->u3 = D_80110CE0[arg1].u[0] + D_80110CE8[arg1].v;
+    p->v3 = D_80110CE0[arg1].v[0] + D_80110CE9[arg1].v;
+    p->tpage = D_80116368;
+    p->clut = D_80110B8C;
+    p->tag.addr = arg0->ot.addr;
+    arg0->ot.addr = (u32)p;
+    p++;
+    arg0->prim = p;
+}
 
 void func_800AF41C(HwDrawCtx *arg0, s32 arg1, u16 arg2, s32 arg3, s16 arg4) {
     HwPolyFT4 *p;
