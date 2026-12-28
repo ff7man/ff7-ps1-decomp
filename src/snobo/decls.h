@@ -1414,5 +1414,11 @@ extern s16 D_800DD72C;
 extern s16 D_800DD72E;
 extern s16 D_800DD730;
 extern s16 D_801027F0;
+typedef struct { u8 pad0[0x12]; s16 f12; u16 f14; u8 pad16[0xE]; s32 f24; s32 f28; s32 f2C; } SbUnkA;
+typedef struct { u8 pad0[0x14]; s32 tx; s32 ty; s32 tz; } SbMatB;
+typedef struct { s16 x; s16 y; s32 z; u8 pad8[8]; s16 vx; s16 vy; s16 vz; u8 pad16[0x2A]; s16 m40[9]; u8 pad52[2]; s32 tx; s32 ty; s32 tz; } SbSpadB;
+typedef struct { s32 tag; s32 c; s32 xy0; s32 uv0; s32 xy1; s32 uv1; s32 xy2; s32 uv2; s32 xy3; s32 uv3; } SbPolyFT4;
+extern u16 D_800DBA84;
+void func_800AAB88(SbUnkA *arg0, SbMatB *arg1, SbSpadB *arg2, s32 arg3);
 
 #endif /* SNOBO_DECLS_H */

@@ -3516,7 +3516,76 @@ void func_800AA69C(SbObjX *arg0) {
 
 INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800AA7FC);
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800AAB88);
+void func_800AAB88(SbUnkA *arg0, SbMatB *arg1, SbSpadB *arg2, s32 arg3) {
+    SbPolyFT4 *p;
+    s32 c;
+    s32 ct;
+    s32 ck;
+    s32 x;
+    s32 y;
+    s32 xl;
+    s32 yb;
+    s32 u2;
+    u16 t3;
+    s32 u3;
+    s32 w;
+    u32 c2;
+
+    if (arg3 != 0) {
+        D_800DBA84 += 1;
+    }
+    if (arg0->f12 < 3 && !(D_801028EC & 4)) {
+        p = (SbPolyFT4 *)D_80102798;
+        p->tag = 0x09000000;
+        c = (s16)arg0->f14 >> 3;
+        if ((u32)c >= 0xF1U) {
+            c = 0xF0;
+        }
+        ct = c << 16;
+        ck = (c << 8) | 0x2E000000;
+        p->c = ct | ck | c;
+        arg2->vx = (arg0->f24 >> 12) - (u16)D_8010284C;
+        arg2->vy = (arg0->f28 >> 12) - D_80102850;
+        arg2->vz = (arg0->f2C >> 12) - D_80102854;
+        func_8003B27C(arg1, &arg2->vx, &arg2->tx);
+        arg2->tx += arg1->tx;
+        arg2->ty += arg1->ty;
+        arg2->tz += arg1->tz;
+        func_8003B51C(arg2->m40);
+        arg2->vz = 0;
+        arg2->vy = 0;
+        arg2->vx = 0;
+        gte_ldv0(&arg2->vx);
+        gte_rtps();
+        gte_stsxy_m(&arg2->x);
+        gte_stszotz_m(&arg2->z);
+        x = arg2->x;
+        y = arg2->y;
+        xl = x - 0x20;
+        x += 0x20;
+        yb = y - 0x28;
+        c2 = y + 0x18;
+        y = ((D_800DBA84 * 0x10) & 0x60) + 0x80;
+        u3 = y << 8;
+        p->xy0 = (yb << 16) | (xl & 0xFFFF);
+        p->xy1 = (yb << 16) | (x & 0xFFFF);
+        p->xy2 = (c2 << 16) | (xl & 0xFFFF);
+        p->xy3 = (c2 << 16) | (x & 0xFFFF);
+        u2 = u3 & 0xFFFF;
+        p->uv0 = u2 | 0x78C00000;
+        if (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) {
+            w = 0xA5001F;
+        } else {
+            w = 0x35001F;
+        }
+        u3 = u2 | w;
+        p->uv1 = u3;
+        p->uv2 = ((y + 0x1F) << 8) & 0xFF00;
+        p->uv3 = (u16)(((y + 0x1F) << 8) | 0x1F);
+        func_80046794(D_80102794 + 4, p);
+        D_80102798 = (u8 *)p + 0x28;
+    }
+}
 
 void func_800AAE1C(SbRelocHdr *h) {
     SbRelocEnt *e;
