@@ -36,7 +36,6 @@ extern s16 D_801B70DC[];
 void func_801B173C(void);
 typedef struct { void *unk0; u8 pad[0x28]; s32 unk2C; } DpScratch;
 void func_800D3994(s32, s32, void *);
-void func_801B0854(void *);
 s32 func_800D56A8(void *);
 void func_800D55F4(s32, s32, s32);
 extern u8 D_8015190F[][0xB9C];
@@ -89,5 +88,6 @@ extern u8 D_801CF100[];
 extern u8 D_801CF104[];
 u16 *func_801B048C(DpCtx *c, u8 *verts, u16 *faces);
 u16 *func_801B0670(DpCtx *c, u8 *verts, u16 *faces);
+void func_801B0854(DpCtx *arg0);
 
 #endif /* MAGIC_DETHPER_DECLS_H */
