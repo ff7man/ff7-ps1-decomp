@@ -2550,7 +2550,72 @@ void func_800A6C00(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800A6C3C);
+WmCell *func_800A6C3C(void *arg0, WmRec *arg1, s16 arg2, s16 arg3) {
+    WQuad32 sp20;
+    s32 sp38;
+    s32 sp40;
+    WmCell *ret;
+    s32 i;
+    WmCell *p;
+    s32 cond;
+
+    ret = NULL;
+    i = 0;
+    func_800AA0E0(&sp20);
+    sp40 = func_800A9134();
+    sp38 = ((s32 (*)(void))func_800A9154)();
+    if (func_800BC1AC() == 2 && func_800A9240() != 0) {
+        for (i = 0; i < 8; i++) {
+            for (p = &arg1[i].c[0]; p < &arg1[i].c[5]; p++) {
+                if (p->f24 == 1) {
+                    if (p->f20 == arg2 && p->f22 == arg3) {
+                        *(void **)&p->f18 = arg0;
+                        p->f28 = sp20.b;
+                        if (func_800A19FC(arg0, (void *)p->pad10, sp40, &p->f28, (s32)&p->f1C, (s32)&p->f2A, (u8)sp38) != 0) {
+                            if (((p->f28 - sp20.b > 0) ? (p->f28 - sp20.b) : (sp20.b - p->f28)) < 200) {
+                                p->f24 = 2;
+                            } else {
+                                p->f24 = 3;
+                            }
+                        } else {
+                            p->f24 = 3;
+                        }
+                    } else if (ret == NULL) {
+                        ret = p;
+                    }
+                }
+            }
+            cond = (arg1[i].c[0].f24 == 2 && arg1[i].c[1].f24 == 2 && arg1[i].c[2].f24 == 2 && arg1[i].c[3].f24 == 2 && arg1[i].c[4].f24 == 2);
+            if (i == 0 && cond) {
+                break;
+            }
+        }
+    } else {
+        do {
+            for (p = &arg1[i].c[0]; p < &arg1[i].c[5]; p++) {
+                if (p->f24 == 1) {
+                    if (p->f20 == arg2 && p->f22 == arg3) {
+                        *(void **)&p->f18 = arg0;
+                        p->f28 = sp20.b;
+                        if (func_800A19FC(arg0, (void *)p->pad10, sp40, &p->f28, (s32)&p->f1C, (s32)&p->f2A, (u8)sp38) != 0) {
+                            p->f24 = 2;
+                        } else {
+                            p->f24 = 3;
+                        }
+                    } else if (ret == NULL) {
+                        ret = p;
+                    }
+                }
+            }
+            cond = (arg1[i].c[0].f24 == 2 && arg1[i].c[1].f24 == 2 && arg1[i].c[2].f24 == 2 && arg1[i].c[3].f24 == 2 && arg1[i].c[4].f24 == 2);
+            if (i == 0 && cond) {
+                break;
+            }
+            i++;
+        } while (i < 8);
+    }
+    return ret;
+}
 
 void func_800A6FC0(WmQuad30 *arg0, W4SVec *arg1, W4SVec *arg2, s32 arg3) {
     W4Mat m;
