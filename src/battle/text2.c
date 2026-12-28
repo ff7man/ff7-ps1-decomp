@@ -2121,7 +2121,118 @@ void func_800BA4C8(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800BA598);
+void func_800BA598(s16 arg0) {
+    s32 i;
+    BtlB9CPos *pos;
+    u8 *p;
+    u8 flags;
+    u8 *sp220;
+    u8 *sp320;
+    s32 *sp4;
+    s32 *sp8;
+
+    sp220 = (u8 *)0x1F800220;
+    sp320 = (u8 *)0x1F800320;
+    {
+        u16 f = D_8015120C[arg0][0];
+        *(s32 *)0x1F80000C = 0;
+        if (f & 0x20) {
+            *(s32 *)0x1F800000 = ((s16)D_80151238[arg0].a * D_801518EA[arg0].a) >> 0xC;
+            *(s32 *)0x1F800004 = (D_8015123A[arg0][0] * D_801518EA[arg0].a) >> 0xC;
+            *(s32 *)0x1F800008 = ((s16)D_8015123C[arg0].a * D_801518EA[arg0].a) >> 0xC;
+        } else {
+            s32 t = D_801518EA[arg0].a;
+            *(s32 *)0x1F800008 = t;
+            *(s32 *)0x1F800004 = t;
+            *(s32 *)0x1F800000 = t;
+        }
+    }
+    {
+        BtlB9CPos *p0 = &D_80151A24[arg0];
+        func_8003C21C((s32)&p0->pad[0x20], (s32)p0);
+        func_800BAF34((BtlCoord34 *)p0);
+        ((void (*)(s32, s32))func_800BAFF8)((s32)p0, 0x1F800000);
+    }
+    func_8003B69C((s32)D_8015190C[arg0].r, (s32)D_8015190C[arg0].g, (s32)D_8015190C[arg0].bl);
+    func_800C14C0(arg0 & 0xFF);
+    for (i = 0; i < D_801518F4[arg0].n; i++) {
+        u8 *row = D_80151A58[arg0];
+        p = row + i * 0x34;
+        func_8003C21C((s32)(p + 0x20), (s32)p);
+    }
+    func_800BACEC((s32)arg0);
+    for (i = 0; i < D_801518F4[arg0].n; i++) {
+        if (D_801518F4[arg0].p[i] != 0) {
+            gte_SetRotTrans_d4(((Btl18F4 *)D_801518F4)[arg0].c + i * 0x34);
+            if (D_801518E4[arg0].v == 0x9E) {
+                *(s32 *)(sp320 + 4) = D_801518F4[arg0].b[i] | 0x1B8;
+            } else {
+                *(s32 *)(sp320 + 4) = D_801518F4[arg0].b[i] | 0x190;
+            }
+            *(s32 *)(sp320 + 0) = D_801518F4[arg0].p[i];
+            *(u16 *)(sp320 + 8) = D_8015122E[arg0].v;
+            *(u16 *)(sp320 + 0xA) = D_801518F8[arg0].w;
+            *(s16 *)(sp320 + 0xC) = 0x20;
+            *(u16 *)(sp320 + 0xE) = *(u16 *)(&D_801518FA + arg0 * 0xB9C);
+            if (!(D_80151908[arg0].a & 4)) {
+                D_80163C74 = func_800D29D4(sp320, D_801517C0 + 0x70, 0xC, D_80163C74);
+            }
+        }
+    }
+    flags = D_80151908[arg0].a;
+    if (!(flags & 4) && !(flags & 0x10)) {
+        s32 *sp0;
+        s32 t;
+        if (!(((s32)D_8016375A >> arg0) & 1)) {
+            u32 c = D_8015190C[arg0].r >> 2;
+            func_8003B69C((s32)c, (s32)c, (s32)c);
+        } else {
+            func_8003B69C(0, 0, 0);
+        }
+        func_8001C3CC((s32)(sp220 + 0x34), (s32)&D_80151A24[arg0], 0x34);
+        *(BtlB9CPos **)(sp220 + 0x30) = &D_80151A24[arg0];
+        *(s16 *)(sp220 + 0x24) = 0;
+        *(s16 *)(sp220 + 0x22) = 0;
+        *(s16 *)(sp220 + 0x20) = 0;
+        *(s32 *)0x1F80000C = 0;
+        if ((s16)D_801518F0[arg0][0] == -1) {
+            *(s16 *)(sp220 + 0x2A) = 0;
+            D_80151A4E[arg0][0] = 0;
+            *(u16 *)(sp220 + 0x28) = 0;
+            *(s16 *)(sp220 + 0x2C) = 0;
+        } else {
+            *(s16 *)(sp220 + 0x2A) = 0;
+            D_80151A4E[arg0][0] = 0;
+            *(u16 *)(sp220 + 0x28) = *D_80151A80[arg0];
+            *(s16 *)(sp220 + 0x2C) = D_80151A84[arg0][0] + D_801518F0[arg0][0];
+        }
+        sp0 = (s32 *)0x1F800000;
+        sp4 = (s32 *)0x1F800004;
+        sp8 = (s32 *)0x1F800008;
+        t = D_801518EA[arg0].a;
+        *sp8 = t;
+        *sp4 = t;
+        *sp0 = t;
+        pos = &D_80151A24[arg0];
+        func_8003C21C((s32)&pos->pad[0x20], (s32)pos);
+        func_800BAF34((BtlCoord34 *)pos);
+        ((void (*)(s32, s32))func_800BAFF8)((s32)pos, 0x1F800000);
+        *sp0 = *D_801518EC[arg0];
+        *sp4 = 0x1000;
+        *sp8 = D_801518EE[arg0][0];
+        func_8003C21C((s32)(sp220 + 0x20), (s32)sp220);
+        func_800BAF34((BtlCoord34 *)sp220);
+        ((void (*)(s32, s32))func_800BAFF8)((s32)sp220, 0x1F800000);
+        *(M2C_UNK **)(sp320 + 0) = &D_800EA294;
+        *(s32 *)(sp320 + 4) = 0x190;
+        *(u16 *)(sp320 + 0xE) = 0;
+        *(u16 *)(sp320 + 8) = 0;
+        *(u16 *)(sp320 + 0xA) = D_801518F8[arg0].w;
+        *(s16 *)(sp320 + 0xC) = 0x20;
+        D_80163C74 = func_800D29D4(sp320, D_801517C0 + 0x4078, 0, D_80163C74);
+        func_8001C3CC((s32)pos, (s32)(sp220 + 0x34), 0x34);
+    }
+}
 
 void func_800BACEC(s32 arg0) {
     s32 i;
