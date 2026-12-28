@@ -150,7 +150,7 @@ void func_801B135C(s16 *a, u16 *b);
 void func_80046794(s32, s32);
 void func_8003B64C(s32 *, s32 *);
 void func_8003B6BC(s32, s32);
-MgLineG2 *func_801B0CA4(void *, s32);
+MgLineG2 *func_801B0CA4(void *arg0, s32 arg1);
 extern u8 D_800FAFF4[][0x40F4];
 extern s32 D_800F8368;
 extern s32 D_8016209C;
