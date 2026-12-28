@@ -4337,7 +4337,35 @@ void func_801BCB04(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_knights/nonmatchings/text", func_801BCF1C);
+void func_801BCF1C(MgMat *arg0, s32 arg1) {
+    KnPrt2 *p;
+    MgMat *m;
+    s32 i;
+
+    p = (KnPrt2 *)D_801FA784;
+    m = D_801FA788;
+    i = 0;
+    do {
+        if (D_80062D98 == 0 && p->unk0 >= arg1 && p->unk0 < arg1 + 5) {
+            p->unk18 += p->unk20;
+            p->unk1A += p->unk22;
+            p->unk1C += p->unk24;
+            p->unk2 -= p->unk4;
+        }
+        func_8003BF8C((MgSVec *)&p->unk18, &D_801ED0E0->m);
+        D_801ED0E0->m.t[0] = p->unk8;
+        D_801ED0E0->m.t[1] = p->unkA;
+        D_801ED0E0->m.t[2] = p->unkC;
+        D_801ED0E0->v4 = 0x1000;
+        D_801ED0E0->v0 = 0x1000;
+        D_801ED0E0->v8 = p->unk2;
+        p++;
+        i++;
+        func_8003B35C(&D_801ED0E0->m, (MgVec *)D_801ED0E0);
+        func_8003A63C(arg0, &D_801ED0E0->m, m);
+        m++;
+    } while (i < 0x111);
+}
 
 void func_801BD080(MgMat *arg0, s32 arg1, s32 arg2) {
     KnPrt *p;
