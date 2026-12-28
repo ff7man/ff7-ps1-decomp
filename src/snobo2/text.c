@@ -1583,7 +1583,88 @@ s32 func_800A4E60(Sb2ObjDa *p) {
     return 0;
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800A4FF8);
+s32 func_800A4FF8(SbObjD *p) {
+    SbTbl *e;
+    SbRec12 *r;
+    SbRec12 *r2;
+    s16 *q;
+    SbQ *h;
+    s16 i;
+    s16 a;
+    s16 b;
+    s16 a2;
+    s16 b2;
+    s32 res;
+    u8 idx;
+
+    i = (s16)p->unk2 - 1;
+    p->unk2 = i;
+    if (i < 0) {
+        h = p->unk10;
+        if (h->pad0[3] == 0xFF) {
+            goto ret1;
+        }
+        idx = h->pad0[3];
+        p->unk0 = idx;
+        p->unk10 = &D_800C824C[idx];
+        i = *(s16 *)p->unk10 - 1;
+        p->unk2 = i;
+        p->unk3C = (SbRecC *)(D_800B85D8 + p->unk10->unk8[i] * 0x374);
+        e = &D_8004BC98[-p->unk10->unk18[i] & 0xFFF];
+        a = e->a;
+        b = e->b;
+        p->unk16 = 0;
+        p->unk1C = 0x1000;
+        p->unk1A = 0;
+        p->unk1E = 0;
+        p->unk22 = 0;
+        p->unk18 = a;
+        p->unk14 = b;
+        a = -a;
+        p->unk20 = a;
+        p->unk24 = b;
+        r = &p->unk10->unk1C[i];
+        p->unk34 = p->unk40 - r->unk0;
+        p->unk38 = p->unk48 - r->unk8;
+        func_8003B2CC(&p->unk14, &p->unk34, &p->unk34);
+        res = func_800A4B78(&p->unk34, (s32)p->unk3C, p);
+        p->unk4 = res;
+        if ((s16)res < 0) {
+            return 1;
+        }
+        D_80106B04 = p->unk0;
+        D_80106AF8 = p->unk10->pad0;
+    } else {
+        p->unk3C = (SbRecC *)(D_800B85D8 + p->unk10->unk8[i] * 0x374);
+        e = &D_8004BC98[-p->unk10->unk18[i] & 0xFFF];
+        a2 = e->a;
+        b2 = e->b;
+        p->unk16 = 0;
+        p->unk1C = 0x1000;
+        p->unk1A = 0;
+        p->unk1E = 0;
+        p->unk22 = 0;
+        p->unk18 = a2;
+        p->unk14 = b2;
+        a2 = -a2;
+        p->unk20 = a2;
+        p->unk24 = b2;
+        r2 = &p->unk10->unk1C[i];
+        p->unk34 = p->unk40 - r2->unk0;
+        p->unk38 = p->unk48 - r2->unk8;
+        func_8003B2CC(&p->unk14, &p->unk34, &p->unk34);
+        res = func_800A4B78(&p->unk34, (s32)p->unk3C, p);
+        p->unk4 = res;
+        if ((s16)res < 0) {
+        ret1:
+            return 1;
+        }
+    }
+    D_801069CC = p->unk2;
+    D_801069D0 = p->unk4;
+    D_80106B4C = p->unk63;
+    return 0;
+}
 
 s32 func_800A52E4(u8 *arg0) {
     s32 r;

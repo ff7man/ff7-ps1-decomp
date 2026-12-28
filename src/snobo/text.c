@@ -1033,7 +1033,95 @@ s32 func_800A3CB4(SbObjD *p) {
     return 0;
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800A3E58);
+s32 func_800A3E58(SbObjD *p)
+{
+  SbTbl *e;
+  SbRec12 *r;
+  SbRec12 *r2;
+  s16 *q;
+  SbQ *h;
+  s16 i;
+  s16 a;
+  s16 b;
+  s16 a2;
+  s16 b2;
+  s32 res;
+  u8 idx;
+  i = ((s16) p->unk2) - 1;
+  p->unk2 = i;
+  if (i < 0)
+  {
+    h = p->unk10;
+    if (h->pad0[3] == 0xFF)
+    {
+      goto ret1;
+    }
+    idx = h->pad0[3];
+    p->unk0 = idx;
+    p->unk10 = &D_800D37D4[idx];
+    i = (*((s16 *) p->unk10)) - 1;
+    p->unk2 = i;
+    p->unk3C = (SbRecC *) (D_800C000C + (p->unk10->unk8[i] * 0x374));
+    e = &D_8004BC98[(-p->unk10->unk18[i]) & 0xFFF];
+    a = e->a;
+    b = e->b;
+    p->unk16 = 0;
+    p->unk1C = 0x1000;
+    p->unk1A = 0;
+    p->unk1E = 0;
+    p->unk22 = 0;
+    p->unk18 = a;
+    p->unk14 = b;
+    a = -a;
+    p->unk20 = a;
+    p->unk24 = b;
+    r = &p->unk10->unk1C[i];
+    p->unk34 = p->unk40 - r->unk0;
+    p->unk38 = p->unk48 - r->unk8;
+    func_8003B2CC(&p->unk14, &p->unk34, &p->unk34);
+    res = func_800A39CC(&p->unk34, (s32) p->unk3C, p);
+    p->unk4 = res;
+    if (((s16) res) < 0)
+    {
+      return 1;
+    }
+    D_801028E0 = p->unk0;
+    D_801028D4 = p->unk10->pad0;
+  }
+  else
+  {
+    p->unk3C = (SbRecC *) (D_800C000C + (p->unk10->unk8[i] * 0x374));
+    e = &D_8004BC98[(-p->unk10->unk18[i]) & 0xFFF];
+    a2 = e->a;
+    b2 = e->b;
+    p->unk16 = 0;
+    p->unk1C = 0x1000;
+    p->unk1A = 0;
+    p->unk1E = 0;
+    p->unk22 = 0;
+    p->unk18 = a2;
+    p->unk14 = b2;
+    a2 = -a2;
+    p->unk20 = a2;
+    p->unk24 = b2;
+    r2 = &p->unk10->unk1C[i];
+    p->unk34 = p->unk40 - r2->unk0;
+    p->unk38 = p->unk48 - r2->unk8;
+    func_8003B2CC(&p->unk14, &p->unk34, &p->unk34);
+    res = func_800A39CC(&p->unk34, (s32) p->unk3C, p);
+    p->unk4 = res;
+    if (((s16) res) < 0)
+    {
+      ret1:
+      return 1;
+
+    }
+  }
+  D_801027C4 = p->unk2;
+  D_801027C8 = p->unk4;
+  D_801028EC = p->unk63;
+  return 0;
+}
 
 s32 func_800A4144(u8 *arg0) {
     s32 r;
@@ -3212,7 +3300,39 @@ void func_800AA15C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800AA1D0);
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800AA44C);
+void func_800AA44C(void) {
+    s32 temp_v1;
+    s32 var_a3;
+    s32 temp_a3;
+    u32 *p;
+
+    temp_v1 = (u8)D_80102958 & 0x1F;
+    p = (u32 *)D_80102798;
+    var_a3 = (u8)temp_v1;
+    if ((u32)var_a3 >= 0x11U) {
+        var_a3 = 0x20 - temp_v1;
+    }
+    var_a3 = (var_a3 * 2) + 0x40;
+    temp_a3 = var_a3;
+    p[0] = 0x04000000;
+    temp_a3 &= 0xFF;
+    p[1] = 0x64000000 | (temp_a3 << 16) | (temp_a3 << 8) | temp_a3;
+    p[2] = 0xFFFAFFE5;
+    p[3] = 0x78400C44;
+    p[4] = 0xD0036;
+    func_80046794(D_80102794, p);
+    p += 5;
+    p[0] = 0x03000000;
+    p[1] = 0x62000000;
+    p[2] = 0xFF88FF60;
+    p[3] = 0xF00140;
+    func_80046794(D_80102794, p);
+    p += 4;
+    *(S12 *)p = *(S12 *)&D_800FFC34;
+    func_80046794(D_80102794, p);
+    p += 3;
+    D_80102798 = (u8 *)p;
+}
 
 u16 func_800AA574(u16 arg0) {
     s32 r;

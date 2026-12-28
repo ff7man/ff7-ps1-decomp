@@ -292,7 +292,7 @@ void func_800A1978(void);
 s32 func_800A9DFC(s32 *arg0, s32 arg1);
 void func_800A9FF8(u32 arg0, s32 arg1, s32 arg2);
 M2C_UNK func_800AA1D0(u16, M2C_UNK, M2C_UNK);
-M2C_UNK func_800AA44C();
+void func_800AA44C(void);
 extern u8 D_801027A4;
 extern s32 D_801028D8;
 extern s16 D_801028F4;
@@ -1406,5 +1406,8 @@ extern u8 D_800DB240;
 extern s16 D_800DD734;
 extern s16 D_800DD736;
 extern s16 D_800DD738;
+s32 func_80046794(void *, void *);
+typedef struct { s32 v[3]; } S12;
+s32 func_800A3E58(SbObjD *p);
 
 #endif /* SNOBO_DECLS_H */

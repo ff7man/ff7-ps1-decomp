@@ -1159,5 +1159,6 @@ typedef struct { u16 mid; s16 mx; s16 my; s16 mz; u16 ma; s16 mb; s16 mc; s16 md
 extern Sb2TmplB1248 D_800DFE00;
 extern Sb2TmplB1248 D_800DFE48;
 void func_800B1248(s16 arg0, Sb2ArgB1248 *arg1);
+s32 func_800A4FF8(SbObjD *p);
 
 #endif /* SNOBO2_DECLS_H */
