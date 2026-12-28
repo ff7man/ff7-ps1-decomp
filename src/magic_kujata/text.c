@@ -1965,7 +1965,101 @@ void func_801B75D8(void) {
     func_801B3878(&m, &D_801F0374);
 }
 
-INCLUDE_ASM("../asm/us/magic_kujata/nonmatchings/text", func_801B7668);
+void func_801B7668(void) {
+    s32 sp10;
+    s32 sp18;
+    s32 sp20;
+    s32 sp28;
+    s32 i, j, k;
+    s32 a0, a2;
+    s32 v0;
+    s32 off2;
+    s32 jp1, prod;
+    s32 s2, s3, s4, s5;
+    s32 fp;
+    s32 base;
+    u8 *p0, *p1, *p2;
+    u8 *s0;
+
+    i = 0;
+    sp20 = 0x1080;
+    sp28 = 0x80;
+    do {
+        s4 = i * 4;
+        s5 = s4 + 4;
+        if (s5 >= 0x80) {
+            s5 = 0x7F;
+        }
+        j = 0;
+        sp10 = i << 7;
+        sp18 = sp28;
+        fp = 0;
+        do {
+            a0 = j + 1;
+            a2 = a0;
+            base = (s32)D_801F0330;
+            p0 = (u8 *)(sp20 + base + fp);
+            p1 = (u8 *)(sp10 + base);
+            *(void **)p0 = p1 + (j * 8);
+            if (a0 < 0) {
+                a2 = j + 0x10;
+            }
+            s2 = j << 8;
+            s3 = a0 << 8;
+            v0 = (a0 - ((a2 >> 4) * 0x10)) * 8;
+            *(void **)(p0 + 4) = p1 + v0;
+            k = 0;
+            p2 = (u8 *)(sp18 + base);
+            *(void **)(p0 + 8) = p2 + (j * 8);
+            *(void **)(p0 + 0xC) = p2 + v0;
+            s0 = p0;
+        loop_7:
+            *(s32 *)(s0 + 0x10) = 0x09000000;
+            *(s8 *)(s0 + 0x1C) = ((s4 * func_80039A74(s2)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x1D) = ((s4 * func_80039B40(s2)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x24) = ((s4 * func_80039A74(s3)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x25) = ((s4 * func_80039B40(s3)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x2C) = ((s5 * func_80039A74(s2)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x2D) = ((s5 * func_80039B40(s2)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x34) = ((s5 * func_80039A74(s3)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x35) = ((s5 * func_80039B40(s3)) >> 0xC) - 0x80;
+            k++;
+            *(s16 *)(s0 + 0x26) = 0x12C;
+            s0 += 0x28;
+            if (k < 2) {
+                goto loop_7;
+            }
+            j++;
+            fp += 0x60;
+        } while (j < 0x10);
+        i++;
+        sp20 += 0x600;
+        sp28 += 0x80;
+    } while (i < 0x20);
+    i = 0;
+    s3 = 0;
+    do {
+        s4 = 0x2FA0;
+        if (i < 0x20) {
+            s4 = s3 << 7;
+        }
+        j = 0;
+        off2 = i << 7;
+    loop_14:
+        s2 = j << 8;
+        prod = s4 * func_80039A74(s2);
+        *(s16 *)((u8 *)D_801F0330 + off2 + 2) = 0;
+        *(s16 *)((u8 *)D_801F0330 + off2) = prod >> 0xC;
+        j++;
+        *(s16 *)((u8 *)D_801F0330 + off2 + 4) = ((-s4 * func_80039B40(s2)) >> 0xC) - 0x1388;
+        off2 += 8;
+        if (j < 0x10) {
+            goto loop_14;
+        }
+        i++;
+        s3 += 3;
+    } while (i < 0x21);
+}
 
 void func_801B794C(s16 arg0) {
     s32 i;
