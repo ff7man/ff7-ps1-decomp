@@ -129,7 +129,22 @@ void *func_801B034C(QgCtx *arg0, u8 *arg1, s32 *arg2) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_queig/nonmatchings/text", func_801B0638);
+void func_801B0638(void *arg0) {
+    s32 *temp_v0;
+    u8 *temp_s1;
+    void *a2;
+    u8 *sp_addr;
+
+    temp_v0 = M2C_FIELD(arg0, s32 **, 0);
+    temp_s1 = M2C_FIELD(arg0, u8 **, 4);
+    a2 = (void *)(*temp_v0 + 4);
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    a2 = (void *)((u32)a2 + (u32)temp_v0);
+    sp_addr = (u8 *)0x1F8003FC;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    func_801B034C((QgCtx *) arg0, temp_s1, func_801B0074((QgCtx *) arg0, temp_s1, a2));
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+}
 
 QgShEnt *func_801B06B8(QgShCtx *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
     s32 i;

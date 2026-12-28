@@ -116,7 +116,7 @@ typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; s16 h4; } CondorInfo;
 extern CondorObj D_800BFB80[];
 s16 func_800A8004(void *arg0);
 typedef struct { u8 pad00[0x40]; s16 x0; s16 x1; s16 y0; s16 y1; u16 ra; u16 rb; } CondorBox;
-s16 func_800A7E20(CondorBox *, s16, s16);
+s16 func_800A7E20(CondorBox *arg0, s16 arg1, s16 arg2);
 extern s32 D_8012C518;
 extern CondorBox D_8010C33C[];
 void func_800B2D18(void *arg0);
@@ -680,5 +680,8 @@ extern u16 D_8012C594;
 extern u16 D_8012C596;
 extern u16 D_8012C598;
 extern u16 D_8012C5A0;
+extern u16 D_8012C5A4;
+extern s16 D_8012C5A8;
+extern s16 D_8012C5AC;
 
 #endif /* CONDOR_DECLS_H */

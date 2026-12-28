@@ -52,7 +52,7 @@ void func_800D3994(s32, s32, void *);
 void func_800D54EC(s32, void *);
 s32 func_800D55F4();
 s32 func_800D574C(s32);
-void func_801B0638(void *);
+void func_801B0638(void *arg0);
 extern u8 D_8015190F[][0xB9C];
 extern u16 D_801518F6[][0xB9C / 2];
 extern M2C_UNK D_801CB840;

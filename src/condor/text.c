@@ -2332,7 +2332,51 @@ s16 func_800A7BF4(s16 *arg0, s16 *arg1) {
     return func_800A7584(&v.x);
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A7E20);
+static inline s32 func_800A7E20_sub(void) {
+    s16 max;
+    s16 min;
+    u16 a;
+
+    a = D_8012C5A4;
+    if (D_8012C5A8 >= D_8012C5AC) {
+        max = D_8012C5A8;
+        min = D_8012C5AC;
+    } else {
+        max = D_8012C5AC;
+        min = D_8012C5A8;
+    }
+
+    if (max - min < 0x800) {
+        if ((s16)a > max || (s16)a < min) {
+            return 1;
+        }
+    } else {
+        if ((s16)a < max && (s16)a > min) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+s16 func_800A7E20(CondorBox *arg0, s16 arg1, s16 arg2) {
+    s16 sp10[3];
+
+    sp10[0] = arg1;
+    sp10[1] = arg2;
+    sp10[2] = 0;
+
+    D_8012C5A4 = func_800A7BF4((s16 *)&arg0->pad00[0x28], sp10);
+    D_8012C5A8 = func_800A7BF4((s16 *)&arg0->pad00[0x28], (s16 *)&arg0->pad00[0x30]);
+    D_8012C5AC = func_800A7BF4((s16 *)&arg0->pad00[0x28], (s16 *)&arg0->pad00[0x38]) + 8;
+    if (func_800A7E20_sub() != 0) {
+        return 1;
+    }
+
+    D_8012C5A4 = func_800A7BF4((s16 *)&arg0->pad00[0x30], sp10);
+    D_8012C5A8 = func_800A7BF4((s16 *)&arg0->pad00[0x30], (s16 *)&arg0->pad00[0x38]);
+    D_8012C5AC = func_800A7BF4((s16 *)&arg0->pad00[0x30], (s16 *)&arg0->pad00[0x28]);
+    return func_800A7E20_sub();
+}
 
 s16 func_800A8004(void *arg0) {
     s16 i;
