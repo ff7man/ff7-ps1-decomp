@@ -144,5 +144,8 @@ M2C_UNK func_800D2980(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK);
 extern s32 D_801E4014;
 extern u8 *D_801E4018;
 s32 func_8003BD7C(s32, s32, s32, s32, void *, void *, void *, void *, void *, void *);
+M2C_UNK func_8003B69C(M2C_UNK, M2C_UNK, M2C_UNK);
+extern s32 D_801E4020;
+extern void *D_801E4024;
 
 #endif /* MAGIC_ANTLION_DECLS_H */

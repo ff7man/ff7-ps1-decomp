@@ -788,7 +788,75 @@ void func_801B2A7C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_antlion/nonmatchings/text", func_801B2B0C);
+s32 func_801B2B0C(MgMat *arg0, s32 arg1) {
+    s32 temp_a1;
+    s32 temp_v0;
+    s32 temp_v1;
+    s32 temp_v1_2;
+    s32 var_s1;
+    s32 var_s2;
+    s32 var_s3;
+    s32 var_s4;
+    s32 var_s5;
+    u8 *temp_s0;
+    void *temp_v0_2;
+    void *temp_v0_3;
+    void *temp_v0_4;
+
+    var_s3 = 0;
+    M2C_FIELD(D_801E4024, s32 *, 0x4C) = (s32) D_801E4164;
+    M2C_FIELD(D_801E4024, s32 *, 0x48) = (s32) D_801E4164;
+    M2C_FIELD(D_801E4024, s32 *, 0x44) = (s32) D_801E4164;
+    *(MgMat *)((u8 *)D_801E4024 + 0x24) = *arg0;
+    var_s5 = 0x880;
+    func_8003B35C(D_801E4024 + 0x24, D_801E4024 + 0x44);
+    func_8003B48C(D_801E4024 + 0x24);
+    var_s4 = 0x15080;
+    func_8003B51C(D_801E4024 + 0x24);
+    func_800D4484(D_801517C0 + 0x4078, 0x40);
+    do {
+        var_s2 = 0;
+        {
+        s32 col = var_s3 * 4;
+        s32 p2;
+        var_s1 = 0;
+loop_2:
+        temp_s0 = &(&D_801E3FC8[var_s5])[var_s1];
+        temp_v0_2 = temp_s0 + ((D_801E4020 * 0x34) + 0x78);
+        M2C_FIELD(D_801E4024, s32 *, 0x18) = func_8003BD7C(M2C_FIELD(temp_s0, s32 *, 0), M2C_FIELD(temp_s0, s32 *, 4), M2C_FIELD(temp_s0, s32 *, 8), M2C_FIELD(temp_s0, s32 *, 0xC), temp_v0_2 + 8, temp_v0_2 + 0x14, temp_v0_2 + 0x20, temp_v0_2 + 0x2C, D_801E4024 + 0x1C, D_801E4024 + 0x20);
+        if (!(M2C_FIELD(D_801E4024, s32 *, 0x20) & 0x60000)) {
+            do {
+                func_8003B69C(0, 0, 0);
+                func_8003B710((s32 *) &D_801E3FC8[var_s4], arg1, D_801E4024 + 0x54);
+            } while (0);
+            p2 = col + 0x15084;
+            M2C_FIELD(D_801E4024, s8 *, 0x57) = 0x3E;
+            temp_v1 = M2C_FIELD(D_801E4024, s32 *, 0x54);
+            temp_v0_3 = (void *)((D_801E4020 * 0x34) + (s32)temp_s0);
+            M2C_FIELD(temp_v0_3, s32 *, 0x88) = temp_v1;
+            M2C_FIELD(temp_v0_3, s32 *, 0x7C) = temp_v1;
+            func_8003B710(p2 + D_801E3FC8, arg1, D_801E4024 + 0x54);
+            temp_a1 = D_801E4020 * 0x34;
+            temp_v1_2 = M2C_FIELD(D_801E4024, s32 *, 0x54);
+            temp_v0_4 = (void *)(temp_a1 + (s32)temp_s0);
+            M2C_FIELD(temp_v0_4, s32 *, 0xA0) = temp_v1_2;
+            M2C_FIELD(temp_v0_4, s32 *, 0x94) = temp_v1_2;
+            func_80046794(D_801517C0 + 0x4078, temp_s0 + (temp_a1 + 0x78));
+        }
+        var_s1 += 0x148;
+        var_s2 += 1;
+        if (var_s2 < 0x10) {
+            goto loop_2;
+        }
+        var_s5 += 0x1480;
+        var_s3 += 1;
+        var_s4 += 4;
+        }
+    } while (var_s3 < 0x10);
+    temp_v0 = (D_801E4020 + 1) & 3;
+    D_801E4020 = temp_v0;
+    return temp_v0;
+}
 
 void func_801B2DF8(void) {
     u8 pad[8];
