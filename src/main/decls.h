@@ -1041,7 +1041,6 @@ extern u8 D_800696D1;
 void func_80026A94(s16 *arg0, u16 *arg1);
 typedef struct { u16 x; u16 y; u16 w; u16 h; u8 pad8[0xC]; s16 e; u8 pad16[1]; s8 f; s8 g; u8 rest[0x40]; } Spr;
 M2C_UNK func_80043814(Spr *, s16, s16, s16, s32);
-M2C_UNK func_80044AC0(s32, Spr *);
 void func_80017E68(u8 arg0, u8 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6);
 void func_8001A5B4(u8 arg0, u8 arg1, M2C_UNK arg2);
 void func_8001A684(u8 arg0, s32 arg1);
@@ -1921,5 +1920,6 @@ extern char D_8004AB34[];
 void func_80037664();
 extern s32 D_80062D10;
 extern struct { s32 fn; volatile s32 a; volatile s32 b; s32 buf[21]; } mainCb_8009AD40[];
+typedef struct { MainDrawEnv env44; u8 bg_on; u8 bg_r, bg_g, bg_b; } DrawEnvInfo;
 
 #endif /* MAIN_DECLS_H */

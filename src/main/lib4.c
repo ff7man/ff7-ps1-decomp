@@ -18,6 +18,7 @@ MainTag *func_8004418C(MainTag *arg0, s32 arg1);
 MainTag *func_80044244(MainTag *arg0, M2C_UNK arg1);
 s32 func_800440C8(Rect16 *rect, s32 x, s32 y);
 Spr *func_800443B0(Spr *arg0);
+void func_80044AC0(u32 *p, DrawEnvInfo *env);
 
 INCLUDE_RODATA("../asm/us/main/nonmatchings/lib4", D_80010C98);
 
@@ -277,7 +278,46 @@ void func_80044A68(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 8) = func_80044FA0(arg4);
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib4", func_80044AC0);
+void func_80044AC0(u32 *p, DrawEnvInfo *env) {
+    u32 *pkt = p;
+    s32 n;
+    Rect16 r;
+    s32 l1, l2;
+    
+
+    pkt[1] = func_80044DC0(env->env44.clip.x, env->env44.clip.y);
+    pkt[2] = func_80044E8C((s16)(env->env44.clip.w + env->env44.clip.x - 1), (s16)(env->env44.clip.y + env->env44.clip.h - 1));
+    pkt[3] = func_80044F58(env->env44.ofs[0], env->env44.ofs[1]);
+    pkt[4] = func_80044D64(env->env44.dfe, env->env44.dtd, env->env44.tpage);
+    pkt[5] = func_80044FA0(&env->env44.tw);
+    pkt[6] = 0xE6000000;
+    n = 7;
+
+    if (env->bg_on) {
+        r.x = env->env44.clip.x;
+        r.y = env->env44.clip.y;
+        r.w = env->env44.clip.w;
+        r.h = env->env44.clip.h;
+        r.w = r.w < 0 ? 0 : (l1 = *(volatile s16 *)&D_80062C04 - 1, r.w <= l1 ? r.w : l1);
+        r.h = r.h < 0 ? 0 : (l2 = *(volatile s16 *)&D_80062C06 - 1, r.h <= l2 ? r.h : l2);
+
+        if ((r.x & 0x3F) || (r.w & 0x3F)) {
+            r.x -= env->env44.ofs[0];
+            r.y -= env->env44.ofs[1];
+            pkt[n++] = 0x60000000 | (env->bg_b << 16) | (env->bg_g << 8) | env->bg_r;
+            pkt[n++] = *(u32 *)&r.x;
+            pkt[n++] = *(u32 *)&r.w;
+            r.x += env->env44.ofs[0];
+            r.y += env->env44.ofs[1];
+        } else {
+            pkt[n++] = 0x02000000 | (env->bg_b << 16) | (env->bg_g << 8) | env->bg_r;
+            pkt[n++] = *(u32 *)&r.x;
+            pkt[n++] = *(u32 *)&r.w;
+        }
+    }
+
+    ((u8 *)pkt)[3] = n - 1;
+}
 
 s32 func_80044D64(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
