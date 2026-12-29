@@ -259,7 +259,211 @@ void func_801B085C(s32 arg0) {
     D_800F7DA6 = 0x10000 / (((arg0 * 0x1E0) / 256 + 0x78) * 2);
 }
 
-INCLUDE_ASM("../asm/us/batini/nonmatchings/text", func_801B08C0);
+void func_801B08C0(void) {
+    s32 i;
+    s32 total;
+    s32 count;
+    s32 off44_in;
+    s32 off44;
+    s32 off11;
+    s32 off10;
+    s32 off68;
+    s32 off34;
+    s32 j;
+    s32 off84;
+    s32 bit;
+    u32 id;
+    volatile BiR2 *p3;
+    BiP2 *p2;
+    u8 *base;
+    u8 *u;
+    s32 off;
+    u8 *q;
+    u8 *c;
+    BiActI *a;
+    BiForm84 *f;
+    u8 *c408;
+    s32 k;
+    u8 *p3_8;
+    u16 val;
+    u32 tmp;
+    S24 *e;
+    s32 off10_in;
+
+    base = (u8 *)D_800F5BB8;
+    p3 = (volatile BiR2 *)(base + 0x344);
+    p2 = (BiP2 *)base;
+    total = 0;
+    count = 0;
+    D_800F83BC = 0;
+    i = 0;
+    off44 = 0;
+    off11 = 0;
+    off10 = 0;
+    off68 = 0;
+    off34 = 0;
+    do {
+        id = D_8009CBDC[i];
+        gte_copyn(p2, p2);
+        gte_barrier();
+        *((s8 *)D_801636B8 + off10) = -1;
+        u = base + 0x2A8;
+        off = off34;
+        q = (u8 *)(off + (s32)u);
+        c = (u8 *)D_8009D84C + (off11 << 6);
+        a = (BiActI *)((u8 *)D_800F83E0 + off68);
+        if (id != 0xFF) {
+            j = 0;
+            gte_copy(off10_in, off10);
+            off44_in = off44;
+            off84 = 0;
+            while (1) {
+                f = (BiForm84 *)((u8 *)D_8009C738 + off84);
+                if (D_8016376A & 0x40) {
+                    D_80167938 = *f;
+                }
+                if (f->id == id) {
+                    {
+                        gte_reg_v0(r_one);
+                        r_one = 1;
+                        p2->bC = 0xFF;
+                        gte_barrier();
+                        p2->b29 = r_one;
+                        r_one = id + 0x10;
+                        gte_copy(bit, 1);
+                        p2->bF = 0xFF;
+                        *((s8 *)D_801636B8 + off10_in) = id;
+                        *((u8 *)a + 8) = id;
+                        *((u8 *)a + 0xC) = r_one;
+                    }
+                    a->b9 = f->b1;
+                    a->b56 = 8;
+                    a->b11 = 5;
+                    *((u8 *)a + 0x16) = 0;
+                    a->w4 = 8;
+                    *(BiForm84 **)q = f;
+                    {
+                        u16 *pb = &D_800F83BC;
+                        *pb |= bit << i;
+                    }
+                    if (!(f->b20 & 1)) {
+                        a->w4 |= 0x40;
+                    }
+                    a->w2C = *(s16 *)(c + 0x10);
+                    a->h28 = *(u16 *)(c + 0x14);
+                    *(s16 *)(q + 0xE) = a->w2C;
+                    *(u16 *)(q + 0xC) = a->h28;
+                    func_801B18F8((BiSrc *)c, (BiDst *)q, (BiAct *)a);
+                    a->b12 = 0x10;
+                    off = f->b1F & 0x30;
+                    a->w44 = 0;
+                    a->w0 = off;
+                    p2->w34 = *(u32 *)(c + 0x48);
+                    p3->b0 = c[0x408];
+                    p3->b1 = c[0x409];
+                    p3->b2 = c[0x40A];
+                    p3->b3 = c[0x410];
+                    p3->b4 = c[0x42F];
+                    p3->b5 = c[0x40F];
+                    p3->hE = *(u16 *)(c + 0x418) | *(u16 *)(c + 0x3C);
+                    p3->h10 = *(u16 *)(c + 0x414);
+                    p3->h12 = *(u16 *)(c + 0x430);
+                    p3->w14 = *(s32 *)(c + 0x44);
+                    e = &D_80071E44[f->b1D];
+                    a->bF = e->pad[4];
+                    *((u8 *)a + 0x4D) = e->pad[5];
+                    c408 = c + 0x408;
+                    func_801B1598(i, f->b1E);
+                    k = 0;
+                    p3_8 = (u8 *)p3;
+                    a->h50 = 0;
+                    a->h52 = 0xFFFF;
+                    do {
+                        gte_use(bit);
+                        val = *(c408 + k + 0x24);
+                        if (*(c408 + 0xB) & bit) {
+                            val |= 0x100;
+                        }
+                        *(u16 *)(p3_8 + 8) = val;
+                        bit <<= 1;
+                        p3_8 += 2;
+                        k++;
+                    } while (k < 3);
+                    p2->b29 &= 0xFD;
+                    if (c[0x23] & 4) {
+                        p3->b0 &= 0xDF;
+                    }
+                    if (!(p3->b0 & 0x20)) {
+                        p2->b29 |= 2;
+                    }
+                    p2->h4 = 0;
+                    c[0x22] = 0;
+                    *(s16 *)(c + 0x18) = 0;
+                    *(s16 *)(c + 0x1C) = 0;
+                    *(s16 *)(c + 0x1E) = 0;
+                    *(s16 *)(c + 0x1A) = 0;
+                    c[0x20] = 1;
+                    *(q + 5) = 0xFF;
+                    if ((s32)id < 9) {
+                        u8 *cac = c + 0xAC;
+                        tmp = f->bE - 1;
+                        if (tmp < 4) {
+                            gte_reg_a0(r_tbl);
+                            *(s16 *)(q + 0xA) = *(u16 *)(q + 8) = f->bF;
+                            r_tbl = (s32)D_80082290;
+                            *(q + 5) = tmp;
+                            *(u32 *)(q + 0x1C) = *(u32 *)((tmp << 2) + ((s32)(id * 0x38) + r_tbl));
+                            *(s16 *)(c + 0x1A) = *(u16 *)(q + 8) << 8;
+                            c[0x20] = f->bE;
+                            func_801B13DC(id, f->h22, cac);
+                            if (*(u32 *)(q + 0x1C) == 0) {
+                                goto err;
+                            }
+                        } else {
+err:
+                            func_800155A4(0x26);
+                        }
+                    }
+                    a->w4 |= 8;
+                    if ((s32)a->w2C == 0) {
+                        a->w0 |= 1;
+                    }
+                    func_801B11BC(i);
+                    func_800A4BA4(i);
+                    if (*(u16 *)(q + 8) == 0xFF) {
+                        func_800A4E80(i);
+                        *(u16 *)((u8 *)D_800F5BC0 + off44_in) &= 0xFFFE;
+                    }
+                    if (a->w0 != 0) {
+                        func_800B108C(i);
+                    }
+                    *(s32 *)(q + 0x28) = *(s32 *)(q + 0x24) = func_801B1530((u32 *)f);
+                    count++;
+                    total += f->b6;
+                    goto next;
+                }
+                j++;
+                off84 += 0x84;
+                if (j >= 9) {
+                    goto next;
+                }
+            }
+        }
+next:
+        off44 += 0x44;
+        off11 += 0x11;
+        off10 += 0x10;
+        off68 += 0x68;
+        p3++;
+        off34 += 0x34;
+        p2++;
+        i++;
+    } while (i < 3);
+    if (count != 0) {
+        off = total - 1;
+        D_800F7DA8 = ((off + count) / count) + 0x32;
+    }
+}
 
 void func_801B0F08(void) {
     s32 i;
