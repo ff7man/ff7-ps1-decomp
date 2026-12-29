@@ -9,7 +9,7 @@ M2C_UNK func_800BBEAC(M2C_UNK *);
 M2C_UNK func_800D55F4(M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_801B0020(void);
 void func_801B009C(void);
-extern M2C_UNK func_801B063C;
+void func_801B063C(void);
 void func_801B0E00(void);
 typedef struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; s16 unk18; s16 unk1A; s16 unk1C; s16 unk1E; } MgTask;
 extern u8 D_800F8380;
@@ -27,5 +27,19 @@ typedef struct { MgPolyFT4 p[2]; EscapeGridPt *ptr50; EscapeGridPt *ptr54; Escap
 extern EscapeGridPt D_801B0ED4[22][41];
 extern MgTile D_801B391C[840];
 extern u8 D_801CDD1C[0x30];
+typedef struct { s16 vx, vy, vz, pad; } EscapeSVec;
+typedef struct { EscapeSVec v0; EscapeSVec v1; EscapeSVec v2; EscapeSVec v3; EscapeSVec center; s32 mat[8]; } EscapeScratch;
+typedef struct { s16 px; s16 py; } EscapePt2;
+extern s32 D_801B0EB8;
+extern s32 D_801B0EBC;
+extern s32 D_801B0EC0[];
+extern MainTag D_801CDC9C[2][10];
+s32 func_80039A74(s32);
+s32 func_8003B66C(void);
+void func_8003C21C(s16 *, s32 *);
+void func_8003B35C(s32 *, s32 *);
+void func_8003B48C(s32 *);
+void func_8003B51C(s32 *);
+void func_8003BC9C(EscapeSVec *, EscapeSVec *, EscapeSVec *, EscapeSVec *, void *, void *, void *, void *, void *, void *);
 
 #endif /* MAGIC_ESCAPE_DECLS_H */

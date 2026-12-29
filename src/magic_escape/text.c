@@ -130,7 +130,105 @@ void func_801B009C(void) {
     *(s16 *)(D_801CDD1C + 0x2E) = 0xA6;
 }
 
-INCLUDE_ASM("../asm/us/magic_escape/nonmatchings/text", func_801B063C);
+void func_801B063C(void) {
+    MgTask *task;
+    s32 state;
+    s32 i, j;
+    s32 x;
+    s32 y;
+    s32 tmp;
+    EscapeScratch *sp;
+    s32 *mat;
+    s32 sp38;
+    s32 sp28;
+    s32 sp2C;
+
+    sp = (EscapeScratch *)0x1F800000;
+    mat = (s32 *)0x1F800028;
+    task = &D_80162978[D_8015169C];
+    state = task->unk2;
+    if (state < 0x1E) {
+        D_801B0EBC += 0x18;
+        for (i = 0; i < 0x16; i++) {
+            for (j = 0; j < 0x29; j++) {
+                x = -0xA0 + j * 8;
+                y = -0x78 + i * 8;
+                tmp = func_80039A74(D_801B0ED4[i][j].dist * 100 - state * 500);
+                tmp = ((tmp * D_801B0EBC) >> 12) + 0x1000;
+                tmp += D_801B0EBC;
+                D_801B0ED4[i][j].px = (x * tmp >> 12) + 0xA0;
+                D_801B0ED4[i][j].py = (y * tmp >> 12) + 0x78;
+            }
+        }
+        for (i = 0; i < 840; i++) {
+            *(EscapePt2 *)D_801B391C[i].p[D_801B0EB8].pad8 = *(EscapePt2 *)D_801B391C[i].ptr50;
+            *(EscapePt2 *)D_801B391C[i].p[D_801B0EB8].pad10 = *(EscapePt2 *)D_801B391C[i].ptr54;
+            *(EscapePt2 *)D_801B391C[i].p[D_801B0EB8].pad18 = *(EscapePt2 *)D_801B391C[i].ptr58;
+            *(EscapePt2 *)D_801B391C[i].p[D_801B0EB8].pad20 = *(EscapePt2 *)D_801B391C[i].ptr5C;
+        }
+    } else {
+        state -= 0x1E;
+        if (state < 0x1E) {
+            sp38 = func_8003B66C() * 4;
+            for (i = 0; i < 840; i++) {
+                sp->v0.vx = D_801B391C[i].ptr50->px - 0xA0;
+                sp->v0.vy = D_801B391C[i].ptr50->py - 0x78;
+                sp->v0.vz = 0;
+                sp->v1.vx = D_801B391C[i].ptr54->px - 0xA0;
+                sp->v1.vy = D_801B391C[i].ptr54->py - 0x78;
+                sp->v1.vz = 0;
+                sp->v2.vx = D_801B391C[i].ptr58->px - 0xA0;
+                sp->v2.vy = D_801B391C[i].ptr58->py - 0x78;
+                sp->v2.vz = 0;
+                sp->v3.vx = D_801B391C[i].ptr5C->px - 0xA0;
+                sp->v3.vy = D_801B391C[i].ptr5C->py - 0x78;
+                sp->v3.vz = 0;
+                sp->center.vx = (sp->v0.vx + sp->v1.vx + sp->v2.vx + sp->v3.vx) >> 2;
+                sp->center.vy = (sp->v0.vy + sp->v1.vy + sp->v2.vy + sp->v3.vy) >> 2;
+                sp->v0.vx -= sp->center.vx;
+                sp->v0.vy -= sp->center.vy;
+                sp->v1.vx -= sp->center.vx;
+                sp->v1.vy -= sp->center.vy;
+                sp->v2.vx -= sp->center.vx;
+                sp->v2.vy -= sp->center.vy;
+                sp->v3.vx -= sp->center.vx;
+                sp->v3.vy -= sp->center.vy;
+                D_801B391C[i].unk60 += D_801B391C[i].unk68;
+                D_801B391C[i].unk62 += D_801B391C[i].unk6A;
+                D_801B391C[i].unk64 += D_801B391C[i].unk6C;
+                D_801B391C[i].unk6C -= D_801B391C[i].unk6C >> 4;
+                D_801B391C[i].unk6A += 4;
+                func_8003C21C(&D_801B391C[i].unk70, mat);
+                func_8003B35C(mat, D_801B0EC0);
+                mat[5] = (sp->center.vx * 4) + D_801B391C[i].unk60;
+                mat[6] = (sp->center.vy * 4) + D_801B391C[i].unk62;
+                mat[7] = sp38 + D_801B391C[i].unk64;
+                func_8003B48C(mat);
+                func_8003B51C(mat);
+                func_8003BC9C(&sp->v0, &sp->v1, &sp->v2, &sp->v3,
+                              D_801B391C[i].p[D_801B0EB8].pad8,
+                              D_801B391C[i].p[D_801B0EB8].pad10,
+                              D_801B391C[i].p[D_801B0EB8].pad18,
+                              D_801B391C[i].p[D_801B0EB8].pad20,
+                              &sp28, &sp2C);
+                D_801B391C[i].unk70 += D_801B391C[i].unk78;
+                D_801B391C[i].unk72 += D_801B391C[i].unk7A;
+                D_801B391C[i].unk74 += D_801B391C[i].unk7C;
+            }
+        } else {
+            state -= 0x1E;
+            if (state < 5) {
+                goto done;
+            }
+            task->unk0 = -1;
+            return;
+        }
+    }
+    func_800467D0((MainTag *)((u8 *)D_801517C0 + 0x4084), (u32)&D_801B391C[0].p[D_801B0EB8], D_801CDC9C[D_801B0EB8]);
+done:
+    D_801B0EB8 ^= 1;
+    task->unk2++;
+}
 
 void func_801B0E00(void) {
     s32 i;
