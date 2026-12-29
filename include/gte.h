@@ -683,5 +683,14 @@
 #define gte_sp_pop() asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory")
 #define gte_clob_t4() asm volatile("" : : : "$12")
 #define gte_clob_t5() asm volatile("" : : : "$13")
+#define gte_ldv0_o(p, o) asm volatile("lwc2 $0,%1(%0)\n\tlwc2 $1,%2(%0)" : : "r"(p), "i"(o), "i"((o) + 4))
+#define gte_ldv1_o(p, o) asm volatile("lwc2 $2,%1(%0)\n\tlwc2 $3,%2(%0)" : : "r"(p), "i"(o), "i"((o) + 4))
+#define gte_ldv2_o(p, o) asm volatile("lwc2 $4,%1(%0)\n\tlwc2 $5,%2(%0)" : : "r"(p), "i"(o), "i"((o) + 4))
+#define gte_stsxy_o(p, o) asm volatile("swc2 $14,%1(%0)" : : "r"(p), "i"(o) : "memory")
+#define gte_stsxy2c_o(p, o) asm volatile("swc2 $12,%1(%0)\n\tswc2 $13,%2(%0)" : : "r"(p), "i"(o), "i"((o) + 4) : "memory")
+#define gte_stsz2c_o(p, o) asm volatile("swc2 $17,%1(%0)\n\tswc2 $18,%2(%0)" : : "r"(p), "i"(o), "i"((o) + 4) : "memory")
+#define gte_stotz_o(p, o) asm volatile("swc2 $7,%1(%0)" : : "r"(p), "i"(o) : "memory")
+#define gte_stopz_o(p, o) asm volatile("swc2 $24,%1(%0)" : : "r"(p), "i"(o) : "memory")
+#define gte_ldv1_2(p) asm volatile("lwc2 $2,0(%0)\n\tlwc2 $3,4(%1)" : : "r"(p), "r"(p))
 
 #endif /* GTE_H */

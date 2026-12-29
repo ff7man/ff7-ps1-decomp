@@ -537,5 +537,14 @@ extern u8 D_800AE2CC;
 extern u8 D_800AE2E0;
 extern u8 D_800AE2F4;
 extern s32 D_800B1EA4;
+extern s32 D_800AD480;
+extern s32 D_800AD484;
+extern s32 D_800AD488;
+extern s16 D_800AD78C[];
+extern s32 D_800AD890[];
+extern u8 D_8015730C[];
+typedef struct { s32 tag; s32 rgb; s32 xy0; s32 xy1; s32 xy2; s32 xy3; } SubPolyF4;
+typedef struct { s16 vx0; s16 vy0; s16 vz0; s16 pad06; s16 vx1; s16 vy1; s16 vz1; s16 pad0E; s16 vx2; s16 vy2; s16 vz2; s16 pad16; s16 vx3; s16 vy3; s16 vz3; s16 pad1E; u8 pad20[0x20]; s32 sxy0; s32 sxy1; s32 sxy2; s32 sxy3; u8 pad50[0x10]; s32 sz0; s32 sz1; u8 pad68[0x18]; s32 opz; u32 pad84; s32 otz; s32 rgb; s32 c0; s32 c1; u8 pad98[0x14]; u16 ax; u16 ay; u16 vx; u16 vy; u16 vz; s16 padB6; s32 fB8; s32 fBC; u8 r; u8 g; u8 b; u8 padC3; s32 fC4; s32 fC8; u16 h0; u16 h1; u16 h2; u16 h3; u16 h4; u16 max_h; u8 padD8[4]; u32 *ot; u32 padE0; u16 min_x; u16 max_x; u16 min_y; u16 max_y; u8 padEC[8]; s32 d; u32 padF8; u32 mode; s32 active; s32 tbl[17]; } SubSp;
+typedef struct { u16 vx0; u16 vy0; u16 vz0; u16 pad06; u16 vx1; u16 vy1; u16 vz1; u16 pad0E; u16 vx2; u16 vy2; u16 vz2; u16 pad16; u16 vx3; u16 vy3; u16 vz3; u16 pad1E; } SubSpU;
 
 #endif /* SUBMAR_DECLS_H */

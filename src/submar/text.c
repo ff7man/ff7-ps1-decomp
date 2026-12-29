@@ -917,7 +917,1006 @@ void func_800A1DA0(s16 *arg0, s16 *arg1) {
     arg1[8] = r11;
 }
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A1F9C);
+void *func_800A1F9C(void) {
+    s32 sp_r;
+    gte_reg_t7(prim_r);
+    s32 x, y;
+    SubTileM *tile;
+
+    sp_r = 0x1F800000;
+    gte_copyn(sp_r, sp_r);
+    {
+        gte_reg_t6(ri);
+        gte_reg_t5(rsrc);
+        gte_reg_t4(rdst);
+        gte_reg_a0(a0);
+        gte_reg_a1(a1);
+        gte_reg_a2(a2);
+        gte_reg_a3(a3);
+        gte_reg_t0(t0);
+        gte_reg_t1(t1);
+        gte_reg_t2(t2);
+        gte_reg_v0(v0);
+        gte_reg_v1(v1);
+
+        ri = 0;
+        rsrc = (s32)D_800AD890;
+        rdst = 0x1F800000;
+        gte_copyn(rdst, rdst);
+        a0 = D_800AD3B8;
+        a1 = *(s32 *)&D_800AD474;
+        a2 = *(s32 *)&D_800AD478;
+        a3 = *(s32 *)&D_800AD47C;
+        t0 = D_800AD480;
+        t1 = D_800AD484;
+        t2 = D_800AD488;
+        *(s32 *)0x1F80008C = 0x2A000000;
+        v1 = (a0 << 1) + a0;
+        a0 = (s32)D_8015730C;
+        gte_copyn(a0, a0);
+        v0 = v1 << 16;
+        prim_r = v0 + a0;
+        v0 = (s32)D_801B730C;
+        gte_copyn(v0, v0);
+        v1 = v1 << 11;
+        a0 = *(s32 *)&D_800AD470;
+        gte_copyn(a0, a0);
+        v1 = v1 + v0;
+        *(s32 *)0x1F8000DC = v1;
+        *(s32 *)0x1F8000B4 = a1;
+        *(s32 *)0x1F8000B8 = a2;
+        *(s32 *)0x1F8000BC = a3;
+        *(s32 *)0x1F8000C0 = t0;
+        *(s32 *)0x1F8000C4 = t1;
+        *(s32 *)0x1F8000C8 = t2;
+        *(s32 *)0x1F8000B0 = a0;
+        do {
+            v0 = *(s32 *)rsrc;
+            rsrc += 4;
+            ri++;
+            *(s32 *)(rdst + 0x104) = v0;
+            rdst += 4;
+        } while (ri < 0x11);
+    }
+
+    ((SubSp *)sp_r)->c0 = 0x10000000;
+    ((SubSp *)sp_r)->c1 = 0;
+    gte_barrier();
+
+    y = (0x800 - D_800AE95C) / 64;
+    x = (D_800AE958 + 0x800) / 64;
+
+    {
+        gte_reg_v0(u);
+        gte_reg_v1(t);
+        u = D_800AD46E;
+        u = y + u;
+        t = u;
+        gte_copyn(t, t);
+        u = (u << 16) >> 16;
+        ((SubSp *)sp_r)->min_y = t;
+        if (u >= 0x40) {
+            ((SubSp *)sp_r)->min_y = 0x3F;
+        }
+        u = ((SubSp *)sp_r)->min_y;
+        gte_copyn(u, u);
+        if ((u << 16) < 0) {
+            ((SubSp *)sp_r)->min_y = 0;
+        }
+
+        u = D_800AD46C;
+        gte_copyn(u, u);
+        u = y + u;
+        t = u;
+        gte_copyn(t, t);
+        u = (u << 16) >> 16;
+        ((SubSp *)sp_r)->max_y = t;
+        if (u >= 0x40) {
+            ((SubSp *)sp_r)->max_y = 0x3F;
+        }
+        u = ((SubSp *)sp_r)->max_y;
+        gte_copyn(u, u);
+        if ((u << 16) < 0) {
+            ((SubSp *)sp_r)->max_y = 0;
+        }
+
+        u = D_800AD46A;
+        gte_copyn(u, u);
+        u = x + u;
+        t = u;
+        gte_copyn(t, t);
+        u = (u << 16) >> 16;
+        ((SubSp *)sp_r)->min_x = t;
+        if (u >= 0x40) {
+            ((SubSp *)sp_r)->min_x = 0x3F;
+        }
+        u = ((SubSp *)sp_r)->min_x;
+        gte_copyn(u, u);
+        if ((u << 16) < 0) {
+            ((SubSp *)sp_r)->min_x = 0;
+        }
+
+        u = D_800AD468;
+        gte_copyn(u, u);
+        u = x + u;
+        t = u;
+        gte_copyn(t, t);
+        u = (u << 16) >> 16;
+        ((SubSp *)sp_r)->max_x = t;
+        if (u >= 0x40) {
+            ((SubSp *)sp_r)->max_x = 0x3F;
+        }
+        u = ((SubSp *)sp_r)->max_x;
+        gte_copyn(u, u);
+        if ((u << 16) < 0) {
+            ((SubSp *)sp_r)->max_x = 0;
+        }
+    }
+
+    {
+        gte_reg_v1(z1);
+        gte_reg_v0(z0);
+        z1 = 0;
+        gte_copyn(z1, z1);
+        z0 = 0;
+        gte_SetBackColorR(z0, z0, z1);
+    }
+
+    {
+        gte_reg_t8(rrow);
+        gte_reg_v1(rv1);
+        gte_reg_v0(rv0);
+        rv1 = ((SubSp *)sp_r)->min_y;
+        rv0 = ((SubSp *)sp_r)->max_y;
+        gte_copyn(rv1, rv1);
+        gte_copyn(rv0, rv0);
+        rrow = (rv1 << 16) >> 16;
+        rv0 = (rv0 << 16) >> 16;
+        if (rrow >= rv0) {
+            gte_reg_t5(rbase);
+            gte_reg_t4(rfb8);
+            gte_reg_t2(rr64);
+            gte_reg_t6(rcol);
+            rbase = (s32)D_800B5F4C;
+            rfb8 = sp_r + 184;
+            gte_copyn(rfb8, rfb8);
+            rr64 = rrow << 6;
+            do {
+                {
+                    gte_reg_a0(z1);
+                    rv0 = 0x800 - rr64;
+                    z1 = rv0 - 0x40;
+                    gte_barrier();
+                    rv1 = ((SubSp *)sp_r)->min_x;
+                    ((SubSpU *)sp_r)->vz0 = rv0;
+                    ((SubSpU *)sp_r)->vz1 = rv0;
+                    rv0 = ((SubSp *)sp_r)->max_x;
+                    ((SubSpU *)sp_r)->vz2 = z1;
+                    ((SubSpU *)sp_r)->vz3 = z1;
+                    gte_barrier();
+                    gte_copyn(rv1, rv1);
+                    gte_copyn(rv0, rv0);
+                    rcol = (rv1 << 16) >> 16;
+                    goto loop1_cmp;
+                }
+            loop1_body:
+                tile = (SubTileM *)((rv0 << 4) + rbase);
+                {
+                    u16 h0 = *(u16 *)&tile->f0;
+                    ((SubSp *)sp_r)->h0 = h0;
+                    if (h0 != *(u16 *)&tile->fE) {
+                        s32 sum;
+                        gte_reg_t1(rsh);
+                        s32 flag, opz, otz;
+                        s32 fc;
+
+                        fc = *(u16 *)&tile->fC;
+                        gte_mtc2(6, ((SubSp *)sp_r)->rgb | ((SubSp *)sp_r)->tbl[fc / 64]);
+                        gte_barrier();
+                        {
+                            gte_reg_v0(cx);
+                            gte_reg_v1(rx0);
+                            gte_reg_a0(rh);
+                            cx = rcol << 6;
+                            rx0 = cx - 0x800;
+                            rh = ((SubSp *)sp_r)->h0;
+                            cx = cx - 0x7C0;
+                            ((SubSpU *)sp_r)->vx0 = rx0;
+                            ((SubSpU *)sp_r)->vx2 = rx0;
+                            ((SubSpU *)sp_r)->vx1 = cx;
+                            ((SubSpU *)sp_r)->vx3 = cx;
+                            ((SubSpU *)sp_r)->vy0 = rh;
+                            ((SubSpU *)sp_r)->vy1 = rh;
+                            ((SubSpU *)sp_r)->vy2 = rh;
+                            ((SubSpU *)sp_r)->vy3 = rh;
+                        }
+                        gte_barrier();
+                        {
+                            gte_reg_a2(dx);
+                            gte_reg_t0(dy);
+                            gte_reg_a3(dz);
+                            dx = ((SubSp *)sp_r)->vx0;
+                            dy = ((SubSp *)sp_r)->vy0;
+                            dz = ((SubSp *)sp_r)->vz0;
+                            gte_copyn(dx, dx);
+                            gte_copyn(dy, dy);
+                            gte_copyn(dz, dz);
+                            {
+                                gte_reg_v0(svx);
+                                gte_reg_v1(svy);
+                                svx = ((SubSp *)sp_r)->vx;
+                                svy = ((SubSp *)sp_r)->vy;
+                                gte_copyn(svx, svx);
+                                gte_copyn(svy, svy);
+                                svx = (svx << 16) >> 16;
+                                dx -= svx;
+                                gte_copyn(dx, dx);
+                                dx += 0x20;
+                                svy = (svy << 16) >> 16;
+                                {
+                                    gte_reg_v0(svz);
+                                    svz = ((SubSp *)sp_r)->vz;
+                                    gte_copyn(svz, svz);
+                                    dy -= svy;
+                                    svz = (svz << 16) >> 16;
+                                    dz -= svz;
+                                    gte_copyn(dz, dz);
+                                    dz -= 0x20;
+                                }
+                            }
+                            gte_mtc2(9, dx);
+                            gte_mtc2(10, dy);
+                            gte_mtc2(11, dz);
+                            gte_sqr0();
+                            gte_nop();
+                            {
+                                gte_reg_a1(rsum);
+                                gte_reg_t1(rm2);
+                                gte_reg_a0(rm3);
+                                gte_mfc2(25, rsum);
+                                gte_mfc2(26, rm2);
+                                gte_mfc2(27, rm3);
+                                rsum += rm2;
+                                rsum += rm3;
+                                gte_mtc2(30, rsum);
+                                sum = rsum;
+                            }
+                            gte_mtc2(9, dx);
+                            gte_mtc2(10, dy);
+                            gte_mtc2(11, dz);
+                        }
+                        {
+                            gte_reg_a0(rlz);
+                            gte_reg_a1(rsum2);
+                            gte_reg_v0(rv0t);
+                            rsum2 = sum;
+                            gte_mfc2n(31, rlz);
+                            rv0t = rlz >> 1;
+                            gte_copyn(rv0t, rv0t);
+                            rlz = rv0t << 1;
+                            rv0t = 31 - rlz;
+                            rsh = rv0t / 2;
+                            gte_copyn(rsh, rsh);
+                            if (rlz == 0x20) {
+                                rsum2 = 0;
+                            }
+                            if (rlz < 0x18) {
+                                rsum2 >>= 0x18 - rlz;
+                            } else {
+                                rv0t = rlz - 0x18;
+                                gte_copyn(rv0t, rv0t);
+                                rsum2 <<= rv0t;
+                            }
+                            sum = rsum2;
+                        }
+                        {
+                            gte_reg_v1(idx2);
+                            gte_reg_v0(v58);
+                            idx2 = sum << 1;
+                            gte_copyn(idx2, idx2);
+                            v58 = *(u16 *)((u8 *)D_800AD58C + idx2);
+                            gte_mtc2(8, v58);
+                            {
+                                gte_reg_a1(rd);
+                                gte_reg_v0(u40);
+                                u40 = *(u16 *)((u8 *)u16_800AD40C + idx2);
+                                gte_copyn(u40, u40);
+                                u40 <<= rsh;
+                                rd = u40 >> 12;
+                                {
+                                    gte_reg_v0(fc4);
+                                    gte_reg_v1(rd2);
+                                    fc4 = ((SubSp *)sp_r)->fC4;
+                                    gte_copyn(fc4, fc4);
+                                    rd2 = rd;
+                                    gte_copyn(rd2, rd2);
+                                    ((SubSp *)sp_r)->d = rd;
+                                    gte_barrier();
+                                    if (fc4 < rd2) {
+                                        goto loop1_next;
+                                    }
+                                }
+                            }
+                        }
+                        {
+                            gte_reg_a1(ash);
+                            ash = rsh;
+                            gte_gpf0();
+                            gte_ldv3c((SubSp *)sp_r);
+                            {
+                                gte_reg_a2(rn1);
+                                gte_reg_t0(rn2);
+                                gte_reg_a3(rn3);
+                                gte_reg_v0(rvsh);
+                                gte_mfc2(25, rn1);
+                                gte_mfc2(26, rn2);
+                                gte_mfc2(27, rn3);
+                                gte_cmd0(0x0280030);
+                                rvsh = rn1 >> ash;
+                                rn1 = rvsh & 0xFFFF;
+                                rvsh = rn2 >> ash;
+                                rn1 |= rvsh << 16;
+                                rvsh = rn3 >> ash;
+                                rn3 = rvsh & 0xFFFF;
+                                gte_ctc2(8, rn1);
+                                gte_ctc2(9, rn3);
+                            }
+                        }
+                        {
+                            gte_reg_v0(rflg);
+                            gte_cfc2(31, rflg);
+                            gte_stsxy3_8c((SubPolyF4 *)prim_r);
+                            gte_cmd0(0x1400006);
+                            flag = rflg;
+                        }
+                        if (flag >= 0) {
+                            gte_ldv0_o((SubSp *)sp_r, 24);
+                            gte_ldv1c((s32 *)rfb8);
+                            gte_mfc2n(24, opz);
+                            gte_cmd0(0x0180001);
+                            if (opz > 0) {
+                                gte_ctc2z(16);
+                                gte_ctc2z(17);
+                                gte_ctc2z(19);
+                                {
+                                    gte_reg_v0(rflg2);
+                                    gte_cfc2(31, rflg2);
+                                    gte_stsxy_o((SubPolyF4 *)prim_r, 20);
+                                    flag = rflg2;
+                                }
+                                if (flag >= 0) {
+                                    gte_cmd0(0x168002E);
+                                    gte_ldv0_o((SubSp *)sp_r, 144);
+                                    {
+                                        gte_reg_v0(rotz);
+                                        gte_mfc2(7, rotz);
+                                        gte_stotz_o((SubSp *)sp_r, 136);
+                                        otz = rotz;
+                                    }
+                                    if (otz < 0x600) {
+                                        gte_reg_t0(r);
+                                        gte_reg_a2(g);
+                                        gte_reg_a3(b);
+                                        gte_reg_a0(rfog);
+                                        gte_mvmva0(1, 1, 1, 3, 0);
+                                        rfog = 0;
+                                        {
+                                            gte_reg_v0(rv0c);
+                                            gte_reg_v1(rv1c);
+                                            rv0c = ((SubSp *)sp_r)->r;
+                                            rv1c = ((SubSp *)sp_r)->b;
+                                            gte_copyn(rv0c, rv0c);
+                                            gte_copyn(rv1c, rv1c);
+                                            r = rv0c & 0xFF;
+                                            {
+                                                gte_reg_v0(rv0d);
+                                                rv0d = ((SubSp *)sp_r)->g;
+                                                gte_hide(rv0d);
+                                                b = rv1c & 0xFF;
+                                                g = rv0d & 0xFF;
+                                            }
+                                        }
+                                        {
+                                            gte_reg_v1(rdist);
+                                            gte_reg_a1(rc8);
+                                            gte_mfc2(25, rdist);
+                                            rc8 = ((SubSp *)sp_r)->fC8;
+                                            if (rdist >= rc8) {
+                                                {
+                                                    gte_reg_v0(den);
+                                                    rdist = (rdist - rc8) << 7;
+                                                    gte_copyn(rdist, rdist);
+                                                    den = 0x1000 - rc8;
+                                                    rfog = rdist / den;
+                                                }
+                                                if (rfog >= 0x81) {
+                                                    rfog = 0x80;
+                                                }
+                                                {
+                                                    gte_reg_v1(fc4);
+                                                    gte_reg_v0(fd);
+                                                    fc4 = ((SubSp *)sp_r)->fC4;
+                                                    fd = ((SubSp *)sp_r)->d;
+                                                    rfog = (D_800AD78C[rfog] * (fc4 - fd)) / fc4;
+                                                }
+                                            }
+                                        }
+                                        if (rfog > 0) {
+                                            gte_mtc2(9, r);
+                                            gte_mtc2(10, g);
+                                            gte_mtc2(11, b);
+                                            gte_mtc2(8, rfog);
+                                            gte_cmd(0x190003D);
+                                            gte_nop();
+                                            gte_mfc2(25, r);
+                                            gte_mfc2(26, g);
+                                            gte_mfc2(27, b);
+                                            r >>= 8;
+                                            g >>= 8;
+                                            gte_copyn(g, g);
+                                            g <<= 16;
+                                            b >>= 8;
+                                            gte_ctc2(16, r);
+                                            gte_ctc2(17, g);
+                                            gte_ctc2(19, b);
+                                        }
+                                        gte_nccs();
+                                        {
+                                            gte_reg_a0(rot);
+                                            s32 oz = ((SubSp *)sp_r)->otz;
+                                            rot = (s32)((SubSp *)sp_r)->ot;
+                                            rot += oz << 2;
+                                            ((SubPolyF4 *)prim_r)->tag = ((*(u32 *)rot << 8) >> 8) | 0x05000000;
+                                            *(u32 *)rot = ((u32)prim_r << 8) >> 8;
+                                        }
+                                        prim_r += 0x18;
+                                        gte_strgb_o((SubPolyF4 *)prim_r, -20);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            loop1_next:
+                rv0 = ((SubSp *)sp_r)->max_x;
+                rcol--;
+            loop1_cmp:
+                gte_copyn(rv0, rv0);
+                rv0 = (rv0 << 16) >> 16;
+                if (rcol >= rv0) {
+                    rv0 = rr64 + rcol;
+                    goto loop1_body;
+                }
+                rv0 = ((SubSp *)sp_r)->max_y;
+                rrow--;
+                gte_copyn(rv0, rv0);
+                rv0 = (rv0 << 16) >> 16;
+                rr64 -= 64;
+            } while (rrow >= rv0);
+        }
+    }
+
+    {
+        gte_reg_t8(rrow);
+        gte_reg_v1(rv1);
+        gte_reg_v0(rv0);
+        rv1 = ((SubSp *)sp_r)->min_y;
+        rv0 = ((SubSp *)sp_r)->max_y;
+        gte_copyn(rv1, rv1);
+        gte_copyn(rv0, rv0);
+        {
+            gte_reg_a0(rr64);
+            rrow = (rv1 << 16) >> 16;
+            rv0 = (rv0 << 16) >> 16;
+            rr64 = rrow << 6;
+            if (rrow >= rv0) {
+                s32 rzc;
+                gte_reg_t6(rcol);
+                do {
+                    rv0 = 0x800;
+                    rv1 = ((SubSp *)sp_r)->min_x;
+                    gte_copyn(rv1, rv1);
+                    rv0 = rv0 - rr64;
+                    ((SubSp *)sp_r)->ay = rv0;
+                rv0 = ((SubSp *)sp_r)->max_x;
+                gte_copyn(rv1, rv1);
+                gte_copyn(rv0, rv0);
+                rcol = (rv1 << 16) >> 16;
+                rv0 = (rv0 << 16) >> 16;
+                if (rcol >= rv0) {
+                    rzc = 0;
+                    do {
+                        gte_clob_s3();
+                        {
+                            gte_reg_v1(rb);
+                            rb = (s32)D_800B5F4C;
+                            gte_copyn(rb, rb);
+                            rv0 = (rrow << 6) + rcol;
+                            tile = (SubTileM *)((rv0 << 4) + rb);
+                        }
+                        *(s32 *)&((SubSp *)sp_r)->h0 = *(s32 *)&tile->f0;
+                        *(s32 *)&((SubSp *)sp_r)->h2 = *(s32 *)&tile->f4;
+                        *(s32 *)&((SubSp *)sp_r)->h4 = *(s32 *)&tile->f8;
+                        gte_barrier();
+                        {
+                            u16 h0 = *(u16 *)&tile->f0;
+                            ((SubSp *)sp_r)->h0 = h0;
+                            if (h0 != *(u16 *)&tile->fE) {
+                                {
+                                    gte_reg_v0(rc);
+                                    gte_reg_v1(rrgb);
+                                    rc = *(u16 *)&tile->fC;
+                                    rrgb = ((SubSp *)sp_r)->rgb;
+                                    rc = rrgb | ((SubSp *)sp_r)->tbl[(u32)rc >> 6];
+                                    gte_mtc2(6, rc);
+                                }
+                                gte_SetBackColorR(rzc, rzc, rzc);
+                                ((SubSp *)sp_r)->ax = (rcol << 6) - 0x800;
+                                ((SubSp *)sp_r)->mode = 0;
+                                do {
+                                    u32 umode = ((SubSp *)sp_r)->mode;
+                                    ((SubSp *)sp_r)->active = 0;
+                                    ((SubSp *)sp_r)->mode = umode + 1;
+                                    switch (umode) {
+                                    case 0:
+                                        {
+                                            u16 h1 = ((SubSp *)sp_r)->h1;
+                                            if (((SubSp *)sp_r)->h0 < h1) {
+                                                u16 ax, ay, ax2, ay2;
+                                                ax = ((SubSp *)sp_r)->ax;
+                                                ((SubSp *)sp_r)->max_h = h1;
+                                                ay = ((SubSp *)sp_r)->ay;
+                                                ((SubSp *)sp_r)->c0 = 0;
+                                                ((SubSp *)sp_r)->c1 = 0x1000;
+                                                ((SubSp *)sp_r)->active = 1;
+                                                ax2 = ax + 0x40;
+                                                ay2 = ay - 0x40;
+                                                ((SubSpU *)sp_r)->vx0 = ax;
+                                                ((SubSpU *)sp_r)->vx2 = ax;
+                                                ((SubSpU *)sp_r)->vx1 = ax2;
+                                                ((SubSpU *)sp_r)->vx3 = ax2;
+                                                ((SubSpU *)sp_r)->vz0 = ay2;
+                                                ((SubSpU *)sp_r)->vz1 = ay2;
+                                                ((SubSpU *)sp_r)->vz2 = ay2;
+                                                ((SubSpU *)sp_r)->vz3 = ay2;
+                                            }
+                                        }
+                                        break;
+                                    case 1:
+                                        {
+                                            u16 h4 = ((SubSp *)sp_r)->h4;
+                                            if (((SubSp *)sp_r)->h0 < h4) {
+                                                u16 ax, ay, ax2;
+                                                ((SubSp *)sp_r)->c1 = 0xF000;
+                                                ax = ((SubSp *)sp_r)->ax;
+                                                ay = ((SubSp *)sp_r)->ay;
+                                                ((SubSp *)sp_r)->max_h = h4;
+                                                ((SubSp *)sp_r)->c0 = 0;
+                                                ((SubSp *)sp_r)->active = 1;
+                                                ax2 = ax + 0x40;
+                                                ((SubSpU *)sp_r)->vx1 = ax;
+                                                ((SubSpU *)sp_r)->vx3 = ax;
+                                                ((SubSpU *)sp_r)->vx0 = ax2;
+                                                ((SubSpU *)sp_r)->vx2 = ax2;
+                                                ((SubSpU *)sp_r)->vz0 = ay;
+                                                ((SubSpU *)sp_r)->vz1 = ay;
+                                                ((SubSpU *)sp_r)->vz2 = ay;
+                                                ((SubSpU *)sp_r)->vz3 = ay;
+                                            }
+                                        }
+                                        break;
+                                    case 2:
+                                        {
+                                            u16 h2 = ((SubSp *)sp_r)->h2;
+                                            if (((SubSp *)sp_r)->h0 < h2) {
+                                                u16 ay, ax, ay2;
+                                                ay = ((SubSp *)sp_r)->ay;
+                                                ((SubSp *)sp_r)->max_h = h2;
+                                                ax = ((SubSp *)sp_r)->ax;
+                                                ((SubSp *)sp_r)->c0 = 0x1000;
+                                                ((SubSp *)sp_r)->c1 = 0;
+                                                ((SubSp *)sp_r)->active = 1;
+                                                ay2 = ay - 0x40;
+                                                ((SubSpU *)sp_r)->vx0 = ax;
+                                                ((SubSpU *)sp_r)->vx1 = ax;
+                                                ((SubSpU *)sp_r)->vx2 = ax;
+                                                ((SubSpU *)sp_r)->vx3 = ax;
+                                                ((SubSpU *)sp_r)->vz0 = ay;
+                                                ((SubSpU *)sp_r)->vz2 = ay;
+                                                ((SubSpU *)sp_r)->vz1 = ay2;
+                                                ((SubSpU *)sp_r)->vz3 = ay2;
+                                            }
+                                        }
+                                        break;
+                                    case 3:
+                                        {
+                                            u16 h3 = ((SubSp *)sp_r)->h3;
+                                            if (((SubSp *)sp_r)->h0 < h3) {
+                                                u16 ax, ay, ax2, ay2;
+                                                ((SubSp *)sp_r)->c0 = 0xF000;
+                                                ax = ((SubSp *)sp_r)->ax;
+                                                ((SubSp *)sp_r)->max_h = h3;
+                                                ay = ((SubSp *)sp_r)->ay;
+                                                ((SubSp *)sp_r)->c1 = 0;
+                                                ((SubSp *)sp_r)->active = 1;
+                                                ax2 = ax + 0x40;
+                                                ay2 = ay - 0x40;
+                                                ((SubSpU *)sp_r)->vx0 = ax2;
+                                                ((SubSpU *)sp_r)->vx1 = ax2;
+                                                ((SubSpU *)sp_r)->vx2 = ax2;
+                                                ((SubSpU *)sp_r)->vx3 = ax2;
+                                                ((SubSpU *)sp_r)->vz1 = ay;
+                                                ((SubSpU *)sp_r)->vz3 = ay;
+                                                ((SubSpU *)sp_r)->vz0 = ay2;
+                                                ((SubSpU *)sp_r)->vz2 = ay2;
+                                            }
+                                        }
+                                        break;
+                                    }
+                                    if (((SubSp *)sp_r)->active != 0) {
+                                        gte_reg_t2(cur_h);
+                                        gte_reg_t4(step);
+                                        gte_reg_t5(p_xy);
+                                        s32 next_h;
+
+                                        {
+                                            gte_reg_v0(rh0);
+                                            gte_reg_a0(ch);
+                                            rh0 = ((SubSp *)sp_r)->h0;
+                                            gte_copyn(rh0, rh0);
+                                            cur_h = rh0 & 0xFFFF;
+                                            ch = cur_h;
+                                            gte_copyn(ch, ch);
+                                            ((SubSpU *)sp_r)->vy0 = ch;
+                                            ((SubSpU *)sp_r)->vy1 = ch;
+                                            gte_ldv0c((SubSp *)sp_r);
+                                            gte_ldv1_o((SubSp *)sp_r, 8);
+                                            gte_rtpt();
+                                            gte_copyn(cur_h, cur_h);
+                                            {
+                                                gte_reg_v1(cm);
+                                                gte_reg_v0(c40);
+                                                cm = cur_h & 0x3F;
+                                                c40 = 0x40;
+                                                gte_copyn(c40, c40);
+                                                step = c40 - cm;
+                                            }
+                                            {
+                                                gte_reg_v1(mh);
+                                                mh = ((SubSp *)sp_r)->max_h;
+                                                gte_copyn(mh, mh);
+                                                rh0 = cur_h + step;
+                                                mh &= 0xFFFF;
+                                                if ((u32)mh < (u32)rh0) {
+                                                    step = mh - cur_h;
+                                                }
+                                            }
+                                            next_h = cur_h + step;
+                                            ((SubSpU *)sp_r)->vy2 = ch;
+                                        }
+                                        ((SubSpU *)sp_r)->vy0 = next_h;
+                                        ((SubSpU *)sp_r)->vy1 = next_h;
+                                        gte_stsxy2c_o((SubSp *)sp_r, 64);
+                                        gte_stsz2c_o((SubSp *)sp_r, 96);
+                                        p_xy = prim_r + 20;
+                                        do {
+                                            s32 sum, sh;
+                                            s32 d, flag, otz;
+
+                                            gte_barrier();
+                                            {
+                                                gte_reg_a3(dx);
+                                                gte_reg_t0(dy);
+                                                gte_reg_a2(dz);
+                                                {
+                                                    gte_reg_a0(tmp);
+                                                    gte_reg_v0(tv0);
+                                                    dx = ((SubSp *)sp_r)->vx0;
+                                                    tmp = ((SubSp *)sp_r)->vx1;
+                                                    dy = ((SubSp *)sp_r)->vy0;
+                                                    gte_copyn(dx, dx);
+                                                    gte_copyn(tmp, tmp);
+                                                    gte_copyn(dy, dy);
+                                                    dx += tmp;
+                                                    tmp = ((SubSp *)sp_r)->vy2;
+                                                    gte_copyn(tmp, tmp);
+                                                    tv0 = dx + ((u32)dx >> 31);
+                                                    dx = tv0 >> 1;
+                                                    dz = ((SubSp *)sp_r)->vz0;
+                                                    gte_copyn(dz, dz);
+                                                    dy += tmp;
+                                                    tmp = ((SubSp *)sp_r)->vz1;
+                                                    gte_copyn(tmp, tmp);
+                                                    tv0 = dy + ((u32)dy >> 31);
+                                                    dy = tv0 >> 1;
+                                                    dz += tmp;
+                                                    tv0 = dz + ((u32)dz >> 31);
+                                                    dz = tv0 >> 1;
+                                                }
+                                                {
+                                                    gte_reg_v1(svx);
+                                                    gte_reg_a0(svy);
+                                                    gte_reg_v0(svz);
+                                                    svx = ((SubSp *)sp_r)->vx;
+                                                    svy = ((SubSp *)sp_r)->vy;
+                                                    svz = ((SubSp *)sp_r)->vz;
+                                                    gte_copyn(svx, svx);
+                                                    gte_copyn(svy, svy);
+                                                    gte_copyn(svz, svz);
+                                                    svx = (svx << 16) >> 16;
+                                                    dx -= svx;
+                                                    svy = (svy << 16) >> 16;
+                                                    dy -= svy;
+                                                    svz = (svz << 16) >> 16;
+                                                    dz -= svz;
+                                                }
+                                                gte_mtc2(9, dx);
+                                                gte_mtc2(10, dy);
+                                                gte_mtc2(11, dz);
+                                                gte_ldv0c((SubSp *)sp_r);
+                                                gte_cmd0(0x0A00428);
+                                                gte_ldv1_o((SubSp *)sp_r, 8);
+                                                gte_ldv2_o((SubSp *)sp_r, 8);
+                                                gte_nop();
+                                                {
+                                                    gte_reg_a0(rsum);
+                                                    gte_reg_t1(rm2);
+                                                    gte_reg_a1(rm3);
+                                                    gte_mfc2(25, rsum);
+                                                    gte_mfc2(26, rm2);
+                                                    gte_mfc2(27, rm3);
+                                                    rsum += rm2;
+                                                    rsum += rm3;
+                                                    sum = rsum;
+                                                }
+                                                gte_mtc2(30, sum);
+                                                gte_mtc2(9, dx);
+                                                gte_mtc2(10, dy);
+                                                gte_mtc2(11, dz);
+                                            }
+                                            {
+                                                gte_reg_a1(rlz);
+                                                gte_reg_t1(rsh);
+                                                gte_reg_a0(rsum2);
+                                                gte_reg_v0(rv0t);
+                                                rsum2 = sum;
+                                                gte_mfc2n(31, rlz);
+                                                rv0t = rlz >> 1;
+                                                gte_copyn(rv0t, rv0t);
+                                                rlz = rv0t << 1;
+                                                rv0t = 31 - rlz;
+                                                rsh = rv0t / 2;
+                                                gte_copyn(rsh, rsh);
+                                                if (rlz == 0x20) {
+                                                    rsum2 = 0;
+                                                }
+                                                if (rlz < 0x18) {
+                                                    rsum2 >>= 0x18 - rlz;
+                                                } else {
+                                                    rv0t = rlz - 0x18;
+                                                    gte_copyn(rv0t, rv0t);
+                                                    rsum2 <<= rv0t;
+                                                }
+                                                sum = rsum2;
+                                                sh = rsh;
+                                            }
+                                            {
+                                                gte_reg_v1(idx2);
+                                                gte_reg_v0(v58);
+                                                idx2 = sum << 1;
+                                                gte_copyn(idx2, idx2);
+                                                v58 = *(u16 *)((u8 *)D_800AD58C + idx2);
+                                                gte_mtc2(8, v58);
+                                                gte_cmd(0x190003D);
+                                                {
+                                                    gte_reg_a0(rd);
+                                                    gte_reg_v0(u40);
+                                                    u40 = *(u16 *)((u8 *)u16_800AD40C + idx2);
+                                                    {
+                                                        gte_reg_v1(fc4);
+                                                        fc4 = ((SubSp *)sp_r)->fC4;
+                                                        u40 <<= sh;
+                                                        rd = u40 >> 12;
+                                                        gte_copyn(rd, rd);
+                                                        ((SubSp *)sp_r)->d = rd;
+                                                        if (fc4 < rd) {
+                                                            cur_h += step;
+                                                            step = ((SubSp *)sp_r)->max_h - cur_h;
+                                                            if ((u32)step >= 0x41) {
+                                                                step = 0x40;
+                                                            }
+                                                            goto loop2_next;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            {
+                                                s32 opz2;
+                                                {
+                                                    gte_reg_a3(rn1);
+                                                    gte_reg_t0(rn2);
+                                                    gte_reg_a2(rn3);
+                                                    gte_reg_v0(rsh);
+                                                    gte_mfc2(25, rn1);
+                                                    gte_mfc2(26, rn2);
+                                                    gte_mfc2(27, rn3);
+                                                    gte_cmd0(0x0280030);
+                                                    rsh = rn1 >> sh;
+                                                    rn1 = rsh & 0xFFFF;
+                                                    rsh = rn2 >> sh;
+                                                    rn1 |= rsh << 16;
+                                                    rsh = rn3 >> sh;
+                                                    rn3 = rsh & 0xFFFF;
+                                                    gte_ctc2(8, rn1);
+                                                    gte_ctc2(9, rn3);
+                                                }
+                                                cur_h += step;
+                                                {
+                                                    gte_reg_a1(sz0);
+                                                    gte_reg_a2(sz1);
+                                                    gte_reg_v0(rmh);
+                                                    sz0 = ((SubSp *)sp_r)->sz0;
+                                                    rmh = ((SubSp *)sp_r)->max_h;
+                                                    sz1 = ((SubSp *)sp_r)->sz1;
+                                                    step = rmh - cur_h;
+                                                    if ((u32)step >= 0x41) {
+                                                        step = 0x40;
+                                                    }
+                                                    next_h = cur_h + step;
+                                                    ((SubSpU *)sp_r)->vy2 = cur_h;
+                                                    ((SubSpU *)sp_r)->vy0 = next_h;
+                                                    ((SubSpU *)sp_r)->vy1 = next_h;
+                                                    gte_cfc2(31, flag);
+                                                    gte_stsxy2c_o((SubSp *)sp_r, 72);
+                                                    gte_mtc2(16, sz0);
+                                                    gte_mtc2(19, sz1);
+                                                }
+                                                gte_stsz2c_o((SubSp *)sp_r, 96);
+                                                gte_cmd0(0x168002E);
+                                                {
+                                                    gte_reg_v0(sxy2);
+                                                    gte_reg_a1(sxy0);
+                                                    gte_reg_a2(sxy1);
+                                                    gte_reg_v1(sxy3);
+                                                    sxy2 = ((SubSp *)sp_r)->sxy2;
+                                                    sxy0 = ((SubSp *)sp_r)->sxy0;
+                                                    sxy1 = ((SubSp *)sp_r)->sxy1;
+                                                    sxy3 = ((SubSp *)sp_r)->sxy3;
+                                                    ((SubSp *)sp_r)->sxy0 = sxy2;
+                                                    ((SubSp *)sp_r)->sxy1 = sxy3;
+                                                    if (flag >= 0) {
+                                                        gte_nop();
+                                                        gte_mtc2(14, sxy0);
+                                                        {
+                                                            gte_reg_a0(rotz);
+                                                            gte_mfc2n(7, rotz);
+                                                            otz = rotz;
+                                                        }
+                                                        if (otz < 0x600) {
+                                                            ((SubSp *)sp_r)->otz = otz;
+                                                            gte_cmd0(0x1400006);
+                                                            *(s32 *)(p_xy - 12) = sxy0;
+                                                            *(s32 *)(p_xy - 8) = sxy1;
+                                                            *(s32 *)(p_xy - 4) = ((SubSp *)sp_r)->sxy2;
+                                                            *(s32 *)(p_xy + 0) = ((SubSp *)sp_r)->sxy3;
+                                                            gte_stopz_o((SubSp *)sp_r, 128);
+                                                            gte_mtc2(15, sxy1);
+                                                            gte_nclip();
+                                                            gte_nop();
+                                                            gte_ldv1_2(&((SubSp *)sp_r)->fB8);
+                                                            gte_mfc2n(24, opz2);
+                                                            if (((SubSp *)sp_r)->opz < 0 || opz2 > 0) {
+                                                                gte_reg_t0(r);
+                                                                gte_reg_a2(g);
+                                                                gte_reg_a3(b);
+                                                                gte_reg_a0(rfog);
+                                                                rfog = 0;
+                                                                gte_mvmva(1, 1, 1, 3, 0);
+                                                                {
+                                                                    gte_reg_v0(rv0c);
+                                                                    gte_reg_v1(rv1c);
+                                                                    rv0c = ((SubSp *)sp_r)->r;
+                                                                    rv1c = ((SubSp *)sp_r)->b;
+                                                                    gte_copyn(rv0c, rv0c);
+                                                                    gte_copyn(rv1c, rv1c);
+                                                                    r = rv0c & 0xFF;
+                                                                    {
+                                                                        gte_reg_v0(rv0d);
+                                                                        rv0d = ((SubSp *)sp_r)->g;
+                                                                        gte_hide(rv0d);
+                                                                        b = rv1c & 0xFF;
+                                                                        g = rv0d & 0xFF;
+                                                                    }
+                                                                }
+                                                                gte_ldv0_o((SubSp *)sp_r, 144);
+                                                                gte_ctc2z(16);
+                                                                gte_ctc2z(17);
+                                                                gte_ctc2z(19);
+                                                                {
+                                                                    gte_reg_v1(rdist);
+                                                                    gte_reg_a1(rc8);
+                                                                    gte_mfc2(25, rdist);
+                                                                    rc8 = ((SubSp *)sp_r)->fC8;
+                                                                    if (rdist >= rc8) {
+                                                                        {
+                                                                            gte_reg_v0(den);
+                                                                            rdist = (rdist - rc8) << 7;
+                                                                            gte_copyn(rdist, rdist);
+                                                                            den = 0x1000 - rc8;
+                                                                            rfog = rdist / den;
+                                                                        }
+                                                                        if (rfog >= 0x81) {
+                                                                            rfog = 0x80;
+                                                                        }
+                                                                        {
+                                                                            gte_reg_v1(fv1);
+                                                                            gte_reg_v0(fv0);
+                                                                            fv0 = D_800AD484;
+                                                                            fv1 = ((SubSp *)sp_r)->d;
+                                                                            fv1 = D_800AD78C[rfog] * (fv0 - fv1);
+                                                                            fv0 = ((SubSp *)sp_r)->fC4;
+                                                                            rfog = fv1 / fv0;
+                                                                        }
+                                                                    }
+                                                                }
+                                                                if (rfog > 0) {
+                                                                    gte_mtc2(9, r);
+                                                                    gte_mtc2(10, g);
+                                                                    gte_mtc2(11, b);
+                                                                    gte_mtc2(8, rfog);
+                                                                    gte_cmd(0x190003D);
+                                                                    gte_mfc2(25, r);
+                                                                    gte_mfc2(26, g);
+                                                                    gte_mfc2(27, b);
+                                                                    r >>= 8;
+                                                                    g >>= 8;
+                                                                    gte_copyn(g, g);
+                                                                    g <<= 16;
+                                                                    b >>= 8;
+                                                                    gte_ctc2(16, r);
+                                                                    gte_ctc2(17, g);
+                                                                    gte_ctc2(19, b);
+                                                                }
+                                                                gte_nccs();
+                                                                p_xy += 0x18;
+                                                                {
+                                                                    gte_reg_a0(rot);
+                                                                    s32 oz = ((SubSp *)sp_r)->otz;
+                                                                    rot = (s32)((SubSp *)sp_r)->ot;
+                                                                    rot += oz << 2;
+                                                                    ((SubPolyF4 *)prim_r)->tag = ((*(u32 *)rot << 8) >> 8) | 0x05000000;
+                                                                    *(u32 *)rot = ((u32)prim_r << 8) >> 8;
+                                                                }
+                                                                prim_r += 0x18;
+                                                                gte_strgb_o((SubPolyF4 *)prim_r, -20);
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        loop2_next:;
+                                        } while ((u32)cur_h < ((SubSp *)sp_r)->max_h);
+                                    }
+                                } while (((SubSp *)sp_r)->mode < 4U);
+                            }
+                        }
+                        rv0 = ((SubSp *)sp_r)->max_x;
+                        rcol--;
+                        gte_copyn(rv0, rv0);
+                        rv0 = (rv0 << 16) >> 16;
+                    } while (rcol >= rv0);
+                }
+                rv0 = ((SubSp *)sp_r)->max_y;
+                rrow--;
+                gte_copyn(rv0, rv0);
+                rv0 = (rv0 << 16) >> 16;
+                rr64 = rrow << 6;
+                } while (rrow >= rv0);
+            }
+        }
+    }
+    return (void *)prim_r;
+}
 
 void func_800A2E7C(void) {
     SubTileM *t;
