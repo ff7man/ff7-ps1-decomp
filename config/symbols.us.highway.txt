@@ -7,3 +7,4 @@ D_800A0040 = 0x800A0040; // force_not_migration:True
 // Word in .text after func_800B2F2C that func_800A0554 writes
 D_800B3BF8 = 0x800B3BF8; // type:u32
 func_800B3BFC = 0x800B3BFC; // type:func
+D_800A0000 = 0x800A0000; // force_not_migration:True
