@@ -2021,5 +2021,15 @@ extern u16 D_8009A11E;
 extern u16 D_8009A17E;
 extern s32 D_8009A17C;
 extern s32 D_8009A180;
+s16 func_8001D6A8(s16 arg0, s16 arg1, u16 arg2, u8 *arg3);
+extern s16 D_80062DB4;
+extern s16 D_80062DB6;
+extern s16 D_80062DB8;
+extern u16 D_80062DBA;
+extern s16 D_80062DBC;
+extern s32 D_80062DC0;
+extern s32 D_80062DC4;
+extern s32 D_80062F9C;
+extern s32 D_80062FF0;
 
 #endif /* MAIN_DECLS_H */

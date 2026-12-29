@@ -416,7 +416,7 @@ void func_800B0404(CondorEnt *arg0, CondorAct3 *e);
 void func_800BDA24(void);
 M2C_UNK func_800A0548(u8 *, s32);
 M2C_UNK func_800A115C(u8 *, s32);
-M2C_UNK func_800A46E4(u8 *);
+s32 func_800A46E4(u8 *arg0);
 void func_800B0D50(void);
 void func_800B7EC0(s16 arg0, s16 arg1);
 s32 func_800B8954(void);

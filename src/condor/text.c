@@ -1187,7 +1187,132 @@ s32 func_800A427C(void) {
     return func_800A2FD4(*(s16 *)(D_800BE8C6 + id * 0x78), id);
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A46E4);
+s32 func_800A46E4(u8 *arg0) {
+    CondorSprt *s0;
+    s32 s3;
+    s32 y_end;
+    s32 x0_off;
+    s32 y0_off;
+    s32 y_start;
+    s32 y;
+    s32 u;
+    s32 v;
+    s32 dx;
+    s32 dy;
+    s32 x_end;
+
+    {
+        gte_reg_v0(base);
+        gte_reg_a0(c444);
+        gte_reg_v1(m);
+        base = (s32)D_80129F34;
+        c444 = D_8012C444;
+        m = D_8012C440;
+        s0 = (CondorSprt *)(base + 0x5330);
+        s3 = ((u32)c444 >> 8) * 2;
+        y_end = 0x100 - (c444 & 0xF0);
+        x0_off = m & 0xF;
+        gte_barrier();
+        m = ~0xF;
+        gte_barrier();
+        y0_off = D_8012C444 & 0xF;
+        gte_barrier();
+        y_start = c444 & m;
+    }
+    if (y_end >= 0xE0) {
+        y_end = 0xE0;
+    }
+    y_end += y_start;
+
+    dy = -y0_off;
+    for (y = y_start; y < y_end; y += 0x10, dy += 0x10) {
+        v = y;
+        if (y == 0x1F0) {
+            v = 0x1EF;
+        }
+        dx = -x0_off;
+        for (u = D_8012C440 & 0xFF0; u < 0x100; u += 0x10) {
+            s0->x = dx;
+            dx += 0x10;
+            s0->u = u;
+            s0->v = v;
+            s0->y = dy;
+            s0->tag.addr = ((CondorTag *)(arg0 + 0x3FFC))->addr;
+            ((CondorTag *)(arg0 + 0x3FFC))->addr = (u32)s0;
+            s0++;
+        }
+    }
+    func_80046794(arg0 + 0x3FFC, (u8 *)D_80129F34 + 0x6590 + s3++ * 0xC);
+
+    dy = -y0_off;
+    for (y = y_start; y < y_end; y += 0x10, dy += 0x10) {
+        v = y;
+        if (y == 0x1F0) {
+            v = 0x1EF;
+        }
+        x_end = D_8012C440 + 0x40;
+        dx = 0x100 - D_8012C440;
+        for (u = 0; u < x_end; u += 0x10) {
+            s0->x = dx;
+            dx += 0x10;
+            s0->u = u;
+            s0->v = v;
+            s0->y = dy;
+            s0->tag.addr = ((CondorTag *)(arg0 + 0x3FFC))->addr;
+            ((CondorTag *)(arg0 + 0x3FFC))->addr = (u32)s0;
+            s0++;
+        }
+    }
+    func_80046794(arg0 + 0x3FFC, (u8 *)D_80129F34 + 0x6590 + s3++ * 0xC);
+
+    y_end = (y_start & 0xF0) - 0x20;
+    if (y_end > 0) {
+        if (y_end >= 0xE0) {
+            y_end = 0xE0;
+        }
+        dy = 0x100 - (u8)D_8012C444;
+        for (y = 0; y < y_end; y += 0x10, dy += 0x10) {
+            v = y;
+            if (y == 0x1F0) {
+                v = 0x1EF;
+            }
+            dx = -x0_off;
+            for (u = D_8012C440 & 0xFF0; u < 0x100; u += 0x10) {
+                s0->x = dx;
+                dx += 0x10;
+                s0->u = u;
+                s0->v = v;
+                s0->y = dy;
+                s0->tag.addr = ((CondorTag *)(arg0 + 0x3FFC))->addr;
+                ((CondorTag *)(arg0 + 0x3FFC))->addr = (u32)s0;
+                s0++;
+            }
+        }
+        func_80046794(arg0 + 0x3FFC, (u8 *)D_80129F34 + 0x6590 + s3++ * 0xC);
+
+        dy = 0x100 - (u8)D_8012C444;
+        for (y = 0; y < y_end; y += 0x10, dy += 0x10) {
+            v = y;
+            if (y == 0x1F0) {
+                v = 0x1EF;
+            }
+            x_end = D_8012C440 + 0x40;
+            dx = 0x100 - D_8012C440;
+            for (u = 0; u < x_end; u += 0x10) {
+                s0->x = dx;
+                dx += 0x10;
+                s0->u = u;
+                s0->v = v;
+                s0->y = dy;
+                s0->tag.addr = ((CondorTag *)(arg0 + 0x3FFC))->addr;
+                ((CondorTag *)(arg0 + 0x3FFC))->addr = (u32)s0;
+                s0++;
+            }
+        }
+        func_80046794(arg0 + 0x3FFC, (u8 *)D_80129F34 + 0x6590 + s3++ * 0xC);
+    }
+    return 1;
+}
 
 void func_800A4B2C(void) {
     if (D_80121EF0[D_8012C3F0].f > 0x50) {
