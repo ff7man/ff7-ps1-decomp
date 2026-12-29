@@ -343,5 +343,23 @@ s32 func_8003CEDC(s32);
 void func_800443B0(void *);
 void func_8004433C(s32);
 void func_800AC554(void);
+typedef struct { s16 a; s16 b; s16 c; s16 d; } ChoCell8x;
+typedef struct { s32 w[5]; } ChoT20;
+typedef struct { u8 pad0[0x4010]; ChoT20 q; } ChoRow20;
+typedef struct { ChoT20 q; u8 pad[0x14]; } ChoRow20B;
+typedef struct { u8 pad0[0x4010]; ChoRow20B r[1]; } ChoBuf20;
+typedef struct { u8 pad0[4]; u8 pad4; u8 f5; u8 f6; u8 f7; } ChoSlotX;
+extern ChoRect D_800B14A0;
+extern s32 D_800B14CC[];
+extern u8 D_80078F64[];
+extern ChoRacer D_800B7654[];
+extern s16 D_800B765E;
+extern u8 D_800B763C;
+extern u8 D_8009D4A4;
+extern u8 D_800B155C[];
+extern u8 D_800B1570[];
+extern u8 D_800B158B;
+extern ChoT40 D_800B1BE8[];
+extern ChoT20 D_800A01B8[];
 
 #endif /* CHOCOBO_DECLS_H */
