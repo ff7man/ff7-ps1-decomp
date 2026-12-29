@@ -212,7 +212,120 @@ INCLUDE_RODATA("../asm/us/main/nonmatchings/lib2", D_800107AC);
 
 INCLUDE_RODATA("../asm/us/main/nonmatchings/lib2", D_800107BC);
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib2", func_8003E454);
+extern s32 D_800516EC[];
+extern s32 D_800517EC[];
+extern u8 D_8006E130[];
+
+static inline void copy8(u8 *dst, u8 *src) {
+    s32 k;
+    if (dst != 0) {
+        for (k = 7; k != -1; k--) {
+            *dst++ = *src++;
+        }
+    }
+}
+
+s32 func_8003E454(void) {
+    volatile u8 intr;
+    u8 buf[8];
+    s32 i;
+    s32 err;
+
+    *D_800518EC = 1;
+    intr = *D_800518F8 & 7;
+    if (intr == 0) {
+        return 0;
+    }
+    err = 0;
+    while (intr != (*D_800518F8 & 7)) {
+        intr = *D_800518F8 & 7;
+    }
+
+    {
+        u8 *p;
+        for (i = 0, p = buf; i < 8; i++) {
+            if (!(*D_800518EC & 0x20)) {
+                break;
+            }
+            *p++ = *D_800518F0;
+        }
+    }
+    if (i < 8) {
+        s32 p = i + (s32)buf;
+        do {
+            *(s8 *)p++ = 0;
+        } while (p < (s32)&buf[8]);
+    }
+
+    *D_800518EC = 1;
+    *D_800518F8 = 7;
+    *D_800518F4 = 7;
+
+    if (intr != 3 || D_800517EC[D_80051649] != 0) {
+        if (!(*(s32 *)&D_80051638 & 0x10) && (buf[0] & 0x10)) {
+            D_80051640++;
+        }
+        {
+            s32 b0 = ((volatile u8 *)buf)[0];
+            err = b0 & 0x1D;
+            *(s32 *)&D_80051638 = b0;
+            D_8005163C = buf[1];
+        }
+    }
+
+    if (intr == 5) {
+        func_80042D48("DiskError: ");
+        if (D_80051634 > 0) {
+            func_80042DC8("com=%s,code=(%02x:%02x)\n", D_8005164C[D_80051649], *(s32 *)&D_80051638, D_8005163C);
+        }
+    }
+
+    switch (intr) {
+    case 3:
+        if (err != 0) {
+            *(volatile s8 *)&D_80051904 = 5;
+            copy8((u8 *)&D_8006E120, buf);
+            return 2;
+        }
+        if (D_800516EC[D_80051649] != 0) {
+            *(volatile s8 *)&D_80051904 = 3;
+            copy8((u8 *)&D_8006E120, buf);
+            return 1;
+        }
+        *(volatile s8 *)&D_80051904 = 2;
+        copy8((u8 *)&D_8006E120, buf);
+        return 2;
+    case 2:
+        *(volatile s8 *)&D_80051904 = (err != 0) ? 5 : 2;
+        copy8((u8 *)&D_8006E120, buf);
+        return 2;
+    case 1:
+        if (err != 0 && i == 1) {
+            err = 0;
+        }
+        *(volatile u8 *)&D_80051905 = (err != 0) ? 5 : 1;
+        copy8((u8 *)&D_8006E128, buf);
+        *D_800518EC = 0;
+        *(volatile u8 *)D_800518F8 = 0;
+        return 4;
+    case 4:
+        D_80051906 = 4;
+        *(volatile u8 *)&D_80051905 = D_80051906;
+        copy8(D_8006E130, buf);
+        copy8((u8 *)&D_8006E128, buf);
+        return 4;
+    case 5:
+        D_80051905 = 5;
+        *(volatile s8 *)&D_80051904 = D_80051905;
+        copy8((u8 *)&D_8006E120, buf);
+        copy8((u8 *)&D_8006E128, buf);
+        return 6;
+    default:
+        func_80042D48("CDROM: unknown intr");
+        func_80042DC8("(%d)\n", intr);
+        return -1;
+    }
+}
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/lib2", func_8003E9DC);
 
