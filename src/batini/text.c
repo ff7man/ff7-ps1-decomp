@@ -587,7 +587,134 @@ void func_801B18F8(BiSrc *arg0, BiDst *arg1, BiAct *arg2) {
     }
 }
 
-INCLUDE_ASM("../asm/us/batini/nonmatchings/text", func_801B19AC);
+INCLUDE_RODATA("../asm/us/batini/nonmatchings/text", D_801B003C);
+
+void func_801B19AC(void)
+{
+  u16 sp10[3];
+  s32 i;
+  u16 var_a2;
+  s32 var_a0_3;
+  s32 var_s2;
+  u16 temp_s0;
+  s32 temp_s1;
+  u8 temp_a0;
+
+  temp_s1 = *D_800F83BE;
+  var_s2 = 5;
+  temp_s0 = D_800F83BC;
+  if (D_80163626 == 7)
+  {
+    var_s2 = -6;
+  }
+  temp_a0 = D_801B003C[*D_800F7DC8];
+  if (temp_a0 != 0xFF)
+  {
+    if (D_800F83CC != 0x3D6)
+    {
+      func_800B1060(temp_a0);
+      var_a2 = 0;
+    }
+    else
+    {
+      var_a2 = 0;
+    }
+  }
+  else
+  {
+    var_a2 = 0;
+  }
+  gte_clob_a0();
+  gte_clob_a1();
+  sp10[0] = 0;
+  sp10[1] = 0;
+  sp10[2] = 0;
+  switch (*D_800F7DC8)
+  {
+    case 0:
+      var_a2 = temp_s1;
+
+    case 1:
+      sp10[0] = temp_s0;
+      sp10[1] = temp_s1;
+      break;
+
+    case 2:
+      var_a2 = temp_s0;
+      sp10[0] = temp_s1;
+      sp10[1] = var_a2;
+      break;
+
+    case 4:
+      sp10[1] = temp_s0;
+      for (i = 0; i < 6; i++)
+      {
+        if ((((s32) temp_s1) >> (i + 4)) & 1)
+        {
+          sp10[D_800F83E4[i + 4][0] & 2] |= 1 << (i + 4);
+        }
+      }
+
+      var_a2 = sp10[2] | (temp_s0 & 2);
+      if (D_800F83CC == 0x3D6)
+      {
+        var_a2 &= ~temp_s0;
+      }
+      break;
+
+    default:
+      sp10[0] = temp_s0 & var_s2;
+      sp10[1] = temp_s1;
+      sp10[2] = temp_s0 & (~var_s2);
+      var_a2 = sp10[2];
+      for (i = 0; i < 6; i++)
+      {
+        if (((((s32) temp_s1) >> (i + 4)) & 1) && (D_8016365E[i].f0 >= 0))
+        {
+          var_a2 |= 1 << (i + 4);
+        }
+      }
+      break;
+  }
+
+  for (i = 0; i < 0xA; i++)
+  {
+    ((u32 (*)[0x1A])D_800F83E4)[i][0] &= ~0x82;
+    if ((((s32) sp10[2]) >> i) & 1)
+    {
+      ((u32 (*)[0x1A])D_800F83E4)[i][0] |= 2;
+    }
+    if ((((s32) var_a2) >> i) & 1)
+    {
+      ((u32 (*)[0x1A])D_800F83E4)[i][0] |= 0x80;
+    }
+  }
+
+  for (i = 0; i < 3; i++)
+  {
+    var_a0_3 = (((u32 (*)[0x1A])D_800F83E4)[i][0] & 0x40) != 0;
+    switch (*D_800F7DC8)
+    {
+      case 0:
+      case 1:
+        break;
+
+      case 2:
+        var_a0_3 = !var_a0_3;
+        ((u32 (*)[0x1A])D_800F83E4)[i][0] ^= 0x40;
+        break;
+
+      default:
+        var_a0_3 = 0;
+        ((u32 (*)[0x1A])D_800F83E4)[i][0] &= ~0x40;
+        break;
+    }
+    D_801636BE[i].f0 = var_a0_3;
+  }
+  D_8016376E = sp10[0];
+  D_80163770 = sp10[1];
+  D_80163772 = sp10[2];
+}
 
 void func_801B1CB0(void) {
     s32 n;

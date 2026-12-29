@@ -117,5 +117,14 @@ extern s16 D_80163614;
 extern s8 D_80163627;
 extern u16 D_8016376A;
 extern u32 D_801C0000[];
+M2C_UNK func_800B1060(u8);
+extern u16 D_800F83BC;
+typedef struct { s16 f0; u8 pad[14]; } Unk10;
+extern Unk10 D_8016365E[];
+extern volatile Unk10 D_801636BE[];
+extern u16 D_8016376E;
+extern u16 D_80163770;
+extern u16 D_80163772;
+extern u8 D_801B003C[];
 
 #endif /* BATINI_DECLS_H */
