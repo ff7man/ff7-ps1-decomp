@@ -2092,5 +2092,14 @@ extern u8 D_800F9980;
 extern BtlS6 D_800E8E84[][3];
 extern BtlS6 D_800E8F28[][2];
 extern s16 D_800E8FCC[][2];
+extern u8 D_800F576C[];
+extern volatile u8 D_800F576D;
+extern volatile u8 D_800F576E;
+extern u8 D_800F5770[];
+extern u8 D_800F5768;
+extern u8 D_800F33AC[];
+extern u8 D_800F335C[];
+extern u8 D_800F335D[];
+typedef struct { u32 tag; u32 r0g0b0code; s16 x0; s16 y0; u8 u0; u8 v0; s16 clut; s16 x1; s16 y1; u8 u1; u8 v1; s16 tpage; s16 x2; s16 y2; u8 u2; u8 v2; s16 pad1E; s16 x3; s16 y3; u8 u3; u8 v3; s16 pad26; } BtlPolyFT4;
 
 #endif /* BATTLE_DECLS_H */
