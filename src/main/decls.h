@@ -1950,5 +1950,8 @@ extern u8 D_80010124[];
 extern u8 D_80062D50[];
 extern u8 D_80063660[];
 void func_8002E478(void *arg0, void *arg1, s32 arg2);
+void func_8001C0EC(s32 arg0);
+extern u8 D_8001029C[6][4];
+extern u8 D_800831C4[0x36];
 
 #endif /* MAIN_DECLS_H */
