@@ -218,5 +218,18 @@ extern OdG2 *D_801F2550;
 typedef struct { s16 unk0; s16 unk2; s16 x; s16 y; s16 z; s16 padA; s16 vx; s16 vy; s16 vz; s16 pad12; } OdRing;
 extern OdRing D_801F7EE4[];
 extern s32 D_801F2840;
+extern OdG4 D_801F2C34[4][16];
+extern s16 D_801F28EE;
+extern s16 D_801F28DE;
+extern MgVec D_801F2928;
+extern MgMat D_801F28F4;
+extern MgMat D_801F2914;
+extern s32 D_801F2954;
+extern M2C_UNK D_801F28D4;
+extern M2C_UNK D_801F28E4;
+extern u8 D_801F2957;
+extern s32 D_801F295C;
+extern u8 D_801F2938[];
+void func_8003C8DC(s32, MgMat *);
 
 #endif /* MAGIC_ODIN1_DECLS_H */
