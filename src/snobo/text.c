@@ -7727,7 +7727,100 @@ found2:
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800B18B0);
+static inline void spawn_b18b0(s16 id, s16 rot) {
+    SbSlotA *p;
+    SbSlotA *s;
+    s32 i;
+    s32 m;
+    s32 m_end;
+
+    gte_use(rot);
+    gte_copyn(id, id);
+    m = 0x1F;
+    m_end = -1;
+    gte_hide(m_end);
+    gte_use(m_end);
+    gte_use(m_end);
+    i = D_80100F30;
+    *(s16 *)&D_800DBD2C = 0xE7;
+    D_800DBD48 = rot;
+    D_800DBD50 = D_800FFDA4;
+    D_800DBD54 = D_800FFDA8;
+    D_800DBD58 = D_800FFDAC;
+    do {
+        p = (SbSlotA *)((u8 *)&D_800FFDB0 + i * 0x8C);
+        if (p->flag == 0) {
+            D_80100F30 = (i + 1) & 0x1F;
+            s = p;
+            goto found;
+        }
+        i = (i + 1) & 0x1F;
+    } while (--m != m_end);
+    s = NULL;
+found:
+    if (s != NULL) {
+        s->flag = 1;
+        s->unk1 = 0;
+        s->unk2 = id;
+        s->unk4 = D_800DBD2C;
+        s->unk6C = 0;
+        s->unk70 = 0;
+        s->unk74 = 0;
+        s->unk78 = 0;
+        s->unk84 = 0;
+        s->unk86 = 0;
+        s->unk88 = 0;
+        s->unk8A = 0;
+    }
+    gte_use(id);
+}
+
+void func_800B18B0(s32 arg0) {
+    SbVec3 *t;
+    SbSVec6 *o;
+    SbSVec6 *oz;
+    SbPosQ *pos;
+    s32 n;
+    s32 c;
+    s32 n_end;
+
+    t = &D_800D123C[arg0];
+    o = &D_800DC1A4[(arg0 & 3) * 4];
+    n = 3;
+    pos = (SbPosQ *)&D_800FFDA4;
+    oz = o;
+    do {
+        gte_use(n);
+        gte_use(n);
+        gte_use(o);
+        gte_use(o);
+        gte_use(&oz->z);
+        gte_use(&oz->z);
+        gte_use(&oz->z);
+        gte_use(&oz->z);
+        c = D_800DC204[D_800DC20E];
+        pos->x = (o->x + t->x + c) << 12;
+        pos->y = (oz->y + t->y) << 12;
+        pos->z = (oz->z + t->z + c) << 12;
+        spawn_b18b0(arg0, (n & 1) ? 0xD80 : 0xE80);
+        D_800DC20E++;
+        if (D_800DC20E >= 4) {
+            D_800DC20E = 0;
+        }
+        oz++;
+        --n;
+        n_end = -1;
+        gte_hide(n_end);
+        o++;
+    } while (n != n_end);
+    gte_use(n);
+    gte_use(n);
+    gte_use(n);
+    gte_use(o);
+    gte_use(o);
+    gte_use(o);
+    gte_use(o);
+}
 
 void func_800B1AE4(s32 arg0, s32 arg1) {
     SbSlotA *p;
@@ -13417,7 +13510,7 @@ void func_800BD510(void) {
 
 void func_800BD518(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
-        func_800B18B0();
+        func_800B18B0(arg0);
     }
 }
 
