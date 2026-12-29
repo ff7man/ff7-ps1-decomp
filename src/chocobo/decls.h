@@ -49,7 +49,7 @@ typedef struct { s32 vx; s32 vy; s32 vz; s32 pad; } ChoVec;
 void func_8003A08C(ChoVec *, ChoVec *);
 s32 func_800A8A18(ChoSVec *arg0, ChoSVec *arg1);
 void func_800A2AFC(void);
-void func_800A2BD4(s32, s32);
+void func_800A2BD4(s32 arg0, s32 arg1);
 extern s32 D_800B7598;
 extern s32 D_800F5034;
 extern s32 D_800F507C;
@@ -300,5 +300,11 @@ typedef struct { u8 pad0[0x24]; s16 f24; u8 pad26[2]; u8 *f28; } ChoWork2984;
 typedef struct { u32 tag; s32 r0; s32 xy0; s32 uv0; s32 xy1; s32 uv1; s32 xy2; } ChoPolyFT3;
 typedef struct { u8 pad0[4]; u32 f4; u32 f8; u8 padC[2]; u16 fE; u8 pad10[6]; u16 f16; u32 f18; u32 f1C; } FdLitHdr;
 void func_800B01B0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3);
+typedef struct { u8 pad0[6]; u16 f6; u8 pad8[6]; u8 fE; u8 fF; u8 pad10[6]; u16 f16; u32 f18; } ChoTri;
+typedef struct { u8 pad0[0xE]; u16 fE; u8 pad10[6]; u16 f16; u8 pad18[6]; u16 f1E; u32 f20; u32 f24; } ChoQuad;
+typedef struct { s16 f0; s16 f2; s16 f4; s16 f6; u16 f8; s16 fA; s16 fC; u16 fE; u16 f10; u16 f12; u16 f14; } ChoSprEnt;
+typedef struct { u8 pad0[0x10]; ChoQuad *f10; u8 pad14[4]; ChoTri *f18; s16 *f1C; s32 *f20; u8 pad24[0xC]; ChoSprEnt *f30; } ChoWork2;
+typedef struct { s16 x; s16 y; } ChoSXY;
+typedef union { struct { u16 lo; u8 hi; u8 top; } b; u32 w; } ChoBit24;
 
 #endif /* CHOCOBO_DECLS_H */
