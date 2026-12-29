@@ -53,7 +53,7 @@ FILE_OPTIONS = {
     # delay slot where 2.6.3 does not, and allocates some registers otherwise.
     'main/text.c': {'aspsx': '2.21'},
     'main/text1b.c': {'aspsx': '2.21'},
-    'main/text2.c': {'nop_at_expansion': True, 'gcc': '2.7.2'},
+    'main/text2.c': {'gcc': '2.7.2'},
     # text3.c's loops hoist constants as if one register fewer were free
     # (found by matching: -ffixed-25 gives it, and changes nothing else there;
     # only func_80018834 needs it). func_8001AEE4 uses $t9, so text3b.c, from

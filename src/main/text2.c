@@ -27,6 +27,10 @@ void func_8003B35C(void *, void *);
 void func_8003B48C(void *);
 void func_8003B51C(void *);
 s32 func_8003BBDC(void *, void *, s32 *, s32 *);
+extern u32 D_80075D24[][12];
+extern u8 D_80075DE8[];
+extern u8 D_8009C774[];
+extern u32 D_8009C7B8[][33];
 
 void func_80013C9C(void) {
     Color4 c;
@@ -848,7 +852,94 @@ void func_80015654(s32 a) {
     D_80062E2C = a;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/text2", func_80015668);
+s32 func_80015668(s32 arg0) {
+    s32 i;
+    s32 j;
+    s32 k;
+    u32 *p;
+    u32 prev_exp;
+    u32 next_exp;
+    u32 tmp;
+    s32 party_id;
+    u32 *row_p;
+    s32 x;
+    s32 off;
+
+    if (arg0 != 0) {
+        D_80062E28 |= 7;
+    }
+    off = 0;
+    for (i = 0; i < 3; i++) {
+        party_id = D_8009CBDC[i];
+        if (party_id == 0xFF) {
+            D_80062E28 |= 1 << i;
+        } else {
+            for (j = 0; j < 9; j++) {
+                if (D_8009C738[j][0] == party_id) {
+                    k = 1;
+                    x = i << 4;
+                    off = x * 3;
+                    p = (u32 *)((u8 *)D_80075D28 + off);
+                    prev_exp = D_80075D24[i][0];
+                    row_p = D_80075D24[i];
+                    next_exp = row_p[1];
+                    while (k < 11 && *((u32 *)D_80075D24 - 8 + i) >= next_exp) {
+                        prev_exp = next_exp;
+                        p++;
+                        k++;
+                        next_exp = *p;
+                    }
+                    if (k == 11) {
+                        *((u32 *)D_80075D24 - 8 + i) = *((u32 *)D_80075D24 - 4 + i);
+                    }
+                    if (D_80062E24 != 0) {
+                        u32 dst = *((u32 *)D_80075D24 - 4 + i);
+                        u32 cur = *((u32 *)D_80075D24 - 8 + i);
+                        if (cur < dst) {
+                            if (cur < next_exp) {
+                                tmp = *((u8 *)D_80075D24 + 0xC0 + i) + (next_exp - prev_exp);
+                                *((u32 *)D_80075D24 - 8 + i) = cur + (tmp >> 8);
+                                *((u8 *)D_80075D24 + 0xC0 + i) = tmp;
+                                if (*((u32 *)D_80075D24 - 8 + i) >= next_exp) {
+                                    *((u32 *)D_80075D24 - 8 + i) = next_exp;
+                                    *((u8 *)D_80075D24 + 0xC0 + i) = 0;
+                                }
+                            } else {
+                                *((u32 *)D_80075D24 - 8 + i) = next_exp;
+                                *((u8 *)D_80075D24 + 0xC0 + i) = 0;
+                            }
+                        } else {
+                            D_80062E28 |= 1 << i;
+                            *((u32 *)D_80075D24 - 8 + i) = *((u32 *)D_80075D24 - 4 + i);
+                        }
+                    }
+                    if (((D_80062E28 >> i) & 1) || (D_80075DE8[i] + k - 1) >= 99) {
+                        D_8009D7E4[i].m3 = D_8009C738[j][1];
+                        D_8009D7E4[i].m1 = *(u32 *)&D_8009C774[j * 0x84];
+                        D_8009D7E4[i].m0 = D_8009C7B8[j][0];
+                        D_8009D7E4[i].m2 = *((u8 *)D_8009C738 + 0x21 + j * 0x84);
+                    } else {
+                        u32 sub;
+                        D_8009D7E4[i].m3 = D_80075DE8[i] + k - 1;
+                        D_8009D7E4[i].m1 = *((u32 *)D_80075D24 - 8 + i);
+                        sub = *((u32 *)D_80075D24 - 8 + i);
+                        D_8009D7E4[i].m2 = 0;
+                        D_8009D7E4[i].m0 = next_exp - sub;
+                        if (next_exp != prev_exp) {
+                            D_8009D7E4[i].m2 = (*((u32 *)D_80075D24 - 8 + i) - prev_exp) * 61 / (next_exp - prev_exp);
+                        }
+                    }
+                    break;
+                }
+            }
+            if ((D_80062E2C >> i) & 1) {
+                D_8009D7E4[i].m3 = 0;
+            }
+        }
+    }
+    D_80062E24++;
+    return D_80062E28 != 7;
+}
 
 void func_800159B0(void) {
     s32 i;

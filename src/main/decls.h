@@ -1894,7 +1894,7 @@ extern s8 D_8009A0F7;
 extern s8 D_8009A0F6[];
 extern s32 D_80062DC8;
 void func_80032614(AkaoChannel *arg0);
-M2C_UNK func_80015668(M2C_UNK);
+s32 func_80015668(s32 arg0);
 extern u8 D_80062DDA;
 extern s32 D_80062EA0;
 extern u8 D_80062EC4;
@@ -2032,5 +2032,6 @@ extern s32 D_80062DC4;
 extern s32 D_80062F9C;
 extern s32 D_80062FF0;
 typedef struct { s32 w00; s16 h04; s16 h06; u16 w08; u16 w0A; u16 w0C; u16 w0E; s16 h10; u16 w12; s16 h14; s16 h16; s8 b18; u8 b19; u8 b1A; u8 b1B; u8 b1C; u8 b1D; u8 pad1E[2]; s32 w20; s16 h24; s16 h26; s16 h28; s16 h2A; s16 h2C; u8 pad2E[2]; } WinEntry;
+extern u32 D_80075D28[][12];
 
 #endif /* MAIN_DECLS_H */
