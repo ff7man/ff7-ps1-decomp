@@ -1068,5 +1068,9 @@ extern s32 D_8010AE44;
 extern s32 D_8010AE48;
 typedef struct { u8 pad0[0xC]; WQuad32 a; WQuad32 b; u8 pad2C[0x10]; s16 f3C; s16 f3E; u8 pad40[2]; s16 f42; u8 pad44[6]; u16 f4A; u8 pad4C[4]; u8 f50; u8 f51; u8 pad52; u8 f53; } WmObjB4;
 void func_800B45DC(WmObjB4 *arg0, s32 arg1);
+void func_800BC420(s16 arg0);
+s32 func_8003CEDC(s32);
+extern u8 D_800C73DC[];
+typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; u8 r1, g1, b1, p1; s16 x1, y1; u8 r2, g2, b2, p2; s16 x2, y2; } WmPolyG3;
 
 #endif /* WORLD_DECLS_H */

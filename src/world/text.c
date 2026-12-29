@@ -11414,7 +11414,145 @@ void func_800BC1CC(void) {
     D_80116500 = 8;
 }
 
-INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800BC420);
+void func_800BC420(s16 arg0) {
+    W4SVec sv;
+    W4Vec vec;
+    WQuad32 q;
+    W4Mat mat;
+    s32 i;
+    s32 t;
+    s32 t2;
+    s32 s;
+    s32 state;
+    s32 baseX;
+    s32 baseY;
+    s32 off;
+    WmPolyG3 *g3;
+    s32 scale;
+    WmSprt8 *sprt;
+    WmSprt *sp;
+    WmFt4 *ft4;
+    s16 x2;
+    s16 y2;
+
+    if (D_801164F8 >= 2) {
+        return;
+    }
+
+    if (D_801164F8 == 1 && func_800A1DE0() == 0) {
+        scale = 0x18;
+    } else {
+        scale = 8;
+    }
+    D_80116500 = scale;
+    baseX = 0x13C - (scale * 0xB);
+    baseY = 0xDC - (scale * 8);
+    s = func_800A0BD4();
+    state = ((s32 (*)(void))func_800A9174)();
+    gte_use(baseX);
+    gte_use(baseX);
+    gte_use(baseY);
+
+    for (i = 0; i < 6; i++) {
+        if (i != 0) {
+            if (D_800C73DC[i] == state) {
+                continue;
+            }
+            if ((off = func_800A993C(D_800C73DC[i])) == 0) {
+                continue;
+            }
+        } else {
+            func_800A90EC();
+        }
+        func_800AA098(&q);
+        sprt = &D_801163F0[s][i];
+        sprt->x0 = baseX + ((D_80116500 * q.a) >> 0xF) - 4;
+        sprt->y0 = baseY + ((D_80116500 * q.c) >> 0xF) - 4;
+        t = func_8003CEDC(-1) + (i * 4);
+        if (i != 0) {
+            t >>= 1;
+        }
+        t2 = t & 0x10;
+        gte_barrier();
+        if (D_80116500 >= 9) {
+            sprt->v0 = (t2 * 2) + 4;
+        } else {
+            sprt->v0 = t2 + 4;
+        }
+        ((WmTag *)sprt)->addr = ((WmTag *)D_800BD130)->addr;
+        ((WmTag *)D_800BD130)->addr = (u32)sprt;
+    }
+
+    ((WmTag *)&D_801164C8[s])->addr = ((WmTag *)D_800BD130)->addr;
+    ((WmTag *)D_800BD130)->addr = (u32)&D_801164C8[s];
+
+    if (func_800A1D04() == 2 || func_800A1D04() == 3) {
+        gte_reg_a0(svp);
+        gte_reg_a1(mp);
+        g3 = (WmPolyG3 *)&D_800C738C[s];
+        off = -0x10;
+        func_800AA0E0(&q);
+        g3->x0 = baseX + ((D_80116500 * q.a) >> 0xF);
+        g3->y0 = baseY + ((D_80116500 * q.c) >> 0xF);
+        svp = (s32)&sv;
+        mp = (s32)&mat;
+        gte_use(svp);
+        gte_use(mp);
+        sv.vy = 0;
+        sv.vx = 0;
+        sv.vz = arg0;
+        func_8003BF8C((W4SVec *)svp, (W4Mat *)mp);
+        vec.vz = 0;
+        vec.vy = 0;
+        vec.vx = 0;
+        func_8003B32C(&mat, &vec);
+        func_8003B48C((M2C_UNK *)&mat);
+        func_8003B51C((M2C_UNK *)&mat);
+        if (D_80116500 == 8) {
+            off = -8;
+        }
+        sv.vx = off >> 1;
+        sv.vy = off;
+        gte_ldv0(&sv);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stlvnl(&vec);
+        g3->x1 = g3->x0 + vec.vx;
+        g3->y1 = g3->y0 + vec.vy;
+        sv.vx = -sv.vx;
+        gte_ldv0(&sv);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stlvnl(&vec);
+        g3->x2 = g3->x0 + vec.vx;
+        g3->y2 = g3->y0 + vec.vy;
+        ((WmTag *)g3)->addr = ((WmTag *)D_800BD130)->addr;
+        ((WmTag *)D_800BD130)->addr = (u32)g3;
+        ((WmTag *)&D_801164E0[s])->addr = ((WmTag *)D_800BD130)->addr;
+        ((WmTag *)D_800BD130)->addr = (u32)&D_801164E0[s];
+    }
+
+    if (D_80116500 == 8) {
+        sp = (WmSprt *)&D_800C7364[s];
+        sp->x0 = baseX;
+        sp->y0 = baseY;
+        ((WmTag *)sp)->addr = ((WmTag *)D_800BD130)->addr;
+        ((WmTag *)D_800BD130)->addr = (u32)sp;
+        ((WmTag *)&D_801164B0[s])->addr = ((WmTag *)D_800BD130)->addr;
+        ((WmTag *)D_800BD130)->addr = (u32)&D_801164B0[s];
+    } else {
+        s32 scale2 = D_80116500;
+        x2 = baseX + (scale2 * 9);
+        y2 = baseY + (scale2 * 7);
+        ft4 = (WmFt4 *)&D_800C7314[s];
+        ft4->x1 = x2;
+        ft4->x3 = x2;
+        ft4->x2 = ft4->x0 = baseX;
+        ft4->y2 = y2;
+        ft4->y3 = y2;
+        ft4->y1 = ft4->y0 = baseY;
+        ((WmTag *)ft4)->addr = ((WmTag *)D_800BD130)->addr;
+        ((WmTag *)D_800BD130)->addr = (u32)ft4;
+    }
+}
 
 void func_800BC9E8(s32 arg0) {
     D_801164F8 = (s16) arg0;
