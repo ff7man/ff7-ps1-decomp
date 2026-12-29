@@ -944,7 +944,60 @@ void func_801B2B20(s32 arg0, u16 *arg1, MgSVec *arg2) {
     func_800467D0((MainTag *)(D_801517C0 + 0x4084), (u32)(D_801F1E20 + 0x3FFC), (MainTag *)D_801F1E20);
 }
 
-INCLUDE_ASM("../asm/us/magic_odin2/nonmatchings/text", func_801B2D88);
+void func_801B2D88(void *arg0_p, s32 arg1) {
+    s16 *arg0 = (s16 *)arg0_p;
+    s32 i, j;
+    s32 t0, t1;
+    u8 *b4, *b0_inv;
+    s32 rgb;
+
+    for (i = 0; i < 2; i++) {
+        u8 ff, ff2;
+        OdPair_801B2D88 *p;
+        s32 tag;
+        s16 tp;
+        b4 = (u8 *)&D_801F7288;
+        tag = 0x09000000;
+        rgb = 0x2C808080;
+        tp = 0x12C;
+        b0_inv = (u8 *)&D_801F7288 - 4;
+        j = 0;
+        gte_copy(ff, 0xFF);
+        for (; j < 2; j++) {
+            s32 o = i * 0x50 + j * 0x28;
+            OdFT4_801B2D88 *q;
+            s32 *w = (s32 *)(o + (s32)b4);
+            *(s32 *)(D_801F7284 + o) = tag;
+            *w = rgb;
+            *(s16 *)((u8 *)&D_801F729A + o) = tp;
+            q = (OdFT4_801B2D88 *)(b0_inv + o);
+            *(u8 *)((u8 *)&D_801F7290 + o) = q->f1C = 0;
+            gte_use(j);
+            gte_use(j);
+            *(u8 *)((u8 *)&D_801F7298 + o) = q->f24 = ff;
+        }
+        gte_copy(arg1, arg1);
+        t0 = -(arg1 * 0x80) >> 12;
+        t1 = (arg1 * 0x7F) >> 12;
+        p = &((OdPair_801B2D88 *)b0_inv)[i];
+        *((u8 *)&D_801F7291 + i * 0x50) = p->p[0].f15 = 0;
+        *((u8 *)&D_801F72A1 + i * 0x50) = p->p[1].fD = t0 - 0x80;
+        *((u8 *)&D_801F72A9 + i * 0x50) = p->p[1].f15 = t1 - 0x80;
+        gte_copy(ff2, 0xFF);
+        *((u8 *)&D_801F72C9 + i * 0x50) = p->p[1].f25 = ff2;
+        gte_use(b0_inv);
+        gte_use(p);
+    }
+    ((OdVtx_801B2D88 *)D_801F7324)[0].f0 = ((OdVtx_801B2D88 *)D_801F7324)[0].f8 = ((OdVtx_801B2D88 *)D_801F7324)[1].f0 = ((OdVtx_801B2D88 *)D_801F7324)[1].f8 = arg0[0] - 0x80;
+    ((OdVtx_801B2D88 *)D_801F7324)[0].f4 = ((OdVtx_801B2D88 *)D_801F7324)[0].fC = ((OdVtx_801B2D88 *)D_801F7324)[1].f4 = ((OdVtx_801B2D88 *)D_801F7324)[1].fC = arg0[0] + 0x7F;
+    ((OdVtx_801B2D88 *)D_801F7324)[0].f2 = ((OdVtx_801B2D88 *)D_801F7324)[0].f6 = arg0[1] - 0x80;
+    ((OdVtx_801B2D88 *)D_801F7324)[0].fA = ((OdVtx_801B2D88 *)D_801F7324)[1].f2 = arg0[1] + t0;
+    ((OdVtx_801B2D88 *)D_801F7324)[0].fE = ((OdVtx_801B2D88 *)D_801F7324)[1].f6 = arg0[1] + t1;
+    ((OdVtx_801B2D88 *)D_801F7324)[1].fA = ((OdVtx_801B2D88 *)D_801F7324)[1].fE = arg0[1] + 0x7F;
+    gte_clob_t1();
+    gte_use(arg0);
+    gte_use(rgb);
+}
 
 void func_801B2F70(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     OdG4 *q;
