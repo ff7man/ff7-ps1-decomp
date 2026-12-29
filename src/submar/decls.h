@@ -421,5 +421,21 @@ extern s32 D_800AD8D4;
 extern s32 D_800AD8D8;
 extern s32 D_800AD8F0;
 extern s32 D_800F6030[];
+void func_800AC2FC(void);
+extern u16 D_800AD468;
+extern u16 D_800AD46A;
+extern u16 D_800AD46C;
+extern u16 D_800AD46E;
+extern s32 D_800AEAE0;
+extern s32 D_800AEAE4[];
+extern s32 D_800AEB28;
+extern s32 D_800AEB2C;
+extern s32 D_800AEB30;
+extern SubTileM D_800B634C[];
+extern u8 D_800C5F4C[];
+extern u8 D_8011E96C[];
+typedef struct { u16 a; u16 b; } SubPairU16;
+typedef struct { u32 tag; u32 c0; u32 xy0; u32 c1; u32 xy1; u32 c2; u32 xy2; } SubP6;
+typedef struct { s16 min_x; u16 max_x; s16 min_z; s16 max_z; s32 code5; u32 code6; s32 flg; s32 pad14[3]; s32 xy0; s32 xy1; s32 xy2; s32 pad2C[5]; u32 *ot; u8 *p6; u8 *p5; s32 otz; s32 pad50[6]; s32 half_d; s32 pad6C; s32 col[17]; SubClipV v0; SubClipV v1; SubClipV v2; SubClipV v3; u8 padE4[0x90]; s16 row_y[64]; } SubScratch2;
 
 #endif /* SUBMAR_DECLS_H */
