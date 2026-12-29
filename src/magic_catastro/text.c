@@ -681,7 +681,43 @@ void func_801B2020(MgSVec *arg0, u16 *arg1) {
     func_80046794(D_801517C0 + 0x4084, (s32)D_801C87D8);
 }
 
-INCLUDE_ASM("../asm/us/magic_catastro/nonmatchings/text", func_801B2278);
+void func_801B2278(void *arg0, void *arg1) {
+    s32 i;
+    s32 j;
+    s32 k;
+
+    ((MgSVec *)arg0)->vy = func_8003B66C() * 0x18;
+    func_801B2020(arg0, arg1);
+    for (i = 0; i < 32; i++) {
+        for (j = 0; j < 16; j++) {
+            CatCell2 *cell = (CatCell2 *)&D_801D9A90[i][j];
+            cell->cv[0] = &D_801D8908[i][j];
+            cell->cv[1] = &D_801D8908[i][j + 1];
+            cell->cv[2] = &D_801D8908[i + 1][j];
+            cell->cv[3] = &D_801D8908[i + 1][j + 1];
+            for (k = 0; k < 2; k++) {
+                CatPolyUV2 *p = &cell->cpoly[k];
+                p->cp_tag = 0x0C000000;
+                p->cp_r0 = 0x3C808080;
+                p->cp_r1 = 0x3C808080;
+                p->cp_r2 = 0x3C808080;
+                p->cp_r3 = 0x3C808080;
+                p->cp_u0 = p->cp_u2 = j * 8;
+                p->cp_u1 = p->cp_u3 = (j + 1) * 8 - (j >= 15);
+                p->cp_v0 = p->cp_v1 = i * 8;
+                p->cp_v2 = p->cp_v3 = (i + 1) * 8 - (i >= 31);
+                p->cp_tpage = 0x14E;
+            }
+        }
+    }
+    for (i = 0; i < 33; i++) {
+        for (j = 0; j < 17; j++) {
+            D_801D8908[i][j].vz = (j - 8) * 0x300;
+            D_801D8908[i][j].vx = (i - 16) * 0x300;
+            D_801D8908[i][j].vy = 0;
+        }
+    }
+}
 
 s32 func_801B24C8(MgSVec *arg0) {
     s32 i;

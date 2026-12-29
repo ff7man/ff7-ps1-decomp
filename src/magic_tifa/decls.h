@@ -256,5 +256,15 @@ extern u16 D_800FA704[][0x20];
 extern u8 D_80151F04[][0xB9C];
 extern s16 D_801F3D62;
 s32 func_800D574C(s32);
+extern s16 D_801F536E;
+extern s32 D_801F3CF8;
+extern s32 D_801F3CFC;
+extern s32 D_801F3D00;
+extern MgVec D_801F3D08;
+extern MgVec D_801F3D18;
+extern MgVec D_801F3D28;
+extern MgVec D_801F3D38;
+extern MgVec D_801F5378;
+extern MgSVec D_801F5348;
 
 #endif /* MAGIC_TIFA_DECLS_H */
