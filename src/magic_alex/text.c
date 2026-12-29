@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gte.h"
 #include "magic_alex/decls.h"
 
 M2C_UNK *func_801B0040(void) {
@@ -1988,7 +1989,7 @@ void func_801B5A90(void) {
 
     mat = &D_801F0610;
     q = (u8 *)D_80163C74;
-    tab = D_801F1C28;
+    tab = (u8 *)D_801F1C28;
     p = (MgTask *)&D_80162978[D_8015169C];
     func_8003B48C(mat);
     func_8003B51C(mat);
@@ -2080,7 +2081,219 @@ void func_801B5C14(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_alex/nonmatchings/text", func_801B5E98);
+void func_801B5E98(void) {
+    MgTask *p;
+    MgTask2 *q;
+    u8 *cam;
+    s32 step;
+    s32 i;
+    s32 j;
+    s32 ang;
+    s32 r;
+    gte_reg_v0(v);
+
+    p = &D_80162978[D_8015169C];
+    func_8003A63C(&D_800FA63C, &D_801EDB30, &D_801F0610);
+    if (D_80062D98 == 0) {
+        if (p->unk2 == 0x69) {
+            D_800F5B70 = 0;
+            D_800F5B71 = 0;
+            D_800F5B72 = 0;
+            func_800D52A0(0x400, 0x32);
+        }
+
+        step = p->unk2;
+        if (step >= 5) {
+            step -= 5;
+            if (step < 0xA) {
+                if (step == 0) {
+                    func_800BBEAC((M2C_UNK *)func_801B2FC8);
+                    func_800BBEAC((M2C_UNK *)func_801B359C);
+                    func_800BBEAC((M2C_UNK *)func_801B2D94);
+                    func_800D55F4(0x22, 0x40, 0x20D, 0x20E, 0x20F);
+                }
+            } else {
+                step -= 0xA;
+                if (step < 0x1E) {
+                    if (step == 0x1C) {
+                        cam = func_800D4FA8(1);
+                        *(s16 *)(cam + 4) = 0;
+                        *(s16 *)(cam + 6) = 0x4E20;
+                        *(s16 *)(cam + 8) = D_801EDB4C;
+                        *(s16 *)(cam + 0x10) = D_801EDB52 + 0x800;
+                    }
+                    if (step == 0x1D) {
+                        D_80153BE2 = 0;
+                        D_80153BE1 = 0;
+                        D_80153BE0 = 0;
+                        D_80153BCC = 0x1000;
+                        func_800BBEAC((M2C_UNK *)func_801B5C14);
+                    }
+                } else {
+                    step -= 0x1E;
+                    if (step >= 0x1E) {
+                        step -= 0x1E;
+                        if (step < 0x1E) {
+                            if (step == 0) {
+                                func_800BBEAC((M2C_UNK *)func_801B3BAC);
+                            }
+                            if (step == 0xA) {
+                                func_800D55F4(0x22, 0x40, 0x210, 0x211, 0x212);
+                            }
+                        } else {
+                            step -= 0x1E;
+                            if (step < 0x28) {
+                                if (step == 0) {
+                                    func_800BBEAC((M2C_UNK *)func_801B3EA0);
+                                }
+                            } else {
+                                step -= 0x28;
+                                if (step >= 0xA) {
+                                    step -= 0xA;
+                                    if (step < 0x23) {
+                                        if (step == 0x18) {
+                                            func_800BBEAC((M2C_UNK *)func_801B402C);
+                                            for (i = 0; i < 0x14; i++) {
+                                                for (j = 0; j < 2; j++) {
+                                                    q = (MgTask2 *)&D_80162978[func_800BBEAC((M2C_UNK *)func_801B4118)];
+                                                    ang = ((i << 12) / 0x14) + (func_80042DA8() % 0xCC);
+                                                    q->unk4 = D_801EE168[j].vx + ((((s32 (*)(s32))func_80039A74)(ang) * 0x320) >> 12);
+                                                    q->unk6 = 0;
+                                                    q->unk8 = D_801EE168[j].vz + ((((s32 (*)(s32))func_80039B40)(ang) * 0x320) >> 12);
+                                                    r = (func_80042DA8() % 0x32) + 0x32;
+                                                    q->unkC = (r * ((s32 (*)(s32))func_80039A74)(ang)) >> 12;
+                                                    q->unkE = -((func_80042DA8() % 0x14) + 0x1E);
+                                                    q->unk10 = (r * ((s32 (*)(s32))func_80039B40)(ang)) >> 12;
+                                                    q->unk18 = (func_80042DA8() % 0x2000) + 0x2000;
+                                                }
+                                            }
+                                        }
+                                        if (step == 0) {
+                                            func_800D55F4(0x22, 0x40, 0x213, 0x214, 0x215);
+                                        }
+                                    } else {
+                                        step -= 0x23;
+                                        if (step < 0x19) {
+                                            if (step == 0) {
+                                                func_800BBEAC((M2C_UNK *)func_801B4348);
+                                            }
+                                        } else {
+                                            step -= 0x19;
+                                            if (step < 0x1E) {
+                                                if (step == 0) {
+                                                    func_800D2980((M2C_UNK *)&D_801BEC4C, 0, 0, 0);
+                                                }
+                                                if (step == 1) {
+                                                    cam = func_800D4FA8(7);
+                                                    *(s16 *)(cam + 0x10) = 1;
+                                                    *(s32 *)(cam + 0xC) = (s32)&D_801B6BEC;
+                                                }
+                                                if (step == 0) {
+                                                    q = (MgTask2 *)&D_80162978[func_800BBEAC((M2C_UNK *)func_801B4CD4)];
+                                                    q->unk0 = 0;
+                                                    v = func_80042DA8() & 0xFFF;
+                                                    gte_copyn(v, v);
+                                                    ang = v;
+                                                    q->unk4 = ang;
+                                                    q->unkC = 0x77;
+                                                    q->unk6 = (func_80042DA8() % 0x800) - 0x400;
+                                                    q->unkE = -((func_80042DA8() % 0x2000) + 0x1000) / 0x1E;
+                                                    q->unk8 = (func_80042DA8() % 0x100) + 0x180;
+                                                    q->unk18 = (func_80042DA8() % 0x3E8) + 0x3E8;
+                                                    q = (MgTask2 *)&D_80162978[func_800BBEAC((M2C_UNK *)func_801B4CD4)];
+                                                    q->unk0 = 1;
+                                                    q->unk4 = ang + (func_80042DA8() & 0x7FF) + 0x400;
+                                                    q->unkC = 0x77;
+                                                    q->unk6 = (func_80042DA8() % 0x800) - 0x400;
+                                                    q->unkE = ((func_80042DA8() % 0x2000) + 0x1000) / 0x1E;
+                                                    q->unk8 = -((func_80042DA8() % 0x100) + 0x180);
+                                                    q->unk18 = (func_80042DA8() % 0x3E8) + 0x3E8;
+                                                    func_800D55F4(0x22, 0x40, 0x216, 0x217, 0x218);
+                                                }
+                                            } else {
+                                                step -= 0x1E;
+                                                if (step < 5) {
+                                                    if (step == 0) {
+                                                        q = (MgTask2 *)&D_80162978[func_800BBEAC((M2C_UNK *)func_801B5084)];
+                                                        q->unk4 = 0;
+                                                        q->unk6 = 0;
+                                                        q->unk8 = 0x1388;
+                                                        func_800BBEAC((M2C_UNK *)func_801B53B0);
+                                                    }
+                                                } else {
+                                                    step -= 5;
+                                                    if (step < 0x14) {
+                                                        if (step == 0) {
+                                                            func_800BBEAC((M2C_UNK *)func_801B5584);
+                                                            for (i = 0; i < 0x28; i++) {
+                                                                q = (MgTask2 *)&D_80162978[func_800BBEAC((M2C_UNK *)func_801B5850)];
+                                                                q->unk0 = func_80042DA8() % 3;
+                                                                ang = func_80042DA8() & 0xFFF;
+                                                                r = (func_80042DA8() % 0x1194) + 0x1F4;
+                                                                q->unk4 = (r * ((s32 (*)(s32))func_80039A74)(ang)) >> 12;
+                                                                q->unk6 = 0;
+                                                                q->unk8 = ((r * ((s32 (*)(s32))func_80039B40)(ang)) >> 12) + 0x1388;
+                                                                q->unkE = -((func_80042DA8() % 0x258) + 0x64);
+                                                                q->unk1A = -((func_80042DA8() % 0x258) + 0xC8);
+                                                                q->unk18 = (func_80042DA8() % 0x200) + 0x50;
+                                                                q->unk14 = func_80042DA8() & 0xFFFFFF;
+                                                            }
+                                                            for (i = 0; i < 0x64; i++) {
+                                                                ang = func_80042DA8() & 0xFFF;
+                                                                r = (func_80042DA8() % 0x1194) + 0x1F4;
+                                                                D_801EE178->vx = (r * ((s32 (*)(s32))func_80039A74)(ang)) >> 12;
+                                                                D_801EE178->vz = ((r * ((s32 (*)(s32))func_80039B40)(ang)) >> 12) + 0x1388;
+                                                                for (j = 0; j < 3; j++) {
+                                                                    ang += (func_80042DA8() % 0x500) + 0x200;
+                                                                    D_801F1C28[i][j].vx = D_801EE178->vx + ((((s32 (*)(s32))func_80039A74)(ang) * 0x3E8) >> 12);
+                                                                    D_801F1C28[i][j].vy = 0;
+                                                                    D_801F1C28[i][j].vz = D_801EE178->vz + ((((s32 (*)(s32))func_80039B40)(ang) * 0x3E8) >> 12);
+                                                                }
+                                                            }
+                                                            func_800BBEAC((M2C_UNK *)func_801B5A90);
+                                                        }
+                                                        if (step == 0x13) {
+                                                            func_800C610C();
+                                                            func_800D2980((M2C_UNK *)&D_801B6BEC, 0, 0, 0);
+                                                        }
+                                                    } else {
+                                                        step -= 0x14;
+                                                        if (step < 0x15) {
+                                                            if (step == 0) {
+                                                                func_800BBEAC((M2C_UNK *)func_801B5770);
+                                                            }
+                                                            if (step == 2) {
+                                                                func_800D5138(0xA);
+                                                            }
+                                                            if (step == 0x13) {
+                                                                func_800D52A0(0, 1);
+                                                                func_800D4FA8(2);
+                                                            }
+                                                        } else {
+                                                            D_800F8380 = 0;
+                                                            func_800D51D4(8);
+                                                            for (i = 0; i < 0xA; i++) {
+                                                                if ((D_801F0630 >> i) & 1) {
+                                                                    func_800D5774(i);
+                                                                }
+                                                            }
+                                                            p->unk0 = -1;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        p->unk2++;
+    }
+}
 
 s32 func_801B6AB0(arg0, arg1) {
     MgSVec v;
