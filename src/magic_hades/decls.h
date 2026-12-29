@@ -106,7 +106,7 @@ void func_8003BF8C(MgSVec *, MgMat *);
 void func_8003B35C(MgMat *, MgVec *);
 void func_801B5B00(void);
 void func_801B5310(void);
-void func_801B5790();
+void func_801B5790(void);
 void func_801B51F0(void);
 extern s32 D_801F102C[];
 void func_801B4DFC(void);
@@ -250,6 +250,8 @@ extern s32 D_801F101C;
 extern s32 D_801F1020;
 extern s32 D_801F1024;
 extern s32 D_801F1028;
+extern s16 D_800FA666;
+extern s32 D_801F0C98;
 
 #endif /* MAGIC_HADES_DECLS_H */
 extern M2C_UNK D_801DD4B0;

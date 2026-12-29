@@ -1379,7 +1379,86 @@ void func_801B5310(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_hades/nonmatchings/text2", func_801B5790);
+void func_801B5790(void) {
+    MgSVec sp10;
+    MgMat sp18;
+    MgVec sp38;
+    MgTask *s3;
+    s32 temp_a1;
+
+    sp10.vx = 0;
+    s3 = &D_80162978[D_8015169C];
+    sp10.vy = s3->unkE + 0x64;
+    sp10.vz = 0;
+    func_8003BF8C(&sp10, &D_801F0C80);
+    sp18 = D_801F0C80;
+    sp18.t[2] = 0;
+    sp18.t[1] = 0;
+    sp18.t[0] = 0;
+    sp38.vz = 0x2000;
+    sp38.vx = 0x2000;
+    sp38.vy = s3->unk18;
+    func_8003B35C(&sp18, &sp38);
+    func_8003A63C(&D_801F78D8, (s32 *)(&D_801F0C80), &D_801F78F8);
+    func_8003A63C(&D_801F78D8, (s32 *)(&sp18), &sp18);
+    func_8003B48C(&sp18);
+    func_8003B51C(&sp18);
+    do {
+        *((u8 **)0x1F800000) = D_801DC62C;
+        *((s32 *)0x1F800008) = 0xC;
+        *((s32 *)0x1F800004) = D_801517C0 + 0x70;
+        *((MgLineG2 **)0x1F80000C) = D_80163C74;
+    } while (0);
+    D_80163C74 = func_801B140C((HdTriCtx *)0x1F800000, s3->unk14);
+    if (D_80062D98 == 0) {
+        s16 k = s3->unk2;
+        temp_a1 = k;
+        if (temp_a1 < 2) {
+            s3->unkC += s3->unk12;
+            D_801F78D0 = (s16)(s3->unkC / 3) * 2 - 0x64;
+        } else {
+            temp_a1 -= 2;
+            if (temp_a1 < 0xC) {
+                s3->unk14 += s3->unk16;
+                s3->unkC += s3->unk12;
+                D_801F78D0 = (s16)(s3->unkC / 3) * 2 - 0x64;
+            } else {
+                temp_a1 -= 0xC;
+                if (temp_a1 < 8) {
+                    s16 *p_c = &s3->unkC;
+                    s16 *p_14 = &s3->unk14;
+                    s16 *p_fa = &D_800FA666;
+                    *p_14 = 0x60E;
+                    *p_fa = (s3->unk2 & 1) * 0x23;
+                    D_801F78D0 = (s16)(*p_c / 3) * 2 - 0x64;
+                } else {
+                    temp_a1 -= 8;
+                    if (temp_a1 < 0x20) {
+                        s16 *p_10 = &s3->unk10;
+                        s3->unkE += s3->unk10;
+                        *p_10 = s3->unk10 - (s3->unk10 >> 3);
+                        D_801F0C98 = -(temp_a1 * 0xC);
+                        s3->unk18 += s3->unk1A;
+                        D_800FA666 = (s3->unk2 & 1) * 0x46;
+                    } else {
+                        temp_a1 -= 0x20;
+                        if (temp_a1 < 0x22) {
+                            D_800FA666 = (s3->unk2 & 1) * 0x46;
+                        } else {
+                            temp_a1 -= 0x22;
+                            if (temp_a1 < 0x63) {
+                                D_800FA666 = 0;
+                            } else if (D_801F78D4 < 0) {
+                                s3->unk0 = -1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        s3->unk2++;
+    }
+}
 
 void func_801B5B00(void) {
     MgObj20 *p;
