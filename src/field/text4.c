@@ -208,7 +208,254 @@ void func_800AFDE4(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800AFE1C);
+s32 func_800AFE1C(u8 *e_raw, s32 a_raw, s32 id, s32 m_raw) {
+    FdHqE *e;
+    gte_reg_t2(a_reg);
+    gte_reg_t0(m_reg);
+    s32 i;
+    u8 *p;
+    u8 c;
+    u32 base;
+    u8 pad[80];
+
+    e = (FdHqE *)e_raw;
+    a_reg = a_raw;
+    gte_use(a_reg);
+
+    if ((u32)((u8)D_8009A048[id] - 1) < 2U) {
+        m_reg = m_raw;
+        if (e->f1 != 0xD) {
+            e->f1 = 0xD;
+            D_8009A048[id] = -1;
+        }
+    }
+
+    m_reg = m_raw;
+    {
+        gte_reg_a1(i0);
+        i0 = 0;
+        if (e->f1 == -1) {
+            gte_reg_v0(b0);
+            gte_reg_v1(p0);
+            gte_reg_a0(f3_0);
+            b0 = e->f18;
+            p0 = e->f1C;
+            f3_0 = e->f3;
+            gte_copyn(f3_0, f3_0);
+            b0 += p0;
+            if (f3_0 > 0) {
+                f3_0 = 1;
+                gte_copyn(f3_0, f3_0);
+                p0 = b0;
+                do {
+                    gte_reg_v0(f3a);
+                    *(u8 *)p0 = f3_0;
+                    f3a = e->f3;
+                    gte_copyn(f3a, f3a);
+                    i0++;
+                    p0 += 0x20;
+                    if (i0 >= f3a) break;
+                } while (1);
+            }
+            return 1;
+        }
+    }
+
+    switch (e->f1) {
+    default:
+        break;
+    case 0:
+        ((u8 *)a_reg)[3] = id;
+        D_800DF11C[e->f1](e, a_reg);
+        e->f1 = -1;
+        return 1;
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 11:
+    case 12:
+        {
+            gte_reg_t0(list);
+            c = ((u8 *)a_reg)[0];
+            list = (s32)&D_800DFDFC;
+            if (c == 0) {
+                ((u8 *)list)[id * 2 + 2] = 0;
+                ((u8 *)list)[id * 2 + 3] = id;
+                ((u8 *)a_reg)[1] = id;
+                return D_800DF11C[e->f1](e, a_reg);
+            }
+            if (((u8 *)list)[id * 2 + 2] == 1) {
+                return D_800DF11C[e->f1](e, &((u8 *)list)[id * 2 + 2]);
+            }
+            if (c == 1) {
+                ((u8 *)list)[id * 2 + 2] = 1;
+                ((u8 *)list)[id * 2 + 3] = id;
+                return D_800DF11C[e->f1](e, &((u8 *)list)[id * 2 + 2]);
+            }
+        }
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 10:
+        D_800DF11C[e->f1](e, a_reg);
+        e->f1 = -1;
+        return 1;
+    case 5:
+        {
+            gte_reg_a0(sp);
+            gte_reg_a3(rp);
+            gte_reg_a1(d);
+            gte_reg_a2(mask);
+            sp = 0x1F800200;
+            rp = 0x1F800208;
+            d = (s32)&D_800DFE1C;
+            mask = -0x100;
+            gte_copyn(mask, mask);
+            ((s16 *)sp)[0] = ((u8 *)a_reg)[0] | (((u8 *)a_reg)[1] << 8);
+            *(s16 *)0x1F800202 = ((u8 *)a_reg)[2] | (((u8 *)a_reg)[3] << 8);
+            *(s16 *)0x1F800204 = ((u8 *)a_reg)[4] | (((u8 *)a_reg)[5] << 8);
+            gte_SetRotMatrix_d((FdSkMat *)m_reg);
+            gte_SetTransMatrix((FdSkMat *)m_reg);
+            gte_ldv0c((s16 *)sp);
+            gte_mvmva(1, 0, 0, 0, 0);
+            gte_stsv((s16 *)rp);
+            {
+                gte_reg_v1(r0);
+                gte_reg_a0(r1);
+                gte_reg_t0(b1);
+                gte_reg_v0(r2);
+                gte_reg_t1(b2);
+                r0 = *(u16 *)rp; gte_use(r0);
+                r1 = 0x1F800000; gte_copy(r1, r1); r1 = *(u16 *)(r1 + 0x20A); gte_use(r1);
+                rp = *(u8 *)rp; gte_use(rp);
+                b1 = 0x1F800000; gte_copy(b1, b1); b1 = *(u8 *)(b1 + 0x20A); gte_use(b1);
+                r2 = 0x1F800000; gte_copy(r2, r2); r2 = *(u16 *)(r2 + 0x20C); gte_use(r2);
+                b2 = 0x1F800000; gte_copy(b2, b2); b2 = *(u8 *)(b2 + 0x20C); gte_use(b2);
+                r0 = (u32)r0 >> 8;
+                r1 = (u32)r1 >> 8;
+                r2 = (u32)r2 >> 8;
+                ((u8 *)d)[0] = rp;
+                D_800DFE1D = r0;
+                D_800DFE1E = b1;
+                D_800DFE1F = r1;
+                D_800DFE20 = b2;
+                D_800DFE21 = r2;
+            }
+            {
+                gte_reg_v0(msh);
+                gte_reg_v1(av);
+                msh = ((u8 *)a_reg)[6]; D_800DFE22 = msh;
+                av = ((u8 *)a_reg)[7]; gte_copyn(mask, mask); msh = (u32)mask >> 8; D_800DFE23 = msh & av;
+                D_800DFE24 = ((u8 *)a_reg)[8];
+                av = ((u8 *)a_reg)[9]; gte_copyn(mask, mask); msh = (u32)mask >> 8; D_800DFE25 = msh & av;
+                D_800DFE26 = ((u8 *)a_reg)[10];
+                av = ((u8 *)a_reg)[11]; gte_copyn(mask, mask); msh = (u32)mask >> 8; D_800DFE27 = msh & av;
+                D_800DFE28 = ((u8 *)a_reg)[12];
+                av = ((u8 *)a_reg)[13]; gte_copyn(mask, mask); msh = (u32)mask >> 8; D_800DFE29 = msh & av;
+                D_800DFE2A = ((u8 *)a_reg)[14];
+                av = ((u8 *)a_reg)[15]; gte_copyn(mask, mask); msh = (u32)mask >> 8; D_800DFE2B = msh & av;
+                D_800DFE2C = ((u8 *)a_reg)[16];
+                av = ((u8 *)a_reg)[17]; gte_copyn(mask, mask); msh = (u32)mask >> 8; D_800DFE2D = msh & av;
+                D_800DFE2E = ((u8 *)a_reg)[18];
+                msh = ((u8 *)a_reg)[19]; gte_copyn(mask, mask); mask = (u32)mask >> 8; mask &= msh; gte_copyn(mask, mask); D_800DFE2F = mask;
+            }
+            D_800DF11C[e->f1](e, d);
+            e->f1 = -1;
+            return 1;
+        }
+    case 13:
+        {
+            gte_reg_a1(d);
+            gte_reg_a3(list);
+            d = (s32)&D_800DFE1C;
+            list = d - 0x20;
+            if (((u8 *)a_reg)[0] == 2) {
+                gte_reg_a0(b13);
+                gte_reg_v1(c13);
+                b13 = e->f18;
+                c13 = e->f1C;
+                base = e->f20;
+                D_8009A048[id] = -1;
+                e->f1 = -1;
+                ((u8 *)list)[id * 2 + 2] = 0;
+                p = (u8 *)(b13 + c13);
+                for (i = 0; i < e->f3; i++) {
+                    void *mp;
+                    p[i * 0x20] = 1;
+                    mp = (void *)(base + (p[i * 0x20 + 1] << 5));
+                    gte_SetRotMatrix_d(mp);
+                    gte_SetTransMatrix(mp);
+                    func_800AE4DC(&p[i * 0x20]);
+                }
+                return 0;
+            }
+            if (((u8 *)list)[id * 2 + 2] == 1) {
+                D_8009A048[id] = 2;
+                ((u8 *)d)[0] = 1;
+            } else if (D_8009A048[id] == -1) {
+                D_8009A048[id] = 1;
+                ((u8 *)d)[0] = 0;
+            } else if (D_8009A048[id] == 1) {
+                D_8009A048[id] = 2;
+                ((u8 *)list)[id * 2 + 2] = 1;
+                ((u8 *)list)[id * 2 + 3] = id;
+                ((u8 *)d)[0] = 1;
+            }
+            ((u8 *)d)[1] = id;
+            ((u8 *)d)[2] = ((FdSkMat *)m_reg)->m[0];
+            ((u8 *)d)[3] = (u16)((FdSkMat *)m_reg)->m[0] >> 8;
+            ((u8 *)d)[4] = ((FdSkMat *)m_reg)->m[1];
+            ((u8 *)d)[5] = (u16)((FdSkMat *)m_reg)->m[1] >> 8;
+            ((u8 *)d)[6] = ((FdSkMat *)m_reg)->m[2];
+            ((u8 *)d)[7] = (u16)((FdSkMat *)m_reg)->m[2] >> 8;
+            ((u8 *)d)[8] = ((FdSkMat *)m_reg)->m[3];
+            ((u8 *)d)[9] = (u16)((FdSkMat *)m_reg)->m[3] >> 8;
+            ((u8 *)d)[10] = ((FdSkMat *)m_reg)->m[4];
+            ((u8 *)d)[11] = (u16)((FdSkMat *)m_reg)->m[4] >> 8;
+            ((u8 *)d)[12] = ((FdSkMat *)m_reg)->m[5];
+            ((u8 *)d)[13] = (u16)((FdSkMat *)m_reg)->m[5] >> 8;
+            ((u8 *)d)[14] = ((FdSkMat *)m_reg)->m[6];
+            ((u8 *)d)[15] = (u16)((FdSkMat *)m_reg)->m[6] >> 8;
+            ((u8 *)d)[16] = ((FdSkMat *)m_reg)->m[7];
+            ((u8 *)d)[17] = (u16)((FdSkMat *)m_reg)->m[7] >> 8;
+            ((u8 *)d)[18] = ((FdSkMat *)m_reg)->m[8];
+            ((u8 *)d)[19] = (u16)((FdSkMat *)m_reg)->m[8] >> 8;
+            ((u8 *)d)[14] = ((FdSkMat *)m_reg)->m[6];
+            ((u8 *)d)[15] = (u16)((FdSkMat *)m_reg)->m[6] >> 8;
+            ((u8 *)d)[16] = ((FdSkMat *)m_reg)->m[7];
+            ((u8 *)d)[17] = (u16)((FdSkMat *)m_reg)->m[7] >> 8;
+            ((u8 *)d)[18] = ((FdSkMat *)m_reg)->m[8];
+            ((u8 *)d)[19] = (u16)((FdSkMat *)m_reg)->m[8] >> 8;
+            ((u8 *)d)[20] = ((FdSkMat *)m_reg)->t[0];
+            ((u8 *)d)[21] = ((FdSkMat *)m_reg)->t[0] >> 8;
+            ((u8 *)d)[22] = ((FdSkMat *)m_reg)->t[0] >> 16;
+            ((u8 *)d)[23] = ((FdSkMat *)m_reg)->t[0] >> 24;
+            ((u8 *)d)[24] = ((FdSkMat *)m_reg)->t[1];
+            ((u8 *)d)[25] = ((FdSkMat *)m_reg)->t[1] >> 8;
+            ((u8 *)d)[26] = ((FdSkMat *)m_reg)->t[1] >> 16;
+            ((u8 *)d)[27] = ((FdSkMat *)m_reg)->t[1] >> 24;
+            ((u8 *)d)[28] = ((FdSkMat *)m_reg)->t[2];
+            ((u8 *)d)[29] = ((FdSkMat *)m_reg)->t[2] >> 8;
+            ((u8 *)d)[30] = ((FdSkMat *)m_reg)->t[2] >> 16;
+            gte_barrier();
+            {
+                gte_reg_v0(t2b);
+                gte_reg_a0(ea);
+                t2b = *(s8 *)((u8 *)m_reg + 0x1F);
+                gte_copyn(t2b, t2b);
+                ea = (s32)e;
+                gte_copyn(ea, ea);
+                ((u8 *)d)[31] = t2b;
+                D_800DF11C[((FdHqE *)ea)->f1](ea, d);
+            }
+            return 0;
+        }
+    }
+    return 1;
+}
 
 s32 func_800B0618(void *arg0, void *arg1, void *arg2) {
     FdSkH *h;

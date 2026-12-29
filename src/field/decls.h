@@ -7,7 +7,7 @@ void func_800CDC14(void *arg0);
 void func_800AA32C(void *arg0);
 void func_800DA310(void);
 extern u16 D_800E4210;
-s32 func_800DA3C4(u8 *arg0);
+extern s32 (**D_800DF11C)();
 void func_800DA334(u8 *arg0, u8 *arg1);
 void func_800D85C0(void);
 extern u16 D_800E1024;
@@ -968,7 +968,7 @@ s32 func_8003A59C(s32);
 void func_800AAB24(s32 arg0);
 typedef struct { u8 b0; s8 b1; u8 pad2[5]; u8 b7; s32 x; s32 y; s32 z; u8 pad14[0xC]; s32 *p20; } FdEnt24;
 void func_800AE23C(u8 *e);
-s32 func_800AFE1C(u8 *e, s32 a, u8 id, s32 m);
+s32 func_800AFE1C(u8 *e_raw, s32 a_raw, s32 id, s32 m_raw);
 typedef struct { s16 a; u8 pad[0x82]; } FdActA;
 extern FdActA actorA_80074EA4[];
 extern s32 D_80074EA8[];
@@ -1026,5 +1026,7 @@ s32 func_800B62C4(FdObjQ *arg0, u8 *arg1);
 void func_800B79B8(u8 *arg0, s16 *arg1, u8 *arg2, u8 *arg3);
 typedef struct { s32 xy; s32 z; s16 vx; s16 vy; s16 vz; s16 pad; } Text4Vert;
 extern Text4Vert *D_800E01FC;
+extern s8 D_8009A048[];
+typedef struct { u8 pad0; s8 f1; u8 pad2; u8 f3; u8 pad4[0x14]; u16 f18; u16 pad1A; u32 f1C; u32 f20; } FdHqE;
 
 #endif /* FIELD_DECLS_H */
