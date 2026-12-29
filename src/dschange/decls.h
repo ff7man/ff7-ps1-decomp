@@ -3,7 +3,10 @@
 #define DSCHANGE_DECLS_H
 
 #include "main/decls.h"
+s32 func_800A0000(s32 arg0);
 void func_800A0C58(void);
+void func_8003E100(s32, s32, u8 *);
+extern u32 D_800A1580[];
 typedef struct { u8 pad0[0x14]; u16 tpage; u8 dtd; u8 dfe; u8 isbg; u8 r0; u8 g0; u8 b0; u8 pad1[0x40]; } DsDrawEnv;
 typedef struct { u32 tag; u8 r0; u8 g0; u8 b0; u8 code; s16 x0; s16 y0; s16 w; s16 h; } DsTile;
 typedef struct { u32 tag; u32 code[2]; } DsDrMode;

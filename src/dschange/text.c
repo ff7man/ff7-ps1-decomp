@@ -1,8 +1,6 @@
 #include "common.h"
 #include "dschange/decls.h"
 
-INCLUDE_ASM("../asm/us/dschange/nonmatchings/text", func_800A0000);
-
 static inline void ds_init_disp(s32 w, s32 h, u8 r, u8 g, u8 b) {
     s32 t;
     s32 dy;
@@ -63,6 +61,154 @@ static inline void ds_flip_and_pad(void) {
     D_800A16D0 = ~pad2;
     D_800A16DC = old1 & pad;
     D_800A16E0 = old2 & pad2;
+}
+
+s32 func_800A0000(s32 arg0) {
+    Rect16 rc;
+    u8 cd_res[16];
+    s16 c;
+    s32 quit;
+    s32 i;
+    u32 f;
+    u8 *p;
+    DsTile *tile;
+    u32 *tbl0;
+    u32 *tbl1;
+
+    {
+        s32 idx = arg0 - 1;
+        tbl0 = D_800A1580;
+        tbl1 = tbl0 + 1;
+        func_80033FC4(tbl0[idx * 2], tbl1[idx * 2], 0x800B0000, 0);
+    }
+    {
+        s32 off = ((((s32 (*)(s32))func_8003CEDC)(-1) % 9) * 2) + 6;
+        func_80033E74(tbl0[off], tbl1[off], 0x800C8000, 0);
+    }
+    func_80043D3C(0);
+    ds_init_disp(0x280, 0x1E0, 0, 0, 0);
+    rc.x = 0;
+    rc.y = 0;
+    rc.w = 0x280;
+    rc.h = 0x1E0;
+    func_80043F6C(&rc, 0, 0, 0);
+    ds_flip_and_pad();
+    while (func_80034B44() != 0) {
+    }
+    ds_flip_and_pad();
+    func_80043D3C(1);
+
+    do {
+    next_iter:;
+        c = 0xFF;
+        do {
+            ds_flip_and_pad();
+            i = D_800A15E0;
+            f = func_80044908() ^ 1;
+            p = (u8 *)0x800B0000 + (f * 0x320);
+            rc.x = 0x78;
+            rc.y = 0x154;
+            rc.w = 0x190;
+            rc.h = 1;
+            rc.y = f + 0x154;
+            while (rc.y < 0x1CC) {
+                func_80044000(&rc, p);
+                rc.y += 2;
+                p += 0x640;
+            }
+            p = (u8 *)0x800C8000 + (f * 0x320);
+            rc.x = 0x78;
+            rc.y = 0x20;
+            rc.w = 0x190;
+            rc.h = 1;
+            rc.y = f + 0x20;
+            while (rc.y < 0x14C) {
+                func_80044000(&rc, p);
+                rc.y += 2;
+                p += 0x640;
+            }
+            func_80044244(&D_800A16E4[i], 1);
+            tile = (DsTile *)(i * 16);
+            tile = (DsTile *)((s32)tile + (s32)D_800A16EC);
+            func_800469B0(tile);
+            func_80046848(tile, 1);
+            tile->r0 = c;
+            tile->g0 = c;
+            tile->b0 = c;
+            tile->x0 = 0x78;
+            tile->y0 = 0x20;
+            tile->w = 0x190;
+            tile->h = 0x1C0;
+            func_80046794(&D_800A16E4[i], tile);
+            func_80044A68(&D_800A170C[i], 0, 0, func_8004656C(2, 2, 0, 0) & 0xFFFF, 0);
+            func_80046794(&D_800A16E4[i], &D_800A170C[i]);
+            func_8004433C(&D_800A16E4[i]);
+            c -= 4;
+        } while (c >= 0);
+
+        func_80034104();
+        quit = 0;
+        while (1) {
+            ds_flip_and_pad();
+            if (D_800A16D4 == 0x90F) {
+                quit = 1;
+                break;
+            }
+            if (D_800A16DC & 0xF0) {
+                break;
+            }
+            func_8003E100(1, 0, cd_res);
+            if (cd_res[0] & 0x10) {
+                while (1) {
+                    ds_flip_and_pad();
+                    if (D_800A16D4 == 0x90F) {
+                        quit = 1;
+                        break;
+                    }
+                    if (D_800A16DC & 0xF0) {
+                        break;
+                    }
+                    func_8003E100(1, 0, cd_res);
+                    if (!(cd_res[0] & 0x10)) {
+                        break;
+                    }
+                }
+                break;
+            }
+        }
+
+        c = 0x40;
+        do {
+            ds_flip_and_pad();
+            i = D_800A15E0;
+            func_80044244(&D_800A16E4[i], 1);
+            tile = (DsTile *)(i * 16);
+            tile = (DsTile *)((s32)tile + (s32)D_800A16EC);
+            func_800469B0(tile);
+            func_80046848(tile, 1);
+            tile->r0 = 8;
+            tile->g0 = 8;
+            tile->b0 = 8;
+            tile->w = 0x280;
+            tile->x0 = 0;
+            tile->y0 = 0;
+            tile->h = 0x1E0;
+            func_80046794(&D_800A16E4[i], tile);
+            func_80044A68(&D_800A170C[i], 0, 0, func_8004656C(2, 2, 0, 0) & 0xFFFF, 0);
+            func_80046794(&D_800A16E4[i], &D_800A170C[i]);
+            func_8004433C(&D_800A16E4[i]);
+            c--;
+        } while (c != 0);
+
+        if (func_80034150() != 0) {
+            goto next_iter;
+        }
+        if (quit == 1) {
+            return 1;
+        }
+    } while (((s32 (*)(void))func_800343F0)() != arg0);
+
+    return 0;
 }
 
 void func_800A0C58(void) {
