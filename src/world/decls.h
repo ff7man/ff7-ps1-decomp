@@ -1066,5 +1066,7 @@ void func_800C2524(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_800AEA48(s16 arg0);
 extern s32 D_8010AE44;
 extern s32 D_8010AE48;
+typedef struct { u8 pad0[0xC]; WQuad32 a; WQuad32 b; u8 pad2C[0x10]; s16 f3C; s16 f3E; u8 pad40[2]; s16 f42; u8 pad44[6]; u16 f4A; u8 pad4C[4]; u8 f50; u8 f51; u8 pad52; u8 f53; } WmObjB4;
+void func_800B45DC(WmObjB4 *arg0, s32 arg1);
 
 #endif /* WORLD_DECLS_H */

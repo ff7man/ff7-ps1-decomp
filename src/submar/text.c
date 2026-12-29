@@ -740,7 +740,134 @@ void func_800A44A4(void) {
     gte_SetTransMatrix(m);
 }
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A4624);
+void func_800A4624(void) {
+    SubSel *e;
+    u32 *ot;
+    u8 *pkt;
+    u32 flags;
+    u32 st;
+    gte_reg_v1(vz);
+    s32 lim;
+    u32 y;
+    s32 x;
+    u32 ux;
+    u32 c;
+    s32 flg;
+    u32 sxy1;
+    s32 sz1;
+    u32 *ot_ent;
+
+    s32 idx;
+    u8 *o0;
+    u8 *p0;
+
+    e = D_800B08EC;
+    idx = D_800AD3B8;
+    o0 = (u8 *)D_801B730C;
+    ot = (u32 *)(o0 + idx * 0x1800);
+    p0 = D_801C2880;
+    pkt = p0 + idx * 0x1440;
+    do {
+        flags = e->flags;
+        if ((flags & 3) && (flags & 0x10)) {
+            st = e->state;
+            if (st & 0xF00) {
+                vz = e->z;
+                st = e->tile;
+                c = e->y;
+                vz = (u32)vz >> 12;
+                y = (u16)D_800B5F4C[st].fE;
+                lim = (s32)c >> 12;
+                gte_mtc2(1, vz);
+                gte_mtc2(3, vz);
+                gte_mtc2(5, vz);
+                x = e->x >> 12;
+                if ((u32)lim < y) {
+                    ux = x & 0xFFFF;
+                    do {
+                        gte_mtc2(0, (y << 16) | ux);
+                        y -= 0x40;
+                        if ((u32)lim >= y) {
+                            y = lim;
+                        }
+                        gte_mtc2(2, (y << 16) | ux);
+                        gte_mtc2(4, (y << 16) | ux);
+                        gte_rtpt();
+                        c = (y >> 2) & 0xFF;
+                        if (*(s32 *)e->pad44 <= 0) {
+                            c = ((c >> 1) + (c >> 2)) << 16;
+                        } else {
+                            switch (e->state) {
+                            case 0x800:
+                                c = (c >> 1) + (c >> 2);
+                                break;
+                            case 0x400:
+                                c = (c >> 1) | ((c >> 1) << 8);
+                                break;
+                            case 0x200:
+                                c = (c >> 2) | ((c >> 2) << 8);
+                                break;
+                            case 0x100:
+                                c = (c >> 1) << 8;
+                                break;
+                            }
+                        }
+                        if (y != (u32)lim) {
+                            c |= 0x4A000000;
+                            *(u32 *)(pkt + 0x04) = c;
+                            c = 0x55555555;
+                            *(u32 *)(pkt + 0x14) = c;
+                        } else {
+                            c |= 0x42000000;
+                            *(u32 *)(pkt + 0x04) = c;
+                        }
+                        gte_cfc2n(31, flg);
+                        if (flg >= 0) {
+                            if (y != (u32)lim) {
+                                gte_stsxy0_8(pkt);
+                                gte_mfc2n(13, sxy1);
+                                                *(u32 *)(pkt + 0x0C) = sxy1;
+                                sxy1 = ((sxy1 >> 16) << 16) | (((s16)sxy1 + 2) & 0xFFFF);
+                                *(u32 *)(pkt + 0x10) = sxy1;
+                                gte_mfc2(17, sz1);
+                                gte_mfc2n(18, c);
+                                if (sz1 < (s32)c) {
+                                    c = sz1;
+                                }
+                                c = (s32)c >> 2;
+                                if ((s32)c >= 0x600) {
+                                    break;
+                                }
+                                c <<= 2;
+                                ot_ent = (u32 *)((u8 *)ot + c);
+                                *(u32 *)pkt = ((*ot_ent << 8) >> 8) | 0x05000000;
+                                *ot_ent = ((u32)pkt << 8) >> 8;
+                                pkt += 0x18;
+                            } else {
+                                gte_stsxy01_8(pkt);
+                                gte_mfc2(17, sz1);
+                                gte_mfc2n(18, c);
+                                if (sz1 < (s32)c) {
+                                    c = sz1;
+                                }
+                                c = (s32)c >> 2;
+                                if ((s32)c >= 0x600) {
+                                    break;
+                                }
+                                c <<= 2;
+                                ot_ent = (u32 *)((u8 *)ot + c);
+                                *(u32 *)pkt = ((*ot_ent << 8) >> 8) | 0x03000000;
+                                *ot_ent = ((u32)pkt << 8) >> 8;
+                                pkt += 0x10;
+                            }
+                        }
+                    } while ((u32)lim < y);
+                }
+            }
+        }
+        e++;
+    } while ((u32)e < (u32)D_800B0E5C);
+}
 
 void func_800A4914(void) {
     SubSel *e;

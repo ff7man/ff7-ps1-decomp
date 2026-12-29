@@ -8268,7 +8268,261 @@ void func_800B4244(void) {
     D_8010D9B4 += 1;
 }
 
-INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800B45DC);
+void func_800B45DC(WmObjB4 *arg0, s32 arg1) {
+    W4Vec sp10;
+    W4SVec sp20;
+    W4Mat sp28;
+    s32 temp_s6;
+    s32 temp_s7;
+    s32 dx;
+    s32 dz;
+    s32 temp_s3;
+    s32 temp_v0_3;
+    s32 var_v1_2;
+    s32 var_v0_2;
+    s32 temp_s1;
+    s16 temp_s5;
+    s16 var_a2;
+    s16 var_a2_2;
+    s16 temp_s0_2;
+    s32 vx;
+    s32 vz;
+    s32 avx;
+    s32 avz;
+    s32 vx_raw;
+    s32 vz_raw;
+    s16 var_s2;
+    s16 var_a0;
+    s16 var_a1;
+    s16 var_a2_3;
+    s16 var_a3_2;
+
+    temp_s6 = arg0->f3C + arg0->f3E;
+    temp_s7 = arg0->f4A & 0x1F;
+    *(s16 *)0x1F800020 = temp_s6;
+    *(WQuad32 *)0x1F800000 = arg0->b;
+    ((W4SV *)0x1F800010)->z = 0;
+    ((W4SV *)0x1F800010)->y = 0;
+    ((W4SV *)0x1F800010)->x = 0;
+    ((W4SV *)0x1F800018)->z = 0;
+    ((W4SV *)0x1F800018)->y = 0;
+    ((W4SV *)0x1F800018)->x = 0;
+    if (arg0->f50 == 3) {
+        if (arg1 != 0 && func_800B716C() != 0 && func_800A369C() >= 0) {
+            dx = arg0->a.a - arg0->b.a;
+            if (dx <= 0) {
+                dx = arg0->b.a - arg0->a.a;
+            }
+            dz = arg0->a.c - arg0->b.c;
+            if (dz > 0 ? dx + dz >= 0x65 : dx + (arg0->b.c - arg0->a.c) >= 0x65) {
+                temp_s3 = (u32)D_8010D9B4 % 3;
+                arg1 = (u32)D_8010D9B4 % 6;
+                temp_v0_3 = func_800A1DC0();
+                *(WQuad32 *)0x1F800000 = arg0->a;
+                var_v1_2 = temp_v0_3;
+                ((W4SV *)0x1F800018)->x = 0x12C;
+                temp_s1 = temp_s6 + temp_v0_3 * 4;
+                if (temp_v0_3 < 0) {
+                    var_v1_2 = 0;
+                }
+                ((W4SV *)0x1F800018)->y = 0x190 - var_v1_2;
+                ((W4SV *)0x1F800018)->z = -0x5A;
+                func_800B39B4((s16)temp_s1, 0, (temp_v0_3 * 4 >= 0xC8) ? (temp_s3 + 0x27) : (temp_s3 + 0x24), 0);
+                temp_s5 = temp_s1;
+                func_800B39B4(temp_s5, 0, (s16)(arg1 + 0x32), 0);
+                ((W4SV *)0x1F800018)->x = -0x12C;
+                var_v0_2 = temp_v0_3;
+                if (temp_v0_3 > 0) {
+                    var_v0_2 = 0;
+                }
+                ((W4SV *)0x1F800018)->y = var_v0_2 + 0x190;
+                func_800B39B4(temp_s5, 0, (temp_v0_3 * 4 >= -0xC7) ? (temp_s3 + 0x27) : (temp_s3 + 0x24), 0);
+                temp_s0_2 = arg1 + 0x32;
+                temp_s1 = (s16)temp_s1;
+                func_800B39B4(temp_s1, 0, temp_s0_2, 0);
+                ((W4SV *)0x1F800018)->y = 0x12C;
+                ((W4SV *)0x1F800018)->x = 0;
+                ((W4SV *)0x1F800018)->z = -0x12C;
+                func_800B39B4(temp_s1, 0, (s16)(temp_s3 + 0x2A), 0);
+                func_800B39B4(temp_s1, 0, temp_s0_2, 0);
+            }
+        }
+        if ((u32)(temp_s7 - 3) < 5U && arg0->a.b < arg0->f42 + 0x3E8 && (arg0->f53 % 3) == 0) {
+            ((W4SV *)0x1F800018)->z = 0;
+            ((W4SV *)0x1F800018)->y = 0;
+            ((W4SV *)0x1F800018)->x = 0;
+            vx_raw = (arg0->a.a - arg0->b.a) >> 1;
+            ((W4SV *)0x1F800010)->y = 0x32;
+            ((W4SV *)0x1F800010)->x = vx_raw;
+            vx = ((W4SV *)0x1F800010)->x;
+            avx = (vx < 0) ? -vx : vx;
+            vz_raw = (arg0->a.c - arg0->b.c) >> 1;
+            ((W4SV *)0x1F800010)->z = vz_raw;
+            vz = ((W4SV *)0x1F800010)->z;
+            avz = (vz < 0) ? -vz : vz;
+            if (avx + avz >= 0x1A) {
+                ((WQuad32 *)0x1F800000)->a -= vx * 4;
+                ((WQuad32 *)0x1F800000)->b = arg0->f42;
+                ((WQuad32 *)0x1F800000)->c -= vz * 4;
+                func_800B39B4(0, 0x700, 0, 0);
+                func_800B39B4(0, 0x900, 1, 0);
+                return;
+            }
+        }
+    } else {
+        if (arg1 != 0 && func_800A92F8(arg0->f50) != 0) {
+            if (arg0->f53 == 2 || arg0->f53 == 0xE) {
+                if ((0x01110701 >> temp_s7) & 1) {
+                    ((W4SV *)0x1F800010)->x = arg0->a.a - arg0->b.a;
+                    ((W4SV *)0x1F800010)->y = 0x64;
+                    ((W4SV *)0x1F800010)->z = arg0->a.c - arg0->b.c;
+                    ((WQuad32 *)0x1F800000)->a -= ((W4SV *)0x1F800010)->x;
+                    ((WQuad32 *)0x1F800000)->b += 0x64;
+                    ((WQuad32 *)0x1F800000)->c -= ((W4SV *)0x1F800010)->z;
+                    func_800B39B4(0, 0x800, (temp_s7 == 0xA) ? 5 : 6, 0x32);
+                    return;
+                }
+            }
+        }
+        if (temp_s7 == 0xA && func_800A1DE0() != 3 && arg1 != 0) {
+            if (func_800A921C(7, arg0->f50) != 0 && (arg0->f53 == 1 || arg0->f53 == 8)) {
+                ((W4SV *)0x1F800018)->z = 0x28;
+                func_800B39B4((s16)((arg0->f53 >> 3) != 0 ? temp_s6 + 0x400 : temp_s6 + 0xC00), 0, (arg0->f53 >> 3) != 0 ? 2 : 3, 0);
+                return;
+            }
+            if (func_800A92F8(arg0->f50) != 0 && (arg0->f53 == 1 || arg0->f53 == 0xD)) {
+                ((W4SV *)0x1F800018)->z = 0x78;
+                var_a0 = (s16)((arg0->f53 >> 3) != 0 ? temp_s6 + 0xC00 : temp_s6 + 0x400);
+                func_800B39B4(var_a0, 0, 4, 0);
+                return;
+            }
+        } else {
+            if (func_800A921C(7, arg0->f50) != 0 && ((temp_s7 & 0xF) == 8 || temp_s7 == 0x1C) && (arg0->f53 == 1 || arg0->f53 == 8)) {
+                ((W4SV *)0x1F800010)->x = 0;
+                ((W4SV *)0x1F800010)->y = 0x14;
+                ((W4SV *)0x1F800010)->z = 0;
+                func_800B39B4(0, 0, 8, 0);
+                return;
+            }
+            if (func_800A921C(0x20, arg0->f50) != 0 && func_800A98E4() == 0) {
+                if (arg1 != 0 && (arg0->f53 % 3) == 0) {
+                    ((W4SV *)0x1F800018)->x = 0x190;
+                    func_800B39B4((s16)temp_s6, 0, 9, 0);
+                    ((W4SV *)0x1F800018)->x = -0x1F4;
+                    func_800B39B4((s16)temp_s6, 0, 9, 0);
+                    return;
+                }
+            } else {
+                if (arg1 != 0 && (func_800A921C(7, arg0->f50) != 0 || func_800A92F8(arg0->f50) != 0) && (temp_s7 == 1 || temp_s7 == 0x19) && (arg0->f53 % 3) == 0) {
+                    ((WQuad32 *)0x1F800000)->b += 0x12C;
+                    func_800B39B4((s16)temp_s6, 0, 0xA, 0);
+                    return;
+                }
+                if (func_800A921C(7, arg0->f50) != 0 && temp_s7 == 7) {
+                    if (arg1 != 0 && (arg0->f53 == 1 || arg0->f53 == 8)) {
+                        ((W4SV *)0x1F800010)->x = (u16)arg0->a.a - (u16)arg0->b.a;
+                        ((W4SV *)0x1F800010)->z = (u16)arg0->a.c - (u16)arg0->b.c;
+                        func_800B39B4(0, 0x800, 0xC, 0);
+                        return;
+                    }
+                } else if (arg1 != 0) {
+                    if (func_800A92F8(arg0->f50) != 0 && (u32)(temp_s7 - 3) < 5U && (arg0->f53 == 1 || arg0->f53 == 0xD)) {
+                        ((W4SV *)0x1F800018)->z = -0x64;
+                        func_800B39B4((s16)temp_s6, 0, 0xD, 0);
+                        return;
+                    }
+                    if (arg1 != 0) {
+                        if (arg0->f50 == 6) {
+                        if ((temp_s7 == 1 || temp_s7 == 0x19) && (arg0->f53 % 3) == 0) {
+                            ((WQuad32 *)0x1F800000)->b += 0x12C;
+                            func_800B39B4(0, 0, 0xE, 0);
+                            return;
+                        }
+                        if ((arg0->f53 % 3) == 0) {
+                            var_s2 = (temp_s7 == 4) ? 0xF : 0x10;
+                            ((W4SV *)0x1F800010)->y = 0x14;
+                            ((W4SV *)0x1F800018)->y = 0x64;
+                            ((W4SV *)0x1F800018)->z = -0x12C;
+                            ((W4SV *)0x1F800018)->x = 0x96;
+                            sp28.t[2] = 0;
+                            sp28.t[1] = 0;
+                            sp28.t[0] = 0;
+                            func_8003B51C(&sp28);
+                            sp28.m[2][2] = 0x1000;
+                            sp28.m[1][1] = 0x1000;
+                            sp28.m[0][0] = 0x1000;
+                            sp28.m[2][1] = 0;
+                            sp28.m[2][0] = 0;
+                            sp28.m[1][2] = 0;
+                            sp28.m[1][0] = 0;
+                            sp28.m[0][2] = 0;
+                            sp28.m[0][1] = 0;
+                            func_800AB36C(&sp20);
+                            func_8003C8DC(temp_s6, &sp28);
+                            func_8003C73C(sp20.vx, &sp28);
+                            func_8003CA7C(sp20.vz, &sp28);
+                            func_8003B48C(&sp28);
+                            gte_ldv0((void *)0x1F800018);
+                            gte_mvmva(1, 0, 0, 0, 0);
+                            gte_stlvnl(&sp10);
+                            gte_use((void *)0x1F800018);
+                            ((W4SV *)0x1F800018)->x = sp10.vx;
+                            ((W4SV *)0x1F800018)->y = sp10.vy;
+                            ((W4SV *)0x1F800018)->z = sp10.vz;
+                            func_800B39B4(0, 0, var_s2, 0xA);
+                            func_8003B48C(&sp28);
+                            ((W4SV *)0x1F800018)->x = -0x96;
+                            ((W4SV *)0x1F800018)->y = 0x64;
+                            ((W4SV *)0x1F800018)->z = -0x12C;
+                            gte_ldv0((void *)0x1F800018);
+                            gte_mvmva(1, 0, 0, 0, 0);
+                            gte_stlvnl(&sp10);
+                            gte_use((void *)0x1F800018);
+                            ((W4SV *)0x1F800018)->x = sp10.vx;
+                            ((W4SV *)0x1F800018)->y = sp10.vy;
+                            ((W4SV *)0x1F800018)->z = sp10.vz;
+                            func_800B39B4(0, 0, var_s2, 0xA);
+                            return;
+                        }
+                    } else if (arg0->f50 == 0xD) {
+                        if (func_800A1DE0() == 2 && !(arg0->f53 & 7)) {
+                            ((W4SV *)0x1F800018)->y = 0xC8;
+                            ((W4SV *)0x1F800018)->z = -0x190;
+                            ((W4SV *)0x1F800010)->y = 0x32;
+                            func_800B39B4((s16)temp_s6, (s16)temp_s6, 0x11, 0);
+                            return;
+                        }
+                        if (func_800A1DE0() == 0) {
+                            ((W4SV *)0x1F800018)->y = 0xF0;
+                            ((W4SV *)0x1F800018)->z = -0x1F4;
+                            func_800B39B4((s16)temp_s6, 0, (D_8010D9B4 & 3) + 0x2D, 0);
+                            return;
+                        }
+                    } else {
+                        if ((*(u32 *)&arg0->f50 & 0x0F0000FF) == 0x1E) {
+                            ((W4SV *)0x1F800018)->x = 0x258;
+                            ((W4SV *)0x1F800018)->y = 0x3E8;
+                            ((W4SV *)0x1F800018)->z = -0x190;
+                            ((W4SV *)0x1F800010)->y = 0x32;
+                            func_800B39B4((s16)temp_s6, (s16)temp_s6, 0x11, 0);
+                            ((W4SV *)0x1F800018)->x = -0x258;
+                            ((W4SV *)0x1F800018)->y = 0x3E8;
+                            ((W4SV *)0x1F800018)->z = -0x190;
+                            ((W4SV *)0x1F800010)->y = 0x32;
+                            func_800B39B4((s16)temp_s6, (s16)temp_s6, 0x11, 0);
+                            return;
+                        }
+                        if ((*(u32 *)&arg0->f50 & 0x030000FF) == 8) {
+                            ((W4SV *)0x1F800018)->z = -0x2BC;
+                            func_800B39B4((s16)temp_s6, 0, 0x12, 0);
+                        }
+                    }
+                    }
+                }
+            }
+        }
+    }
+}
 
 void func_800B5274(void) {
     W4Scratch *s;
