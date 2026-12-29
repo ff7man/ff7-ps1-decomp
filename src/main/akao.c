@@ -3093,7 +3093,144 @@ u32 func_80030234(void) {
     return x;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/akao", func_80030380);
+void func_80030380(void) {
+    u32 mask;
+    u32 bit;
+    AkaoChannel *ch;
+    s32 tmp;
+
+    D_80062E0A++;
+    if ((D_80062E0A & 3) != 0) {
+        return;
+    }
+    if (D_80062FCC != 0) {
+        D_80062FCC--;
+        D_80062FD4 += D_80062FB4;
+        func_8002E428();
+    }
+    if ((D_80062FF8 & 1) == 0) {
+        if (D_80062F44 != 0) {
+            D_80062F44--;
+            tmp = D_80062F5C + D_80062F2C;
+            if (D_80062F44 == 0 && (tmp & 0x7F0000) == 0 && D_80062F2C < 0) {
+                func_80029F44();
+            } else if ((tmp & 0x7F0000) != (D_80062F5C & 0x7F0000)) {
+                func_8002A748();
+            }
+            D_80062F5C = tmp;
+        }
+        if (D_80062F48 != 0) {
+            D_80062F48--;
+            D_80062FE8 += D_80062F30;
+        }
+        if (D_80062F40 != 0) {
+            D_80062F40--;
+            tmp = D_80062FE4 + D_80062F28;
+            if ((tmp & 0xFF0000) != (D_80062FE4 & 0xFF0000)) {
+                u8 *p;
+                bit = 0x18;
+                p = (u8 *)D_800966E8;
+                do {
+                    *(s32 *)p |= 0x10;
+                    p += 0x108;
+                    bit--;
+                } while (bit != 0);
+            }
+            D_80062FE4 = tmp;
+        }
+    }
+    mask = D_80099FCC;
+    if (mask != 0) {
+        ch = &D_80099788;
+        bit = 0x10000;
+        do {
+            if (mask & bit) {
+                if (*(u16 *)((u8 *)ch + 0x3C + 0x22) != 0) {
+                    *(u16 *)((u8 *)ch + 0x3C + 0x22) -= 1;
+                    tmp = *(s16 *)((u8 *)ch + 0x3C + 0x8A) + *(s16 *)((u8 *)ch + 0x3C + 0x8C);
+                    if (*(u16 *)((u8 *)ch + 0x3C + 0x22) == 0 && (tmp & 0xFF00) == 0 && *(s16 *)((u8 *)ch + 0x3C + 0x8C) < 0) {
+                        do {
+                            D_80099FD8 |= bit;
+                        } while (0);
+                        {
+                            u8 **p_addr = &ch->addr;
+                            D_80099FD0 &= ~bit;
+                            D_80099FD4 &= ~bit;
+                            *p_addr = (u8 *)D_80049C40;
+                        }
+                    } else if ((tmp & 0xFF00) != (*(s16 *)((u8 *)ch + 0x3C + 0x8A) & 0xFF00)) {
+                        ch->unkE0 |= 3;
+                    }
+                    *(s16 *)((u8 *)ch + 0x3C + 0x8A) = tmp;
+                }
+                if (*(u16 *)((u8 *)ch + 0x3C + 0x26) != 0) {
+                    --(*(u16 *)((u8 *)ch + 0x3C + 0x26));
+                    tmp = *(u16 *)((u8 *)ch + 0x3C + 0x24) + *(s16 *)((u8 *)ch + 0x3C + 0x8E);
+                    if ((tmp & 0xFF00) != (*(u16 *)((u8 *)ch + 0x3C + 0x24) & 0xFF00)) {
+                        ch->unkE0 |= 3;
+                    }
+                    *(u16 *)((u8 *)ch + 0x3C + 0x24) = tmp;
+                }
+                if (*(u16 *)((u8 *)ch + 0x3C + 0x1E) != 0) {
+                    --(*(u16 *)((u8 *)ch + 0x3C + 0x1E));
+                    tmp = *(s32 *)((u8 *)ch + 0x3C) + *(s32 *)((u8 *)ch + 0x3C + 4);
+                    if ((tmp & 0xFF00) != (*(s32 *)((u8 *)ch + 0x3C) & 0xFF00)) {
+                        ch->unkE0 |= 0x10;
+                    }
+                    *(s32 *)((u8 *)ch + 0x3C) = tmp;
+                }
+                mask ^= bit;
+            }
+            bit <<= 1;
+            ch++;
+        } while (mask != 0);
+    }
+    {
+        typedef struct { s32 a; s32 b; u16 c; u16 d; } FadeCh;
+        u16 *p_c = &D_8009C5A8;
+        if (*p_c != 0) {
+            FadeCh *f = (FadeCh *)(p_c - 4);
+            s32 *p_mask;
+            AkaoChannel *ch0;
+            ch = (AkaoChannel *)&D_80097EC8;
+            bit = 1;
+            p_mask = &D_8009A168;
+            ch0 = ch - 24;
+            p_c = &f->c;
+            gte_barrier();
+            do {
+                if (f->c == 0) {
+                    return;
+                }
+                f->c--;
+                f->a += f->b;
+                ch->unkE0 |= 3;
+                ch0->unkE0 |= 3;
+                if (f->c == 0 && (D_80062F68 & bit)) {
+                    u16 fade;
+                    D_80062F68 ^= bit;
+                    if (*p_mask & bit) {
+                        func_80033894(ch, p_mask - 1, bit);
+                        *(p_mask + 1) &= ~bit;
+                        *(p_mask + 2) &= ~bit;
+                        *(p_mask + 3) |= bit;
+                    }
+                    if (D_8009A108 & bit) {
+                        ch0->unkE0 |= 0x1FF90;
+                        *(p_mask - 23) |= (*(p_mask - 22) & bit);
+                    }
+                    fade = D_80062FC8;
+                    f->b = 0x7F8000 / fade;
+                    f->c = fade;
+                }
+                bit <<= 1;
+                ch++;
+                ch0++;
+                f++;
+            } while (bit & 0xFFFFFF);
+        }
+    }
+}
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/akao", func_800308D4);
 

@@ -1959,5 +1959,8 @@ typedef struct { u32 ot; u8 data[0xAF0]; } Buf;
 extern s32 D_8019DA94;
 extern u8 D_80062D44[];
 extern u8 D_80063028[];
+void func_80030380(void);
+extern u16 D_80062E0A;
+extern s32 D_800966E8[];
 
 #endif /* MAIN_DECLS_H */
