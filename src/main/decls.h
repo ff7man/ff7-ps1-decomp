@@ -1421,7 +1421,7 @@ extern u16 D_80062D82;
 extern struct { u16 a; u16 b; } D_80062D84;
 extern s16 D_80062DD8;
 extern s32 D_80062EA4;
-extern u16 D_80062EAC;
+extern s16 D_80062EAC;
 extern s16 D_80062EB0;
 extern u8 D_80062F98;
 extern u8 D_80062FEC;
@@ -1995,5 +1995,11 @@ typedef struct { u8 a[4]; u8 b[4]; u8 p_8[0x438]; } MatSlot440;
 extern MatSlot440 D_8009DC68[];
 typedef struct { u8 p_0[1]; u8 f1; u8 p_2[4]; u8 f6; u8 p_7[0xD]; u16 f14; u8 p_16[2]; u8 f18[4]; u8 f1C[4]; } Item24;
 typedef struct { u8 f0[2]; u8 f2[2]; u8 f4; u8 p_5; u16 f6; u32 f8; } Item10;
+void func_800212A8(void);
+extern s16 D_80063018;
+extern u8 D_80062EB4;
+extern u8 D_80049470;
+extern u8 D_80049471;
+extern u8 D_80049472;
 
 #endif /* MAIN_DECLS_H */
