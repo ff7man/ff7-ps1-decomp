@@ -2103,5 +2103,25 @@ extern u8 D_800F335D[];
 typedef struct { u32 tag; u32 r0g0b0code; s16 x0; s16 y0; u8 u0; u8 v0; s16 clut; s16 x1; s16 y1; u8 u1; u8 v1; s16 tpage; s16 x2; s16 y2; u8 u2; u8 v2; s16 pad1E; s16 x3; s16 y3; u8 u3; u8 v3; s16 pad26; } BtlPolyFT4;
 typedef struct { u8 pad[0x12]; s16 f12; s16 f14; s16 f16; u8 pad2[0x428]; } BtlActor84C;
 extern s32 D_800F32E4[];
+void func_800A1798(void *arg0_);
+typedef struct { u8 unk0; u8 unk1; s8 unk2; u8 unk3; u16 unk4; u16 unk6; } BtlArg1798;
+typedef struct { u8 a; u8 b; u16 c; } BtlTbl1798;
+typedef struct { s32 a; s32 b; } BtlPair1798;
+typedef struct { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; s32 f14; s32 f18; s32 f1C; s32 f20; s32 f24; s32 f28; s32 f2C; s32 f30; s32 f34; s32 f38; s32 f3C; s32 f40; s32 f44; s32 f48; s32 f4C; s32 f50; s32 f54; s32 f58; s32 f5C; s32 f60; s32 f64; s32 f68; s32 f6C; s32 f70; s32 f74; s32 f78; s32 f7C; s32 f80; s32 f84; s32 f88; s32 f8C; s32 f90; s32 f94; s32 f98; s32 f9C; s32 fA0; s32 fA4; s32 fA8; s32 fAC; s32 fB0; s32 fB4; s32 fB8; s32 fBC; s32 fC0; s32 fC4; s32 fC8; s32 fCC; u8 fD0[8]; s32 fD8; s32 fDC; s32 fE0; s32 fE4; s32 fE8; s32 fEC; s32 fF0; s32 fF4; s32 fF8; } BtlCtx1798;
+extern BtlTbl1798 D_800A0000[];
+extern u8 D_800A0001[];
+extern u16 D_800A0002[];
+extern BtlPair1798 D_800A0108[];
+extern u16 D_800707C8[][4];
+extern u16 D_800707CA[][4];
+extern s16 D_800F7DD8;
+extern s16 D_800F7DDA;
+extern u8 D_800F83A5;
+extern s16 D_800F83C8;
+extern s16 D_800F83CE;
+extern void (*D_800E7B28[])(void);
+extern u8 D_800F6B85[][8];
+extern u16 D_800F83FC[][0x34];
+extern u16 D_800F83FE[][0x34];
 
 #endif /* BATTLE_DECLS_H */

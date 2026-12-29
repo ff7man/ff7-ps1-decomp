@@ -72,7 +72,7 @@ extern s32 D_801517C0;
 extern s32 D_80163C74;
 void func_8003B35C(void *, void *);
 void func_8003C21C(void *, void *);
-s32 func_801B1348(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *);
+s32 func_801B1348(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s16 arg7, s16 arg8, void *arg9, void *arg10);
 void func_801B3EA8(void);
 void func_801B42B8(void);
 void func_801B4D10(void);
