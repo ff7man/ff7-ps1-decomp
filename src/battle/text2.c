@@ -42,6 +42,10 @@ extern s16 D_800F8252;
 extern s32 D_801590EC;
 extern void *D_8016209C;
 M2C_UNK func_801B0050(s16, u8);
+void func_800C5E94(void);
+typedef struct { s16 a; s16 b; } BtlSortEnt;
+typedef struct { u32 pad; BtlSortEnt e[3]; } BtlSort9C0;
+extern BtlSort9C0 D_800FA9C0;
 
 void func_800B30E4(void) {
     s32 i;
@@ -5429,7 +5433,71 @@ void func_800C5CC0(void) {
     D_800F9DA4 &= 0xFFFD;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C5E94);
+void func_800C5E94(void) {
+    s32 i;
+    s32 j;
+    s32 tmp;
+    s32 tmp2;
+
+    for (i = 0; i < 3; i++) {
+        if (D_801636B8[i].a == -1) {
+            D_800FA9C0.e[i].a = 0xC8;
+        } else {
+            switch (D_801636B8[i].a) {
+            case 1:
+                switch (((u8 *)func_80025788(i))[0x411] & 0xF0) {
+                case 0x10:
+                    D_800FA9C0.e[i].a = 0xB;
+                    break;
+                case 0x20:
+                    D_800FA9C0.e[i].a = 0xC;
+                    break;
+                case 0x30:
+                    D_800FA9C0.e[i].a = 0xD;
+                    break;
+                default:
+                    D_800FA9C0.e[i].a = 1;
+                    break;
+                }
+                break;
+            case 7:
+                switch (((u8 *)func_80025788(i))[0x411] & 0xF0) {
+                case 0x10:
+                    D_800FA9C0.e[i].a = 0xE;
+                    break;
+                case 0x20:
+                    D_800FA9C0.e[i].a = 0xF;
+                    break;
+                default:
+                    D_800FA9C0.e[i].a = 7;
+                    break;
+                }
+                break;
+            default:
+                if (D_80163614 == 0x4E && D_801636B8[i].a == 0) {
+                    D_800FA9C0.e[i].a = 0x10;
+                } else {
+                    D_800FA9C0.e[i].a = (s16)D_801636B8[i].a;
+                }
+                break;
+            }
+        }
+        D_800FA9C0.e[i].b = i;
+    }
+
+    for (j = 0; j < 2; j++) {
+        for (i = 0; i < 2; i++) {
+            tmp = D_800FA9C0.e[i].a;
+            if (D_800FA9C0.e[i + 1].a < tmp) {
+                D_800FA9C0.e[i].a = D_800FA9C0.e[i + 1].a;
+                D_800FA9C0.e[i + 1].a = tmp;
+                tmp2 = D_800FA9C0.e[i].b;
+                D_800FA9C0.e[i].b = D_800FA9C0.e[i + 1].b;
+                D_800FA9C0.e[i + 1].b = tmp2;
+            }
+        }
+    }
+}
 
 s32 func_800C60F4(void) {
     return ((u8) D_8009D7BD >> 2) + 4;

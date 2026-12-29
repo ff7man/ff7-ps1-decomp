@@ -10,6 +10,7 @@ extern BtlB9Cf D_8015190B[];
 s32 func_800D3520();
 extern u8 D_801518E8[];
 M2C_UNK func_801B0000(s16, u8);
+extern u8 D_800FA9C0;
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2b", func_800C7C4C);
 
