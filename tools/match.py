@@ -60,8 +60,8 @@ def code_starts(target='main'):
     """Sorted addresses of the code symbols of the built executable."""
     text = subprocess.run([psyq.PREFIX + 'nm', '-n', str(targets.get(target).elf)],
                           capture_output=True, text=True).stdout
-    return sorted({int(a, 16) & 0xFFFFFFFF for a, kind, _ in (l.split() for l in text.splitlines()
-                                                                   if len(l.split()) == 3) if kind in 'Tt'})
+    return sorted({a for a in (int(l.split()[0], 16) & 0xFFFFFFFF for l in text.splitlines()
+                               if len(l.split()) == 3 and l.split()[1] in 'Tt') if a % 4 == 0})
 
 
 ROW = re.compile(r'/\* [0-9A-F]+ ([0-9A-F]{8}) ([0-9A-F]{8}) \*/')
@@ -101,7 +101,8 @@ def original(name, target='main'):
     if end is None:
         return None
     data = game_bytes(address, end - address, target)
-    return address, list(struct.unpack(f'<{len(data) // 4}I', data))
+    nwords = len(data) // 4
+    return address, list(struct.unpack(f'<{nwords}I', data[:nwords * 4]))
 
 
 def game_bytes(address, size, target='main'):
