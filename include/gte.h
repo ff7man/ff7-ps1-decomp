@@ -591,9 +591,6 @@
 #define gte_ldsz3_d(a, b, c) \
     asm volatile("mtc2 %0,$17\n\tmtc2 %1,$18\n\tmtc2 %2,$19" : : "r"(a), "r"(b), "r"(c))
 
-#endif /* GTE_H */
-
-
 #define gte_clob_t9() asm volatile("" : : : "$25")
 
 #define gte_stir3h_sc(reg, off) \
@@ -605,3 +602,18 @@
     asm volatile("lui " reg ",0x1f80\n\tori " reg "," reg ",%0\n\t" \
                  "swc2 $9,0(" reg ")\n\tswc2 $10,4(" reg ")\n\tswc2 $11,8(" reg ")" \
                  : : "i"(off) : reg, "memory")
+
+#define gte_clob_a3() asm volatile("" : : : "$7")
+#define gte_clob_t0() asm volatile("" : : : "$8")
+#define gte_clob_t1() asm volatile("" : : : "$9")
+#define gte_clob_t8() asm volatile("" : : : "$24")
+#define gte_clob_s1() asm volatile("" : : : "$17")
+#define gte_clob_s2() asm volatile("" : : : "$18")
+#define gte_clob_s3() asm volatile("" : : : "$19")
+#define gte_clob_s4() asm volatile("" : : : "$20")
+#define gte_clob_s5() asm volatile("" : : : "$21")
+#define gte_clob_s6() asm volatile("" : : : "$22")
+#define gte_clob_s7() asm volatile("" : : : "$23")
+#define gte_clob_s8() asm volatile("" : : : "$30")
+
+#endif /* GTE_H */
