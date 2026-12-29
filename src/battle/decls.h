@@ -2061,5 +2061,15 @@ extern Btl10 D_80163662[];
 typedef struct { u16 f0[2][2]; u16 f8[5]; u16 f12; } Sub376E;
 typedef struct { u16 f0; u8 pad[0x10]; Sub376E f12; } S375C;
 typedef struct { u16 v; } BtlU16;
+s32 func_800D8D78(void);
+extern s32 D_80062FDC;
+extern s32 D_800F1990;
+extern u8 D_800F4E8C[2][0x100];
+extern u8 D_800F508C[2][0x10];
+extern BtlWinR D_800F50AC;
+extern u8 D_800F512C[2][0x10];
+extern u8 D_800F512F[];
+extern u8 D_800F5133[];
+extern u8 D_800FF0D4[];
 
 #endif /* BATTLE_DECLS_H */
