@@ -1063,5 +1063,8 @@ typedef struct { s32 v; } WmW;
 extern WmW D_8010CAE4[];
 extern WmHdr3 *D_8014A610;
 void func_800C2524(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3);
+void func_800AEA48(s16 arg0);
+extern s32 D_8010AE44;
+extern s32 D_8010AE48;
 
 #endif /* WORLD_DECLS_H */

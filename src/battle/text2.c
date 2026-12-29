@@ -2426,7 +2426,47 @@ void func_800BAFF8(s32 arg0) {
     func_8003B51C(arg0);
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800BB030);
+void func_800BB030(s16 arg0) {
+    s32 i;
+    s32 o;
+    BtlSp10_800BB030 *sp;
+
+    sp = (BtlSp10_800BB030 *)0x1F800020;
+    o = arg0 * 0xB9C;
+    func_8003B69C(*((u8 *)D_8015190C + o), *((u8 *)D_8015190C + 1 + o), *((u8 *)D_8015190C + 2 + o));
+    func_8003B48C((MgMat *)((u8 *)D_80151A24 + o));
+    func_8003B51C((MgMat *)((u8 *)D_80151A24 + o));
+    for (i = 0; i < D_800FA714[arg0].n; i++) {
+        BtlCoord34 *row = ((Btl6E0Row_800BB030 *)D_800FA6E0)[arg0].a;
+        BtlCoord34 *q = &row[i];
+        func_8003C21C((s32)&q->r, (s32)q);
+    }
+    for (i = 0; i < D_800FA714[arg0].n; i++) {
+        u8 *r = (arg0 << 6) + D_800FA6E0;
+        gte_reg_v0(pp);
+        gte_reg_v1(p);
+        func_800BAF34((BtlCoord34 *)(r + i * 0x34));
+        pp = (s32)(D_800FA6E0 - 4);
+        p = i << 2;
+        pp = (arg0 << 6) + pp;
+        p += pp;
+        gte_use(pp);
+        p = *(s32 *)p;
+        if (p != 0) {
+            pp = (s32)((arg0 << 6) + (D_800FA6E0 + 0x36));
+            pp = pp + i;
+            sp->f0 = p;
+            sp->f4 = *(u8 *)pp | 0x180;
+            sp->f8 = 0;
+            sp->fA = D_801518F8[arg0].w;
+            sp->fC = 0x20;
+            sp->fE = *(u16 *)((u8 *)&D_801518FA + arg0 * 0xB9C);
+            if (!(D_80151908[arg0].a & 4)) {
+                D_80163C74 = func_800D29D4(sp, D_801517C0 + 0x70, 0xC, D_80163C74);
+            }
+        }
+    }
+}
 
 void func_800BB2A8(u8 arg0) {
     s32 i;

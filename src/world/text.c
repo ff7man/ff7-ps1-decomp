@@ -6159,7 +6159,165 @@ void func_800AE8AC(void) {
     D_8010B174 = 0;
 }
 
-INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800AEA48);
+void func_800AEA48(s16 arg0) {
+    W4SVec pts[12];
+    W4SVec rot;
+    W4Vec out[12];
+    W4Mat mat;
+    s16 var_s4;
+    s32 idx;
+    WmFt4 *ft;
+    u32 *ot;
+    s32 var_s0;
+    s32 temp_t1;
+    s32 temp_v1;
+    s32 temp_a0;
+    s32 temp_a1;
+    s16 y1, y2, y3;
+    s16 x1, x2, x3, x4;
+    s32 tmp;
+    s32 i;
+    WmFt4 *ft2;
+
+    var_s4 = arg0;
+    idx = func_800A0BD4();
+    ft = D_8010B084[idx];
+    ot = (u32 *)func_800A16E0();
+    gte_use(ot);
+    if (ot != NULL) {
+        var_s0 = func_800A32F4();
+        if (var_s0 == 0) {
+            var_s0 = 1;
+        }
+        temp_t1 = (func_800AE628() - 0x2C) - (var_s0 >> 8);
+        if (arg0 - D_8010AE48 >= 0x801) {
+            var_s4 = arg0 - 0x1000;
+        } else if (D_8010AE48 - arg0 >= 0x801) {
+            var_s4 = arg0 + 0x1000;
+        }
+        temp_v1 = ((var_s4 - D_8010AE48) * var_s0) / 10000;
+        temp_a0 = D_8010AE44 - temp_v1;
+        D_8010AE44 = temp_a0;
+        if (temp_a0 < 0) {
+            D_8010AE44 = temp_a0 + 0x100;
+        } else if (temp_a0 >= 0x100) {
+            D_8010AE44 = temp_a0 - 0x100;
+        }
+        temp_a1 = (temp_v1 * 10000) / var_s0;
+        y1 = temp_t1 - 0x40;
+        tmp = (((s32)-(var_s4 << 0x14) >> 0x14) * (var_s0 - 0x1F4)) / 10000;
+        y2 = temp_t1 - 0x70;
+        pts[1].vx = -0xA0;
+        pts[0].vx = -0xA0;
+        pts[7].vx = 0xA0;
+        pts[6].vx = 0xA0;
+        pts[7].vy = temp_t1;
+        pts[5].vy = temp_t1;
+        pts[3].vy = temp_t1;
+        pts[1].vy = temp_t1;
+        y3 = temp_t1 - 0x30;
+        pts[6].vy = y1;
+        pts[4].vy = y1;
+        pts[2].vy = y1;
+        pts[0].vy = y1;
+        pts[10].vy = y2;
+        pts[8].vy = y2;
+        pts[11].vy = y3;
+        pts[9].vy = y3;
+        rot.vy = 0;
+        rot.vx = 0;
+        x1 = (u16)D_8010AE44 - 0x160;
+        x2 = (u16)D_8010AE44 - 0x60;
+        pts[3].vx = x1;
+        pts[2].vx = x1;
+        pts[5].vx = x2;
+        pts[4].vx = x2;
+        x3 = tmp - 0x48;
+        x4 = tmp + 0x48;
+        pts[9].vx = x3;
+        pts[8].vx = x3;
+        pts[11].vx = x4;
+        pts[10].vx = x4;
+        D_8010AE48 = (temp_a1 + D_8010AE48) & 0xFFF;
+        rot.vz = func_800A1DC0();
+        func_8003BF8C(&rot, &mat);
+        func_8003B48C(&mat);
+        mat.t[0] = 0xA0;
+        mat.t[1] = 0x28;
+        func_8003B51C(&mat);
+        for (i = 0; i < 0xC; i++) {
+            gte_ldv0(pts + i);
+            gte_mvmva(1, 0, 0, 0, 0);
+            gte_stlvnl(out + i);
+        }
+        if (D_8010AE44 < 0xC0) {
+            ft->x0 = out[0].vx;
+            ft->x2 = out[1].vx;
+            ft->x1 = out[4].vx;
+            ft->x3 = out[5].vx;
+            ft->y0 = out[0].vy;
+            ft->y2 = out[1].vy;
+            ft->y1 = out[4].vy;
+            ft->y3 = out[5].vy;
+            ft->u0 = ft->u2 = -0x40 - D_8010AE44;
+            ft->u1 = ft->u3 = 0xFF;
+            ((WmTag *)ft)->addr = ((WmTag *)ot)->addr;
+            ((WmTag *)ot)->addr = (u32)ft;
+        } else {
+            ft->x0 = out[0].vx;
+            ft->x2 = out[1].vx;
+            ft->x1 = out[2].vx;
+            ft->x3 = out[3].vx;
+            ft->y0 = out[0].vy;
+            ft->y2 = out[1].vy;
+            ft->y1 = out[2].vy;
+            ft->y3 = out[3].vy;
+            ft->u0 = ft->u2 = -0x41 - D_8010AE44;
+            ft->u1 = ft->u3 = 0xFF;
+            ((WmTag *)ft)->addr = ((WmTag *)ot)->addr;
+            ((WmTag *)ot)->addr = (u32)ft;
+            ft++;
+            ft->x0 = out[2].vx;
+            ft->x2 = out[3].vx;
+            ft->x1 = out[4].vx;
+            ft->x3 = out[5].vx;
+            ft->y0 = out[2].vy;
+            ft->y2 = out[3].vy;
+            ft->y1 = out[4].vy;
+            ft->y3 = out[5].vy;
+            ft->u0 = ft->u2 = 0;
+            ft->u1 = ft->u3 = 0xFF;
+            ((WmTag *)ft)->addr = ((WmTag *)ot)->addr;
+            ((WmTag *)ot)->addr = (u32)ft;
+        }
+        ft++;
+        ft->x0 = out[4].vx;
+        ft->x2 = out[5].vx;
+        ft->x1 = out[6].vx;
+        ft->x3 = out[7].vx;
+        ft->y0 = out[4].vy;
+        ft->y2 = out[5].vy;
+        ft->y1 = out[6].vy;
+        ft->y3 = out[7].vy;
+        ft->u0 = ft->u2 = 0;
+        ft->u1 = ft->u3 = ~(u8)D_8010AE44;
+        ((WmTag *)ft)->addr = ((WmTag *)ot)->addr;
+        ((WmTag *)ot)->addr = (u32)ft;
+        if ((D_8010B174 != 0) && (out[10].vx > 0) && (out[8].vx < 0x140)) {
+            ft2 = &D_800C67B8[idx];
+            ft2->x0 = (u16)out[8].vx;
+            ft2->y0 = out[8].vy;
+            ft2->x2 = out[9].vx;
+            ft2->y2 = out[9].vy;
+            ft2->x1 = (u16)out[10].vx;
+            ft2->y1 = out[10].vy;
+            ft2->x3 = out[11].vx;
+            ft2->y3 = out[11].vy;
+            ((WmTag *)ft2)->addr = ((WmTag *)ot)->addr;
+            ((WmTag *)ot)->addr = (u32)ft2;
+        }
+    }
+}
 
 void func_800AF0A0(s32 arg0) {
     D_8010B174 = arg0;
