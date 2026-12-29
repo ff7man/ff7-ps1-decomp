@@ -1446,7 +1446,186 @@ s32 func_800B5260(FdSkH *arg0, u8 *arg1, u8 arg2, u8 arg3) {
 
 INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800B5504);
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800B62C4);
+s32 func_800B62C4(FdObjQ *arg0, u8 *arg1) {
+    struct { s16 m[3][3]; s16 pad; s32 t[3]; } sp10;
+    s16 sp30[4];
+    s16 sp38[2];
+    u8 pad40[0x10];
+    FdSlotB *s0;
+    u8 s1;
+    s32 s3;
+    s32 t1;
+    u8 t8;
+    FdItem5C *a2;
+    s32 v0;
+    s16 a1;
+    s16 v1_4;
+    FdPolyFT4 *poly;
+    s32 lo;
+    s16 y0, y1;
+    s32 f1C;
+
+    s1 = arg1[1];
+    s0 = &D_800DFE3C[s1];
+    switch (arg1[0]) {
+    case 0:
+        s0->p[0] = arg1[2] | (arg1[3] << 8);
+        s0->p[1] = arg1[4] | (arg1[5] << 8);
+        s0->p[2] = arg1[6] | (arg1[7] << 8);
+        s0->p[3] = (arg1[9] << 8) | arg1[8];
+        s0->t[0] = 0;
+        s0->t[1] = 0;
+        ((u8 *)s0)[0xC] = arg1[0xA];
+        func_800B69C0((u8 *)arg0, s1);
+        break;
+    case 1:
+        ((u8 *)D_800DFE3C)[-0x20] = *(u8 *)&s0->p[1];
+        D_800DFE1D = *(u16 *)&s0->p[1] >> 8;
+        D_800DFE1E = *(u8 *)&s0->p[2];
+        D_800DFE1F = *(u16 *)&s0->p[2] >> 8;
+        D_800DFE20 = *(u8 *)&s0->p[3];
+        D_800DFE21 = *(u16 *)&s0->p[3] >> 8;
+        D_800DFE22 = *(u8 *)&s0->p[0];
+        s3 = D_800DF118;
+        D_800DFE23 = *(u16 *)&s0->p[0] >> 8;
+        D_800DFE24 = ((u8 *)s0)[0xC];
+        func_800B2DD4(arg0, (u8 *)D_800DFE3C - 0x20);
+        if (D_80074F02[s1].x0 != 0) {
+            t8 = ((u8 *)arg0)[2];
+            f1C = arg0->f1C;
+            sp10.m[2][2] = 0x1000;
+            sp10.m[1][1] = 0x1000;
+            sp10.m[0][0] = 0x1000;
+            sp10.t[2] = 0;
+            sp10.t[1] = 0;
+            sp10.t[0] = 0;
+            sp10.m[2][1] = 0;
+            sp10.m[2][0] = 0;
+            sp10.m[1][2] = 0;
+            sp10.m[1][0] = 0;
+            sp10.m[0][2] = 0;
+            sp10.m[0][1] = 0;
+            {
+                s32 idx = D_800DF114;
+                FdItem5C *base = (FdItem5C *)(D_800E0200 + s1 * 0xAC8);
+                for (t1 = 1; t1 < t8; t1++) {
+                    a2 = &base[t1];
+                    if (*(s8 *)(f1C + t1 * 4 + 3) != 0) {
+                        void *m = (void *)(arg0->f20 + (t1 << 5));
+                        s16 *p200;
+                        s16 *p208;
+                        s32 *p210;
+                        
+                        gte_SetRotMatrix_d(m);
+                        gte_SetTransMatrix(m);
+                        p200 = (s16 *)0x1F800200;
+                        p208 = (s16 *)0x1F800208;
+                        p210 = (s32 *)0x1F800210;
+                        sp30[0] = 0;
+                        sp30[1] = 0;
+                        sp30[2] = 0;
+                        gte_ldv0c(sp30);
+                        gte_rtps();
+                        gte_stsv(p200);
+                        gte_stsz(p210);
+                        sp30[0] = 0;
+                        sp30[1] = 0;
+                        sp30[2] = ~a2->x58;
+                        gte_ldv0c(sp30);
+                        gte_rtps();
+                        gte_stsv(p208);
+                        gte_stsz((s32 *)0x1F800214);
+                        y0 = p208[2];
+                        y1 = p200[2];
+                        if (y0 != y1) {
+                            lo = ((s0->p[0] - y1) << 0xC) / (y0 - y1);
+                            if ((u32)lo < 0x1200U) {
+                                                                a2->x5A = 1;
+                                a2->x54 = s0->p[0];
+                                a2->x50 = ((lo * (p208[0] - p200[0])) >> 0xC) + p200[0];
+                                a2->x52 = ((lo * (p208[1] - p200[1])) >> 0xC) + p200[1];
+                                gte_SetRotMatrix_d((void *)arg0->f20);
+                                gte_SetTransMatrix((void *)arg0->f20);
+                                                                sp30[0] = a2->x50;
+                                sp30[1] = a2->x52;
+                                sp30[2] = a2->x54;
+                                gte_ldv0c(sp30);
+                                gte_rtps();
+                                gte_stsxy(sp38);
+                                {
+                                    s32 *p218 = (s32 *)0x1F800218;
+                                    gte_stsz(p218);
+                                    v0 = -((*p218 * 0x14) / 2048) + 0x28;
+                                }
+                                a1 = v0;
+                                
+                                if (a1 < 8) {
+                                    a1 = 8;
+                                }
+                                poly = (FdPolyFT4 *)(idx * 0x28 + (u32)a2);
+                                v1_4 = a1 / 2;
+                                poly->x0 = sp38[0] - v1_4;
+                                poly->y0 = sp38[1] - v1_4;
+                                poly->x1 = a1 + (sp38[0] - v1_4);
+                                poly->y1 = sp38[1] - v1_4;
+                                poly->x2 = sp38[0] - v1_4;
+                                poly->y2 = a1 + (sp38[1] - v1_4);
+                                poly->x3 = a1 + (sp38[0] - v1_4);
+                                poly->y3 = a1 + (sp38[1] - v1_4);
+                                poly->u0 = s0->t[0] * 0x20;
+                                poly->v0 = 0x90;
+                                poly->u1 = s0->t[0] * 0x20 + 0x20;
+                                poly->v1 = 0x90;
+                                poly->u2 = s0->t[0] * 0x20;
+                                poly->v2 = 0xB0;
+                                poly->u3 = s0->t[0] * 0x20 + 0x20;
+                                poly->v3 = 0xB0;
+                            } else {
+                                a2->x5A = 0;
+                            }
+                        } else {
+                            a2->x5A = 0;
+                        }
+                        {
+                            s32 sum = p210[0] + p210[1];
+                            s32 x58, avg, q;
+                            gte_copy(sum, sum);
+                            gte_clob_a0();
+                            x58 = a2->x58;
+                            gte_copyn(x58, x58);
+                            avg = sum >> 1;
+                            gte_use(avg);
+                            gte_copy(q, x58);
+                            p210[2] = p210[2] - ((q / 8) < 0);
+                        }
+                        if (p210[2] != 0) {
+                            p210[2] = 0;
+                        }
+                        if (a2->x5A == 1) {
+                            u32 *ot;
+                            u32 *p = (u32 *)(idx * 0x28 + (u32)a2);
+                            u32 mask = 0xFFFFFF;
+                            gte_use(mask);
+                            *p = (*p & 0xFF000000) | (((u32 *)s3)[p210[2]] & mask);
+                            ot = (u32 *)((u32)(p210[2] * 4) + s3);
+                            *ot = (*ot & 0xFF000000) | ((u32)p & mask);
+                        }
+                    }
+                }
+            }
+        }
+        break;
+    }
+    s0->t[1]++;
+    if (s0->t[1] >= 3) {
+        s0->t[1] = 0;
+        s0->t[0]++;
+        if (s0->t[0] >= 4) {
+            s0->t[0] = 0;
+        }
+    }
+    return 0;
+}
 
 void func_800B69C0(u8 *arg0, s32 arg1) {
     FdItem5C *e;

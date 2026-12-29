@@ -1022,5 +1022,6 @@ typedef struct { u32 unk0; FieldSub24 *unk4; } FieldArg1;
 typedef struct { u32 unk0; u32 unk4; } FieldScratchPair;
 typedef struct { u32 f0, f1, f2, f3, f4, f5, f6, f7; } Field32;
 typedef struct { u32 f0, f1, f2, f3; } Field16;
+s32 func_800B62C4(FdObjQ *arg0, u8 *arg1);
 
 #endif /* FIELD_DECLS_H */
