@@ -1644,7 +1644,81 @@ void func_800A3D50(JetDrawCtx2 *arg0) {
     arg0->prim = p;
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A3E58);
+void func_800A3E58(void) {
+    s32 *gp;
+    u8 *c20;
+    s32 off;
+    u8 *p;
+    u16 x0, y0;
+
+    if ((u8)D_800D1C4C == 1) {
+        gp = &D_800D1964;
+        c20 = &D_800D1720;
+        p = ((JetDrawCtx2 *)*gp)->prim;
+        off = D_800D1C5C >> 3;
+        x0 = D_800A895C;
+        y0 = D_800A8964;
+        *(s16 *)(p + 8) = x0 + off;
+        *(s16 *)(p + 0xA) = y0;
+        {
+            gte_reg_a0(tmp);
+            *(s16 *)(p + 0x10) = D_800E25EC;
+            tmp = D_800E25F0;
+            *(s16 *)(p + 0x12) = tmp;
+            *(s16 *)(p + 0x18) = x0 - off;
+            *(s16 *)(p + 0x1A) = y0;
+            *(s16 *)(p + 0x20) = D_800E25EC;
+            *(s16 *)(p + 0x22) = tmp;
+        }
+        *(u8 *)(p + 4) = 0x80;
+        *(u8 *)(p + 5) = 0x80;
+        *(u8 *)(p + 6) = 0x80;
+        *(u8 *)(p + 0xC) = 0x20 - *c20;
+        *(u8 *)(p + 0xD) = 0;
+        *(u8 *)(p + 0x14) = 0x20 - *c20;
+        *(u8 *)(p + 0x15) = 0x40;
+        *(u8 *)(p + 0x1C) = 0x10 - *c20;
+        *(u8 *)(p + 0x1D) = 0;
+        *(u8 *)(p + 0x24) = 0x10 - *c20;
+        *(u8 *)(p + 0x25) = 0x40;
+        *(u16 *)(p + 0x16) = D_800A8992;
+        *(u16 *)(p + 0xE) = D_800EE19A;
+        func_80046848(p, 1);
+        ((JetTag *)p)->addr = ((JetDrawCtx2 *)*gp)->ot.addr;
+        ((JetDrawCtx2 *)*gp)->ot.addr = (u32)p;
+        p += 0x28;
+        {
+            u16 x2 = D_800A8970;
+            u16 y2 = D_800A8978;
+            *(s16 *)(p + 8) = x2 + off;
+            *(s16 *)(p + 0xA) = y2;
+            *(s16 *)(p + 0x10) = D_800E25EC;
+            *(s16 *)(p + 0x12) = D_800E25F0;
+            *(s16 *)(p + 0x18) = x2 - off;
+            *(s16 *)(p + 0x1A) = y2;
+        }
+        *(s16 *)(p + 0x20) = D_800E25EC;
+        *(s16 *)(p + 0x22) = D_800E25F0;
+        *(u8 *)(p + 4) = 0x80;
+        *(u8 *)(p + 5) = 0x80;
+        *(u8 *)(p + 6) = 0x80;
+        *(u8 *)(p + 0xC) = 0x20 - *c20;
+        *(u8 *)(p + 0xD) = 0;
+        *(u8 *)(p + 0x14) = 0x20 - *c20;
+        *(u8 *)(p + 0x15) = 0x40;
+        *(u8 *)(p + 0x1C) = 0x10 - *c20;
+        *(u8 *)(p + 0x1D) = 0;
+        *(u8 *)(p + 0x24) = 0x10 - *c20;
+        *(u8 *)(p + 0x25) = 0x40;
+        *(u16 *)(p + 0x16) = D_800A8992;
+        *(u16 *)(p + 0xE) = D_800EE19A;
+        func_80046848(p, 1);
+        ((JetTag *)p)->addr = ((JetDrawCtx2 *)*gp)->ot.addr;
+        ((JetDrawCtx2 *)*gp)->ot.addr = (u32)p;
+        p += 0x28;
+        ((JetDrawCtx2 *)*gp)->prim = p;
+    }
+}
 
 s16 func_800A40F4(JetObjFull *arg0, s16 arg1)
 {

@@ -12574,7 +12574,163 @@ void func_800BC58C(void) {
     D_80100F30 = 0;
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800BC5BC);
+void func_800BC5BC(SbObjBC *arg0) {
+    void (*fn)(void *);
+    SbEnt *e;
+    s32 *fp;
+    s32 temp_s1;
+    u32 shift;
+    s32 i;
+    s16 *m84;
+    s32 idx;
+    s32 temp_a0;
+    s32 temp_s3;
+    SbSlotBC *p;
+    s32 var_a2_3;
+
+    fp = arg0->f29C;
+    i = 0;
+    p = (SbSlotBC *)&D_800FFDB0;
+    m84 = arg0->m84;
+    arg0->f24 = D_8010281C;
+    arg0->f02 = D_801028F4;
+    fp[0] = D_800DB1F8.v[0] >> 12;
+    fp[1] = D_800DB1F8.v[1] >> 12;
+    fp[2] = D_800DB1F8.v[2] >> 12;
+    do {
+        if (p->flag != 0) {
+            if (p->f02 < arg0->f24) {
+                p->flag = 0;
+                D_80100F30 = i;
+                goto next;
+            }
+            if (((arg0->f02 == 0) || (fn = p->f38, fn == NULL) || (fn(p), p->flag != 0)) && !(p->f8A & 1)) {
+                if (p->f24 == 0) {
+                    func_8003C21C(p->f1E, &arg0->f44);
+                    if ((shift = p->f08) != 0) {
+                        s16 *var_a0;
+                        s32 var_a2;
+                        var_a0 = (s16 *)&arg0->f44;
+                        var_a2 = 8;
+                        gte_use10(shift);
+                        gte_clob_a1();
+                        do {
+                            var_a2 -= 1;
+                            *var_a0 <<= shift;
+                            var_a0++;
+                        } while (var_a2 != -1);
+                    }
+                    p->m = arg0->f44;
+                    p->f24 = 1;
+                } else {
+                    arg0->f44 = p->m;
+                }
+                arg0->f44.v[5] = (p->f28 >> 12) - arg0->f18;
+                arg0->f44.v[6] = (p->f2C >> 12) - arg0->f1C;
+                arg0->f44.v[7] = (p->f30 >> 12) - arg0->f20;
+                gte_SetRotMatrix(m84);
+                gte_ldmcol_m(&arg0->f44);
+                gte_mvmva(1, 0, 3, 3, 0);
+                gte_stir3h_m(&arg0->f44);
+                gte_ldmcol_m((s16 *)&arg0->f44 + 1);
+                gte_mvmva(1, 0, 3, 3, 0);
+                gte_stir3h_m((s16 *)&arg0->f44 + 1);
+                gte_ldmcol_m((s16 *)&arg0->f44 + 2);
+                gte_mvmva(1, 0, 3, 3, 0);
+                gte_stir3h_m((s16 *)&arg0->f44 + 2);
+                gte_SetTransMatrix_m(m84);
+                gte_ldv0w_m(&arg0->f44.v[5]);
+                gte_mvmva(1, 0, 0, 0, 0);
+                gte_stir3_m(&arg0->f44.v[5]);
+                {
+                    SbEnt *e1 = &D_80101194[D_80102954++];
+                    *(SbBlock32 *)e1->m = arg0->f44;
+                    e1->type = 0;
+                    e1->f22 = p->f04;
+                    e1->f24 = p->f0C;
+                    e1->f28 = p->f10;
+                }
+                if (p->f06 != 0) {
+                    SbEnt *e2 = &D_80101194[D_80102954++];
+                    e2->type = 2;
+                    e2->f22 = (u16)p->f06;
+                    e2->f24 = p->f0C;
+                    e2->f28 = p->f10;
+                }
+                if ((p->f14 != 0) && (p->f02 == arg0->f24)) {
+                    switch ((u8)D_800DB1E0) {
+                    case 0xA:
+                    case 0xC:
+                    case 0xE:
+                        if ((s16)D_800DB1E2 < 8) {
+                            goto next;
+                        }
+                        break;
+                    }
+                    {
+                        s32 temp_v1_3 = p->f2C >> 12;
+                        s32 var_a2_2;
+                        if (((var_a2_2 = temp_v1_3 - p->f16) <= fp[1]) && ((var_a2_2 = temp_v1_3 + 0x100) >= fp[1])) {
+                            s32 temp_v1_4;
+                            gte_use(temp_v1_3);
+                            temp_s1 = p->f14;
+                            var_a2_2 = temp_v1_3 - p->f18;
+                            temp_s3 = fp[1] < var_a2_2;
+                            temp_v1_4 = fp[0] - (p->f28 >> 12);
+                            var_a2_2 = (temp_v1_4 < 0) ? -temp_v1_4 : temp_v1_4;
+                            gte_clob_a0();
+                            gte_clob_a1();
+                            if (temp_s1 >= var_a2_2) {
+                                s32 var_v1;
+                                temp_v1_4 = fp[2] - (p->f30 >> 12);
+                                var_v1 = (temp_v1_4 < 0) ? -temp_v1_4 : temp_v1_4;
+                            if ((temp_s1 >= var_v1) && (temp_s1 >= func_80039F5C((var_a2_2 * var_a2_2) + (var_v1 * var_v1)))) {
+                                p->f01 |= 1;
+                                if (p->f1A[0] != 0xFF) {
+                                    func_800A180C();
+                                    if (M2C_FIELD((&D_800DB1F8 - 1), s16 *, 0) >= 0x101) {
+                                        p->f01 |= 2;
+                                        p->f7C = M2C_FIELD((&D_800DB1F8 - 1), s32 *, 0x20);
+                                        p->f80 = M2C_FIELD((&D_800DB1F8 - 1), s32 *, 0x28);
+                                        temp_s3 += 2;
+                                    }
+                                    if (p->f1A[temp_s3] != 0) {
+                                        var_a2_3 = p->f1A[temp_s3];
+                                        if (var_a2_3 == 0x80) {
+                                            if (M2C_FIELD((&D_800DB1F8 - 1), u8 *, -8) == 0xB) {
+                                                var_a2_3 = 0xC;
+                                            } else {
+                                                var_a2_3 = 0xC;
+                                                if (M2C_FIELD((&D_800DB1F8 - 1), s16 *, 0) >= 0x281) {
+                                                    var_a2_3 = 8;
+                                                }
+                                            }
+                                        }
+                                        if (var_a2_3 == 8) {
+                                            if ((s16)(D_801027C8 % 12) >= 6) {
+                                                var_a2_3 = 9;
+                                            }
+                                            D_800DB208.v[0] -= D_800DB208.v[0] >> 1;
+                                            D_800DB210 -= D_800DB210 >> 1;
+                                        }
+                                        D_800DB1E0 = (s16)var_a2_3;
+                                        goto next;
+                                    }
+                                    M2C_FIELD((&D_800DB1F8 - 1), s32 *, 0x28) = 0;
+                                    M2C_FIELD((&D_800DB1F8 - 1), s32 *, 0x20) = 0;
+                                }
+                            }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+next:
+        i++;
+        p += 1;
+    } while (i < 0x20);
+}
 
 void func_800BCD30(void *arg0) {
     s32 dx;

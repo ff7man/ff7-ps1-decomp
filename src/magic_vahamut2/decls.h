@@ -273,5 +273,19 @@ extern void *D_801EF4A4;
 extern MgSVec *D_801EF4A8;
 s32 func_80039B40(s32);
 extern void *D_801EF1C0;
+void func_800D461C(void *);
+typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0, w, h; } Vh2Tile;
+typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; u8 r1, g1, b1, pad1; s16 x1, y1; u8 r2, g2, b2, pad2; s16 x2, y2; u8 r3, g3, b3, pad3; s16 x3, y3; } Vh2PolyG4;
+typedef struct { MgMat m; s32 v20; s32 v24; s32 v28; s32 pad2C; s16 x0; s16 y0; s16 x1; s16 y1; s16 x2; s16 y2; s16 x3; s16 y3; s16 x4; s16 y4; } Vh2Scratch;
+extern Vh2Tile D_801EF2C8[];
+extern Vh2PolyG4 D_801EF308[];
+extern Vh2PolyG4 D_801EF350[];
+extern u8 D_801EF398[];
+extern u8 D_801EF39C[];
+extern s32 D_801EF3A0;
+extern MgSVec D_801EF3A4;
+extern MgSVec D_801EF3AC;
+extern MgSVec D_801EF3B4;
+extern Vh2Scratch *D_801EF3BC;
 
 #endif /* MAGIC_VAHAMUT2_DECLS_H */

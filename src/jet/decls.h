@@ -324,7 +324,7 @@ u16 func_8003CC1C(s32, s32);
 s32 func_8003CEDC(s32);
 void func_800A0874(s32 arg0, JetNode *arg1, u16 arg2, s32 arg3, JetObjA *arg4);
 void func_800A0D78(s32 arg0, JetNode *arg1, u16 arg2, s32 arg3, JetObjA *arg4);
-M2C_UNK func_800A3E58();
+void func_800A3E58(void);
 extern u32 D_800A8954;
 extern s32 D_800A8984;
 extern s32 D_800D189C[];
@@ -343,5 +343,9 @@ typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } JetVec4s;
 typedef struct { s32 x; s32 y; s32 z; u8 pad0C[0xC]; s16 rx; s16 ry; s16 rz; u8 pad1E[0x12]; s32 f30; u8 pad34[0xA0]; JetNode *node; s16 unkD8; s16 unkDA; JetVec4s verts[6]; u8 pad10C[0x30]; } JetObjFull;
 typedef struct { s16 x; s16 y; s16 unk4; u16 pad6; u16 unk8; s16 padA; s16 unkC; u16 padE; u16 unk10; s16 pad12; } JetSprDefS;
 s16 func_800A40F4(JetObjFull *arg0, s16 arg1);
+extern s16 D_800A895C;
+extern s16 D_800A8964;
+extern s16 D_800A8970;
+extern s16 D_800A8978;
 
 #endif /* JET_DECLS_H */
