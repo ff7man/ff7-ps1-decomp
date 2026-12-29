@@ -658,6 +658,7 @@
 #define gte_reg_t7(x) register s32 x asm("$15")
 #define gte_reg_t8(x) register s32 x asm("$24")
 #define gte_reg_t9(x) register s32 x asm("$25")
+#define gte_reg_s4(x) register s32 x asm("$20")
 
 #define gte_ldv3_sp(p) \
     asm volatile("lwc2 $0,180(%0)\n\tlwc2 $1,184(%0)\n\tlwc2 $2,192(%0)\n\tlwc2 $3,196(%0)\n\t" \
