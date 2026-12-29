@@ -369,5 +369,17 @@ extern u32 D_800AE9E4[];
 extern u8 D_801BFA18[];
 extern s32 D_800F5FE8[];
 typedef struct { s32 x; s32 y; s32 z; s32 pad0C[7]; s16 s0; s16 s1; s16 s2; u16 pad2E; u8 pad30[0x5C]; s16 *p0; s16 *p1; s16 *p2; s16 *p3; s16 *p4; u8 padA0[0x28]; } SubTrailObj;
+void func_800A93B4(u8 *arg0);
+extern u16 D_800AE8E4;
+extern u16 D_800AE8E6;
+extern u16 D_800AE8E8;
+extern u16 D_800AE92E;
+extern s32 D_800AE93C;
+extern s32 D_800AE940;
+extern s32 D_800AE974;
+extern s32 D_800AE978;
+extern s32 D_800AE980;
+extern s32 D_800AE684[];
+typedef struct { u16 ang[3]; s16 pad6; s32 f8; s32 fC; s32 f10; s32 f14; s32 f18; s32 f1C; s32 f20; s32 f24; s32 f28; s32 pad2C; } SubCamEntU;
 
 #endif /* SUBMAR_DECLS_H */

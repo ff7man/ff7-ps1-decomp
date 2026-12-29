@@ -2337,7 +2337,125 @@ void func_800A9130(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A93B4);
+void func_800A93B4(u8 *arg0) {
+    u8 pad[1];
+    gte_reg_t1(in);
+    gte_reg_v0(entp);
+    gte_reg_a3(i);
+    gte_reg_a2(p);
+    gte_reg_v0(k);
+    gte_reg_v1(k2);
+    gte_reg_a1(x0);
+    gte_reg_a3(z0);
+    gte_reg_t2(x);
+    gte_reg_a3(z);
+    gte_reg_t4(f8);
+    gte_reg_t3(fC);
+    gte_reg_t5(u0);
+    gte_reg_t6(u1);
+    gte_reg_t7(u2);
+    gte_reg_t0(c800);
+    gte_reg_a0(a0);
+    gte_reg_a1(a1);
+
+    in = (s32)arg0;
+    gte_copyn(in, in);
+    x0 = *(s32 *)(in + 0) << 18;
+    D_800AE8D0[0] = x0;
+    D_800AE8D4 = *(s32 *)(in + 4) << 18;
+    z0 = *(s32 *)(in + 8) << 18;
+    D_800AE8D8 = z0;
+    D_800AE8E0 = *(s32 *)(in + 0x10);
+    D_800AE91C = D_800AE8E4 = *(u16 *)(in + 0x14);
+    D_800AE91E = D_800AE8E6 = *(u16 *)(in + 0x16);
+    D_800AE920 = D_800AE8E8 = *(u16 *)(in + 0x18);
+    D_800AE92E = *(u16 *)(in + 0x16);
+    k = *(s32 *)(in + 0x20);
+    D_800AE940 = 0;
+    D_800AE93C = k;
+
+    k2 = *(s32 *)(in + 0x20);
+    a0 = (s32)D_800AE7E0;
+    entp = ((k2 << 1) + k2) << 4;
+    entp += a0;
+    u0 = *(volatile u16 *)&((SubCamEntU *)entp)->ang[0];
+    D_800AE914 = u0;
+    u1 = *(volatile u16 *)&((SubCamEntU *)entp)->ang[1];
+    D_800AE916 = u1;
+    u2 = *(volatile u16 *)&((SubCamEntU *)entp)->ang[2];
+    D_800AE918 = u2;
+    f8 = *(volatile s32 *)&((SubCamEntU *)entp)->f8;
+    D_800AE944 = f8;
+    k2 = *(volatile s32 *)&((SubCamEntU *)entp)->f10;
+    x = x0 >> 12;
+    D_800AE964.f0 = k2;
+    fC = *(volatile s32 *)&((SubCamEntU *)entp)->fC;
+    c800 = x + 0x800;
+    D_800AD40C = fC;
+    D_800AEA00 = ((SubCamEntU *)entp)->f18;
+    D_800AEA04 = ((SubCamEntU *)entp)->f1C;
+    D_800AEA10 = ((SubCamEntU *)entp)->f20;
+    D_800AEA14 = ((SubCamEntU *)entp)->f24;
+    D_800AEA18 = ((SubCamEntU *)entp)->f28;
+
+    z0 = z0 >> 12;
+    x = c800 / 64;
+    c800 = 0x800;
+    k = c800 - z0;
+    gte_copyn(k, k);
+    z = k / 64;
+
+    a0 = (u0 << 16) >> 16;
+    a1 = a0 - 0x200;
+    k = (z << 6) + x;
+    k2 = D_800AE978;
+    i = 0;
+    D_800AE960 = k;
+    k = D_800AE684[k2];
+    p = (s32)D_800AE684;
+    D_800AE97C = k;
+
+    k2 = *(s32 *)(in + 0x24);
+    k = u1 << 16;
+    D_801BA30C.a0 = a1;
+    a1 = k >> 16;
+    k = u2 << 16;
+    D_801BA30C.a1 = a1;
+    D_801BA30C.b1 = a1;
+    a1 = k >> 16;
+    k = 0x200;
+    D_801BA30C.c0 = k;
+    k = 0x1000;
+    D_801BA30C.c1 = k;
+    D_801BA30C.f20 = f8 - 0x800;
+    D_801BA30C.f2C = fC - 0x800;
+    D_801BA30C.f34 = 0x20;
+    D_801BA30C.f38 = 1;
+    gte_barrier();
+    k = (s32)D_800AEAA0;
+    D_801BA30C.b0 = a0;
+    D_801BA30C.a2 = a1;
+    D_801BA30C.b2 = a1;
+    D_801BA30C.c2 = 0;
+    D_801BA30C.f18 = c800;
+    D_801BA30C.f1C = f8;
+    D_801BA30C.f24 = c800;
+    D_801BA30C.f28 = fC;
+    D_801BA30C.f30 = 0;
+
+    k2 = (k2 << 4) + k;
+    D_800AE980 = k2;
+
+    a0 = *(s32 *)(in + 0x1C);
+    do {
+        *(s32 *)p = (a0 * *(s32 *)p) / 16;
+        i++;
+        p += 4;
+    } while (i < 19);
+
+    D_800AE96C = 0;
+    D_800AE974 = 1;
+}
 
 void func_800A96C8(void) {
     SubObj *p;
