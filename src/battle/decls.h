@@ -2074,5 +2074,6 @@ extern u8 D_800FF0D4[];
 s32 func_80026C5C(s32, s32, s32, s32);
 typedef struct { u8 a; u8 b; u8 c; u8 d; u8 e; u8 f; } BtlX6Cmd;
 typedef struct { u8 pad0[0x21]; u8 x21; u8 pad22[0x2A]; BtlX6Cmd x4C[16]; u8 padAC[0x394]; } BtlX440Cmd;
+typedef struct { s32 v; } BtlPtrW;
 
 #endif /* BATTLE_DECLS_H */

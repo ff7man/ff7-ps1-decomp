@@ -4078,7 +4078,63 @@ s32 func_800ACE14(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text1c", func_800ACE88);
+s32 func_800ACE88(void) {
+    s32 s0;
+    s32 a2;
+    s32 s1;
+    s32 ret;
+    s32 o2;
+    s32 p2;
+    gte_reg_v0(i0);
+    gte_reg_v1(v1);
+    gte_reg_a0(x);
+
+    ret = 1;
+    i0 = M2C_FIELD(D_80063014, s32 *, 0);
+    s0 = M2C_FIELD(D_80063014, s32 *, 0x8C);
+    x = M2C_FIELD(D_80063014, s32 *, 0x208);
+    v1 = i0 * 0x68;
+    o2 = x * 0x68;
+    a2 = *(u8 *)((u8 *)D_800F83EE + v1);
+    x = *(u16 *)((u8 *)D_800F8402 + o2);
+    v1 = M2C_FIELD(D_80063014, s32 *, 0x80);
+    i0 = M2C_FIELD(D_80063014, s32 *, 0x84);
+    a2 -= x;
+    v1 |= i0;
+    do {
+        x = M2C_FIELD(D_80063014, s32 *, 0x88);
+    } while (0);
+    s1 = v1 | x;
+    do {
+        p2 = (*(BtlPtrW *)&D_80063014).v;
+        if ((M2C_FIELD(p2, s32 *, 0x228) & 0x800) == s1) {
+            s0 = 0xFC;
+            gte_use(a2);
+        }
+    } while (0);
+    if ((M2C_FIELD(p2, s32 *, 0x228) & 0x1000) == s1) {
+        s0 = 0xFC;
+    }
+    if (M2C_FIELD(p2, s32 *, 0x208) < 3 && (s1 & 0x900100)) {
+        s0 = 0xFC;
+    }
+    if (s0 < 0xFC) {
+        s0 += (s0 * M2C_FIELD(D_80063014, s32 *, 0xE8)) / 100;
+        if ((M2C_FIELD(D_80063014, s32 *, 0x50) & 0xC) != 4 && M2C_FIELD(D_80063014, s32 *, 0xB8) >= 2) {
+            s0 = (s0 * 2) / 3;
+        }
+        if (M2C_FIELD(D_80063014, s32 *, 0xAC) != 0) {
+            s0 >>= 1;
+        }
+        if ((func_80014BA8(100) & 0xFF) + 1 >= s0) {
+            ret = 0;
+        }
+    }
+    if ((s1 & 1) && ((D_800F7DCC >> M2C_FIELD(D_80063014, s32 *, 0x208)) & 1)) {
+        ret = 0;
+    }
+    return ret;
+}
 
 void func_800AD088(void *arg0) {
     s8 temp_v1;
