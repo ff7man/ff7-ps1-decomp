@@ -663,5 +663,21 @@
     asm volatile("lwc2 $0,180(%0)\n\tlwc2 $1,184(%0)\n\tlwc2 $2,192(%0)\n\tlwc2 $3,196(%0)\n\t" \
                  "lwc2 $4,204(%0)\n\tlwc2 $5,208(%0)" : : "r"(p))
 #define gte_keep(x) asm volatile("" : : "X"(x))
+#define gte_ld2_t46(p, o1, o2) asm volatile("lw $12," #o1 "(%0)\n\tlw $14," #o2 "(%0)" : : "r"(p) : "$12", "$14")
+#define gte_mt2_t46() asm volatile("mtc2 $12,$0\n\tmtc2 $14,$1")
+#define gte_stmac2_m4(p) asm volatile("swc2 $26,-4(%0)" : : "r"(p) : "memory")
+#define gte_stmac3_m4(p) asm volatile("swc2 $27,-4(%0)" : : "r"(p) : "memory")
+#define gte_cmd1(imm) asm volatile("nop\n\tcop2 %0" : : "i"(imm))
+#define gte_ldir3_col(c) \
+    asm volatile("andi $12,%0,0xFF\n\tmtc2 $12,$9\n\tsrl $12,%0,8\n\tandi $12,$12,0xFF\n\tmtc2 $12,$10\n\t" \
+                 "srl $12,%0,16\n\tandi $12,$12,0xFF\n\tmtc2 $12,$11" : : "r"(c) : "$12")
+#define gte_strgb_addu(p, o) asm volatile("addu $2,%0,%1\n\tswc2 $22,0($2)" : : "r"(p), "r"(o) : "$2", "memory")
+#define gte_div3_setup(zavg, zsum, m3, dp, dst, sp, src) \
+    asm volatile("mult %3,%4\n\tsra %3,%3,31\n\tmfhi %0\n\taddiu %1,%5,4\n\tmove %2,%6\n\tsubu %0,%0,%3" \
+                 : "=r"(zavg), "=r"(dp), "=r"(sp), "=r"(zsum) \
+                 : "r"(m3), "r"(dst), "r"(src), "3"(zsum) : "hi", "lo")
+#define gte_pad_loop() \
+    { asm volatile(""); asm volatile(""); asm volatile(""); asm volatile(""); asm volatile(""); \
+      asm volatile(""); asm volatile(""); asm volatile(""); asm volatile(""); asm volatile(""); }
 
 #endif /* GTE_H */

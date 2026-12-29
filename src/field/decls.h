@@ -850,7 +850,7 @@ void func_800AFAC4(ChoSub *arg0, s16 arg1, s32 arg2);
 void func_800AF6EC(WmHdr3 *arg0, s16 arg1, s32 arg2);
 typedef struct { s16 x; s16 y; s16 z; } ChoV6;
 typedef struct { u8 pad0[3]; u8 n; u8 pad4[0x14]; u16 f18; u16 pad1A; s32 f1C; s32 f20; } FdObjQ;
-s32 func_800B2F40();
+void func_800B2F40(void *arg0, s16 arg1, s16 arg2, s16 arg3);
 s32 func_800B2DD4(FdObjQ *p, void *arg1);
 s32 func_800B1E40(WmHdr3 *arg0, u8 *arg1);
 typedef struct { u8 flag; u8 idx; u8 pad2[0x1E]; } FdLitEnt;
@@ -1035,5 +1035,6 @@ typedef struct { u16 unk0; u16 unk2; u16 unk4; s16 unk6; u16 unk8; u16 unkA; u16
 void func_800B5504(FdSkRec *arg0, s16 *arg1);
 void func_8003BF3C(void *, void *);
 typedef struct { s16 x; u16 y, z, w; } FdLight;
+typedef struct { u8 pad0[2]; u8 f2; u8 pad3; u32 f4; u32 f8; u8 padC[2]; u16 fE; u8 pad10[6]; u16 f16; u32 f18; u32 f1C; } FdLitHdr3;
 
 #endif /* FIELD_DECLS_H */
