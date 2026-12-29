@@ -312,5 +312,18 @@ typedef struct { s32 v; } ChoWord;
 extern s16 D_800B7A28;
 extern s32 D_800B75A8;
 extern s32 D_8009A018;
+void func_800A7CA4(s32 arg0, s32 arg1);
+typedef struct { s16 f0; s16 f2; s16 f4; } ChoCamOff;
+typedef struct { s16 f0; s16 f2; s16 f4; u8 pad6[0x9E]; } ChoRacerC;
+typedef struct { s16 v; } ChoHalf;
+extern ChoCamOff D_800B135C[];
+extern s16 D_800B134A;
+extern s16 D_800B134C;
+extern s16 D_800B1352;
+extern u16 D_800F5056;
+extern ChoSVec D_800F5058;
+extern ChoSVec D_800F5060;
+extern s16 D_800F5066;
+extern ChoRacerC D_800B75DC[];
 
 #endif /* CHOCOBO_DECLS_H */

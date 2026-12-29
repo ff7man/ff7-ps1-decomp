@@ -79,7 +79,162 @@ void func_800A7AB8(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("../asm/us/chocobo/nonmatchings/text3", func_800A7CA4);
+void func_800A7CA4(s32 arg0, s32 arg1) {
+    s32 pad[10];
+    s32 t0;
+    s32 t1;
+    s32 t2;
+    s32 t3;
+    s32 t4;
+
+    func_800A7AB8(arg0, arg1);
+    switch (D_800F5054.b[0]) {
+    case -1:
+    default:
+        {
+            s32 *p1;
+            ChoHorse *r6;
+            ChoHorse *r;
+            ChoCamOff *co;
+
+            r6 = &((ChoHorse *)D_800B75CC)[6];
+            D_800B7598 = (r6->f0 + (t0 = D_800B74FC - 10)) % D_800B74FC;
+            D_800F507C = (D_800B7598 + D_800B7500[r6->f0].padE[4]) % D_800B74FC;
+            p1 = &D_800F5124;
+            (*(ChoHalf *)&D_800B134A).v = D_800B135C[*p1].f0 + D_800B75A8;
+            r = r6 - 6;
+            {
+                ChoSVec *sv0;
+                s32 s = func_80039A74(((ChoHorse *)D_800B75CC)[6].f32);
+                sv0 = &D_800B1348;
+                sv0->vx = (sv0->vx + ((ChoHorse *)D_800B75CC)[6].p10.vx - (s >> D_800B135C[*p1].f4)) / 2;
+            }
+            {
+                s32 s2 = func_80039B40(((ChoHorse *)D_800B75CC)[6].f32);
+                s32 vz0 = D_800B134C;
+                s32 idx = *p1;
+                s32 i2 = idx << 1;
+                s32 vzsum = vz0 + ((ChoHorse *)D_800B75CC)[6].p10.vz;
+                s32 i3;
+                co = D_800B135C;
+                i3 = i2 + idx;
+                (*(ChoHalf *)&D_800B134C).v = (vzsum - (-s2 >> ((s16 *)co)[i3 + 2])) / 2;
+                (*(ChoHalf *)&D_800B1352).v = (D_800B1352 * 3 + r[D_800B753C].p10.vy + ((s16 *)co)[i3 + 1]) / 4;
+            }
+            D_800B1350.vx = (r[D_800B753C].p10.vx * 7 + ((ChoHorse *)D_800B75CC)[6].p10.vx) / 8;
+            D_800B1350.vz = (r[D_800B753C].p10.vz * 7 + ((ChoHorse *)D_800B75CC)[6].p10.vz) / 8;
+        }
+        break;
+
+    case 1:
+        D_800B1348 = D_800F5058;
+        if (D_800F5055 != 0) {
+            ChoRacerC *rc1;
+            D_800B7598 = (((ChoHorse *)D_800B75CC)[D_800B753C].f0 + (t1 = D_800B74FC - 60)) % D_800B74FC;
+            D_800F507C = (D_800B7598 + 120) % D_800B74FC;
+            rc1 = &D_800B75DC[D_800B753C];
+            D_800B1350.vx = rc1->f0;
+            D_800B1350.vy = rc1->f2;
+            D_800B1350.vz = rc1->f4;
+        } else {
+            D_800B1350 = D_800F5060;
+            D_800B7598 = D_800F505E;
+            D_800F507C = D_800F5066;
+        }
+        break;
+
+    case 2:
+        {
+            s32 *p1;
+            s16 *vy6;
+            ChoHorse *r6;
+            ChoHorse *ri;
+            ChoHorse *r2;
+            s32 i2;
+
+            r6 = &((ChoHorse *)D_800B75CC)[6];
+            {
+                s32 idx = D_800B753C;
+                s32 f6 = r6->f0;
+                ChoHorse *r0;
+                s32 off = idx * 0xA4;
+                if ((ri = (ChoHorse *)(off + (u8 *)(r0 = r6 - 6)))->f0 < f6) {
+                    D_800B7598 = (ri->f0 + (t2 = D_800B74FC - 100)) % D_800B74FC;
+                    D_800F507C = f6 + 10;
+                } else {
+                    D_800F507C = ((s16)(*(s32 *)ri) + (t3 = D_800B74FC + 100)) % D_800B74FC;
+                    D_800B7598 = f6 - 15;
+                }
+            }
+            vy6 = &((ChoHorse *)D_800B75CC)[6].p10.vy;
+            D_800B1348.vy = *vy6 + D_800F5056;
+            p1 = &D_800F5124;
+            D_800B1348.vx = ((ChoHorse *)D_800B75CC)[6].p10.vx - (func_80039A74(((ChoHorse *)D_800B75CC)[6].f32) >> D_800B135C[*p1].f4);
+            D_800B1348.vz = ((ChoHorse *)D_800B75CC)[6].p10.vz - (-func_80039B40(((ChoHorse *)D_800B75CC)[6].f32) >> D_800B135C[*p1].f4);
+            i2 = D_800B753C * 0xA4;
+            r2 = (ChoHorse *)((u8 *)vy6 - 1002);
+            D_800B1350.vx = (((ChoHorse *)(i2 + (u8 *)r2))->p10.vx + ((ChoHorse *)D_800B75CC)[6].p10.vx) / 2;
+            D_800B1350.vy = (((ChoHorse *)(i2 + (u8 *)r2))->p10.vy + *vy6) / 2 + 200;
+            D_800B1350.vz = (((ChoHorse *)(i2 + (u8 *)r2))->p10.vz + ((ChoHorse *)D_800B75CC)[6].p10.vz) / 2;
+        }
+        break;
+
+    case 3:
+        {
+            s32 *p3;
+            ChoSVec *sv;
+            ChoRacerC *rc;
+            s32 *p2;
+
+            p2 = &D_800B753C;
+            D_800B7598 = (((ChoHorse *)D_800B75CC)[*p2].f0 + (t4 = D_800B74FC - 60)) % D_800B74FC;
+            D_800F507C = (D_800B7598 + 120) % D_800B74FC;
+            rc = D_800B75DC;
+            sv = &D_800B1348;
+            sv->vx = rc[*p2].f0;
+            D_800B1348.vy = rc[*p2].f2;
+            D_800B1348.vz = rc[*p2].f4;
+            p3 = &D_800B7538;
+            D_800B1348.vy += D_800F5058.vy + ((s32 (*)(s32))func_80039B40)(*p3 << 4) / D_800F5058.vx;
+            sv->vx -= ((s32 (*)(s32))func_80039B40)(*p3 << 4) / D_800F5058.vz;
+            D_800B1348.vz -= ((s32 (*)(s32))func_80039A74)(*p3 << 4) / D_800F5058.pad;
+            D_800B1350.vx = rc[*p2].f0;
+            D_800B1350.vy = rc[*p2].f2;
+            D_800B1350.vz = rc[*p2].f4;
+        }
+        break;
+
+    case 10:
+        {
+            ChoSVec *sv;
+            s32 *p3;
+            s32 *p2;
+            ChoRacerC *rc;
+
+            D_800F507C = 70;
+            p2 = &D_800B753C;
+            p3 = &D_800B7538;
+            rc = D_800B75DC;
+            sv = &D_800B1348;
+            sv->vx = rc[*p2].f0;
+            D_800B7598 = D_800B74FC - 20;
+            D_800B1348.vy = rc[*p2].f2;
+            D_800B1348.vz = rc[*p2].f4;
+            D_800B1348.vy += 800;
+            sv->vx -= ((s32 (*)(s32))func_80039B40)(*p3 << 4) / 6;
+            D_800B1348.vz -= ((s32 (*)(s32))func_80039A74)(*p3 << 4) / 6;
+            D_800B1350.vx = rc[*p2].f0;
+            D_800B1350.vy = rc[*p2].f2;
+            {
+                s16 tmp_vz = rc[*p2].f4;
+                D_800B1350.vy += 200;
+                D_800B1350.vz = tmp_vz;
+            }
+        }
+        break;
+    }
+    func_800A869C();
+}
 
 INCLUDE_RODATA("../asm/us/chocobo/nonmatchings/text3", D_800A00A8);
 
