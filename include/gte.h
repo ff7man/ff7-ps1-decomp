@@ -662,5 +662,6 @@
 #define gte_ldv3_sp(p) \
     asm volatile("lwc2 $0,180(%0)\n\tlwc2 $1,184(%0)\n\tlwc2 $2,192(%0)\n\tlwc2 $3,196(%0)\n\t" \
                  "lwc2 $4,204(%0)\n\tlwc2 $5,208(%0)" : : "r"(p))
+#define gte_keep(x) asm volatile("" : : "X"(x))
 
 #endif /* GTE_H */
