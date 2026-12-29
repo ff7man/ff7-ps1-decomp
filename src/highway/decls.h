@@ -749,5 +749,8 @@ extern HwBank D_800B4260[];
 extern u8 D_800BD554;
 extern s32 D_800B4F4C_unk40[];
 extern s32 D_800B50E4;
+extern s32 D_800B5090;
+typedef struct { s32 m0; s32 m4; s32 m8; s32 mC; s32 m10; s32 m14; s32 m18; s32 m1C; s32 m20; s32 m24; s32 m28; s32 m2C; u8 pad30[0x8]; s32 m38; u8 pad3C[0x54]; s32 m90; u8 pad94[0x10]; s32 mA4; s32 mA8; s32 mAC; u8 padB0[0x4C]; s32 mFC; u8 pad100[0x14]; s32 m114; s32 m118; s32 m11C; u8 pad120[0x60]; } HwBike;
+typedef struct { u8 unk0; u8 pad1[0x23]; } HwObj36;
 
 #endif /* HIGHWAY_DECLS_H */

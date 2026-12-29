@@ -2514,7 +2514,115 @@ void func_800AAACC(s32 arg0, s32 arg1) {
     *(s32 *)(p + 0xD4) = ((b - 1) << 0x10) - 1;
 }
 
-INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800AAB3C);
+static inline s32 hw_ang(typeof(D_800B4F4C[0]) *arg0, typeof(D_800B4F4C[0]) *arg1) {
+    s32 x = arg1->unk40[6];
+    return ((s32 (*)(s32, s32))func_8003CC1C)(arg1->unk40[8] - arg0->unk40[8], x - arg0->unk40[6]);
+}
+
+static inline s32 hw_dist(typeof(D_800B4F4C[0]) *arg0, typeof(D_800B4F4C[0]) *arg1) {
+    HwPosA *a2 = (HwPosA *)arg1->unk18[0];
+    HwPosA *a0 = (HwPosA *)arg0->unk18[0];
+    s32 dx = a2->x - a0->x;
+    s32 dy = a2->y - a0->y;
+    s32 dz = a2->z - a0->z;
+    return ((s32 (*)(s32))func_80039F5C)(dx * dx + dy * dy + dz * dz);
+}
+
+void func_800AAB3C(s32 arg0) {
+    HwBike *b;
+    s32 s2;
+    s32 i;
+    s32 a1, a2, d;
+
+    b = (HwBike *)D_800B4F4C[arg0].unk40;
+    s2 = 4000;
+    if (b->m114 != 0) {
+        b->mFC = 0xC00;
+        b->mA4 += (func_80039B40(0xC00) * s2) >> 12;
+        b->mAC += (func_80039A74(b->mFC) * s2) >> 11;
+        b->mA4 = (b->mA4 * 8) / 10;
+        b->mAC = (b->mAC * 8) / 10;
+        b->m18 += b->mA4;
+        b->m20 += b->mAC;
+        if (b->m20 < -5000) {
+            ((HwObj36 *)D_800BD658)[b->m8].unk0 = 0;
+            ((HwObj36 *)D_800BD658)[b->mC].unk0 = 0;
+            b->m0 = 5;
+            gte_barrier();
+            gte_clob_s2();
+            gte_clob_s4();
+            for (i = 0; i < b->m14; i++) {
+                gte_clob_s4();
+                func_800A3E64(D_800B4F4C[arg0].unk18[i]);
+            }
+        }
+    } else {
+        switch (b->m90) {
+        case 10:
+            s2 = b->m0 != 1 ? 1000 : 0;
+            a1 = hw_ang(&D_800B4F4C[arg0], &D_800B4F4C[1]);
+            a2 = hw_ang(&D_800B4F4C[arg0], &D_800B4F4C[0]);
+            hw_dist(&D_800B4F4C[arg0], &D_800B4F4C[1]);
+            d = hw_dist(&D_800B4F4C[arg0], &D_800B4F4C[0]);
+            switch (D_800BDFB8) {
+            case 1:
+                b->mFC = a1;
+            case 2:
+                b->mFC = a1;
+            case 3:
+                s2 = 1000;
+                b->mFC = a1;
+            }
+            if (d < 500 && D_800B5090 != 0) {
+                s2 = 1300;
+                b->mFC = a2 + 0x800;
+            }
+            if (b->m38 > b->m20) {
+                s2 = 2000;
+                b->mFC = 0x400;
+            }
+            goto move;
+        case 11:
+            s2 = b->m0 != 1 ? 800 : 0;
+            b->mFC = hw_ang(&D_800B4F4C[arg0], &D_800B4F4C[1]);
+            if (b->m38 > b->m20) {
+                s2 = 2000;
+                b->mFC = 0x400;
+            }
+            goto move;
+        case 12:
+            s2 = b->m0 != 1 ? 800 : 0;
+            a1 = hw_ang(&D_800B4F4C[arg0], &D_800B4F4C[1]);
+            a2 = hw_ang(&D_800B4F4C[arg0], &D_800B4F4C[0]);
+            if (b->m11C == 0) {
+                if (func_80042DA8() % 100 == 0) {
+                    b->m11C = func_80042DA8() % 90;
+                }
+            }
+            if (b->m11C == 0) {
+                b->mFC = a1;
+            } else {
+                b->mFC = a2 + 0x200;
+                b->m11C -= 1;
+            }
+            if (b->m38 > b->m20) {
+                s2 = 2000;
+                b->mFC = 0x400;
+            }
+        move:
+            b->mA4 += (func_80039B40(b->mFC) * s2) >> 12;
+            b->mAC += (func_80039A74(b->mFC) * s2) >> 11;
+            b->mA4 = (b->mA4 * 8) / 10;
+            b->mAC = (b->mAC * 8) / 10;
+            b->m18 += b->mA4;
+            b->m20 += b->mAC;
+            break;
+        }
+        if (b->m20 > b->m2C) {
+            b->m20 = b->m2C;
+        }
+    }
+}
 
 void func_800AB12C(void) {
     u8 **p0;
