@@ -1040,7 +1040,224 @@ void func_800A29BC(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800A2AE8);
+s32 func_800A2AE8(void) {
+    s16 sp10[4];
+    Sb2Entry *entry;
+    u8 *rec;
+    u16 *trig;
+    u16 s;
+    u16 c;
+    u32 sc_u;
+    Sb2Sc *sc;
+    s16 (*sc40)[3];
+
+    (void)sp10;
+    if (D_80106A28 == 0) {
+        return;
+    }
+    entry = (Sb2Entry *)(D_800B83A4 + D_80106A28 * 0x10);
+    if (entry->h0 == 0) {
+        return;
+    }
+    sc_u = 0x1F800000;
+    {
+        gte_reg_a3(idx);
+        idx = entry->h2;
+        if (D_80106B50 != 0) {
+            s32 next;
+            gte_use(sc_u);
+            next = idx + 1;
+            if (next < entry->h4) {
+                idx = next;
+                entry->h2 = next;
+            }
+        }
+        if (idx < 0 || D_800B83E4 == 0) {
+            return;
+        }
+        sc = (Sb2Sc *)sc_u;
+        {
+            gte_reg_a0(a0_r);
+            s32 p8_r;
+            a0_r = sc_u | 0x10;
+            gte_use(a0_r);
+            rec = (u8 *)(idx * 15);
+            gte_copyn(rec, rec);
+            p8_r = (s32)entry->p8;
+            sc40 = sc->m40;
+            rec += p8_r;
+            gte_use(sc40);
+            gte_use(rec);
+            {
+                gte_reg_v0(b0);
+                gte_reg_v1(b1);
+                gte_reg_a1(a1_r);
+                b0 = rec[9];
+                b1 = rec[10];
+                gte_use(b0);
+                gte_use(b1);
+                a1_r = (s32)sc40;
+                gte_use(a1_r);
+                sc->y = 0;
+                gte_barrier();
+                b0 <<= 8;
+                b1 |= b0;
+                sc->x = b1;
+                b0 = rec[13];
+                b1 = rec[14];
+                sc->z = (b0 << 8) | b1;
+                func_8003C21C((void *)a0_r, (void *)a1_r);
+            }
+        }
+    }
+
+    trig = (u16 *)((((rec[11] << 8) | rec[12]) & 0xFFF) * 4 + (u8 *)D_8004BC98);
+    s = trig[0];
+    c = trig[1];
+    sc->m60[0][1] = 0;
+    sc->m60[1][0] = 0;
+    sc->m60[1][1] = 0x1000;
+    sc->m60[1][2] = 0;
+    sc->m60[2][1] = 0;
+    sc->m60[0][2] = s;
+    sc->m60[0][0] = c;
+    sc->m60[2][0] = -s;
+    sc->m60[2][2] = c;
+    func_8003A79C(sc40, (void *)(sc_u | 0x60), sc40);
+
+    {
+        gte_reg_a0(fc_a0);
+        gte_reg_a1(fc_a1);
+        gte_reg_a2(fc_a2);
+        fc_a0 = (s32)&D_801069FC;
+        fc_a1 = (s32)sc40;
+        fc_a2 = fc_a1;
+        gte_use(fc_a0);
+        gte_use(fc_a1);
+        gte_use(fc_a2);
+        {
+            gte_reg_a3(b0);
+            gte_reg_v1(b1);
+            gte_reg_v0(b2);
+            b0 = rec[0];
+            b1 = rec[1];
+            b2 = rec[2];
+            gte_use(b0);
+            gte_use(b1);
+            gte_use(b2);
+            b0 = (b0 << 24) | (b1 << 16) | (b2 << 8);
+            b1 = D_80106A60;
+            b2 = (b0 >> 12) - b1;
+            sc->t[0] = b2;
+
+            b0 = rec[3];
+            b1 = rec[4];
+            b2 = rec[5];
+            gte_use(b0);
+            gte_use(b1);
+            gte_use(b2);
+            b0 = (b0 << 24) | (b1 << 16) | (b2 << 8);
+            b1 = D_80106A64;
+            b2 = (b0 >> 12) - b1;
+            sc->t[1] = b2;
+
+            b0 = rec[6];
+            b1 = rec[7];
+            b2 = rec[8];
+            gte_use(b0);
+            gte_use(b1);
+            gte_use(b2);
+            b0 = (b0 << 24) | (b1 << 16) | (b2 << 8);
+            b1 = D_80106A68;
+            b2 = (b0 >> 12) - b1;
+            sc->t[2] = b2;
+        }
+        func_8003A63C((void *)fc_a0, (void *)fc_a1, (void *)fc_a2);
+    }
+
+    {
+        gte_reg_t0(t_r);
+        t_r = D_800B83E4;
+        if (t_r < 3) {
+            gte_reg_a3(base_r);
+            gte_reg_v0(fx_r);
+            gte_reg_v1(u1);
+            s16 i1;
+            u1 = D_80105384;
+            gte_barrier();
+            base_r = (s32)D_801053B8;
+            fx_r = u1 + 1;
+            i1 = u1;
+            D_80105384 = fx_r;
+            fx_r = (s32)&((SbFxRec *)base_r)[i1];
+            ((SbFxRec *)fx_r)->m = *(SbBlock32 *)sc->m40;
+            {
+                gte_reg_a1(idx4);
+                gte_reg_v1(hv);
+                gte_reg_a0(u2);
+                gte_reg_a2(c3);
+                idx4 = (t_r - 1) << 2;
+                ((SbFxRec *)fx_r)->h20 = 0;
+                gte_barrier();
+                hv = *(u16 *)((u8 *)D_800B8438 + idx4);
+                gte_barrier();
+                u2 = D_80105384;
+                c3 = 3;
+                ((SbFxRec *)fx_r)->w24 = c3;
+                ((SbFxRec *)fx_r)->w28 = 0;
+                ((SbFxRec *)fx_r)->h22 = hv;
+                i1 = u2;
+                fx_r = (s32)&((SbFxRec *)base_r)[i1];
+                ((SbFxRec *)fx_r)->h20 = 2;
+                hv = *(u16 *)((u8 *)&D_800B8438[0].b + idx4);
+                u2++;
+                D_80105384 = u2;
+                ((SbFxRec *)fx_r)->w24 = c3;
+                ((SbFxRec *)fx_r)->w28 = 0;
+                ((SbFxRec *)fx_r)->h22 = hv;
+            }
+        } else {
+            gte_reg_a0(base_r);
+            gte_reg_v0(fx_r);
+            gte_reg_v1(u1);
+            s16 i1;
+            u1 = D_80105384;
+            gte_barrier();
+            base_r = (s32)D_801053B8;
+            fx_r = u1 + 1;
+            i1 = u1;
+            D_80105384 = fx_r;
+            fx_r = (s32)&((SbFxRec *)base_r)[i1];
+            ((SbFxRec *)fx_r)->m = *(SbBlock32 *)sc->m40;
+            {
+                gte_reg_v1(hv);
+                gte_reg_a1(u2);
+                gte_reg_a2(c3);
+                hv = 0x118;
+                u2 = D_80105384;
+                gte_use(hv);
+                gte_use(u2);
+                c3 = 3;
+                gte_use(c3);
+                ((SbFxRec *)fx_r)->h20 = 0;
+                ((SbFxRec *)fx_r)->h22 = hv;
+                ((SbFxRec *)fx_r)->w24 = c3;
+                ((SbFxRec *)fx_r)->w28 = 0;
+                gte_barrier();
+                i1 = u2;
+                fx_r = (s32)&((SbFxRec *)base_r)[i1];
+                hv = D_8010537C;
+                ((SbFxRec *)fx_r)->h20 = 2;
+                hv = *(u16 *)((u8 *)D_800B8440 + (hv & 6));
+                u2++;
+                D_80105384 = u2;
+                ((SbFxRec *)fx_r)->w24 = c3;
+                ((SbFxRec *)fx_r)->w28 = 0;
+                ((SbFxRec *)fx_r)->h22 = hv;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800A2EF0);
 
