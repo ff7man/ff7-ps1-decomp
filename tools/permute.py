@@ -239,7 +239,8 @@ def main():
         return
     function = work.body_of_text(found_c[m.start():]) if hasattr(work, 'body_of_text') else found_c[m.start():]
     # Restore __perm_gte_* stubs back to gte_* macros.
-    function = re.sub(r'\(?([^\s()=;{}]+(?:\s*->\s*[^\s()=;{}]+|\.[A-Za-z_]\w*|\[[^\[\]]+\])*)\)?\s*=\s*__perm_(gte_(?:cfc2n?|mfc2n?|copyn?))\(([^()]*)\)\)?', r'\2(\3, \1)', function)
+    function = re.sub(r'\(?([^\s()=;{}]+(?:\s*->\s*[^\s()=;{}]+|\.[A-Za-z_]\w*|\[[^\[\]]+\])*)\)?\s*=\s*__perm_(gte_(?:cfc2n?|mfc2n?))\(([^()]*)\)\)?', r'\2(\3, \1)', function)
+    function = re.sub(r'\(?([^\s()=;{}]+(?:\s*->\s*[^\s()=;{}]+|\.[A-Za-z_]\w*|\[[^\[\]]+\])*)\)?\s*=\s*__perm_(gte_(?:copyn?))\(([^()]*)\)\)?', r'\2(\1, \3)', function)
     function = re.sub(r'\(?([^\s()=;{}]+(?:\s*->\s*[^\s()=;{}]+|\.[A-Za-z_]\w*|\[[^\[\]]+\])*)\)?\s*=\s*__perm_(gte_swcopy)\(([^()]*)\)\)?', r'\2(\3, \1)', function)
     function = re.sub(r'\(?([^\s()=;{}]+(?:\s*->\s*[^\s()=;{}]+|\.[A-Za-z_]\w*|\[[^\[\]]+\])*)\)?\s*=\s*__perm_(gte_(?:stopz_r|stotz_r))\(\)\)?', r'\2(\1)', function)
     function = re.sub(r'__perm_(gte_adv18_c)\(&\s*\(?([^(),]+)\)?,\s*&\s*\(?([^(),]+)\)?\)', r'\1(\2, \3)', function)
@@ -248,8 +249,33 @@ def main():
     decls, _ = work.split_work(args.work.read_text(encoding='utf-8'), args.name)
     result = args.work.with_suffix('.permuted.c')
     lines = ['#include "common.h"', f'#include "{args.target}/decls.h"', ''] + defs + decls + ['', function.rstrip()]
-    result.write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    print(f'{"matches" if score == 0 else "closer"}: {result}')
+    cand_text = '\n'.join(lines) + '\n'
+
+    def count_true_diffs(src_path):
+        try:
+            (funcs, relocs, _, _), ro = match.compiled_alone(src_path, args.name, args.target, src)
+            if args.name not in funcs:
+                return None
+            got = match.linked(funcs, relocs, args.name, address, args.target, ro)
+            return sum(1 for a, b in zip(got, want) if a != b) + abs(len(got) - len(want))
+        except Exception:
+            return None
+
+    orig_diffs = count_true_diffs(args.work)
+    fd_c, tmp_c = tempfile.mkstemp(suffix='.c')
+    os.close(fd_c)
+    try:
+        Path(tmp_c).write_text(cand_text, encoding='utf-8')
+        new_diffs = count_true_diffs(Path(tmp_c))
+    finally:
+        if os.path.exists(tmp_c):
+            os.unlink(tmp_c)
+
+    if new_diffs is None or (orig_diffs is not None and new_diffs > orig_diffs):
+        print(f'discarded candidate (true diffs {new_diffs} > orig {orig_diffs})')
+        return
+    result.write_text(cand_text, encoding='utf-8')
+    print(f'{"matches" if new_diffs == 0 else "closer"} ({new_diffs} diffs): {result}')
 
 
 if __name__ == '__main__':
