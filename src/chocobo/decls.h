@@ -153,7 +153,7 @@ extern s32 D_800B745C[3];
 void func_800A44E4(void);
 typedef struct { s16 f0; u8 pad2[0xA2]; } ChoRacerQ;
 void func_800A4888(s16 arg0);
-void func_800A6E50(s32);
+void func_800A6E50(s32 arg0);
 extern ChoRacerQ D_800B764E[];
 extern s32 D_800B733C;
 s32 func_800B0E7C(WmHdr3 *arg0, u8 *arg1);
@@ -306,5 +306,11 @@ typedef struct { s16 f0; s16 f2; s16 f4; s16 f6; u16 f8; s16 fA; s16 fC; u16 fE;
 typedef struct { u8 pad0[0x10]; ChoQuad *f10; u8 pad14[4]; ChoTri *f18; s16 *f1C; s32 *f20; u8 pad24[0xC]; ChoSprEnt *f30; } ChoWork2;
 typedef struct { s16 x; s16 y; } ChoSXY;
 typedef union { struct { u16 lo; u8 hi; u8 top; } b; u32 w; } ChoBit24;
+typedef struct { s16 f0; s16 f2; s16 f4; s16 f6; u8 pad8[2]; s16 fA; u8 padC[4]; s16 f10; s16 f12; s16 f14; u8 pad16[2]; s32 f18; u8 pad1C[4]; s32 f20; u8 pad24[4]; s16 f28; s16 f2A; s16 f2C; u8 pad2E[4]; s16 f32; u8 pad34[6]; s16 f3A; u8 pad3C[0x40]; s16 f7C; } ChoCam6;
+typedef struct { s16 f0; s16 f2; u16 f4; u8 pad6[0x78]; s16 f7E; u8 pad80[0x24]; } ChoTrkEnt;
+typedef struct { s32 v; } ChoWord;
+extern s16 D_800B7A28;
+extern s32 D_800B75A8;
+extern s32 D_8009A018;
 
 #endif /* CHOCOBO_DECLS_H */
