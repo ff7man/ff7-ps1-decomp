@@ -6,6 +6,7 @@ extern u16 D_800F7DE8;
 extern u16 D_800F7DDE[];
 s32 func_800AF65C(void);
 extern u16 D_800F7DCE;
+void func_800A4540(void);
 
 s32 func_800A3828(void) {
     s32 r;
@@ -325,7 +326,120 @@ s32 func_800A44D8(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text1c", func_800A4540);
+void func_800A4540(void) {
+    s32 i;
+    s32 j;
+    u32 t3;
+    u32 s2;
+    u32 s1;
+    u32 t1;
+    u32 t4;
+    s32 min_val;
+    u32 v;
+    S375C *s;
+    Sub376E *sub;
+    u16 *r;
+
+    t3 = 0;
+    s2 = 0;
+    s1 = 0;
+    t1 = 0;
+    t4 = 0;
+    for (i = 0; i < 10; i++) {
+        u32 a2 = D_800F83E0[i].f4;
+        u32 v1 = D_800F83E0[i].a;
+        u32 bit = 1 << i;
+
+        if (a2 & 8) {
+            t3 |= bit;
+        }
+        if (a2 & 0x10) {
+            s1 |= bit;
+        }
+        if (v1 & 0x4000) {
+            t1 |= bit;
+        }
+        if (v1 & 1) {
+            t4 |= bit;
+        }
+        if (v1 & 0x80000000) {
+            u16 dc6 = ((BtlU16 *)&D_800F7DC6)->v;
+            if (dc6 == 0 || dc6 == 3) {
+                t4 |= bit;
+            }
+        }
+    }
+
+    min_val = 0xFFFF;
+    {
+        s32 t3_16 = (u16)t3;
+        u32 *p = &D_800F8584;
+        s32 off = 0x1A0;
+        s32 off2;
+        j = 4;
+        off2 = 0;
+        D_800F7DCE = t1;
+        D_80163758 = t3;
+        D_80163768 = s1;
+        D_80163766 = t4;
+        do {
+            s32 sh = 1 << j;
+            s32 bit;
+            gte_copyn(bit, sh);
+            if ((t3 & sh) & 0xFFFF) {
+                u16 a3 = 0;
+                u16 val = D_800F842E[off];
+                s32 k;
+                *p &= ~0x840;
+                for (k = 0; k < 6; k++) {
+                    if ((t3_16 >> (k + 4)) & 1) {
+                        if (D_800F83E0[k + 4].f4E < val) {
+                            a3 |= D_80163662[k].f0;
+                        }
+                    }
+                }
+                if (a3 & *(u16 *)((u8 *)D_80163662 + off2)) {
+                    s2 |= bit;
+                    *p |= 0x800;
+                }
+                if (val < min_val) {
+                    min_val = val;
+                }
+            }
+            p += 0x1A;
+            off += 0x68;
+            j++;
+            off2 += 0x10;
+        } while ((s32)p < (s32)&D_800F87F4);
+    }
+
+    for (i = 0; i < 6; i++) {
+        if (((s32)(u16)t3 >> (i + 4)) & 1) {
+            if (D_800F83E0[i + 4].f4E != min_val) {
+                D_800F83E0[i + 4].f4 |= 0x40;
+            }
+        }
+    }
+
+    s = (S375C *)&D_8016375C;
+    s->f0 = t3 ^ s2;
+    v = D_800F83AE[0] & ((~t4 & 0xF) | ((s1 | t3) & 0x3F0));
+    D_8016375E = t3;
+    D_8016375A = v;
+    if (D_800F7DC8 == 4) {
+        v &= 0x3F0;
+        i = 0;
+        sub = &s->f12;
+        r = &sub->f0[0][0];
+        for (; i < 2; i++) {
+            if (!(v & *r)) {
+                break;
+            }
+            r += 2;
+        }
+        sub->f12 = i;
+    }
+}
 
 void func_800A4844(s32 arg0) {
     s32 var_v0;
@@ -4935,7 +5049,7 @@ s32 func_800AF65C(void) {
     }
     i = 0;
     p = D_800F83E0;
-    q = (u32 *)&D_800F83E0->pad[0x40];
+    q = (u32 *)&D_800F83E0->pad[0x3C];
     off = 0;
     for (; i < 10; i++) {
         cur = p->a;
@@ -5351,7 +5465,7 @@ void func_800B0378(void) {
     if (M2C_FIELD(D_80063014, s32 *, 0x218) & 0x20) {
         s0 = 0xFF;
     }
-    s2 = M2C_FIELD(D_80063014, s32 *, 0x260) + func_800B1218(M2C_FIELD(D_80063014, s32 *, 0), e->pad[0x10], 5) / 4;
+    s2 = M2C_FIELD(D_80063014, s32 *, 0x260) + func_800B1218(M2C_FIELD(D_80063014, s32 *, 0), e->pad[0xC], 5) / 4;
     s1 = func_800B0B94(M2C_FIELD(D_80063014, s32 *, 0));
     v = func_800B0B94(M2C_FIELD(D_80063014, s32 *, 0x208));
     if (s0 == -1) {
@@ -5362,12 +5476,12 @@ void func_800B0378(void) {
     }
     r = func_80014BA8(0x64);
     id = M2C_FIELD(D_80063014, s32 *, 0);
-    if (r < (D_800F83E0[id].pad[0x11] >> 2)) {
+    if (r < (D_800F83E0[id].pad[0xD] >> 2)) {
         s0 = 0xFF;
     } else if (id >= 4) {
         v = M2C_FIELD(D_80063014, s32 *, 0x208);
         if (v < 3) {
-            if (r < (D_800F83E0[v].pad[0x11] >> 2)) {
+            if (r < (D_800F83E0[v].pad[0xD] >> 2)) {
                 s0 = 0;
             }
         }

@@ -772,7 +772,7 @@ void func_8003B6BC(s32, s32);
 void func_8003B6DC(s32);
 s32 func_80042B10(void *);
 void func_80043F6C(void *, s32, s32, s32);
-void func_800A1CC0(s32, s32, s32);
+void func_800A1CC0(s32 arg0, s32 arg1, s32 arg2);
 u8 *func_800AAE98(s32 arg0, u8 *arg1, u8 *arg2);
 extern u8 D_800BFEB8[];
 extern s16 D_80102818;
@@ -1435,5 +1435,11 @@ extern s32 D_800BFEE4[];
 extern s32 D_800BFEE8[];
 typedef struct { u32 addr : 24; u32 len : 8; } SbPTag;
 typedef struct { u8 f0; u8 pad1[3]; u16 f4; u8 pad6[6]; s32 fC[2]; s32 cross; u8 pad18[0xE]; s16 f26; u8 pad28[0x14]; u8 *f3C; u8 pad40[0x64]; s32 col[0x3E]; s32 xy[0x40]; u32 z[0x2D]; u32 f350; u8 pad354[0x48]; s32 *ot; s32 *prim; } SbMeshA2;
+extern s16 D_800FFAF8;
+extern s16 D_800DB248;
+extern s16 D_800DB24C;
+extern s16 D_800DB232;
+extern s16 D_800DB23A;
+extern s32 D_800BFEB4;
 
 #endif /* SNOBO_DECLS_H */
