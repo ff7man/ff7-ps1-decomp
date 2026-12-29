@@ -5407,7 +5407,63 @@ s32 func_800C5FF4(void)
   return 1;
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800C63CC);
+s32 func_800C63CC(void)
+{
+  u8 *p;
+  s16 div;
+  s32 val;
+  u8 *obj;
+  u8 *frame_ptr;
+  s16 maxf;
+
+  if (D_8009D820 & 3)
+  {
+    func_800BEAD4("canm!", 4);
+  }
+  if (D_8007EB98[D_800722C4] == 0xFF)
+  {
+    D_800831FC[D_800722C4] += 5;
+    return 0;
+  }
+  switch (D_800756E8[D_8007EB98[D_800722C4]])
+  {
+    case 0:
+    case 1:
+    case 3:
+      p = D_8009C6DC;
+      p += D_800831FC[D_800722C4];
+      div = p[4];
+      ((FdEntI *) D_8009C544)[D_8007EB98[D_800722C4]].b5E = p[1];
+      ((FdEntI *) D_8009C544)[D_8007EB98[D_800722C4]].s60 = D_8009D828[D_8007EB98[D_800722C4]] / div;
+      ((FdEntI *) D_8009C544)[D_8007EB98[D_800722C4]].s62 = (D_8009C6DC + D_800831FC[D_800722C4])[2] << 4;
+      val = ((s32) (D_8009C6DC + D_800831FC[D_800722C4])[3]) / div;
+      obj = (u8 *) (((*((u8 *) (((D_8007EB98[D_800722C4] * 8) + D_8008357C) + 4))) * 0x24) + D_8004A62C[1]);
+      frame_ptr = (*(u8 **)(obj + 0x1C)) + (*(u16 *)(obj + 0x1A));
+      maxf = (*(u16 *)(frame_ptr + (D_80074F02[D_8007EB98[D_800722C4]].x0 * 0x10))) - 1;
+      if (maxf < ((s16) val)) {
+          ((FdEntI *) D_8009C544)[D_8007EB98[D_800722C4]].s64 = maxf;
+      } else {
+          ((FdEntI *) D_8009C544)[D_8007EB98[D_800722C4]].s64 = val;
+      }
+      if (D_8009A058 == 0xB1)
+      {
+        D_800756E8[D_8007EB98[D_800722C4]] = 6;
+        D_800831FC[D_800722C4] += 5;
+        return 0;
+      }
+      D_800756E8[D_8007EB98[D_800722C4]] = 2;
+      goto ret1;
+    case 4:
+      D_800756E8[D_8007EB98[D_800722C4]] = 3;
+      break;
+    default:
+      goto ret1;
+  }
+  D_800831FC[D_800722C4] += 5;
+  return 0;
+ret1:
+  return 1;
+}
 
 s32 func_800C6748(void) {
     u16 *pc;
