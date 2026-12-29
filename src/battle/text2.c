@@ -5983,7 +5983,97 @@ void func_800C76C8(void *arg0_v, void *arg1_v, s16 arg2) {
     }
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C7924);
+M2C_UNK func_800C7924(void *arg0, u8 *arg1_v, s32 arg2_v) {
+    UnkC7924Entry *e = (UnkC7924Entry *)arg1_v;
+    s16 arg2 = (s16)arg2_v;
+    s32 off;
+    u8 *p;
+    u8 *d;
+
+    p = (u8 *)D_800FA6D8 + (arg2 << 6);
+    gte_clob_a2();
+    *(s16 *)(p + 0x34) = 0;
+    *(s16 *)(p + 0x32) = 0;
+    *(s16 *)((u8 *)D_800FA708 + (arg2 << 6)) = 0;
+
+    *(s16 *)arg0 = *(u16 *)e + 1;
+    *(s32 *)0x1F800000 = 0;
+
+    if (*(s16 *)arg0 > 0) {
+        s32 *sc;
+        u8 *base;
+        u8 *p3e;
+        s32 *p4;
+        s32 p8;
+        u8 *t1;
+        u8 *t2;
+
+        e = (UnkC7924Entry *)((u8 *)e + 4);
+        sc = (s32 *)0x1F800000;
+        off = arg2 << 6;
+        d = (u8 *)D_800FA6D8;
+        t1 = d + 0x3E;
+        gte_use(t1);
+        p3e = off + t1;
+        t2 = d + 4;
+        gte_use(t2);
+        p4 = (s32 *)(off + t2);
+        p8 = (s32)(d + 8);
+        base = d;
+
+    loop:
+        {
+            s32 idx;
+            s32 val;
+            s32 idx3;
+
+            p3e[*sc] = 0;
+            idx = *sc;
+            gte_use10(idx);
+            gte_use10(idx);
+            val = e[idx].unk4;
+            gte_use10(val);
+            gte_use10(val);
+            gte_use(sc);
+            gte_use(p4);
+            gte_use(p4);
+            gte_use(p3e);
+            if (val != 0) {
+                if (val < 0) {
+                    s32 idx2;
+                    p3e[idx] = 1;
+                    idx2 = *sc;
+                    p4[idx2] = (s32)((u8 *)e + ((e[idx2].unk4 & 0x7FFFFFFF) - 4));
+                } else {
+                    p4[idx] = (s32)((u8 *)e + (val - 4));
+                }
+            } else {
+                p4[idx] = 0;
+            }
+
+            idx3 = *sc;
+            if (idx3 != 0) {
+                u8 *b = (u8 *)(off + p8);
+                s32 idx4;
+                s32 o;
+                func_800BB67C(
+                    (s32)(b + e[idx3].unk0 * 0x34),
+                    b + idx3 * 0x34
+                );
+                idx4 = *sc;
+                gte_clob_v0();
+                o = idx4 * 0x34 + off;
+                *(s16 *)(base + o + 0x32) = 0;
+                *(s16 *)((u8 *)D_800FA708 + o) = 0;
+                *(u16 *)((u8 *)D_800FA70C + o) = e[e[idx4].unk0].unk2;
+            }
+            (*sc)++;
+            if (*sc < *(s16 *)arg0) {
+                goto loop;
+            }
+        }
+    }
+}
 
 s32 func_800C7B60(s16 arg0, s16 arg1, s32 arg2) {
     s32 r;
