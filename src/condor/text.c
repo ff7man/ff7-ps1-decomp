@@ -45,7 +45,297 @@ void func_800A037C(s32 arg0, s32 arg1) {
     func_8003AED8();
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A0548);
+M2C_UNK func_800A0548(u8 *arg0, s32 arg1) {
+    CondorMat sp28;
+    CondorMat sp48;
+    CondorSV sp68;
+    CondorSV sp70;
+    CondorSV sp78;
+    s32 sp80[2];
+    s32 sp88;
+    s32 sp8C;
+    s32 sp90;
+    CondorMat *uninit_mat;
+    void *v6ec;
+    CondorObjFull *obj;
+    s16 i;
+    s32 j;
+    CondorTexTri *t;
+    CondorMdl *mdl;
+    CondorMdlTri *q;
+    s32 k;
+    u8 n;
+    CondorScr *sc;
+    CondorMat *m1;
+    CondorMat *m2;
+
+    func_8003AE38();
+    m1 = &sp28;
+    m2 = &sp48;
+    gte_use(m2); gte_use(m2);
+    D_8012C6DC.x = 0;
+    D_8012C6DE = 0;
+    D_8012C6E0 = 0;
+    D_8012C6E4 = 0;
+    D_8012C6E6 = 0;
+    D_8012C6E8 = 0;
+    v6ec = &D_8012C6EC;
+    *(s32 *)v6ec = 0;
+    D_8012C6F0 = 0;
+    D_8012C6F4 = 0;
+    sp68.x = 0;
+    sp68.y = 0;
+    sp68.z = 0;
+    sp70.x = 0;
+    sp70.y = 0;
+    sp70.z = 0;
+    func_8003BF8C(&D_8012C6DC, uninit_mat);
+    func_8003B32C((u8 *)uninit_mat, v6ec);
+    func_8003B48C(uninit_mat);
+    func_8003B51C(uninit_mat);
+
+    obj = (CondorObjFull *)D_800BE8C0;
+    for (i = 0; i < 0x28; i++, obj++) {
+        s32 *p80 = sp80;
+        s32 a4;
+        s32 *p88 = &sp88;
+        a4 = arg1 << 2;
+        if (obj->flags != 0) {
+            if ((D_8012C444 + 0xF0) >= obj->y4A && obj->y4A >= (s32)D_8012C444) {
+                if ((D_8012C440 + 0x140) >= obj->x48 && obj->x48 >= (s32)D_8012C434) {
+                    func_8003AE38();
+                    sp68.y = obj->w36;
+                    func_8003BF8C(&obj->rot60, m1);
+                    gte_ldv0c(&obj->pos50);
+                    gte_mvmva(1, 0, 0, 0, 0);
+                    gte_stlvnl_c(m1->t);
+                    gte_stflg(p80);
+                    gte_SetRotMatrix_d(m1);
+                    gte_SetTransMatrix(m1);
+
+                    func_8003BF8C(&sp68, m2);
+                    func_8003A98C(m2);
+                    func_8003B35C(m2, &obj->scale68);
+                    gte_ldv0c(&sp70);
+                    gte_mvmva(1, 0, 0, 0, 0);
+                    gte_stlvnl_c(m2->t);
+                    gte_stflg(p80);
+                    gte_SetRotMatrix_d(m2);
+                    gte_SetTransMatrix(m2);
+
+                    if (obj->b05 != 0 && D_8012C494 == i) {
+                        u8 cnt;
+                        t = (CondorTexTri *)&D_80107C2C;
+                        cnt = *(u8 *)D_80107C28;
+                        for (j = 0; j < cnt; j++, t++) {
+                            CondorTexPrim *poly;
+                            s32 a5;
+                            if (((s32 (*)(void *, void *, void *, void *, void *, void *, s32 *, s32 *, s32 *))func_8003BDFC)(&t->v0, &t->v1, &t->v2, &(poly = (CondorTexPrim *)((u8 *)t + (a5 = a4 + arg1) * 8))->xy0, &poly->xy1, &poly->xy2, p88, &sp8C, &sp90) > 0) {
+                                gte_use(poly); gte_use(poly);
+                                func_80046794(arg0 + sp8C * 4, (u8 *)poly);
+                            }
+                        }
+                    } else {
+                        CondorMdlTri *q0;
+                        CondorMdl *m;
+                        s32 cond;
+                        m = &((CondorMdl *)D_800C0990)[i];
+                        *(CondorTag **)0x1F800000 = (CondorTag *)arg0;
+                        n = m->n;
+                        k = 0;
+                        cond = k < n;
+                        q = q0 = m->tri;
+                        sc = (CondorScr *)0x1F800000;
+                        if (cond) {
+                            CondorMdlTri *qa;
+                            u32 m24 = 0xFFFFFF;
+                            u32 m8 = 0xFF000000;
+                            qa = (CondorMdlTri *)&q0->pr[arg1];
+                            do {
+                                gte_pad_loop();
+                                gte_use(q); gte_use(q);
+                                gte_ldv3(&q->v0, &q->v1, &q->v2);
+                                gte_rtpt();
+                                gte_nclip();
+                                gte_stopz(&sc->opz);
+                                if (sc->opz > 0) {
+                                    CondorMdlPrim *p1 = &qa[k].pr[0];
+                                    gte_use(p1); gte_use(p1);
+                                    gte_stsxy3(&p1->xy0, &p1->xy1, &p1->xy2);
+                                    gte_avsz3();
+                                    gte_stotz(&sc->otz);
+                                    {
+                                        u32 t1 = *(u32 *)&p1->tag;
+                                        u32 t2 = *(u32 *)&sc->ot[sc->otz];
+                                        *(u32 *)&p1->tag = (t1 & m8) | (t2 & m24);
+                                    }
+                                    {
+                                        u32 t3 = *(u32 *)&sc->ot[sc->otz];
+                                        *(u32 *)&sc->ot[sc->otz] = (t3 & m8) | ((u32)p1 & m24);
+                                    }
+                                }
+                                k++;
+                                q++;
+                            } while (k < n);
+                        }
+                    }
+                    func_8003AED8();
+                }
+            }
+        }
+    }
+
+    for (i = 0x28; i < 0x34; i++) {
+        obj = &((CondorObjFull *)D_800BE8C0)[i];
+        if (obj->flags != 0) {
+            CondorMdlTri *q0;
+            s32 cond;
+            gte_pad_loop();
+            func_8003AE38();
+            sp68.y = obj->w36;
+            func_8003BF8C(&obj->rot60, m1);
+            gte_ldv0c(&obj->pos50);
+            gte_mvmva(1, 0, 0, 0, 0);
+            gte_stlvnl_c(m1->t);
+            gte_stflg(sp80);
+            gte_SetRotMatrix_d(m1);
+            gte_SetTransMatrix(m1);
+
+            func_8003BF8C(&sp68, m2);
+            func_8003A98C(m2);
+            func_8003B35C(m2, &obj->scale68);
+            gte_ldv0c(&sp70);
+            gte_mvmva(1, 0, 0, 0, 0);
+            gte_stlvnl_c(m2->t);
+            gte_stflg(sp80);
+            gte_SetRotMatrix_d(m2);
+            gte_SetTransMatrix(m2);
+
+            mdl = &((CondorMdl *)D_800C0990)[i];
+            q = q0 = mdl->tri;
+            k = 0;
+            *(CondorTag **)0x1F800000 = (CondorTag *)arg0;
+            n = mdl->n;
+            cond = k < n;
+            sc = (CondorScr *)0x1F800000;
+            if (cond) {
+                do {
+                    gte_use(q); gte_use(q);
+                    gte_ldv3(&q->v0, &q->v1, &q->v2);
+                    gte_rtpt();
+                    gte_nclip();
+                    gte_stopz(&sc->opz);
+                    if (sc->opz > 0) {
+                        CondorMdlPrim *p1 = &((CondorMdlTri *)&q0->pr[arg1])[k].pr[0];
+                        gte_use(p1); gte_use(p1);
+                        gte_stsxy3(&p1->xy0, &p1->xy1, &p1->xy2);
+                        gte_avsz3();
+                        gte_stotz(&sc->otz);
+                        p1->tag.addr = sc->ot[sc->otz].addr;
+                        sc->ot[sc->otz].addr = (u32)p1;
+                    }
+                    k++;
+                    q++;
+                } while (k < n);
+            }
+            func_8003AED8();
+        }
+    }
+
+    for (i = 0x43; i < 0x46; i++) {
+        s32 *p80 = sp80;
+        s32 *p88 = &sp88;
+        obj = &((CondorObjFull *)D_800BE8C0)[i];
+        if (obj->flags != 0) {
+            func_8003AE38();
+            sp68.y = obj->w36;
+            func_8003BF8C(&obj->rot60, m1);
+            gte_ldv0c(&obj->pos50);
+            gte_mvmva(1, 0, 0, 0, 0);
+            gte_stlvnl_c(m1->t);
+            gte_stflg(p80);
+            gte_SetRotMatrix_d(m1);
+            gte_SetTransMatrix(m1);
+
+            func_8003BF8C(&sp68, m2);
+            func_8003A98C(m2);
+            func_8003B35C(m2, &obj->scale68);
+            gte_ldv0c(&sp70);
+            gte_mvmva(1, 0, 0, 0, 0);
+            gte_stlvnl_c(m2->t);
+            gte_stflg(p80);
+            gte_SetRotMatrix_d(m2);
+            gte_SetTransMatrix(m2);
+
+            switch (i) {
+            case 0x44: {
+                u8 cnt;
+                t = (CondorTexTri *)D_80109150;
+                cnt = D_8010914C;
+                for (j = 0; j < cnt; j++, t++) {
+                    CondorTexPrim *poly;
+                    if (((s32 (*)(void *, void *, void *, void *, void *, void *, s32 *, s32 *, s32 *))func_8003BDFC)(&t->v0, &t->v1, &t->v2, &(poly = &t->pr[arg1])->xy0, &poly->xy1, &poly->xy2, p88, &sp8C, &sp90) > 0) {
+                        gte_use(poly); gte_use(poly);
+                        func_80046794(arg0 + sp8C * 4, (u8 *)poly);
+                    }
+                }
+                break;
+            }
+            case 0x43: {
+                u8 cnt;
+                t = (CondorTexTri *)D_8010A674;
+                cnt = D_8010A670;
+                for (j = 0; j < cnt; j++, t++) {
+                    CondorTexPrim *poly;
+                    if (((s32 (*)(void *, void *, void *, void *, void *, void *, s32 *, s32 *, s32 *))func_8003BDFC)(&t->v0, &t->v1, &t->v2, &(poly = &t->pr[arg1])->xy0, &poly->xy1, &poly->xy2, p88, &sp8C, &sp90) > 0) {
+                        gte_use(poly); gte_use(poly);
+                        func_80046794(arg0 + sp8C * 4, (u8 *)poly);
+                    }
+                }
+                break;
+            }
+            default: {
+                CondorMdlTri *q0;
+                s32 cond;
+                mdl = &((CondorMdl *)D_800C0990)[i];
+                q = q0 = mdl->tri;
+                k = 0;
+                *(CondorTag **)0x1F800000 = (CondorTag *)arg0;
+                n = mdl->n;
+                cond = k < n;
+                sc = (CondorScr *)0x1F800000;
+                if (cond) {
+                    do {
+                        gte_use(q); gte_use(q);
+                        gte_ldv3(&q->v0, &q->v1, &q->v2);
+                        gte_rtpt();
+                        gte_nclip();
+                        gte_stopz(&sc->opz);
+                        if (sc->opz > 0) {
+                            CondorMdlPrim *p1 = &((CondorMdlTri *)&q0->pr[arg1])[k].pr[0];
+                            gte_use(p1); gte_use(p1);
+                            gte_stsxy3(&p1->xy0, &p1->xy1, &p1->xy2);
+                            gte_avsz3();
+                            gte_stotz(&sc->otz);
+                            p1->tag.addr = sc->ot[sc->otz].addr;
+                            sc->ot[sc->otz].addr = (u32)p1;
+                        }
+                        k++;
+                        q++;
+                    } while (k < n);
+                }
+                break;
+            }
+            }
+            func_8003AED8();
+        }
+    }
+
+    if (D_8012C3EC == 0xF) {
+        func_800A037C((s32)arg0, arg1);
+    }
+    func_8003AED8();
+}
 
 void func_800A115C(u8 *arg0, s32 arg1) {
     CondorMat sp10;
