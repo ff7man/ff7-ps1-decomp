@@ -128,6 +128,13 @@
  * register 22, RGB2) to a word through a pointer register; DPCS (depth cue colour) with the two nops */
 #define gte_ldrgb(r) asm volatile("lwc2 $6,0(%0)" : : "r"(r))
 #define gte_strgb(r) asm volatile("swc2 $22,0(%0)" : : "r"(r) : "memory")
+#define gte_strgb0(p) asm volatile("swc2 $20,0(%0)" : : "r"(p) : "memory")
+#define gte_strgb1(p) asm volatile("swc2 $21,0(%0)" : : "r"(p) : "memory")
+#define gte_ldmac3(r, g, b) \
+    asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b))
+#define gte_ldir3b(p) \
+    asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" \
+                 : : "r"(p) : "$12", "$13", "$14")
 #define gte_dpcs() gte_cmd(0x0780010)
 
 /* three vectors from three pointers / the three screen XY results to three pointers, each pointer copied to t4 to t6

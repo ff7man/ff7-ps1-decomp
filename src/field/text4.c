@@ -484,114 +484,114 @@ void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3) {
         n = w & 0xFF;
         for (i = 0; i < n; i++, dst += 0x34, src += 0x18) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 8) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 12) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $20,0(%0)" : : "r"(dst + 4) : "memory");
-            asm volatile("swc2 $21,0(%0)" : : "r"(dst + 16) : "memory");
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 28) : "memory");
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 16) : "$12", "$13", "$14");
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 16);
+            gte_strgb(dst + 28);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 16);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 40) : "memory");
+            gte_strgb(dst + 40);
             dst[7] = code;
         }
         n = (w & 0xFF00) >> 8;
         for (i = 0; i < n; i++, dst += 0x28, src += 0x14) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 8) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 12) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $20,0(%0)" : : "r"(dst + 4) : "memory");
-            asm volatile("swc2 $21,0(%0)" : : "r"(dst + 16) : "memory");
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 28) : "memory");
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 16);
+            gte_strgb(dst + 28);
             dst[7] = code;
         }
         n = (w >> 16) & 0xFF;
         for (i = 0; i < n; i++, dst += 0x28, src += 0xC) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 4) : "memory");
+            gte_strgb(dst + 4);
             dst[7] = code;
         }
         n = w >> 24;
         for (i = 0; i < n; i++, dst += 0x20, src += 0xC) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 4) : "memory");
+            gte_strgb(dst + 4);
             dst[7] = code;
         }
         w = arg0->f8;
         n = w & 0xFF;
         for (i = 0; i < n; i++, dst += 0x14, src += 8) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 4) : "memory");
+            gte_strgb(dst + 4);
             dst[7] = code;
         }
         n = (w & 0xFF00) >> 8;
         for (i = 0; i < n; i++, dst += 0x18, src += 8) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 4) : "memory");
+            gte_strgb(dst + 4);
             dst[7] = code;
         }
         n = (w >> 16) & 0xFF;
         for (i = 0; i < n; i++, dst += 0x1C, src += 0x10) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 8) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 12) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $20,0(%0)" : : "r"(dst + 4) : "memory");
-            asm volatile("swc2 $21,0(%0)" : : "r"(dst + 12) : "memory");
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 20) : "memory");
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 12);
+            gte_strgb(dst + 20);
             dst[7] = code;
         }
         n = w >> 24;
         for (i = 0; i < n; i++, dst += 0x24, src += 0x14) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 8) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 12) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $20,0(%0)" : : "r"(dst + 4) : "memory");
-            asm volatile("swc2 $21,0(%0)" : : "r"(dst + 12) : "memory");
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 20) : "memory");
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 16) : "$12", "$13", "$14");
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 12);
+            gte_strgb(dst + 20);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 16);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 28) : "memory");
+            gte_strgb(dst + 28);
             dst[7] = code;
         }
     } else {
@@ -600,22 +600,22 @@ void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3) {
         for (i = 0; i < n; i++, dst += 0x34, src += 0x18) {
             if ((*(u32 *)dst << 8) != 0) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 8) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 12) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $20,0(%0)" : : "r"(dst + 4) : "memory");
-            asm volatile("swc2 $21,0(%0)" : : "r"(dst + 16) : "memory");
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 28) : "memory");
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 16) : "$12", "$13", "$14");
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 16);
+            gte_strgb(dst + 28);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 16);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 40) : "memory");
+            gte_strgb(dst + 40);
             dst[7] = code;
             }
         }
@@ -623,18 +623,18 @@ void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3) {
         for (i = 0; i < n; i++, dst += 0x28, src += 0x14) {
             if ((*(u32 *)dst << 8) != 0) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 8) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 12) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $20,0(%0)" : : "r"(dst + 4) : "memory");
-            asm volatile("swc2 $21,0(%0)" : : "r"(dst + 16) : "memory");
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 28) : "memory");
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 16);
+            gte_strgb(dst + 28);
             dst[7] = code;
             }
         }
@@ -642,10 +642,10 @@ void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3) {
         for (i = 0; i < n; i++, dst += 0x28, src += 0xC) {
             if ((*(u32 *)dst << 8) != 0) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 4) : "memory");
+            gte_strgb(dst + 4);
             dst[7] = code;
             }
         }
@@ -653,10 +653,10 @@ void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3) {
         for (i = 0; i < n; i++, dst += 0x20, src += 0xC) {
             if ((*(u32 *)dst << 8) != 0) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 4) : "memory");
+            gte_strgb(dst + 4);
             dst[7] = code;
             }
         }
@@ -665,10 +665,10 @@ void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3) {
         for (i = 0; i < n; i++, dst += 0x14, src += 8) {
             if ((*(u32 *)dst << 8) != 0) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 4) : "memory");
+            gte_strgb(dst + 4);
             dst[7] = code;
             }
         }
@@ -676,10 +676,10 @@ void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3) {
         for (i = 0; i < n; i++, dst += 0x18, src += 8) {
             if ((*(u32 *)dst << 8) != 0) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 4) : "memory");
+            gte_strgb(dst + 4);
             dst[7] = code;
             }
         }
@@ -687,18 +687,18 @@ void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3) {
         for (i = 0; i < n; i++, dst += 0x1C, src += 0x10) {
             if ((*(u32 *)dst << 8) != 0) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 8) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 12) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $20,0(%0)" : : "r"(dst + 4) : "memory");
-            asm volatile("swc2 $21,0(%0)" : : "r"(dst + 12) : "memory");
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 20) : "memory");
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 12);
+            gte_strgb(dst + 20);
             dst[7] = code;
             }
         }
@@ -706,22 +706,22 @@ void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3) {
         for (i = 0; i < n; i++, dst += 0x24, src += 0x14) {
             if ((*(u32 *)dst << 8) != 0) {
             code = dst[7];
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 4) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 8) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
             gte_cmd(0x1A0003E);
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 12) : "$12", "$13", "$14");
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $20,0(%0)" : : "r"(dst + 4) : "memory");
-            asm volatile("swc2 $21,0(%0)" : : "r"(dst + 12) : "memory");
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 20) : "memory");
-            asm volatile("mtc2 %0,$25\n\tmtc2 %1,$26\n\tmtc2 %2,$27" : : "r"(r), "r"(g), "r"(b));
-            asm volatile("lbu $12,0(%0)\n\tlbu $13,1(%0)\n\tlbu $14,2(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" : : "r"(src + 16) : "$12", "$13", "$14");
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 12);
+            gte_strgb(dst + 20);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 16);
             gte_cmd(0x1A0003E);
-            asm volatile("swc2 $22,0(%0)" : : "r"(dst + 28) : "memory");
+            gte_strgb(dst + 28);
             dst[7] = code;
             }
         }

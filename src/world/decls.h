@@ -623,7 +623,6 @@ void func_800ADA64(WmActor *arg0);
 void func_800BB7DC(s16 arg0, s16 arg1);
 extern u8 D_800A09AC[];
 s32 func_800C2450(WmHdr3 *arg0, u8 *arg1);
-void func_800C2524(s32, s16, s16, s16);
 void func_800A96D0(s16 arg0);
 u8 *func_800A67A8(void);
 extern u8 D_8010B434[][0x24];
@@ -1063,5 +1062,6 @@ extern s32 D_8010CAD8[];
 typedef struct { s32 v; } WmW;
 extern WmW D_8010CAE4[];
 extern WmHdr3 *D_8014A610;
+void func_800C2524(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3);
 
 #endif /* WORLD_DECLS_H */

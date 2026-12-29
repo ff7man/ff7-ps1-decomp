@@ -11559,7 +11559,272 @@ s32 func_800C2450(WmHdr3 *arg0, u8 *arg1) {
     return 1;
 }
 
-INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800C2524);
+void func_800C2524(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3) {
+    u8 *dst;
+    u8 *src;
+    u32 w, n, i;
+    s32 r, g, b;
+    u8 code;
+    
+
+    dst = (u8 *)arg0->f1C;
+    src = (u8 *)(arg0->fE + arg0->f18);
+    if (D_800C752C != 0) {
+        dst += arg0->f16;
+    }
+    gte_mtc2(8, 0x10);
+    r = arg1 << 4;
+    g = arg2 << 4;
+    b = arg3 << 4;
+    if ((*(s32 *)0x1F800200 & 1) != 0) {
+        w = arg0->f4;
+        n = w & 0xFF;
+        for (i = 0; i < n; i++, dst += 0x34, src += 0x18) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
+            gte_cmd(0x1A0003E);
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 16);
+            gte_strgb(dst + 28);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 16);
+            gte_cmd(0x1A0003E);
+            gte_strgb(dst + 40);
+            dst[7] = code;
+        }
+        n = (w & 0xFF00) >> 8;
+        for (i = 0; i < n; i++, dst += 0x28, src += 0x14) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
+            gte_cmd(0x1A0003E);
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 16);
+            gte_strgb(dst + 28);
+            dst[7] = code;
+        }
+        n = (w >> 16) & 0xFF;
+        for (i = 0; i < n; i++, dst += 0x28, src += 0xC) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_strgb(dst + 4);
+            dst[7] = code;
+        }
+        n = w >> 24;
+        for (i = 0; i < n; i++, dst += 0x20, src += 0xC) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_strgb(dst + 4);
+            dst[7] = code;
+        }
+        w = arg0->f8;
+        n = w & 0xFF;
+        for (i = 0; i < n; i++, dst += 0x14, src += 8) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_strgb(dst + 4);
+            dst[7] = code;
+        }
+        n = (w & 0xFF00) >> 8;
+        for (i = 0; i < n; i++, dst += 0x18, src += 8) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_strgb(dst + 4);
+            dst[7] = code;
+        }
+        n = (w >> 16) & 0xFF;
+        for (i = 0; i < n; i++, dst += 0x1C, src += 0x10) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
+            gte_cmd(0x1A0003E);
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 12);
+            gte_strgb(dst + 20);
+            dst[7] = code;
+        }
+        n = w >> 24;
+        for (i = 0; i < n; i++, dst += 0x24, src += 0x14) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
+            gte_cmd(0x1A0003E);
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 12);
+            gte_strgb(dst + 20);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 16);
+            gte_cmd(0x1A0003E);
+            gte_strgb(dst + 28);
+            dst[7] = code;
+        }
+    } else {
+        w = arg0->f4;
+        n = w & 0xFF;
+        for (i = 0; i < n; i++, dst += 0x34, src += 0x18) {
+            if ((*(u32 *)dst << 8) != 0) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
+            gte_cmd(0x1A0003E);
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 16);
+            gte_strgb(dst + 28);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 16);
+            gte_cmd(0x1A0003E);
+            gte_strgb(dst + 40);
+            dst[7] = code;
+            }
+        }
+        n = (w & 0xFF00) >> 8;
+        for (i = 0; i < n; i++, dst += 0x28, src += 0x14) {
+            if ((*(u32 *)dst << 8) != 0) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
+            gte_cmd(0x1A0003E);
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 16);
+            gte_strgb(dst + 28);
+            dst[7] = code;
+            }
+        }
+        n = (w >> 16) & 0xFF;
+        for (i = 0; i < n; i++, dst += 0x28, src += 0xC) {
+            if ((*(u32 *)dst << 8) != 0) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_strgb(dst + 4);
+            dst[7] = code;
+            }
+        }
+        n = w >> 24;
+        for (i = 0; i < n; i++, dst += 0x20, src += 0xC) {
+            if ((*(u32 *)dst << 8) != 0) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_strgb(dst + 4);
+            dst[7] = code;
+            }
+        }
+        w = arg0->f8;
+        n = w & 0xFF;
+        for (i = 0; i < n; i++, dst += 0x14, src += 8) {
+            if ((*(u32 *)dst << 8) != 0) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_strgb(dst + 4);
+            dst[7] = code;
+            }
+        }
+        n = (w & 0xFF00) >> 8;
+        for (i = 0; i < n; i++, dst += 0x18, src += 8) {
+            if ((*(u32 *)dst << 8) != 0) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_strgb(dst + 4);
+            dst[7] = code;
+            }
+        }
+        n = (w >> 16) & 0xFF;
+        for (i = 0; i < n; i++, dst += 0x1C, src += 0x10) {
+            if ((*(u32 *)dst << 8) != 0) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
+            gte_cmd(0x1A0003E);
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 12);
+            gte_strgb(dst + 20);
+            dst[7] = code;
+            }
+        }
+        n = w >> 24;
+        for (i = 0; i < n; i++, dst += 0x24, src += 0x14) {
+            if ((*(u32 *)dst << 8) != 0) {
+            code = dst[7];
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 4);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 8);
+            gte_cmd(0x1A0003E);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 12);
+            gte_cmd(0x1A0003E);
+            gte_strgb0(dst + 4);
+            gte_strgb1(dst + 12);
+            gte_strgb(dst + 20);
+            gte_ldmac3(r, g, b);
+            gte_ldir3b(src + 16);
+            gte_cmd(0x1A0003E);
+            gte_strgb(dst + 28);
+            dst[7] = code;
+            }
+        }
+    }
+    return 1;
+}
 
 s32 func_800C31F0(WmHdr3 *arg0, u8 *arg1) {
     ChoMat lm;
