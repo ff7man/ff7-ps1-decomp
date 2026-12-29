@@ -160,7 +160,7 @@ s32 func_800C3FA0(void);
 s32 func_800D1D3C(void);
 s32 func_800CC4D8(void);
 void func_800C2F7C(void);
-void func_800C33B4(s32, u8, u8, u8);
+s32 func_800C33B4(s16, u8, u8, u8);
 void func_800C2FFC(void);
 void func_800C307C(void);
 s32 func_800C506C(void);

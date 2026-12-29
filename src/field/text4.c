@@ -4481,7 +4481,140 @@ void func_800C32CC(void) {
                   (D_8009C6DC + D_800831FC[D_800722C4])[2] & 0x1F);
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800C33B4);
+s32 func_800C33B4(s16 arg0, u8 arg1, u8 arg2, u8 arg3) {
+    s32 idx;
+    s16 off;
+    u8 *p;
+
+    if (arg1 == 0xFF) {
+        if (D_8009D820 & 3) {
+            func_800BECA4("rqew=no one", 0, 0);
+        }
+        D_800831FC[D_800722C4] += 3;
+        return 0;
+    }
+
+    if (D_8009D820 & 3) {
+        func_800DA334(&D_800E4288, "rq=");
+        func_800DA368(&D_800E4288, (arg1 * 8) + 0x20 + D_8009C6DC);
+        func_800DA368(&D_800E4288, D_800A02B8);
+        func_800BECA4(&D_800E4288, arg3, 2);
+    }
+
+    switch (arg0) {
+    case 1:
+    case 2:
+        break;
+    case 3:
+        if (D_80071A88[arg1][arg2] == D_800722C4) {
+            switch (D_800833F8[arg1][arg2]) {
+            case 1:
+                if (D_8009D820 & 3) {
+                    func_800BECA4("rqew=wait", 0, 0);
+                }
+                return 1;
+            case 2:
+                if (D_8009D820 & 3) {
+                    func_800BECA4("rqew=end", 0, 0);
+                }
+                D_800833F8[arg1][arg2] = 0;
+                D_80071A88[arg1][arg2] = 0xFF;
+                D_800831FC[D_800722C4] += 3;
+                return 0;
+            }
+        }
+        break;
+    }
+
+    if (D_8009A1C4[arg1] == arg2) {
+        switch (arg0) {
+        case 1:
+            D_800831FC[D_800722C4] += 3;
+            if (D_8009D820 & 3) {
+                func_800BECA4("rq=skip", 0, 0);
+            }
+            return 0;
+        case 2:
+        case 3:
+            if (D_8009D820 & 3) {
+                func_800BECA4("rqw=busy", 0, 0);
+            }
+            return 1;
+        }
+        return 1;
+    }
+
+    if (D_8009A1C4[arg1] < arg2) {
+        if (D_80071748[arg1][arg2] != 0) {
+            switch (arg0) {
+            case 1:
+                D_800831FC[D_800722C4] += 3;
+                if (D_8009D820 & 3) {
+                    func_800BECA4("rq=skip", 0, 0);
+                }
+                return 0;
+            case 2:
+            case 3:
+                if (D_8009D820 & 3) {
+                    func_800BECA4("rqw=busy", 0, 0);
+                }
+                return 1;
+            }
+            return 1;
+        }
+        off = *(u16 *)(D_8009C6DC + 6) * 4;
+        D_80071748[arg1][arg2] = D_8009C6DC[arg3 * 2 + (D_8009C6DC[2] * 8 + arg1 * 64) + off + 0x20];
+        p = (arg1 * 64 + D_8009C6DC[2] * 8) + D_8009C6DC;
+        D_80071748[arg1][arg2] |= (arg3 * 2 + p + off)[0x21] << 8;
+        if (D_8009D820 & 3) {
+            func_800BECA4("rq=send", 0, 0);
+        }
+        switch (arg0) {
+        case 1:
+        case 2:
+            D_800831FC[D_800722C4] += 3;
+            return 0;
+        case 3:
+            D_80071A88[arg1][arg2] = D_800722C4;
+            D_800833F8[arg1][arg2] = 1;
+            return 1;
+        }
+        return 1;
+    }
+
+    if (D_800833F8[arg1][arg2] == 0) {
+        D_801142D4[arg1][arg2] = arg3;
+        D_80071748[arg1][D_8009A1C4[arg1]] = D_800831FC[arg1];
+        off = *(u16 *)(D_8009C6DC + 6) * 4;
+        D_800831FC[arg1] = D_8009C6DC[arg3 * 2 + (D_8009C6DC[2] * 8 + arg1 * 64) + off + 0x20];
+        p = (arg1 * 64 + D_8009C6DC[2] * 8) + D_8009C6DC;
+        D_800831FC[arg1] |= (arg3 * 2 + p + off)[0x21] << 8;
+        idx = D_8007EB98[arg1];
+        D_8009A1C4[arg1] = arg2;
+        if (idx != 0xFF) {
+            ((FdEntI *)D_8009C544)[idx].b5D = 0;
+        }
+        D_800716DC[arg1] = 0;
+        if (D_8009D820 & 3) {
+            func_800BECA4("rq=send", 0, 0);
+        }
+        switch (arg0) {
+        case 1:
+        case 2:
+            D_800831FC[D_800722C4] += 3;
+            return 0;
+        case 3:
+            D_80071A88[arg1][arg2] = D_800722C4;
+            D_800833F8[arg1][arg2] = 1;
+            return 1;
+        }
+        return 1;
+    }
+    if (D_8009D820 & 3) {
+        func_800BECA4("rqw=busy*", 0, 0);
+    }
+    return 1;
+}
 
 s32 func_800C3A20(void) {
     u8 idx;
