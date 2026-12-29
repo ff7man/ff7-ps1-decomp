@@ -880,7 +880,144 @@ void func_800A5294(HwUv *s, HwUv *a, HwUv *b) {
     b->clut = s->clut;
 }
 
-INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800A535C);
+void func_800A535C(u8 *arg0, s32 arg1) {
+    s32 idx;
+    s32 base;
+    s32 c0;
+    s32 c4;
+    s32 c1;
+    s32 c9;
+    s32 u_mid;
+    s32 u_left;
+    s32 u_right;
+    gte_reg_a3(v_mid);
+    u8 u_mid_b;
+    u8 u_left_b;
+    u8 u_right_b;
+    gte_reg_t0(v_mid_b);
+
+    idx = arg1 << 3;
+    {
+        gte_reg_v1(off0);
+        off0 = idx << 4;
+        c0 = arg0[0];
+        c4 = arg0[4];
+        u_mid = (c0 + c4 - 1) >> 1;
+        u_mid_b = u_mid;
+        u_left = (c0 + u_mid_b - 1) >> 1;
+        u_left_b = u_left;
+        c1 = arg0[1];
+        c9 = arg0[9];
+        v_mid = (c1 + c9 - 1) >> 1;
+        v_mid_b = v_mid;
+
+        ((HwTile *)((u8 *)D_80110078 + off0))->u0 = arg0[0];
+        ((HwTile *)((u8 *)D_80110078 + off0))->v0 = arg0[1];
+        ((HwTile *)((u8 *)D_80110078 + off0))->u1 = u_left_b;
+        ((HwTile *)((u8 *)D_80110078 + off0))->v1 = arg0[1];
+        ((HwTile *)((u8 *)D_80110078 + off0))->u2 = arg0[0];
+        ((HwTile *)((u8 *)D_80110078 + off0))->v2 = v_mid_b;
+        ((HwTile *)((u8 *)D_80110078 + off0))->u3 = u_left_b;
+        ((HwTile *)((u8 *)D_80110078 + off0))->v3 = v_mid_b;
+        ((HwTile *)((u8 *)D_80110078 + off0))->clut = *(u16 *)&arg0[2];
+        ((HwTile *)((u8 *)D_80110078 + off0))->tpage = *(u16 *)&arg0[6];
+    }
+
+    base = idx + 1;
+    u_left += 1;
+    u_mid += 1;
+    D_80110078[base].u0 = u_left;
+    D_80110078[base].v0 = arg0[1];
+    D_80110078[base].u1 = u_mid_b;
+    D_80110078[base].v1 = arg0[1];
+    D_80110078[base].u2 = u_left;
+    D_80110078[base].v2 = v_mid_b;
+    D_80110078[base].u3 = u_mid_b;
+    D_80110078[base].v3 = v_mid_b;
+    D_80110078[base].clut = *(u16 *)&arg0[2];
+    D_80110078[base].tpage = *(u16 *)&arg0[6];
+
+    u_right = (c4 + u_mid_b - 1) >> 1;
+    u_right_b = u_right;
+    base = idx + 2;
+    D_80110078[base].u0 = u_mid;
+    D_80110078[base].v0 = arg0[1];
+    D_80110078[base].u1 = u_right_b;
+    D_80110078[base].v1 = arg0[1];
+    u_right += 1;
+    D_80110078[base].u2 = u_mid;
+    D_80110078[base].v2 = v_mid_b;
+    D_80110078[base].u3 = u_right_b;
+    D_80110078[base].v3 = v_mid_b;
+    D_80110078[base].clut = *(u16 *)&arg0[2];
+    D_80110078[base].tpage = *(u16 *)&arg0[6];
+
+    base = idx + 3;
+    D_80110078[base].u0 = u_right;
+    D_80110078[base].v0 = arg0[1];
+    D_80110078[base].u1 = arg0[4];
+    D_80110078[base].v1 = arg0[1];
+    D_80110078[base].u2 = u_right;
+    D_80110078[base].v2 = v_mid_b;
+    D_80110078[base].u3 = arg0[4];
+    D_80110078[base].v3 = v_mid_b;
+    D_80110078[base].clut = *(u16 *)&arg0[2];
+    D_80110078[base].tpage = *(u16 *)&arg0[6];
+
+    v_mid += 1;
+    base = idx + 4;
+    {
+        gte_reg_a2(off4);
+        s32 tp4;
+        off4 = base << 4;
+        ((HwTile *)((u8 *)D_80110078 + off4))->u0 = arg0[0];
+        ((HwTile *)((u8 *)D_80110078 + off4))->v0 = v_mid;
+        ((HwTile *)((u8 *)D_80110078 + off4))->u1 = u_left_b;
+        ((HwTile *)((u8 *)D_80110078 + off4))->v1 = v_mid;
+        ((HwTile *)((u8 *)D_80110078 + off4))->u2 = arg0[0];
+        ((HwTile *)((u8 *)D_80110078 + off4))->v2 = arg0[9];
+        ((HwTile *)((u8 *)D_80110078 + off4))->u3 = u_left_b;
+        ((HwTile *)((u8 *)D_80110078 + off4))->v3 = arg0[9];
+        ((HwTile *)((u8 *)D_80110078 + off4))->clut = *(u16 *)&arg0[2];
+        base = idx + 5;
+        tp4 = *(u16 *)&arg0[6];
+        D_80110078[base].u0 = u_left;
+        D_80110078[base].v0 = v_mid;
+        D_80110078[base].u1 = u_mid_b;
+        D_80110078[base].v1 = v_mid;
+        D_80110078[base].u2 = u_left;
+        ((HwTile *)((u8 *)D_80110078 + off4))->tpage = tp4;
+    }
+    D_80110078[base].v2 = arg0[9];
+    D_80110078[base].u3 = u_mid_b;
+    D_80110078[base].v3 = arg0[9];
+    D_80110078[base].clut = *(u16 *)&arg0[2];
+    D_80110078[base].tpage = *(u16 *)&arg0[6];
+
+    base = idx + 6;
+    D_80110078[base].u0 = u_mid;
+    D_80110078[base].v0 = v_mid;
+    D_80110078[base].u1 = u_right_b;
+    D_80110078[base].v1 = v_mid;
+    D_80110078[base].u2 = u_mid;
+    D_80110078[base].v2 = arg0[9];
+    D_80110078[base].u3 = u_right_b;
+    D_80110078[base].v3 = arg0[9];
+    D_80110078[base].clut = *(u16 *)&arg0[2];
+    D_80110078[base].tpage = *(u16 *)&arg0[6];
+
+    base = idx + 7;
+    D_80110078[base].u0 = u_right;
+    D_80110078[base].v0 = v_mid;
+    D_80110078[base].u1 = arg0[4];
+    D_80110078[base].v1 = v_mid;
+    D_80110078[base].u2 = u_right;
+    D_80110078[base].v2 = arg0[9];
+    D_80110078[base].u3 = arg0[4];
+    D_80110078[base].v3 = arg0[9];
+    D_80110078[base].clut = *(u16 *)&arg0[2];
+    D_80110078[base].tpage = *(u16 *)&arg0[6];
+}
 
 void func_800A59D8(u8 *arg0, s32 arg1) {
     u32 mid;

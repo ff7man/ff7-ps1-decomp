@@ -522,7 +522,7 @@ extern s32 D_800BE544;
 extern s32 D_800BE548;
 extern M2C_UNK func_8003A08C();
 typedef struct { u8 pad0[6]; s16 n; u8 pad8[4]; s32 fC; u8 *p10; u8 pad14[8]; s16 f1C; } HwMdlB;
-M2C_UNK func_800A535C(u8 *, M2C_UNK);
+void func_800A535C(u8 *arg0, s32 arg1);
 extern u16 D_800BC684;
 extern u16 D_800BC686;
 extern u16 D_800BC688;
@@ -767,5 +767,7 @@ extern struct { s16 v; u8 pad[0x142]; } D_800BE56A[];
 extern struct { s16 v; u8 pad[0x142]; } D_800BE56C[];
 extern struct { s32 v; u8 pad[0x140]; } D_800BE594[];
 extern struct { s32 v; u8 pad[0x140]; } D_800BE598[];
+typedef struct { u8 u0; u8 v0; u16 clut; u8 u1; u8 v1; u16 tpage; u8 u2; u8 v2; u16 padA; u8 u3; u8 v3; u16 padE; } HwTile;
+extern HwTile D_80110078[];
 
 #endif /* HIGHWAY_DECLS_H */
