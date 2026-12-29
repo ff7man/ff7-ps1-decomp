@@ -1144,7 +1144,76 @@ void func_801B4B88(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_kujata/nonmatchings/text", func_801B4D10);
+void func_801B4D10(void) {
+    MgSVec pts[150];
+    MgSVec *out;
+    MgSVec *nrm;
+    KjPart *e;
+    s32 i;
+    s32 tmp;
+    s32 ioff;
+    u16 *uv;
+    MgSVec *vtx;
+    s32 j;
+    u16 *src;
+    s32 k;
+    u16 *p;
+    u8 lf;
+    s32 f8v;
+
+    D_801F04B4 = 0;
+    D_801F04B6 = -0x258;
+    D_801F04B8 = 0;
+    D_801F04BA = 0x258;
+    D_801F04BC = -0x3E8;
+    D_801F04BE = -0x1F4;
+    D_801F04C0 = 0;
+    D_801F04C2 = -0x1F4;
+    D_801F04F4 = (s32)D_801B92A0;
+    vtx = (MgSVec *)D_801F04F4;
+    D_801F04F0 = (s32)(vtx + 0x118);
+    out = (MgSVec *)D_801F04F0;
+    D_801F04F8 = (s32)(vtx + 0x460);
+    uv = (u16 *)D_801F04F8;
+    e = D_801F0510;
+    nrm = (MgSVec *)D_801F04EC;
+    i = 0;
+    if (D_801F0090 > 0) {
+        ioff = 0;
+        do {
+            if (e->mode != 0) {
+                j = 0;
+                src = D_801F01BC;
+                do {
+                    vtx->vx = *(u16 *)&e->padC[0] + (func_80039A74(e->f8) * e->f4 >> 12) + (func_80039A74(e->fA) * e->f4 >> 12);
+                    vtx->vy = *(u16 *)&e->padC[2];
+                    f8v = func_80039B40(e->f8);
+                    tmp = f8v & 1;
+                    tmp &= 1;
+                    vtx->vz = *(u16 *)&e->padC[4] + (f8v * e->f4 >> 12) + (func_80039B40(e->fA) * e->f4 >> 12) + (tmp >> 1);
+                    out->vx = nrm->vx + ((vtx->vx * 0x4000) >> 16);
+                    out->vy = nrm->vy + ((vtx->vy * 0x4000) >> 16);
+                    out->vz = nrm->vz + ((vtx->vz * 0x4000) >> 16);
+                    k = 0;
+                    lf = *(u8 *)((u8 *)&D_801F0510[0].life + ioff);
+                    p = src;
+                    do {
+                        *uv++ = (((lf & 3) * 0x40) | ((lf & 4) * 0x1000)) + *p++;
+                        k++;
+                    } while (k < 3);
+                    vtx++;
+                    out++;
+                    nrm++;
+                    src += 3;
+                    j++;
+                } while (j < 2);
+            }
+            e++;
+            ioff += sizeof(KjPart);
+            i++;
+        } while (i < D_801F0090);
+    }
+}
 
 void func_801B500C(void) {
     MgTask *p;

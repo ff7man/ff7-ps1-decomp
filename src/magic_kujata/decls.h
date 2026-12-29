@@ -256,5 +256,15 @@ extern s16 D_800F5B74;
 extern s32 D_801F037C;
 extern s32 *D_801F0384;
 extern s32 D_801F026C;
+extern s16 D_801B92A0[];
+extern u16 D_801F01BC[];
+extern s16 D_801F04B4;
+extern s16 D_801F04B6;
+extern s16 D_801F04B8;
+extern s16 D_801F04BA;
+extern s16 D_801F04BC;
+extern s16 D_801F04BE;
+extern s16 D_801F04C0;
+extern s16 D_801F04C2;
 
 #endif /* MAGIC_KUJATA_DECLS_H */
