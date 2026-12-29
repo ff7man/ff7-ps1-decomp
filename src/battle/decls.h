@@ -200,7 +200,7 @@ void func_800B8360(s32 arg0);
 extern u8 *D_80163C74;
 void func_800D4484(s32 arg0, s32 arg1);
 void func_800B3DBC(void);
-M2C_UNK func_800B4794();
+void func_800B4794(void);
 extern u8 D_80151909;
 extern u16 D_80163614;
 void func_800AD088(void *arg0);
@@ -2087,5 +2087,10 @@ extern u8 D_8009D2FA;
 extern u8 D_8009D2FB;
 void func_80028E00();
 typedef struct { s16 x; s16 y; s16 w; s16 h; } BtlRect16;
+typedef struct { s32 pad[2]; s32 f8; } BtlHdr;
+extern u8 D_800F9980;
+extern BtlS6 D_800E8E84[][3];
+extern BtlS6 D_800E8F28[][2];
+extern s16 D_800E8FCC[][2];
 
 #endif /* BATTLE_DECLS_H */
