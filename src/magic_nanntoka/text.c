@@ -66,7 +66,74 @@ void func_801B008C(arg0) {
     D_801DBEF0 = q + 4;
 }
 
-INCLUDE_ASM("../asm/us/magic_nanntoka/nonmatchings/text", func_801B0240);
+void func_801B0240(void) {
+    s32 sp10;
+    s32 sp14;
+    s32 sp18;
+    s32 tpage;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 r;
+    s32 tmp;
+    s32 mod;
+    s32 half;
+
+    tpage = func_8004656C(2, 0, 0x300, 0) << 16;
+    sp18 = func_8003B66C() * 4;
+    func_8003B64C(&sp10, &sp14);
+
+    for (i = 0; i < 21; i++) {
+        for (j = 0; j < 40; j++) {
+            D_801DBEF8[i][j].z = sp18;
+            D_801DBEF8[i][j].x = j * 8 - (s16)(sp10 - 4);
+            D_801DBEF8[i][j].y = i * 8 - (s16)(sp14 - 4);
+            D_801DBEF8[i][j].idx = func_80042DA8() % 15;
+            r = func_80042DA8();
+            D_801DBEF8[i][j].vy = (i - 24) * 2 - (r & 3);
+            r %= 5;
+            D_801DBEF8[i][j].vz = -(((32 - i) << 1) * r);
+            D_801DBEF8[i][j].vx = (j - 20) * 2 - ((j - 20) >> 1);
+            D_801DBEF8[i][j].t0 = (i << 11) | (j * 8);
+            D_801DBEF8[i][j].t1 = (D_801DBEF8[i][j].t0 + 8) | tpage;
+        }
+    }
+
+    for (i = 0, tmp = 0x15; i < 7; i++, tmp++) {
+        for (j = 30, tpage = 0; j < 40; j++, tpage++) {
+            D_801DBEF8[i][j].t0 = (tmp << 11) | (tpage * 8);
+            D_801DBEF8[i][j].t1 &= 0xFFFF0000;
+            D_801DBEF8[i][j].t1 |= D_801DBEF8[i][j].t0 + 8;
+        }
+    }
+
+    for (i = 7, tmp = 0x15; i < 14; i++, tmp++) {
+        for (j = 30, tpage = 10; j < 40; j++, tpage++) {
+            D_801DBEF8[i][j].t0 = (tmp << 11) | (tpage * 8);
+            D_801DBEF8[i][j].t1 &= 0xFFFF0000;
+            D_801DBEF8[i][j].t1 |= D_801DBEF8[i][j].t0 + 8;
+        }
+    }
+
+    for (i = 14, tmp = 0x15; i < 21; i++, tmp++) {
+        for (j = 30, tpage = 20; j < 40; j++, tpage++) {
+            D_801DBEF8[i][j].t0 = (tmp << 11) | (tpage * 8);
+            D_801DBEF8[i][j].t1 &= 0xFFFF0000;
+            D_801DBEF8[i][j].t1 |= D_801DBEF8[i][j].t0 + 8;
+        }
+    }
+
+    for (i = 0, mod = 0x90, half = 0x48, k = 0; i < 15; i++, mod += 0x60, half += 0x30, k += 8) {
+        ((MgSVec *)(k + D_801E0DB8))->vx = ((MgSVec *)(k + D_801E0DB8))->vy = ((MgSVec *)(k + D_801E0DB8))->vz = 0;
+        r = func_80042DA8();
+        tmp = r;
+        *(s16 *)(D_801E0E30 + k) = tmp % mod - half;
+        r = func_80042DA8();
+        *(s16 *)(D_801E0E32 + k) = r % mod - half;
+        r = func_80042DA8();
+        *(s16 *)(D_801E0E34 + k) = r % mod - half;
+    }
+}
 
 void func_801B079C(NnCtx2 *arg0) {
     NnPolyFT4 *var_t1;

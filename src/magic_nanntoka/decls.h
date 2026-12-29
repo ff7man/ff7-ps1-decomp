@@ -14,7 +14,7 @@ extern s16 D_8015169C;
 extern MgTask D_80162978[];
 void func_801B2114(void);
 s32 func_800BBEAC(void (*)());
-void func_801B0240();
+void func_801B0240(void);
 void func_801B14B8(void);
 void func_801B1D48(void);
 M2C_UNK func_800D2980(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -77,5 +77,8 @@ extern u8 D_801E0E30[];
 extern u8 D_801E0E32[];
 extern u8 D_801E0E34[];
 void func_801B079C(NnCtx2 *arg0);
+s32 func_8004656C(s32, s32, s32, s32);
+s32 func_8003B66C(void);
+void func_8003B64C(s32 *, s32 *);
 
 #endif /* MAGIC_NANNTOKA_DECLS_H */
