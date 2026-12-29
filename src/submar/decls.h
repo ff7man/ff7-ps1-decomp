@@ -404,5 +404,15 @@ extern s16 D_800AE958;
 extern s16 D_800AE95A;
 extern s16 D_800AE95C;
 extern u16 D_800B5F5A[];
+void func_800A76C8(void);
+extern s32 D_800AE970;
+extern u16 D_800AE904;
+extern u16 D_800AE906;
+extern u16 D_800AE908;
+extern u16 D_800AE6F0[];
+extern u16 D_800AE734[];
+extern u16 D_800AE778[];
+extern u16 D_800AE7BC[];
+typedef struct { s32 x; s32 y; s32 z; u8 padC[8]; s16 v14; s16 v16; u8 pad18[0x1C]; s16 a34; s16 a36; s16 a38; u8 pad3A[0x12]; s16 v4C; s16 v4E; u8 pad50[0xE]; s16 v5E; u8 pad60[0xC]; s32 cam_idx; u8 pad70[0x20]; s32 tile_idx; u8 pad94[4]; s32 f98; u8 pad9C[0x10]; s32 fAC; } SubCtrlD0;
 
 #endif /* SUBMAR_DECLS_H */
