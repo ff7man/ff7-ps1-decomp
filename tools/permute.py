@@ -16,6 +16,7 @@ that matches, its function replaces the one in WORK.c (written to
 WORK.permuted.c) for `tools/work.py diff/put`.
 """
 import argparse
+import json
 import os
 import re
 import shutil
@@ -27,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auto_decomp as ad  # noqa: E402
+import match  # noqa: E402
 import psyq  # noqa: E402
 import work  # noqa: E402
 
@@ -71,6 +73,28 @@ def sfield_structs(text, tag):
         out.append(f'(((({seen[key]} *)({expr}))->v))')
         i = j + 1
     return ''.join(out), defs
+
+
+def rename_clean_new_vars(function):
+    """Rename clean initialized perm_temp_for_expr locals (new_var, new_var2, ...)
+    to tmp, tmp2, ... when they are not volatile and not already used."""
+    names = sorted(set(re.findall(r'\bnew_var\d*\b', function)),
+                   key=lambda s: (len(s), s))
+    if not names:
+        return function
+    used = set(re.findall(r'\b[A-Za-z_]\w*\b', function))
+    idx = 0
+    for name in names:
+        if re.search(rf'\bvolatile\b[^\n;]*\b{re.escape(name)}\b', function):
+            continue
+        while True:
+            cand = 'tmp' if idx == 0 else f'tmp{idx + 1}'
+            idx += 1
+            if cand not in used:
+                used.add(cand)
+                break
+        function = re.sub(rf'\b{re.escape(name)}\b', cand, function)
+    return function
 
 
 def stop_tree(proc):
@@ -154,12 +178,43 @@ def main():
     python = Path(sys.executable).as_posix()
     cc = (ROOT / 'tools' / 'permute_cc.py').as_posix()
     like = src.as_posix()
+    # Precompute symbols, original words, and rodata placement once so permute_cc.py
+    # never spawns nm or scans asm/ on every candidate iteration.
+    address, want = match.original(args.name, args.target)
+    rodata_orig = match.rodata_address(args.name, args.target)
+    rodata_pad = match.rodata_pad(like, rodata_orig)
+    rodata_addr = None if rodata_orig is None else rodata_orig - rodata_pad
+    meta = {
+        'address': address,
+        'want': want,
+        'rodata_addr': rodata_addr,
+        'rodata_pad': rodata_pad,
+        'symbols': match.symbols(args.target),
+    }
+    meta_path = out / 'meta.json'
+    meta_path.write_text(json.dumps(meta), encoding='utf-8')
     subprocess.run([sys.executable, cc, '-', str(out / 'target.o'), args.name, args.target, like], check=True)
     (out / 'compile.sh').write_text(
-        f'#!/bin/sh\n"{python}" "{cc}" "$1" "$3" {args.name} {args.target} "{like}"\n', encoding='utf-8', newline='\n')
+        f'#!/bin/sh\n"{python}" "{cc}" "$1" "$3" {args.name} {args.target} "{like}" "{meta_path.as_posix()}"\n',
+        encoding='utf-8', newline='\n')
     (out / 'settings.toml').write_text(
         f'func_name = "{args.name}"\ncompiler_type = "gcc"\n'
-        f'objdump_command = "{Path(psyq.PREFIX).as_posix()}objdump -drz -m mips:3000"\n', encoding='utf-8')
+        f'objdump_command = "{Path(psyq.PREFIX).as_posix()}objdump -drz -m mips:3000"\n\n'
+        '[weight_overrides]\n'
+        'perm_inline = 0\n'
+        'perm_var_cond_block = 0\n'
+        'perm_pad_var_decl = 0\n'
+        'perm_alias_array = 0\n'
+        'perm_refer_to_var = 0\n'
+        'perm_float_literal = 0\n'
+        'perm_commutative = 25\n'
+        'perm_Empty_stmt = 0\n'
+        'perm_empty_stmt = 15\n'
+        'perm_sameline = 10\n'
+        'perm_chain_assignment = 15\n'
+        'perm_reorder_stmts = 20\n'
+        'perm_reorder_decls = 20\n',
+        encoding='utf-8')
     print(f'permuting {args.name} in {out} for {args.minutes} minutes', flush=True)
     # The permuter preprocesses base.c again with a `cpp` from PATH: GCC 2.6.3's.
     run_env = dict(os.environ, TMPDIR=tempfile.gettempdir(),
@@ -189,6 +244,7 @@ def main():
     function = re.sub(r'\(?([^\s()=;{}]+(?:\s*->\s*[^\s()=;{}]+|\.[A-Za-z_]\w*|\[[^\[\]]+\])*)\)?\s*=\s*__perm_(gte_(?:stopz_r|stotz_r))\(\)\)?', r'\2(\1)', function)
     function = re.sub(r'__perm_(gte_adv18_c)\(&\s*\(?([^(),]+)\)?,\s*&\s*\(?([^(),]+)\)?\)', r'\1(\2, \3)', function)
     function = function.replace('__perm_gte_', 'gte_')
+    function = rename_clean_new_vars(function)
     decls, _ = work.split_work(args.work.read_text(encoding='utf-8'), args.name)
     result = args.work.with_suffix('.permuted.c')
     lines = ['#include "common.h"', f'#include "{args.target}/decls.h"', ''] + defs + decls + ['', function.rstrip()]
