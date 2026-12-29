@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gte.h"
 #include "condor/decls.h"
 
 void func_800A037C(s32 arg0, s32 arg1) {
@@ -6550,7 +6551,301 @@ void func_800B0404(CondorEnt *arg0, CondorAct3 *e) {
     }
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800B0604);
+s16 func_800B0604(void *arg0, s32 arg1) {
+    s16 sp10[2];
+    s32 base0;
+    CondorObj *temp_s3;
+    CondorObj *var_a0;
+    s16 temp_v0_3;
+    s16 var_a0_4;
+    s32 temp_a0;
+    s32 temp_a1;
+    s32 temp_a2;
+    s32 temp_s0_2;
+    s32 temp_s0_3;
+    s32 temp_s1;
+    s32 temp_s1_2;
+    s32 temp_s2_2;
+    s32 temp_s2_4;
+    s32 temp_s4;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v1_3;
+    s32 var_a0_2;
+    s32 var_a1;
+    s32 var_a2;
+    s32 var_s5;
+    s32 var_v0_4;
+    s32 var_v1;
+    s32 var_v1_3;
+    u16 temp_s2;
+    u16 temp_s2_3;
+    u16 var_v1_2;
+    s32 temp_a0_3;
+    u8 temp_s0;
+    s32 var_a0_3;
+    u16 w34;
+    u8 b12;
+    s32 cx;
+    s32 dx;
+    s32 dy;
+    u16 x58;
+    u16 y5a;
+    s32 k2;
+    s32 u0;
+    s32 u1;
+
+    var_a0 = D_800BFB80;
+    var_v1 = 0x28;
+loop_1:
+    var_s5 = var_v1;
+    if (var_a0->flags != 0) {
+        gte_copyn(var_v1, var_v1);
+        var_v1++;
+        var_a0++;
+        if (var_v1 >= 0x45) {
+            var_s5 = 0xFFFF;
+        } else {
+            goto loop_1;
+        }
+    }
+    temp_a2 = var_s5 & 0xFFFF;
+    if (temp_a2 != 0xFFFF) {
+        temp_s4 = (s16) arg1 < 2;
+        var_a0_2 = arg1;
+        if (temp_s4 != 0) {
+            var_a0_2 = 0x18;
+        }
+        do {
+            gte_clob_v1();
+        } while (0);
+        D_800BE8BC->b0 = (u8) var_a0_2;
+        D_800BE8BC->b3 = D_800BE8BC->h4 = 0;
+        temp_s3 = &D_800BE8C0[temp_a2];
+        D_800BE8BC->b1 = D_800BE8BC->b2 = 0;
+        sp10[0] = (s16) D_800BE8BC->b1;
+        sp10[1] = (s16) D_800BE8BC->b2;
+        func_800AC72C(temp_s3, D_800BE8BC, temp_a2, sp10);
+        M2C_FIELD(temp_s3, u16 *, 0x48) = (u16) M2C_FIELD(arg0, u16 *, 0x48);
+        M2C_FIELD(temp_s3, u16 *, 0x4A) = (u16) M2C_FIELD(arg0, u16 *, 0x4A);
+        M2C_FIELD(temp_s3, u16 *, 0x4C) = (u16) M2C_FIELD(arg0, u16 *, 0x4C);
+        M2C_FIELD(temp_s3, u16 *, 0x50) = (u16) M2C_FIELD(arg0, u16 *, 0x50);
+        M2C_FIELD(temp_s3, u16 *, 0x52) = (u16) M2C_FIELD(arg0, u16 *, 0x52);
+        M2C_FIELD(temp_s3, u16 *, 0x54) = (u16) M2C_FIELD(arg0, u16 *, 0x54);
+        w34 = M2C_FIELD(arg0, u16 *, 0x34);
+        M2C_FIELD(temp_s3, s16 *, 0x4C) -= 0x14;
+        M2C_FIELD(temp_s3, u16 *, 0x34) = w34;
+        M2C_FIELD(temp_s3, s16 *, 0x54) -= 0x14;
+        b12 = M2C_FIELD(arg0, u8 *, 0x12);
+        M2C_FIELD(temp_s3, s16 *, 0x18) = 1;
+        M2C_FIELD(temp_s3, s16 *, 0x1A) = 1;
+        temp_s3->pad[0x10] = b12;
+        temp_s3->pad[0x41] = M2C_FIELD(arg0, u8 *, 6);
+        if ((s16) arg1 < 0x19) {
+            if (temp_s4 != 0) {
+                temp_s3->pad[0x29] = (u8) arg1;
+                temp_s3->pad[0xE] = M2C_FIELD(arg0, u8 *, 0x10);
+                temp_s3->pad[0x41] = M2C_FIELD(arg0, u8 *, 0x43);
+            } else {
+                temp_s3->pad[0xE] = M2C_FIELD(arg0, u8 *, 0x14);
+            }
+            func_800B0404((CondorEnt *) arg0, (CondorAct3 *) temp_s3);
+            u0 = M2C_FIELD(temp_s3, u16 *, 0x30);
+            gte_copy(u0, u0);
+            u1 = M2C_FIELD(temp_s3, u16 *, 0x32);
+            gte_copy(u1, u1);
+            gte_use10(u0);
+            base0 = 0x80180000;
+            gte_clob_a0();
+            gte_copy(base0, base0);
+            var_v1_2 = *(u16 *)(((u0 + u1) & 0xFFFF) + base0);
+            gte_clob_v0();
+            temp_a0 = var_v1_2 & 0xFFFF;
+            if (temp_a0 == 0xFFFF) {
+                temp_s3->pad[0x2A] = 0xFF;
+                func_800ABE54(temp_s3);
+            } else {
+                if (temp_a0 == 0xFFFE) {
+                    M2C_FIELD(temp_s3, u16 *, 0x32) = 0;
+                    var_v1_2 = *(u16 *)(M2C_FIELD(temp_s3, u16 *, 0x30) + base0);
+                }
+                temp_a1 = var_v1_2 & 0x80;
+                var_a0_3 = var_v1_2 & 0xFF;
+                if (temp_a1 != 0) {
+                    var_a0_3 = 0;
+                }
+                temp_s3->pad[0x29] = var_a0_3;
+                temp_s3->pad[0x2A] = (u8) (var_v1_2 >> 8);
+                if (temp_a1 == 0) {
+                    func_800ABE54(temp_s3);
+                }
+                M2C_FIELD(temp_s3, u16 *, 0x32) = (u16) (M2C_FIELD(temp_s3, u16 *, 0x32) + 2);
+            }
+        }
+        temp_s3->pad[0xF] = temp_s3->pad[0xE];
+        temp_a0_3 = temp_s3->pad[0x29];
+        gte_clob_a0();
+        if (temp_a0_3 < 4) {
+            if (temp_a0_3 >= 2) {
+                temp_s2 = M2C_FIELD(temp_s3, u16 *, 0x34);
+                temp_s0 = M2C_FIELD(arg0, u8 *, 0x14);
+                temp_s1 = temp_s2 & 0x3FF;
+                temp_s1_2 = (s32) (func_80039A74(temp_s1) * (s16)temp_s0) >> 0xC;
+                temp_s2_2 = temp_s2 & 0xC00;
+                var_v1_3 = (s32) (func_80039B40(temp_s1) * (s16)temp_s0) >> 0xC;
+                switch (temp_s2_2) {
+                case 0x0:
+                    D_8012C544 = -temp_s1_2;
+                    goto block_46;
+                case 0x400:
+                    D_8012C544 = -var_v1_3;
+                    D_8012C548 = -temp_s1_2;
+                    break;
+                case 0x800:
+                    D_8012C544 = temp_s1_2;
+                    D_8012C548 = -var_v1_3;
+                    break;
+                case 0xC00:
+                    D_8012C544 = var_v1_3;
+                    D_8012C548 = temp_s1_2;
+                    break;
+                default:
+                    D_8012C544 = temp_s1_2;
+                    goto block_46;
+                }
+            } else {
+                goto else_rot;
+            }
+        } else {
+else_rot:
+            {
+            s32 c100 = 0x64;
+            temp_s2_3 = M2C_FIELD(temp_s3, u16 *, 0x34);
+            temp_s0_2 = temp_s2_3 & 0x3FF;
+            temp_s0_3 = (s32) (func_80039A74(temp_s0_2) * c100) >> 0xC;
+            temp_s2_4 = temp_s2_3 & 0xC00;
+            var_v1_3 = (s32) (func_80039B40(temp_s0_2) * c100) >> 0xC;
+            }
+            switch (temp_s2_4) {
+            case 0x0:
+                D_8012C544 = -temp_s0_3;
+                goto block_46;
+            case 0x400:
+                D_8012C544 = -var_v1_3;
+                D_8012C548 = -temp_s0_3;
+                break;
+            case 0x800:
+                D_8012C544 = temp_s0_3;
+                D_8012C548 = -var_v1_3;
+                break;
+            case 0xC00:
+                D_8012C544 = var_v1_3;
+                D_8012C548 = temp_s0_3;
+                break;
+            default:
+                D_8012C544 = temp_s0_3;
+block_46:
+                D_8012C548 = var_v1_3;
+                break;
+            }
+        }
+        M2C_FIELD(temp_s3, u16 *, 0x26) = M2C_FIELD(temp_s3, u16 *, 0x48) + D_8012C544;
+        cx = (s16)M2C_FIELD(temp_s3, u16 *, 0x48);
+        do {
+            M2C_FIELD(temp_s3, u16 *, 0x28) = M2C_FIELD(temp_s3, u16 *, 0x4A) + D_8012C548;
+            dx = M2C_FIELD(temp_s3, u16 *, 0x26);
+            dx -= cx;
+            cx = (s16)M2C_FIELD(temp_s3, u16 *, 0x4A);
+        } while (0);
+        dy = M2C_FIELD(temp_s3, u16 *, 0x28);
+        dy -= cx;
+        D_8012C560 = 0;
+        D_8012C55C = 0;
+        D_8012C568 = 0;
+        D_8012C564 = 0;
+        D_8012C554 = dx;
+        if (dx < 0) {
+            D_8012C564 = 1;
+            D_8012C554 = -dx;
+        }
+        D_8012C558 = dy;
+        if (dy < 0) {
+            D_8012C568 = 1;
+            D_8012C558 = -dy;
+        }
+        if (D_8012C554 >= D_8012C558) {
+            D_8012C544 = 0x100;
+            temp_v0 = D_8012C558 << 8;
+            if (temp_v0 == 0) {
+                D_8012C548 = 1;
+            } else {
+                D_8012C548 = temp_v0 / D_8012C554;
+            }
+            if (((CdW *)&D_8012C548)->v == 0) {
+                D_8012C548 = 1;
+            }
+        } else {
+            D_8012C548 = 0x100;
+            temp_v0_2 = D_8012C554 << 8;
+            if (temp_v0_2 == 0) {
+                D_8012C544 = 1;
+            } else {
+                D_8012C544 = temp_v0_2 / D_8012C558;
+            }
+            if (((CdW *)&D_8012C544)->v == 0) {
+                D_8012C544 = 1;
+            }
+        }
+        if (D_8012C564 != 0) {
+            D_8012C544 = -D_8012C544;
+        }
+        if (D_8012C568 != 0) {
+            D_8012C548 = -D_8012C548;
+        }
+        x58 = D_8012C544;
+        y5a = D_8012C548;
+        k2 = temp_s3->pad[0x29];
+        M2C_FIELD(temp_s3, u16 *, 0x58) = x58;
+        M2C_FIELD(temp_s3, u16 *, 0x5A) = y5a;
+        if (k2 < 4) {
+            if (k2 >= 2) {
+                if ((s16) M2C_FIELD(temp_s3, u16 *, 0x58) == 0x100) {
+                    u0 = M2C_FIELD(temp_s3, u16 *, 0x48);
+                    gte_copy(u0, u0);
+                    u1 = M2C_FIELD(temp_s3, u16 *, 0x26);
+                    gte_use10(u0);
+                    var_v0_4 = u0 - u1;
+                } else {
+                    u0 = M2C_FIELD(temp_s3, u16 *, 0x4A);
+                    gte_copy(u0, u0);
+                    u1 = M2C_FIELD(temp_s3, u16 *, 0x28);
+                    gte_use10(u0);
+                    var_v0_4 = u0 - u1;
+                }
+                var_a2 = var_v0_4;
+                var_a1 = 0;
+                if ((s16) var_a2 < 0) {
+                    var_a2 = -var_a2;
+                }
+                temp_v1_3 = ((s16) var_a2) / 2;
+                gte_clob_a0();
+                gte_clob_a3();
+                gte_use10(var_a1);
+                var_a0_4 = 0;
+                if (temp_v1_3 > 0) {
+                    do {
+                        temp_v0_3 = var_a0_4 + 1;
+                        var_a0_4 = temp_v0_3;
+                        var_a1 += 0x14;
+                    } while (temp_v0_3 < temp_v1_3);
+                }
+                M2C_FIELD(temp_s3, s16 *, 0xE) = (s16) (((s32) (var_a2 << 0x10) >> 0xF) - var_a1);
+            }
+        }
+        return (s16) var_s5;
+    }
+    return -1;
+}
 
 static inline void CondorRotStep(s32 arg0, s32 arg1) {
     s32 ang;
