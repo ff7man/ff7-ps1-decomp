@@ -1064,7 +1064,144 @@ void func_801B2F38(void) {
     func_801B1BE4(&m, &D_801EDE4C);
 }
 
-INCLUDE_ASM("../asm/us/magic_alex/nonmatchings/text", func_801B2FC8);
+void func_801B2FC8(void)
+{
+  MgTask *task;
+  s32 step;
+  s32 i;
+  s32 j;
+  s32 next_j;
+  s32 k;
+  s32 row_off;
+  s32 y0;
+  s32 y1;
+  s32 x0;
+  s32 x1;
+  s32 y_hi;
+  void *seg;
+  void *p_seg;
+  s32 pad[6];
+  task = &D_80162978[D_8015169C];
+  step = task->unk2;
+  if (step == 0)
+  {
+    if (D_80062D98 == 0)
+    {
+      func_801B2F38();
+    }
+  }
+  else
+  {
+    step--;
+    if (step < 0x28)
+    {
+      s32 alpha;
+      if (!(step & 3))
+      {
+        func_801B1E24(&D_801C6DEC, D_801EDE84[step / 4], &D_801EE238);
+      }
+      alpha = ((((step % 4) + 1) << 1) << 11) / 4;
+      func_801B1EB4(&D_801C6DEC, D_801EDE84[step / 4], &D_801EE238, alpha);
+    }
+    else
+    {
+      step -= 0x28;
+      if (step >= 0x3C)
+      {
+        task->unk0 = -1;
+        return;
+      }
+    }
+    func_80044244(((u8 *) (&D_801EFDF0)) + (D_801EDEAC << 10), 0x100);
+    func_8003A63C(&D_801F0610, &D_801EDE64, ((u8 *) D_801EDF90) + 0x20);
+    func_8003B48C(((u8 *) D_801EDF90) + 0x20);
+    func_8003B51C(((u8 *) D_801EDF90) + 0x20);
+    func_8003B69C(0, 0, 0);
+    D_80163C74 = func_801B1F7C(&D_801EDE54, (s32) (((u8 *) (&D_801EFDF0)) + (D_801EDEAC << 10)), 8, (MgPolyT *) D_80163C74);
+    {
+      s32 off = D_801EDEAC << 10;
+      func_800467D0(D_801517C0 + 0x406C, (u32) ((((u8 *) (&D_801EFDF0)) + off) + 0x3FC), ((u8 *) (&D_801EFDF0)) + off);
+    }
+    k = 0;
+    i = 0;
+    y_hi = 0x1000;
+    *((s16 *) (((s8 *) D_801EDF90) + 0xA)) = (*((s16 *) (((s8 *) D_801EDF90) + 0x12)) = (*((s16 *) (((s8 *) D_801EDF90) + 0x1A)) = 0));
+    *((s16 *) (((s8 *) D_801EDF90) + 2)) = 0;
+    do
+    {
+      do
+      {
+        s32 sy0, hy0, sy1, hy1;
+        sy0 = i << 12;
+        hy0 = sy0 >> 1;
+        gte_use(sy0);
+        gte_clob_v1();
+        y0 = ((hy0 * 0x2E88) >> 12) - 0x16E4;
+        sy1 = y_hi + ((u32)y_hi >> 31);
+        hy1 = sy1 >> 1;
+        gte_use(sy1);
+        gte_clob_v1();
+        y1 = ((hy1 * 0x2E88) >> 12) - 0x16E4;
+      }
+      while (0);
+      j = 0;
+      gte_clob_a0();
+      *((s16 *) (((s8 *) D_801EDF90) + 0xC)) = y0;
+      *((s16 *) (((s8 *) D_801EDF90) + 4)) = y0;
+      *((s16 *) (((s8 *) D_801EDF90) + 0x1C)) = y1;
+      *((s16 *) (((s8 *) D_801EDF90) + 0x14)) = y1;
+      do
+      {
+        do
+        {
+          s32 sx0, hx0;
+          sx0 = j << 12;
+          hx0 = sx0 >> 1;
+          gte_use(sx0);
+          gte_clob_v1();
+          gte_clob_a0();
+          x0 = ((hx0 * 0x2C5D) >> 12) - 0x1539;
+        }
+        while (0);
+        next_j = j + 1;
+        x1 = next_j << 12;
+        x1 = (x1 >> 1) * 0x2C5D;
+        x1 = (x1 >> 12) - 0x1539;
+        {
+          u8 *sv = D_801EDF90;
+          row_off = k * 0x18;
+          {
+            s32 off = D_801EDEAC * 0x60;
+            *((s16 *) (sv + 0x18)) = x1;
+            *((s16 *) (sv + 8)) = x1;
+            *((s16 *) (sv + 0x10)) = x0;
+            *((s16 *) (sv + 0)) = x0;
+            seg = ((u8 *) (&D_801EDED0)) + row_off;
+            p_seg = (void *) (off + (-(-((s32) seg))));
+            func_8003BC9C(sv, sv + 8, sv + 0x10, sv + 0x18, ((u8 *) p_seg) + 8, ((u8 *) p_seg) + 0xC, ((u8 *) p_seg) + 0x10, ((u8 *) p_seg) + 0x14, sv + 0x40, sv + 0x44);
+          }
+        }
+        row_off += 0x18;
+        if (!((*((s32 *) (((s8 *) D_801EDF90) + 0x44))) & 0x60000))
+        {
+          func_80046794(D_801517C0 + 0x406C, (void *) ((D_801EDEAC * 0x60) + (-(-((s32) seg)))));
+        }
+        k++;
+        j = next_j;
+      }
+      while (j < 2);
+      i++;
+      y_hi += 0x1000;
+    }
+    while (i < 2);
+    D_801EDEAC ^= 1;
+  }
+  gte_use(task);
+  if (D_80062D98 == 0)
+  {
+    task->unk2 = ((u16) task->unk2) + 1;
+  }
+}
 
 M2C_UNK func_801B3430(void *arg0, s16 arg1, s16 arg2) {
     s32 r;
