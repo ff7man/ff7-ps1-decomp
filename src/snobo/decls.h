@@ -1427,9 +1427,13 @@ typedef struct { s32 z; u16 x; s16 y; u8 pad8[0x38]; SbMat m1; SbMat m2; } SbWor
 void func_800AA7FC(u8 *arg0, SbMat *arg1, SbWork *arg2, s32 arg3);
 typedef struct { s16 f0; u8 pad2[2]; u8 f4; u8 f5; u8 pad6[2]; u8 *unk8; u8 padC[0xC]; s16 *unk18; u8 *unk1C; } SbQ_A212C;
 typedef struct { u8 f0; u8 f1; u8 f2; u8 f3; u8 pad4[0x14]; s32 f18; s32 f1C; s32 f20; s16 f24; s16 f26; u16 f28; u8 pad2A[4]; s16 f2E; s16 f30; s16 f32; s16 f34; s16 f36; SbQ_A212C *f38; u8 *f3C; u8 *f40; u8 pad44[0x40]; SbBlock32 m84; u8 padA4[0xA8]; u8 f14C[0x1C]; u8 f168[0x18]; u8 f180[0xC4]; u8 f244[0x24]; u8 f268[0x18]; u8 f280[0xC4]; u8 f344[0x24]; u8 f368[0x18]; u8 f380[0x1C]; u8 *f39C; u8 *f3A0; } SbScratch_A212C;
-void func_800A2934(void *);
+void func_800A2934(void *arg0_v);
 typedef struct { u8 flag; u8 f01; s16 f02; u16 f04; s16 f06; s16 f08; u8 pad0A[2]; s32 f0C; s32 f10; s16 f14; s16 f16; s16 f18; u8 f1A[4]; u8 f1E[6]; s16 f24; u8 pad26[2]; s32 f28; s32 f2C; s32 f30; u8 pad34[4]; void (*f38)(void *); u8 pad3C[0x10]; SbBlock32 m; u8 pad6C[0x10]; s32 f7C; s32 f80; u8 pad84[6]; u16 f8A; } SbSlotBC;
 typedef struct { u8 pad0[2]; u8 f02; u8 pad3[0x15]; s32 f18; s32 f1C; s32 f20; s16 f24; u8 pad26[0x1E]; SbBlock32 f44; u8 pad64[0x20]; s16 m84[16]; u8 padA4[0x1F8]; s32 f29C[3]; } SbObjBC;
 void func_800BC5BC(SbObjBC *arg0);
+extern s32 D_800BFEE4[];
+extern s32 D_800BFEE8[];
+typedef struct { u32 addr : 24; u32 len : 8; } SbPTag;
+typedef struct { u8 f0; u8 pad1[3]; u16 f4; u8 pad6[6]; s32 fC[2]; s32 cross; u8 pad18[0xE]; s16 f26; u8 pad28[0x14]; u8 *f3C; u8 pad40[0x64]; s32 col[0x3E]; s32 xy[0x40]; u32 z[0x2D]; u32 f350; u8 pad354[0x48]; s32 *ot; s32 *prim; } SbMeshA2;
 
 #endif /* SNOBO_DECLS_H */
