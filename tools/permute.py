@@ -109,8 +109,39 @@ def main():
     path, mine, body, proto = work.standalone(args.work, args.name)
     text = path.read_text(encoding='utf-8')
     text, defs = sfield_structs(text, args.name[-8:])
-    if defs:
-        text = text.replace('#include "common.h"\n', '#include "common.h"\n' + '\n'.join(defs) + '\n', 1)
+    # Stub gte.h macros for pycparser when -DPERMUTER is active (common.h skips gte.h under PERMUTER).
+    gte_h = ROOT / 'include' / 'gte.h'
+    gte_stubs = []
+    if gte_h.exists():
+        out_map = {
+            'gte_cfc2': ('n, v', '((v) = __perm_gte_cfc2(n))', 's32'),
+            'gte_mfc2': ('n, v', '((v) = __perm_gte_mfc2(n))', 's32'),
+            'gte_mfc2n': ('n, v', '((v) = __perm_gte_mfc2n(n))', 's32'),
+            'gte_cfc2n': ('n, v', '((v) = __perm_gte_cfc2n(n))', 's32'),
+            'gte_copy': ('r, x', '((x) = __perm_gte_copy(r))', 's32'),
+            'gte_copyn': ('r, x', '((x) = __perm_gte_copyn(r))', 's32'),
+            'gte_swcopy': ('p, off, v, r, x', '((x) = __perm_gte_swcopy(p, off, v, r))', 's32'),
+            'gte_stopz_r': ('v', '((v) = __perm_gte_stopz_r())', 's32'),
+            'gte_stotz_r': ('v', '((v) = __perm_gte_stotz_r())', 's32'),
+            'gte_adv18_c': ('a, b', '(__perm_gte_adv18_c(&(a), &(b)))', 'void'),
+        }
+        seen_gte = set()
+        for m in re.finditer(r'^#define\s+(gte_\w+)\(([^)]*)\)', gte_h.read_text(encoding='utf-8'), re.M):
+            gname, gargs = m.group(1), m.group(2)
+            if gname in seen_gte:
+                continue
+            seen_gte.add(gname)
+            if gname in out_map:
+                margs, mbody, ret = out_map[gname]
+                gte_stubs.append(f'{ret} __perm_{gname}();')
+                gte_stubs.append(f'#define {gname}({margs}) {mbody}')
+            else:
+                gte_stubs.append(f'void __perm_{gname}();')
+                gte_stubs.append(f'#define {gname}({gargs}) __perm_{gname}({gargs})')
+    text = re.sub(r'^\s*#include\s+"gte\.h"\s*$', '', text, flags=re.M)
+    inject = defs + gte_stubs
+    if inject:
+        text = text.replace('#include "common.h"\n', '#include "common.h"\n' + '\n'.join(inject) + '\n', 1)
     pre = out / 'pre.c'
     pre.write_text(text, encoding='utf-8')
     env = dict(os.environ, TMPDIR=tempfile.gettempdir())
@@ -152,6 +183,12 @@ def main():
     if m is None:
         return
     function = work.body_of_text(found_c[m.start():]) if hasattr(work, 'body_of_text') else found_c[m.start():]
+    # Restore __perm_gte_* stubs back to gte_* macros.
+    function = re.sub(r'\(?([^\s()=;{}]+(?:\s*->\s*[^\s()=;{}]+|\.[A-Za-z_]\w*|\[[^\[\]]+\])*)\)?\s*=\s*__perm_(gte_(?:cfc2n?|mfc2n?|copyn?))\(([^()]*)\)\)?', r'\2(\3, \1)', function)
+    function = re.sub(r'\(?([^\s()=;{}]+(?:\s*->\s*[^\s()=;{}]+|\.[A-Za-z_]\w*|\[[^\[\]]+\])*)\)?\s*=\s*__perm_(gte_swcopy)\(([^()]*)\)\)?', r'\2(\3, \1)', function)
+    function = re.sub(r'\(?([^\s()=;{}]+(?:\s*->\s*[^\s()=;{}]+|\.[A-Za-z_]\w*|\[[^\[\]]+\])*)\)?\s*=\s*__perm_(gte_(?:stopz_r|stotz_r))\(\)\)?', r'\2(\1)', function)
+    function = re.sub(r'__perm_(gte_adv18_c)\(&\s*\(?([^(),]+)\)?,\s*&\s*\(?([^(),]+)\)?\)', r'\1(\2, \3)', function)
+    function = function.replace('__perm_gte_', 'gte_')
     decls, _ = work.split_work(args.work.read_text(encoding='utf-8'), args.name)
     result = args.work.with_suffix('.permuted.c')
     lines = ['#include "common.h"', f'#include "{args.target}/decls.h"', ''] + defs + decls + ['', function.rstrip()]

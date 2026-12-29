@@ -10,6 +10,7 @@ and addresses no longer differ where the code does not. With INPUT.c given
 as `-`, the game's own words for NAME are written instead (target.o).
 """
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -34,16 +35,36 @@ def words_object(words, name, out):
         os.unlink(s)
 
 
+def _restore_gte(src):
+    text = Path(src).read_text(encoding='utf-8')
+    if '__perm_gte_' not in text:
+        return None
+    text = re.sub(r'^(?:void|s32)\s+__perm_gte_\w+\(\);\s*$', '', text, flags=re.M)
+    text = re.sub(r'\(?([^\s()=;{}]+(?:\s*->\s*[^\s()=;{}]+|\.[A-Za-z_]\w*|\[[^\[\]]+\])*)\)?\s*=\s*__perm_(gte_(?:cfc2n?|mfc2n?|copyn?))\(([^()]*)\)\)?', r'\2(\3, \1)', text)
+    text = re.sub(r'\(?([^\s()=;{}]+(?:\s*->\s*[^\s()=;{}]+|\.[A-Za-z_]\w*|\[[^\[\]]+\])*)\)?\s*=\s*__perm_(gte_swcopy)\(([^()]*)\)\)?', r'\2(\3, \1)', text)
+    text = re.sub(r'\(?([^\s()=;{}]+(?:\s*->\s*[^\s()=;{}]+|\.[A-Za-z_]\w*|\[[^\[\]]+\])*)\)?\s*=\s*__perm_(gte_(?:stopz_r|stotz_r))\(\)\)?', r'\2(\1)', text)
+    text = re.sub(r'__perm_(gte_adv18_c)\(&\s*\(?([^(),]+)\)?,\s*&\s*\(?([^(),]+)\)?\)', r'\1(\2, \3)', text)
+    text = text.replace('__perm_gte_', 'gte_')
+    fd, tmp = tempfile.mkstemp(suffix='.c')
+    os.close(fd)
+    Path(tmp).write_text('#include "gte.h"\n' + text, encoding='utf-8')
+    return tmp
+
+
 def main():
     src, out, name, target, like = sys.argv[1:6]
     address, want = match.original(name, target)
     if src == '-':
         words_object(want, name, out)
         return
+    tmp = _restore_gte(src)
     try:
-        (funcs, relocs, _, _), rodata = match.compiled_alone(src, name, target, like)
+        (funcs, relocs, _, _), rodata = match.compiled_alone(tmp or src, name, target, like)
     except psyq.Failed as e:
         sys.exit(str(e)[-2000:])
+    finally:
+        if tmp and os.path.exists(tmp):
+            os.unlink(tmp)
     if name not in funcs:
         sys.exit(f'{name} not compiled')
     try:

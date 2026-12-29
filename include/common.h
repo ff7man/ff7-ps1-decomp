@@ -29,6 +29,8 @@ typedef unsigned long long u64;
 #endif
 
 #include "include_asm.h"
+#ifndef PERMUTER
 #include "gte.h"
+#endif
 
 #endif /* COMMON_H */
