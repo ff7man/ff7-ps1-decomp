@@ -2123,5 +2123,12 @@ extern void (*D_800E7B28[])(void);
 extern u8 D_800F6B85[][8];
 extern u16 D_800F83FC[][0x34];
 extern u16 D_800F83FE[][0x34];
+extern u8 D_800F32CC[];
+extern u8 D_800F32CD[];
+extern u8 D_800F32CE[];
+extern u8 D_800F32D2;
+extern u8 D_800F32D3;
+extern u8 D_800F32D4;
+void func_800285AC();
 
 #endif /* BATTLE_DECLS_H */
