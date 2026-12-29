@@ -2262,7 +2262,122 @@ void func_801B7294(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_tifa/nonmatchings/text", func_801B7574);
+void func_801B7574(void) {
+    MgTask *s6;
+    MgTask *s0;
+    s32 s1;
+    s32 s4;
+    s32 i;
+    s32 t0;
+    s32 t1;
+    s32 t2;
+    s32 t3;
+
+    if (D_80062D98 != 0) {
+        return;
+    }
+    s6 = &D_80162978[D_8015169C];
+    func_800D3994(D_801F3D5C, 1, &D_801F3D68);
+    if (s6->unk2 == 10) {
+        s1 = D_801518F6[D_801F3D5C][0] + 0x32;
+        i = (s16)D_80151A46[D_801F3D5C][0];
+        if (s1 >= 0x641) {
+            s1 = 0x640;
+        }
+        if (s1 < 0x100) {
+            s1 = 0x100;
+        }
+        s6->unkC = s1;
+        s0 = &D_80162978[func_800BBEAC(func_801B7294)];
+        s4 = -((s1 * 300) / 256);
+        s0->unk4 = D_801F3D68.vx + ((s4 * func_80039A74(i)) >> 12);
+        s0->unk8 = D_801F3D68.vz + ((s4 * func_80039B40(i)) >> 12);
+        s0->unk6 -= (s1 * 400) / 256;
+        s0->unkC = (D_801F3D68.vx - s0->unk4) / 20;
+        s0->unkE = -(s1 * 480) / 256;
+        s0->unk10 = (D_801F3D68.vz - s0->unk8) / 20;
+        s0->unk12 = (s1 * 60) / 256;
+        s0->unk14 = s1 * 16;
+        s0->unk18 = 0;
+        s0->unk1A = 5;
+        s0->unk1C = 0x14;
+        s0->unk1E = 0xE;
+
+        s0 = &D_80162978[func_800BBEAC(func_801B7090)];
+        s4 = -((s1 * 300) / 256);
+        s0->unk4 = D_801F3D68.vx + ((s4 * func_80039A74(i)) >> 12);
+        s0->unk6 = 0;
+        s0->unk8 = D_801F3D68.vz + ((s4 * func_80039B40(i)) >> 12);
+        s0->unk10 = (s1 << 12) / 750;
+        s0->unkC = s0->unkE = s0->unk10 / 3;
+        s0->unk12 = -(s0->unk10 / 24);
+        s0->unk18 = 0x14;
+        s0->unk1A = 0xE;
+
+        s0 = &D_80162978[func_800BBEAC(func_801B6EA4)];
+        s4 = -((s1 * 300) / 256);
+        s0->unk4 = D_801F3D68.vx + ((s4 * func_80039A74(i)) >> 12);
+        s0->unk6 = 0;
+        s0->unk8 = D_801F3D68.vz + ((s4 * func_80039B40(i)) >> 12);
+        s0->unk18 = 0x14;
+        s0->unk1A = 0xE;
+        s0->unkC = s0->unkE = (s1 << 12) / 1350;
+        func_800D55F4(0x20, func_800D56A8(&D_801F3D68), 0x196);
+    }
+    if ((u16)(s6->unk2 - 10) < 4U) {
+        s1 = D_801518F6[D_801F3D5C][0];
+        i = (s16)D_80151A46[D_801F3D5C][0];
+        if (s1 >= 0x4F3) {
+            s1 = 0x4F2;
+        }
+        if (s1 < 0x100) {
+            s1 = 0x100;
+        }
+        s4 = -((s6->unkC * 300) / 256);
+        D_801F3D60.vx = D_801F3D68.vx + ((s4 * func_80039A74(i)) >> 12);
+        D_801F3D60.vz = D_801F3D68.vz + ((s4 * func_80039B40(i)) >> 12);
+        t0 = (s1 * 580) / 256;
+        t1 = (s1 * 470) / 256;
+        t2 = (s1 * 58) / 256;
+        t3 = (s1 * 300) / 256;
+        for (i = 0; i < 0x12; i++) {
+            s0 = &D_80162978[func_800BBEAC(func_801B6D34)];
+            s0->unk4 = D_801F3D60.vx + (func_80042DA8() % (t0 * 2)) - t0;
+            s0->unk6 = -(func_80042DA8() % t3);
+            s0->unk8 = D_801F3D60.vz + (func_80042DA8() % (t0 * 2)) - t0;
+            s0->unkE = -(t1 + (func_80042DA8() % (t1 >> 2)));
+            s0->unk12 = t2 + (func_80042DA8() % (t2 >> 2));
+            s4 = (func_80042DA8() % 0x500) + 0x700;
+            s0->unk1C = 10;
+            s0->unk14 = (s1 * (s4 << 3)) >> 12;
+            s0->unk1E = func_80042DA8() % 4;
+        }
+    }
+    if (s6->unk2 >= D_801F3BC4[0] && s6->unk2 <= D_801F3BD8) {
+        func_800D3994(s6->unk14, D_8015190F[s6->unk14][0], &D_801F3D60);
+        for (i = 0; i < 6; i++) {
+            if (s6->unk2 == D_801F3BC4[i]) {
+                s0 = &D_80162978[func_800BBEAC(func_801B2758)];
+                s0->unk4 = D_801F3D60.vx + (func_80042DA8() % 500) - 0xFA;
+                s0->unk6 = D_801F3BDC[i * 2];
+                s0->unk8 = D_801F3D60.vz + (func_80042DA8() % 500) - 0xFA;
+                s1 = (func_80042DA8() % 0x400) + 0xD00;
+                s0->unkC = (s1 * 0x999) >> 12;
+            }
+        }
+    }
+    if (s6->unk2 == 10 || s6->unk2 == 0x10) {
+        func_800D3E8C(D_801F3D5C);
+        func_801B2378(1);
+    }
+    if (s6->unk2 == 0xB) {
+        func_800D5774(s6->unk14);
+    }
+    if (s6->unk2 >= 0x17) {
+        s6->unk0 = -1;
+    }
+    s6->unk2++;
+}
 
 void func_801B7F28(void) {
     MgSVec rot;
