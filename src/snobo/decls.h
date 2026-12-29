@@ -782,7 +782,7 @@ typedef union { u32 w; SbBcd b; } SbBcdU;
 void func_800A6D28(void *arg0, void *arg1, s32 arg2, s32 arg3);
 void func_8003C21C(void *, void *);
 void func_8003A79C(void *, void *, void *);
-void func_800A8E20(void *, void *);
+void func_800A8E20(void *arg0_v, void *arg1_v);
 void func_800A6F2C(void *arg0);
 extern u8 D_800D71BC[];
 extern s32 D_800DB1D4;
@@ -1453,5 +1453,14 @@ extern s16 D_800DBD48;
 extern s32 D_800DBD50;
 extern s32 D_800DBD54;
 extern s32 D_800DBD58;
+typedef struct { s16 m[9]; s16 pad12; s16 m2[9]; s16 pad26; s16 v[9]; s16 f3A; s16 f3C; s16 f3E; } SbBoneInit;
+typedef struct { s16 m[9]; s16 pad12; } SbMat20;
+typedef struct { s16 x; s16 y; s16 z; s16 pad; } SbVec8;
+typedef struct { u16 x; u16 y; u16 z; } SbRot6;
+typedef struct { s16 id; s16 a; s16 b; s16 parent; } SbOutLink;
+typedef struct { s16 m[9]; s16 unk12; s32 t[3]; } SbMat32;
+typedef struct { SbMat20 mats[19]; SbVec8 pos[19]; SbVec8 out[15]; u8 pad28C[0x20]; SbMat32 mat2AC; SbMat32 mat2CC; SbMat20 m2EC; u8 pad300[0xC]; SbMat20 m30C; SbMat20 m320; s32 mac[3]; u32 pad340; s16 v344[3]; } SbScratch;
+extern SbBoneInit D_800DB504[];
+extern SbOutLink D_800DB9C4[];
 
 #endif /* SNOBO_DECLS_H */

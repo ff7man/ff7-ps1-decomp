@@ -4535,7 +4535,313 @@ void func_800AA2D4(void *arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800AA440);
+s32 func_800AA440(void *arg0, void *arg1) {
+    Sb2Mat32 unused_mat;
+    u8 pad[16];
+    u8 *sc;
+    Sb2Scratch *spad;
+
+    {
+        Sb2Mat20 *mat = ((Sb2Scratch *)0x1F800000)->mats;
+        Sb2Rot6 *rot = (Sb2Rot6 *)D_80106A74;
+        Sb2BoneInit *bone;
+        s32 i;
+
+        ((Sb2Scratch *)0x1F800000)->count = D_800DF404[D_801069B8];
+        i = (s16)((Sb2Scratch *)0x1F800000)->count;
+        bone = D_800DF40C[D_801069B8];
+        ((Sb2Scratch *)0x1F800000)->bones = bone;
+        i--;
+        ((Sb2Scratch *)0x1F800000)->links = D_800DF5A0[D_801069B8];
+        sc = (u8 *)0x1F800000;
+        spad = (Sb2Scratch *)sc;
+        if (i != -1) {
+            do {
+                void *p1;
+                void *p2;
+                u16 a, b;
+
+                p1 = &D_8004BC98[rot->z & 0xFFF];
+                a = ((SbTbl *)p1)->a;
+                b = ((SbTbl *)p1)->b;
+                spad->m354.m[2] = 0;
+                spad->m354.m[5] = 0;
+                spad->m354.m[6] = 0;
+                spad->m354.m[7] = 0;
+                spad->m354.m[8] = 0x1000;
+                spad->m354.m[0] = b;
+                spad->m354.m[1] = -a;
+                spad->m354.m[3] = a;
+                spad->m354.m[4] = b;
+
+                p1 = &spad->m354;
+                p2 = &D_8004BC98[rot->x & 0xFFF];
+                a = ((SbTbl *)p2)->a;
+                b = ((SbTbl *)p2)->b;
+                p2 = &spad->m368;
+                spad->m368.m[0] = 0x1000;
+                spad->m368.m[1] = 0;
+                spad->m368.m[2] = 0;
+                spad->m368.m[3] = 0;
+                spad->m368.m[6] = 0;
+                spad->m368.m[4] = b;
+                spad->m368.m[5] = -a;
+                spad->m368.m[7] = a;
+                spad->m368.m[8] = b;
+
+                gte_SetRotMatrix(p1); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(p2); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(p1); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(sc + 0x36A); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(sc + 0x356); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(sc + 0x36C); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(sc + 0x358); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+
+                {
+                    SbTbl *p3 = &D_8004BC98[rot->y & 0xFFF];
+                    u16 sy = p3->a;
+                    u16 cy = p3->b;
+                    spad->m368.m[1] = 0;
+                    spad->m368.m[3] = 0;
+                    spad->m368.m[4] = 0x1000;
+                    spad->m368.m[5] = 0;
+                    spad->m368.m[7] = 0;
+                    spad->m368.m[2] = sy;
+                    spad->m368.m[0] = cy;
+                    spad->m368.m[6] = -sy;
+                    spad->m368.m[8] = cy;
+                }
+
+                gte_SetRotMatrix(p1); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(p2); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(p1); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(sc + 0x36A); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(sc + 0x356); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(sc + 0x36C); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(sc + 0x358); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+
+                gte_SetRotMatrix(bone->m2); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(p1); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(p1); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(sc + 0x356); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(sc + 0x356); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(sc + 0x358); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(sc + 0x358); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+
+                gte_SetRotMatrix(p1); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(bone->v); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(mat); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(&bone->v[1]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(&mat->m[1]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(&bone->v[2]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(&mat->m[2]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+
+                mat++;
+                rot++;
+                i--;
+                bone++;
+            } while (i != -1);
+        }
+    }
+
+    {
+        Sb2Mat20 *mat = spad->mats;
+        Sb2Vec8 *pos = spad->pos;
+        Sb2BoneInit *bone = spad->bones;
+        s32 i;
+        spad->v38C[1] = 0;
+        spad->v38C[0] = 0;
+        spad->mat2F4.t[2] = 0;
+        spad->mat2F4.t[1] = 0;
+        spad->mat2F4.t[0] = 0;
+        gte_SetTransMatrix_m(&spad->mat2F4); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+
+        i = (s16)spad->count;
+        i--;
+        if (i != -1) {
+            do {
+                if (bone->padE >= 0) {
+                    gte_SetRotMatrix(&spad->mats[bone->padE]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_ldmcol_m(mat); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                    gte_stir3h_m(mat); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_ldmcol_m(&mat->m[1]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                    gte_stir3h_m(&mat->m[1]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_ldmcol_m(&mat->m[2]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                    gte_stir3h_m(&mat->m[2]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                }
+                if (bone->f12 == 0) {
+                    gte_SetRotMatrix(mat); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_ldmcol_m(bone->m); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                    gte_stir3h_m(&spad->mat2F4); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_ldmcol_m(&bone->m[1]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                    gte_stir3h_m(&spad->mat2F4.m[1]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_ldmcol_m(&bone->m[2]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                    gte_stir3h_m(&spad->mat2F4.m[2]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    gte_SetRotMatrix(&spad->mat2F4); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    spad->v38C[2] = bone->f10;
+                    gte_mv12(spad->v38C); gte_ldv0_t(); gte_clob_t7();
+                    gte_nop(); gte_nop(); gte_mvmva0(1, 0, 0, 0, 0);
+                    gte_stlvnl(spad->mac); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    pos->x = spad->mac[0] >> 3;
+                    pos->y = spad->mac[1] >> 3;
+                    pos->z = spad->mac[2] >> 3;
+                }
+                bone++;
+                mat++;
+                pos++;
+                i--;
+            } while (i != -1);
+        }
+    }
+
+    {
+        Sb2BoneInit *bone;
+        Sb2Vec8 *pos = spad->pos;
+        s32 i = (s16)spad->count;
+        bone = spad->bones;
+        i--;
+        if (i != -1) {
+            do {
+                s32 pidx = bone->padC;
+                bone++;
+                if (pidx >= 0) {
+                    Sb2Vec8 *src_pos = &spad->pos[pidx];
+                    pos->x += src_pos->x;
+                    pos->y += src_pos->y;
+                    pos->z += src_pos->z;
+                }
+                pos++;
+                i--;
+            } while (i != -1);
+        }
+    }
+
+    gte_SetRotMatrix(arg0); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+    gte_mv12(&D_80106A54); gte_ldv0_t(); gte_clob_t7();
+    gte_nop(); gte_nop(); gte_mvmva0(1, 0, 0, 3, 0);
+    gte_stlvnl(spad->mac); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+    spad->mac[1] -= 0x371;
+
+    spad->m354.m[0] = ((Sb2Mat32 *)arg0)->m[0];
+    spad->m354.m[3] = ((Sb2Mat32 *)arg0)->m[3];
+    spad->m354.m[6] = ((Sb2Mat32 *)arg0)->m[6];
+    spad->m354.m[1] = -((Sb2Mat32 *)arg0)->m[1];
+    spad->m354.m[4] = -((Sb2Mat32 *)arg0)->m[4];
+    spad->m354.m[7] = -((Sb2Mat32 *)arg0)->m[7];
+    spad->m354.m[2] = -((Sb2Mat32 *)arg0)->m[2];
+    spad->m354.m[5] = -((Sb2Mat32 *)arg0)->m[5];
+    spad->m354.m[8] = -((Sb2Mat32 *)arg0)->m[8];
+    gte_SetRotMatrix(&spad->m354); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+
+    spad->mat2F4.t[0] = (spad->mac[0] >> 4) + ((Sb2Mat32 *)arg0)->t[0];
+    spad->mat2F4.t[1] = (spad->mac[1] >> 4) + ((Sb2Mat32 *)arg0)->t[1];
+    spad->mat2F4.t[2] = (spad->mac[2] >> 4) + ((Sb2Mat32 *)arg0)->t[2];
+    gte_SetTransMatrix_m(&spad->mat2F4); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+
+    {
+        Sb2OutLink *link = spad->links;
+        if (link->id >= 0) {
+            Sb2Vec8 *pos = spad->out;
+            do {
+                if (link->parent >= 0) {
+                    gte_mv12(&spad->pos[link->parent]); gte_ldv0_t(); gte_clob_t7();
+                    gte_nop(); gte_nop(); gte_mvmva0(1, 0, 0, 0, 0);
+                    gte_stlvnl(spad->mac); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                    pos->x = spad->mac[0];
+                    pos->y = spad->mac[1];
+                    pos->z = spad->mac[2];
+                } else {
+                    pos->x = spad->mat2F4.t[0];
+                    pos->y = spad->mat2F4.t[1];
+                    pos->z = spad->mat2F4.t[2];
+                }
+                link++;
+                pos++;
+            } while (link->id >= 0);
+        }
+    }
+
+    {
+        Sb2Vec8 *pos = spad->out;
+        Sb2OutLink *link;
+        spad->mat2F4 = *(Sb2Mat32 *)arg1;
+        gte_SetRotMatrix(&spad->mat2F4); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+        gte_ldmcol_m(arg0); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+        gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+        gte_stir3h_m(&spad->m334); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+        gte_ldmcol_m(&((Sb2Mat32 *)arg0)->m[1]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+        gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+        gte_stir3h_m(&spad->m334.m[1]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+        gte_ldmcol_m(&((Sb2Mat32 *)arg0)->m[2]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+        gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+        gte_stir3h_m(&spad->m334.m[2]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+
+        link = spad->links;
+        if (link->id >= 0) {
+            do {
+                Sb2Mat20 *mat;
+                SbFxRec *ent;
+                gte_SetRotMatrix(&spad->mat2F4); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_SetTransMatrix_m(&spad->mat2F4); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_mv12(pos); gte_ldv0_t(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 0, 0, 0);
+                gte_stlvnl(spad->mat314.t); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+
+                mat = &spad->mats[link->b];
+                spad->mat314.m[0] = mat->m[0];
+                spad->mat314.m[1] = -mat->m[1];
+                spad->mat314.m[2] = -mat->m[2];
+                spad->mat314.m[3] = -mat->m[3];
+                spad->mat314.m[4] = mat->m[4];
+                spad->mat314.m[5] = mat->m[5];
+                spad->mat314.m[6] = -mat->m[6];
+                spad->mat314.m[7] = mat->m[7];
+                spad->mat314.m[8] = mat->m[8];
+
+                gte_SetRotMatrix(&spad->m334); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(&spad->mat314); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(&spad->mat314); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(&spad->mat314.m[1]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(&spad->mat314.m[1]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_ldmcol_m(&spad->mat314.m[2]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+                gte_nop(); gte_nop(); gte_mvmva0(1, 0, 3, 3, 0);
+                gte_stir3h_m(&spad->mat314.m[2]); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7(); gte_clob_t7();
+
+                pos++;
+                ent = &D_801053B8[(s16)D_80105384++];
+                *(Sb2Mat32 *)&ent->m = spad->mat314;
+                ent->h20 = 0;
+                ent->h22 = (u16)link->id;
+                {
+                    s32 va = link->a;
+                    ent->w28 = 0;
+                    ent->w24 = va;
+                }
+                link++;
+            } while (link->id >= 0);
+        }
+    }
+}
 
 void func_800AB494(void) {
     func_80044A68(&D_80103E60, 1, 0, func_8004656C(0, 0, 0x180, 0x100) & 0xFFFF, 0);
