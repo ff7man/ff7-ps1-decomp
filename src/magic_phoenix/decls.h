@@ -199,5 +199,7 @@ extern MgSVec D_801EC85C;
 extern u16 D_801EC864;
 extern MgSVec D_801EC86C;
 extern u8 *D_801EC87C;
+typedef struct { u32 tag; u32 code; u32 x0; u8 u0; u8 v0; u16 clut; u32 x1; u8 u1; u8 v1; u16 tpage; u32 x2; u8 u2; u8 v2; u16 pad1; u32 x3; u8 u3; u8 v3; u16 pad2; } MgPhxPoly;
+typedef struct { s32 p0; s32 p1; s32 p2; s32 p3; MgPhxPoly poly[2]; } MgPhxQ;
 
 #endif /* MAGIC_PHOENIX_DECLS_H */

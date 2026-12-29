@@ -1069,7 +1069,69 @@ void func_801B3384(MgSVec *arg0, u16 *arg1) {
     func_80046794(D_801517C0 + 0x4084, (s32)D_801EC940);
 }
 
-INCLUDE_ASM("../asm/us/magic_phoenix/nonmatchings/text", func_801B35F8);
+void func_801B35F8(void) {
+    s32 i;
+    s32 j;
+    s32 k;
+    MgPhxQ *p;
+    s32 r;
+    s32 r1;
+    s32 a1;
+    s32 a2;
+
+    for (i = 0; i < 0x20; i++) {
+        r = i * 3;
+        r1 = r + 3;
+        if (r1 >= 0x60) {
+            r1 = 0x5F;
+        }
+        for (j = 0; j < 0x10; j++) {
+            s32 j1 = j + 1;
+            p = (MgPhxQ *)(D_801EDA0C + (i * 0x600) + (j * 0x60));
+            p->p0 = (s32)(D_801EC98C + (i << 7) + (j << 3));
+            p->p1 = (s32)(D_801EC98C + (i << 7) + ((j1 % 16) << 3));
+            p->p2 = (s32)(D_801EC98C + 0x80 + (i << 7) + (j << 3));
+            p->p3 = (s32)(D_801EC98C + 0x80 + (i << 7) + ((j1 % 16) << 3));
+            a2 = j1 << 8;
+            a1 = j << 8;
+            for (k = 0; k < 2; k++) {
+                p->poly[k].tag = 0x09000000;
+                p->poly[k].code = 0x2C808080;
+                p->poly[k].u0 = ((r * func_80039A74(a1)) >> 12) + 0x60;
+                p->poly[k].v0 = ((r * func_80039B40(a1)) >> 12) + 0x60;
+                p->poly[k].u1 = ((r * func_80039A74(a2)) >> 12) + 0x60;
+                p->poly[k].v1 = ((r * func_80039B40(a2)) >> 12) + 0x60;
+                p->poly[k].u2 = ((r1 * func_80039A74(a1)) >> 12) + 0x60;
+                p->poly[k].v2 = ((r1 * func_80039B40(a1)) >> 12) + 0x60;
+                p->poly[k].u3 = ((r1 * func_80039A74(a2)) >> 12) + 0x60;
+                p->poly[k].v3 = ((r1 * func_80039B40(a2)) >> 12) + 0x60;
+                p->poly[k].tpage = 0x14C;
+                if (i != 0 || j != 0) {
+                    func_8004680C((s32 *)&(p - 1)->poly[k], (s32)&p->poly[k]);
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < 0x21; i++) {
+        s32 s_off;
+        s32 nr;
+        if (i < 0x20) {
+            r = (i * 9) << 3;
+        } else {
+            r = 0x8E8;
+        }
+        j = 0;
+        nr = -r;
+        s_off = i << 7;
+        for (; j < 0x10; j++, s_off += 8) {
+            a1 = j << 8;
+            *(s16 *)(D_801EC98C + s_off) = (r * func_80039A74(a1)) >> 12;
+            *(s16 *)(D_801EC98C + 2 + s_off) = 0;
+            *(s16 *)(D_801EC98C + 4 + s_off) = (nr * func_80039B40(a1)) >> 12;
+        }
+    }
+}
 
 void func_801B3960(s32 arg0, s32 arg1, s32 arg2) {
     s32 i;
