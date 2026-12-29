@@ -361,5 +361,9 @@ extern u8 D_800B1570[];
 extern u8 D_800B158B;
 extern ChoT40 D_800B1BE8[];
 extern ChoT20 D_800A01B8[];
+extern u32 D_800B1460[][4];
+extern ChoT40 D_800B15A8[];
+extern ChoSpt D_800A00DC[];
+extern s16 D_800B7624;
 
 #endif /* CHOCOBO_DECLS_H */
