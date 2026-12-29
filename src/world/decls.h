@@ -903,7 +903,6 @@ void func_800C3DB0(WmPrimHdr *hdr, s32 flag);
 typedef struct { u8 pad0[1]; s8 f1; u8 pad2[0x1E]; W4Mat *f20; } WmHdr4;
 typedef struct { u8 pad0[0x10]; s32 f10; u8 pad14[0x2E]; s16 f42; s16 f44; u8 pad46[4]; u16 f4A; u8 pad4C[4]; u8 f50; u8 pad51[0xD]; s8 f5E; } WmObj5;
 void func_800A36AC();
-void func_800C4148();
 s32 func_800C5CD4(void *arg0, void *arg1);
 void func_800C08A8();
 void func_800B5E28(WmHdr4 *arg0, WmObj5 *obj, s16 arg2, s16 arg3, s32 arg4);
@@ -1074,5 +1073,11 @@ extern u8 D_800C73DC[];
 typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; u8 r1, g1, b1, p1; s16 x1, y1; u8 r2, g2, b2, p2; s16 x2, y2; } WmPolyG3;
 void func_800C4FB4(FdLitHdr *arg0, s16 *arg1, void *arg2, void *arg3);
 typedef struct { s32 xy; s32 z; s16 vx; s16 vy; s16 vz; s16 pad; } WmLitVert;
+typedef struct { u16 unk0; u16 unk2; u16 unk4; s16 unk6; u16 unk8; u16 unkA; u16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; s16 unk18; s16 unk1A; s16 unk1C; s16 unk1E; s16 unk20; s16 unk22; s16 unk24; u8 unk26[0x16]; } UnkC8100;
+extern UnkC8100 D_800C8100[];
+void func_8003A0B8(W4SVec *in, W4SVec *out);
+s16 func_80039F5C(s32 a);
+void func_8003BF3C(W4Mat *a, W4Mat *b);
+s32 func_800C4148(WmSkH *arg0, u8 *arg1);
 
 #endif /* WORLD_DECLS_H */

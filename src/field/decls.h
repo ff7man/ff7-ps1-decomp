@@ -1028,5 +1028,9 @@ typedef struct { s32 xy; s32 z; s16 vx; s16 vy; s16 vz; s16 pad; } Text4Vert;
 extern Text4Vert *D_800E01FC;
 extern s8 D_8009A048[];
 typedef struct { u8 pad0; s8 f1; u8 pad2; u8 f3; u8 pad4[0x14]; u16 f18; u16 pad1A; u32 f1C; u32 f20; } FdHqE;
+s32 func_800B6B4C(FdSkH *arg0, u8 *arg1);
+typedef struct { s16 vx, vy, vz, pad; } FdB6SVec;
+typedef struct { s16 m[3][3]; s16 pad; s32 t[3]; } FdB6Mat;
+typedef struct { u16 unk0; u16 unk2; u16 unk4; s16 unk6; u16 unk8; u16 unkA; u16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; s16 unk18; s16 unk1A; s16 unk1C; s16 unk1E; s16 unk20; s16 unk22; s16 unk24; u8 unk26[0x16]; } FdB6Slot;
 
 #endif /* FIELD_DECLS_H */
