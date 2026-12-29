@@ -90,5 +90,11 @@ extern MgMat D_801C291C;
 extern u8 D_801C3ECC;
 extern u8 D_801C3ECD;
 extern u8 D_801C3ECE;
+typedef struct { u16 idx[4]; u8 b8; u8 b9; u8 bA; u8 bB; u8 bC; u8 bD; u8 bE; u8 bF; u8 b10; u8 b11; u8 b12; u8 b13; } NtG3Ent;
+typedef struct { s16 ang; u8 idx; u8 flag; } NtSortEnt;
+typedef struct { u8 pad0[0x9C]; MgVec v9C; MgVec vAC; MgVec vBC; } NtScr2Work;
+extern NtSortEnt D_801DC734[24];
+extern NtSortEnt D_801DC794[24];
+NtG3Ent *func_801B048C(NtScr2Work *arg0, u8 *arg1, s32 *arg2);
 
 #endif /* MAGIC_NIGHT_DECLS_H */

@@ -74,7 +74,144 @@ s16 func_801B03A8(MgSVec *p, MgSVec *q, MgVec *n) {
     return (b - a) / ((n->vx * up.vx + n->vy * up.vy + n->vz * up.vz) >> 12);
 }
 
-INCLUDE_ASM("../asm/us/magic_night/nonmatchings/text", func_801B048C);
+NtG3Ent *func_801B048C(NtScr2Work *arg0, u8 *arg1, s32 *arg2) {
+    NtG3Ent *e;
+    s32 n;
+    s32 i;
+    s32 j;
+    s32 half;
+    s32 rem;
+    s32 c1;
+    u8 prev;
+    s32 off2;
+    s32 off1;
+    s32 sx;
+    s32 sy;
+    s32 sz;
+    MgSVec *v;
+    s32 tmp;
+
+    arg0->v9C.vx = 0;
+    arg0->v9C.vy = 0;
+    arg0->v9C.vz = -0x1000;
+    n = arg2[0];
+    e = (NtG3Ent *)(arg2 + 1);
+    off2 = 0;
+    off1 = 0;
+    for (i = 0; i < n; i++, e++) {
+        v = (MgSVec *)(arg1 + e->idx[0]);
+        sx = v->vx;
+        sy = v->vy;
+        sz = v->vz;
+        v = (MgSVec *)(arg1 + e->idx[1]);
+        sx += v->vx;
+        sy += v->vy;
+        sz += v->vz;
+        v = (MgSVec *)(arg1 + e->idx[2]);
+        sx += v->vx;
+        sy += v->vy;
+        sz += v->vz;
+        v = (MgSVec *)(arg1 + e->idx[3]);
+        sx += v->vx;
+        sy += v->vy;
+        sz += v->vz;
+        e->b10 = 0;
+        e->bE = 0;
+        e->bC = 0;
+        e->b8 = 0;
+        sx /= 4;
+        sy /= 4;
+        sz /= 4;
+        arg0->vAC.vx = sx;
+        arg0->vAC.vy = 0;
+        arg0->vAC.vz = sz;
+        func_8003A08C(&arg0->vAC, &arg0->vAC);
+        half = func_801B0074(&arg0->v9C, &arg0->vAC, &arg0->vBC);
+        if (arg0->vBC.vy > 0) {
+            half = 0x1000 - half;
+        }
+        gte_clob_a0();
+        gte_clob_a1();
+        gte_clob_a2();
+        gte_use10(half);
+        if (sy < -0x22B) {
+            D_801DC734[off1].ang = half;
+            D_801DC734[off1].idx = i;
+            D_801DC734[off1].flag = 1;
+            off1++;
+        } else {
+            D_801DC794[off2].ang = half;
+            D_801DC794[off2].idx = i;
+            D_801DC794[off2].flag = 0;
+            off2++;
+        }
+    }
+
+    half = n / 2;
+    for (i = 0; i < half - 1; i++) {
+        j = i + 1;
+        gte_clob_a0();
+        gte_clob_a1();
+        gte_clob_a2();
+        for (; j < half; j++) {
+            if (D_801DC734[i].ang > D_801DC734[j].ang) {
+                tmp = *(s32 *)&D_801DC734[i];
+                *(s32 *)&D_801DC734[i] = *(s32 *)&D_801DC734[j];
+                *(s32 *)&D_801DC734[j] = tmp;
+            }
+            if (D_801DC794[i].ang > D_801DC794[j].ang) {
+                tmp = *(s32 *)&D_801DC794[i];
+                *(s32 *)&D_801DC794[i] = *(s32 *)&D_801DC794[j];
+                *(s32 *)&D_801DC794[j] = tmp;
+            }
+        }
+        gte_use(j);
+    }
+
+    c1 = 0xFF;
+    gte_clob_a2();
+    rem = 0x100 % half;
+    e = (NtG3Ent *)(arg2 + 1);
+    for (i = 0; i < half; i++) {
+        s32 next_c;
+        sx = D_801DC734[i].idx;
+        sy = D_801DC794[i].idx;
+        if (i < half - rem) {
+            next_c = c1 - 0x100 / half;
+        } else {
+            s32 d = c1 - 0x100 / half;
+            next_c = d - 1;
+            gte_clob_v0();
+            if (next_c < 0) {
+                next_c = 0;
+            }
+        }
+        prev = c1;
+        c1 = next_c;
+        {
+            u8 c2;
+            e[sx].bE = c2 = c1;
+            e[sx].b8 = c2;
+            e[sx].b10 = prev;
+            e[sx].bC = prev;
+            e[sx].bD = 0xC0;
+            e[sx].b9 = 0xC0;
+            e[sx].b11 = 0x80;
+            e[sx].bF = 0x80;
+
+            e[sy].bE = prev;
+            e[sy].b8 = prev;
+            e[sy].b10 = c2;
+            e[sy].bC = c2;
+            e[sy].bD = 0xC0;
+            e[sy].b9 = 0xC0;
+            e[sy].b11 = 0xFF;
+            e[sy].bF = 0xFF;
+        }
+    }
+
+    return e;
+}
 
 s32 func_801B0948(NtScr2 *arg0) {
     u8 *p;
