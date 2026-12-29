@@ -84,5 +84,11 @@ NtG4Ent *func_801B09B8(NtColCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3);
 typedef struct { u8 *f0; s32 f4; s32 f8; s32 fC; u32 f10; } NtScr2;
 s32 func_801B0948(NtScr2 *arg0);
 s32 func_801B0E58(NtScr2 *arg0, s32 arg1);
+extern MgSVec D_801DC234[][20];
+extern MgVec D_801C3EB8;
+extern MgMat D_801C291C;
+extern u8 D_801C3ECC;
+extern u8 D_801C3ECD;
+extern u8 D_801C3ECE;
 
 #endif /* MAGIC_NIGHT_DECLS_H */

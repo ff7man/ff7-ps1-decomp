@@ -336,7 +336,7 @@ s32 func_800CDA24(void);
 typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; u8 u0, v0; u16 clut; } SPRT16;
 void func_800ABF0C(SPRT16 *p, void *arg1);
 s32 func_800ADC90(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_800ADD70(u8 *, s32, s32, s32);
+u32 func_800ADD70(void *arg0_p, s32 arg1_raw, s32 arg2_raw, u32 arg3);
 extern s32 D_800DFCA0;
 s32 func_800C523C(void);
 void func_800D7C98(s16 arg0, s16 arg1);
@@ -1015,5 +1015,12 @@ extern u8 D_800E48D8;
 void func_800AB728(void);
 s32 func_800C63CC(void);
 s32 func_800CEE44(void);
+typedef struct { u8 pad0[4]; u8 unk4; u8 unk5; u8 unk6; s8 unk7; } FieldEntry8;
+typedef struct { u16 unk0; u16 unk2; FieldEntry8 entries[1]; } FieldArg0;
+typedef struct { u8 pad0[2]; u8 unk2; u8 unk3; u8 unk4; u8 pad5[0x13]; u16 unk18; u16 unk1A; u32 unk1C; u32 unk20; } FieldSub24;
+typedef struct { u32 unk0; FieldSub24 *unk4; } FieldArg1;
+typedef struct { u32 unk0; u32 unk4; } FieldScratchPair;
+typedef struct { u32 f0, f1, f2, f3, f4, f5, f6, f7; } Field32;
+typedef struct { u32 f0, f1, f2, f3; } Field16;
 
 #endif /* FIELD_DECLS_H */
