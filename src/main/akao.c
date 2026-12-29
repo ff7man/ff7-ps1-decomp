@@ -3232,7 +3232,189 @@ void func_80030380(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/akao", func_800308D4);
+M2C_UNK func_800308D4(void) {
+    AkaoChannel *ch;
+    u32 mask;
+    u32 bit;
+    u32 timer;
+
+    func_8002F848();
+    mask = D_8009A108;
+    if (mask != 0) {
+        gte_reg_a0(step);
+        step = D_8009A11E;
+        if (D_80062FEA != 0) {
+            if (D_80062FEA < 0x80) {
+                step += ((u32)(step * D_80062FEA)) >> 7;
+            } else {
+                gte_reg_v0(p);
+                p = step * D_80062FEA;
+                step = (u32)p >> 8;
+            }
+        }
+        timer = step + D_8009A124;
+        D_8009A124 = timer;
+        if ((timer & 0xFFFF0000) || (D_80062FF8 & 4)) {
+            bit = 1;
+            ch = D_80096608;
+            D_8009A124 = timer & 0xFFFF;
+            D_80062F04 = 0;
+            do {
+                if (mask & bit) {
+                    u32 u;
+                    gte_reg_v1(inc);
+                    gte_reg_a1(s0_ptr);
+                    inc = 0xFEFF;
+                    u = ch->unk56 + inc;
+                    ch->unk56 = u;
+                    if ((u & 0xFF) == 0) {
+                        s0_ptr = (s32)D_8009A104;
+                        func_80030E7C(ch, (AkaoSong *)s0_ptr, bit);
+                        s0_ptr = (s32)D_8009A104;
+                        func_8002E478(ch, (void *)s0_ptr, bit);
+                    } else {
+                        gte_reg_a0(ch_arg);
+                        ch_arg = (s32)ch;
+                        if ((u & 0xFF00) == 0) {
+                            gte_reg_v0(v14);
+                            gte_reg_v1(v10);
+                            ch->unk56 = u | 0x100;
+                            gte_barrier();
+                            v14 = D_8009A114;
+                            v10 = D_8009A110;
+                            D_8009A114 = bit | v14;
+                            D_8009A110 = ~bit & v10;
+                        }
+                        s0_ptr = (s32)D_8009A104;
+                        func_8002E478((void *)ch_arg, (void *)s0_ptr, bit);
+                    }
+                    mask ^= bit;
+                }
+                ch++;
+                bit <<= 1;
+            } while (mask != 0);
+            if (D_8009A14C != 0) {
+                D_8009A14C--;
+                D_8009A11C += D_8009A120;
+            }
+            if (D_8009A154 != 0) {
+                D_8009A154--;
+                D_8009A144 += D_8009A148;
+                D_8009A13C |= 0x80;
+            }
+            if (D_8009A15E != 0) {
+                if (++D_8009A160 == D_8009A15E) {
+                    u16 next = D_8009A15C + 1;
+                    D_8009A160 = 0;
+                    D_8009A15C = next;
+                    if (next == D_8009A15A) {
+                        D_8009A15C = 0;
+                        D_8009A162 = (u16)D_8009A162 + 1;
+                    }
+                }
+            }
+        }
+    }
+    mask = D_8009A168;
+    if (mask != 0) {
+        gte_reg_a0(step);
+        step = D_8009A17E;
+        if (D_80062FEA != 0) {
+            if (D_80062FEA < 0x80) {
+                step += ((u32)(step * D_80062FEA)) >> 7;
+            } else {
+                gte_reg_v0(p);
+                p = step * D_80062FEA;
+                step = (u32)p >> 8;
+            }
+        }
+        timer = step + D_8009A104[1].unk20;
+        D_8009A104[1].unk20 = timer;
+        if ((timer & 0xFFFF0000) || (D_80062FF8 & 4)) {
+            D_8009A104[1].unk20 = timer & 0xFFFF;
+            D_80062F04 = 1;
+            bit = 1;
+            ch = &D_80097EC8;
+            do {
+                if (mask & bit) {
+                    u32 u;
+                    gte_reg_v1(inc);
+                    inc = 0xFEFF;
+                    u = ch->unk56 + inc;
+                    ch->unk56 = u;
+                    if ((u & 0xFF) == 0) {
+                        func_80030E7C(ch, &D_8009A104[1], bit);
+                    } else if ((u & 0xFF00) == 0) {
+                        ch->unk56 = u | 0x100;
+                        D_8009A104[1].unk10 |= bit;
+                        D_8009A104[1].unkC &= ~bit;
+                    }
+                    func_8002E478(ch, &D_8009A104[1], bit);
+                    mask ^= bit;
+                }
+                ch++;
+                bit <<= 1;
+            } while (mask != 0);
+            if (D_8009A104[1].unk48 != 0) {
+                D_8009A104[1].unk48--;
+                D_8009A17C += D_8009A180;
+            }
+        }
+    }
+    mask = D_80099FCC;
+    if (mask != 0) {
+        timer = D_80099FE2 + D_80099FE8;
+        D_80099FE8 = timer;
+        if ((timer & 0xFFFF0000) || (D_80062FF8 & 4)) {
+            D_80099FE8 = timer & 0xFFFF;
+            bit = 0x10000;
+            ch = &D_80099788;
+            do {
+                if (mask & bit) {
+                    if (!(D_80062FF8 & 2) || ch->unk54 == 2) {
+                        u32 u;
+                        gte_reg_v0(inc);
+                        inc = ch->unk50;
+                        u = ch->unk56;
+                        inc++;
+                        ch->unk50 = inc;
+                        inc = 0xFEFF;
+                        u += inc;
+                        ch->unk56 = u;
+                        if ((u & 0xFF) == 0) {
+                            func_80030E7C(ch, D_8009A104, bit);
+                            func_8002E954(ch, bit);
+                        } else {
+                            gte_reg_a0(ch_arg);
+                            ch_arg = (s32)ch;
+                            if ((u & 0xFF00) == 0) {
+                                gte_reg_v0(vd8);
+                                gte_reg_v1(vd4);
+                                ch->unk56 = u | 0x100;
+                                gte_barrier();
+                                vd8 = D_80099FD8;
+                                vd4 = D_80099FD4;
+                                D_80099FD8 = bit | vd8;
+                                D_80099FD4 = ~bit & vd4;
+                            }
+                            func_8002E954((void *)ch_arg, bit);
+                        }
+                    }
+                    mask ^= bit;
+                }
+                ch++;
+                bit <<= 1;
+            } while (mask != 0);
+        }
+    }
+    if (D_8009A158 != 0) {
+        ((void (*)(u16 *))func_8002C8DC)(&D_8009A000);
+        D_8009A158 = 0;
+    }
+    func_8002E1A8();
+    func_80030380();
+    func_8002FE48();
+}
 
 void func_80030E7C(AkaoChannel *ch, AkaoSong *song, s32 bit) {
     u8 op;

@@ -2951,7 +2951,62 @@ void func_800E2054(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800E2098);
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800E2C6C);
+M2C_UNK func_800E2C6C(BtlX240 *arg0) {
+    s32 sp20;
+    s32 s4;
+    s32 fp;
+    s32 i; s32 s2; s32 s7; s32 a1; s32 col; u8 *p; s32 ch;
+    BtlX440Cmd *cmd = (BtlX440Cmd *)D_8009D84C;
+
+    if ((s16)((s32 (*)(s32))func_800D9DEC)(5) == 2 ||
+        (s16)((s32 (*)(s32))func_800D9DEC)(6) == 2 ||
+        (s16)((s32 (*)(s32))func_800D9DEC)(4) == 2 ||
+        (s16)((s32 (*)(s32))func_800D9DEC)(7) == 2 ||
+        (s16)((s32 (*)(s32))func_800D9DEC)(0x1B) == 2 ||
+        (s16)((s32 (*)(s32))func_800D9DEC)(0x1A) == 2) {
+        return;
+    }
+
+    for (s4 = 0; s4 < cmd[D_800F38A0].x21; s4++) {
+        s32 xc = s4 * 0x2C;
+        s32 x6 = s4 * 0x2C + 6;
+        for (fp = 0; fp < 4; fp++) {
+            i = xc + 6;
+            s2 = (s4 == 0) ? i : (xc + 0xE);
+            s7 = s4 * 4 + fp;
+            
+            a1 = cmd[D_800F38A0].x4C[s7].a;
+            if (a1 != 0xFF) {
+                gte_use(xc); gte_use(fp * 0xC + 5);
+                col = -((cmd[D_800F38A0].x4C[s7].d & 2) == 0) & 7;
+                gte_use(col);
+                if (a1 == 0x14) {
+                    p = (u8 *)func_80015248(5, 0x14, 8);
+                    for (i = 0; i < 0x20; i++) {
+                        gte_use(i); gte_use(i);
+                        ch = p[i];
+                        if (ch == 0xFF) {
+                            break;
+                        }
+                        s2 = func_80026C5C(s2, fp * 0xC + 5, ((D_800F1998 >> 1) - i) & 7, ch);
+                    }
+                    func_80026A34(0, 1, 0x3E, 0);
+                } else if (a1 == 7) {
+                    func_80026F44((s4 == 0) ? i : (xc + 0xE), fp * 0xC + 5, (D_800F1998 & 0x40) ? func_80015248(5, 7, 8) : func_80015248(5, 8, 8), col);
+                } else {
+                    func_80026F44((s4 == 0) ? i : (xc + 0xE), fp * 0xC + 5, func_80015248(5, a1, 8), col);
+                    sp20 = func_80026B70((M2C_UNK *)func_80015248(5, cmd[D_800F38A0].x4C[s7].a, 8));
+                }
+                
+                if (cmd[D_800F38A0].x4C[s7].d & 0x10) {
+                    
+                    func_80028CA0((s16)((s4 != 0) ? (sp20 + x6 + 6) : (x6 + sp20 - 2)), (s16)(fp * 0xC + 7), 0x80, 8, 8, 8, 2, 0);
+                    func_80026A34(0, 1, 0x3F, 0);
+                }
+            }
+        }
+    }
+}
 
 void func_800E3088(void) {
     MainBox box;
