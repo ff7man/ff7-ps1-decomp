@@ -1023,5 +1023,8 @@ typedef struct { u32 unk0; u32 unk4; } FieldScratchPair;
 typedef struct { u32 f0, f1, f2, f3, f4, f5, f6, f7; } Field32;
 typedef struct { u32 f0, f1, f2, f3; } Field16;
 s32 func_800B62C4(FdObjQ *arg0, u8 *arg1);
+void func_800B79B8(u8 *arg0, s16 *arg1, u8 *arg2, u8 *arg3);
+typedef struct { s32 xy; s32 z; s16 vx; s16 vy; s16 vz; s16 pad; } Text4Vert;
+extern Text4Vert *D_800E01FC;
 
 #endif /* FIELD_DECLS_H */
