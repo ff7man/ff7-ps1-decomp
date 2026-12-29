@@ -1075,7 +1075,153 @@ void func_801B3350(void) {
     func_801B1C30(&m, &D_801EC878);
 }
 
-INCLUDE_ASM("../asm/us/magic_knights/nonmatchings/text", func_801B33E0);
+void func_801B33E0(void) {
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 off1;
+    s32 next_row_off2;
+    s32 row_off;
+    s32 next_row_off;
+    s32 u_in;
+    s32 u2;
+    u8 *p;
+    s32 r;
+    s32 off;
+    s32 c0;
+    s32 c1;
+    s32 j1;
+    s32 ang1;
+    s32 ang2;
+
+    i = 0;
+    c0 = 0x3C808080;
+    c1 = 0x3C202020;
+    row_off = 0x1100;
+    next_row_off = 0x100;
+    u_in = 0;
+    do {
+        gte_reg_s4(u);
+        u = u_in;
+        u2 = u + 6;
+        if (u2 >= 0x60) {
+            j = 0;
+            u2 = 0x5F;
+        } else {
+            j = 0;
+        }
+        off1 = i << 8;
+        next_row_off2 = next_row_off;
+        gte_barrier();
+        j1 = j + 1;
+        do {
+            gte_reg_a1(r_j1);
+            gte_reg_a3(r_tmp);
+            gte_reg_v1(r_v1);
+            gte_reg_t0(r_base);
+            gte_reg_a2(r_j8);
+            gte_reg_v0(r_v0);
+            gte_reg_a0(r_a0);
+            r_j1 = j1;
+            r_tmp = r_j1;
+            r_v1 = (j << 4) - j;
+            r_v1 <<= 3;
+            r_base = (s32)D_801EC834;
+            r_j8 = j << 3;
+            r_v0 = row_off + r_base;
+            r_a0 = r_v0 + r_v1;
+            r_v1 = off1 + r_base;
+            r_v0 = r_v1 + r_j8;
+            *(s32 *)r_a0 = r_v0;
+            if (r_j1 < 0) {
+                r_tmp = j + 32;
+            }
+            ang1 = j << 7;
+            p = (u8 *)r_a0;
+            r_v0 = r_tmp >> 5;
+            r_v0 <<= 5;
+            r_v0 = (r_j1 - r_v0) << 3;
+            r_v1 += r_v0;
+            k = 0;
+            *(s32 *)(p + 4) = r_v1;
+            gte_barrier();
+            ang2 = r_j1 << 7;
+            r_a0 = next_row_off2 + r_base;
+            r_v1 = r_a0 + r_j8;
+            r_a0 += r_v0;
+            *(s32 *)(p + 8) = r_v1;
+            *(s32 *)(p + 12) = r_a0;
+            do {
+                gte_use(i);
+                gte_use(c0);
+                gte_use(c1);
+                gte_copyn(p, p);
+                *(s32 *)(p + 0x10) = 0x0C000000;
+                *(u8 *)(p + 0x1C) = ((u * func_80039A74(ang1)) >> 12) + 0x60;
+                *(u8 *)(p + 0x1D) = ((u * func_80039B40(ang1)) >> 12) + 0x60;
+                *(u8 *)(p + 0x28) = ((u * func_80039A74(ang2)) >> 12) + 0x60;
+                *(u8 *)(p + 0x29) = ((u * func_80039B40(ang2)) >> 12) + 0x60;
+                *(u8 *)(p + 0x34) = ((u2 * func_80039A74(ang1)) >> 12) + 0x60;
+                *(u8 *)(p + 0x35) = ((u2 * func_80039B40(ang1)) >> 12) + 0x60;
+                *(u8 *)(p + 0x40) = ((u2 * func_80039A74(ang2)) >> 12) + 0x60;
+                {
+                    s32 tmp = u2 * func_80039B40(ang2);
+                    *(s16 *)(p + 0x2A) = 0x14D;
+                    *(u8 *)(p + 0x41) = (tmp >> 12) + 0x60;
+                }
+                if (i < 0xF) {
+                    *(s32 *)(p + 0x14) = c0;
+                    *(s32 *)(p + 0x20) = c0;
+                    *(s32 *)(p + 0x2C) = c0;
+                    *(s32 *)(p + 0x38) = c0;
+                } else {
+                    *(s32 *)(p + 0x14) = c1;
+                    *(s32 *)(p + 0x20) = c1;
+                    *(s32 *)(p + 0x2C) = c1;
+                    *(s32 *)(p + 0x38) = c1;
+                }
+                p += 0x34;
+                k++;
+            } while (k < 2);
+            j++;
+            if (j >= 0x20) {
+                break;
+            }
+            j1 = j + 1;
+        } while (1);
+        row_off += 0xF00;
+        i++;
+        next_row_off += 0x100;
+        u_in += 6;
+    } while (i < 0x10);
+
+    {
+        gte_reg_s4(rad2);
+        i = 0;
+        r = 0;
+        do {
+            rad2 = (i < 0x10) ? (r << 5) : 0x11D0;
+            j = 0;
+            off = i << 8;
+            do {
+                s32 val;
+                ang1 = j << 7;
+                val = (rad2 * func_80039A74(ang1)) >> 12;
+                *(s16 *)(D_801EC834 + off + 2) = 0;
+                *(s16 *)(D_801EC834 + off) = val;
+                {
+                    s32 tmp = func_80039B40(ang1);
+                    *(s16 *)(D_801EC834 + off + 4) = ((-rad2) * tmp) >> 12;
+                }
+                j++;
+                off += 8;
+            } while (j < 0x20);
+            ((s32 *)(D_801EC834 + 0x10100))[i] = 0x3C808080;
+            i++;
+            r += 9;
+        } while (i < 0x11);
+    }
+}
 
 void func_801B3748(s32 arg0, s32 arg1, s32 arg2)
 {
