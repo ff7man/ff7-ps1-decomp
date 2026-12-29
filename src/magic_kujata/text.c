@@ -1643,7 +1643,18 @@ void func_801B6644(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_kujata/nonmatchings/text", func_801B666C);
+void func_801B666C(MgSVec *arg0) {
+    KjSlot *e;
+    s32 idx;
+
+    idx = D_801F026C;
+    e = &D_801F1140[idx];
+    e->unk0 = 1;
+    e->unk2 = 0;
+    D_801F026C = (idx + 1) % 160;
+    gte_use10(e);
+    e->d = *(MgB8 *)arg0;
+}
 
 void func_801B66F8(void) {
     MgTask *p;

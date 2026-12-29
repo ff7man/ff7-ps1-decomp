@@ -193,7 +193,7 @@ typedef struct { MgSVec v[4]; u8 pad20[0x30]; s32 otz; s32 ext; s32 flag; } KjSc
 typedef struct { u32 tag; u32 c0; s32 xy0; u32 cl0; s32 xy1; u32 cl1; s32 xy2; u16 uv2; u16 pad1E; s32 xy3; u16 uv3; u16 pad26; } KjQuad;
 extern KjUv D_801F00B4[];
 extern KjScr *D_801F01B4;
-void func_801B666C(void *);
+void func_801B666C(MgSVec *arg0);
 extern KjRay *D_801F0284;
 extern u8 D_801F0278[];
 typedef struct { u32 tag; u32 code; u32 xy0; s16 a0; s16 pad0; u32 xy1; s16 a1; s16 w1; u32 xy2; s16 a2; s16 pad2; } KjPk;
@@ -255,5 +255,6 @@ extern u8 D_801F0380[];
 extern s16 D_800F5B74;
 extern s32 D_801F037C;
 extern s32 *D_801F0384;
+extern s32 D_801F026C;
 
 #endif /* MAGIC_KUJATA_DECLS_H */
