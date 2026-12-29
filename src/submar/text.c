@@ -3737,7 +3737,150 @@ void func_800AAFF0(void) {
     D_800AE9FC = 0;
 }
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800AB118);
+void func_800AB118(void) {
+    s32 k;
+    s32 idx;
+    SubSel *sel;
+    s32 vx;
+    s32 vy;
+    s32 vz;
+    s32 max_hp;
+    SubStateEC *p;
+    s32 *q;
+
+    {
+        gte_reg_t0(k0);
+        k0 = 0;
+        if (D_800AE984[0] != 0x20000) {
+            gte_reg_a1(lim);
+            s32 *sp;
+            gte_copyn(lim, 0x20000);
+            sp = D_800AE984;
+            gte_copyn(sp, sp);
+            gte_copyn(k0, k0);
+            k0++;
+            do {
+                if (k0 >= 4) {
+                    goto end;
+                }
+                sp++;
+                k0++;
+            } while (*sp != lim);
+            k0--;
+        }
+        if (k0 >= 4) {
+            goto end;
+        }
+        idx = k0;
+        gte_use(idx);
+        gte_use(idx);
+        gte_use(idx);
+        gte_use(idx);
+        gte_use(idx);
+        k0 = 0;
+        if (D_800F5FE8[0] != 1) {
+            gte_reg_a0(one);
+            SubObj2 *obj;
+            gte_copyn(one, 1);
+            obj = (SubObj2 *)D_800F5F6C;
+            gte_copyn(obj, obj);
+            gte_copyn(k0, k0);
+            k0++;
+            do {
+                if (k0 >= 16) {
+                    goto end;
+                }
+                obj++;
+                k0++;
+            } while (obj->a7C != one);
+            k0--;
+        }
+        k = k0;
+    }
+    if (k < 16) {
+        sel = D_800B08EC;
+        q = &D_800B1E74;
+        gte_use(q);
+        gte_use(q);
+        gte_use(q);
+        gte_use(q);
+        p = (SubStateEC *)D_800AE8EC;
+        do {
+            if (sel->state & 0x800) {
+                vx = p->s0[0] * D_800AEA00;
+                vy = p->s0[1] * D_800AEA00;
+                vz = p->s0[2] * D_800AEA00;
+                if (idx & 1) {
+                    vx = -vx;
+                    vy = -vy;
+                    vz = -vz;
+                }
+                vx += p->s8[0] * D_800AEA04;
+                vy += p->s8[1] * D_800AEA04;
+                vz += p->s8[2] * D_800AEA04;
+                vx += *(s32 *)((u8 *)p - 0x1C);
+                vy += *(s32 *)((u8 *)p - 0x18);
+                vz += *(s32 *)((u8 *)p - 0x14);
+
+                ((SubObj2 *)D_800F5F6C)[k].v0.vx = vx;
+                ((SubObj2 *)D_800F5F6C)[k].v0.vy = vy;
+                ((SubObj2 *)D_800F5F6C)[k].v0.vz = vz;
+                ((SubObj2 *)D_800F5F6C)[k].arr[0].s[0] = vx >> 12;
+                ((SubObj2 *)D_800F5F6C)[k].arr[0].s[1] = vy >> 12;
+                ((SubObj2 *)D_800F5F6C)[k].arr[0].s[2] = vz >> 12;
+
+                ((SubObj2 *)D_800F5F6C)[k].v1.vx = sel->x;
+                ((SubObj2 *)D_800F5F6C)[k].v1.vy = sel->y;
+                ((SubObj2 *)D_800F5F6C)[k].v1.vz = sel->z;
+
+                ((SubObj2 *)D_800F5F6C)[k].s2.vx = *(u16 *)((u8 *)p - 8);
+                ((SubObj2 *)D_800F5F6C)[k].s2.vy = *(u16 *)((u8 *)p - 6);
+                ((SubObj2 *)D_800F5F6C)[k].s2.vz = *(u16 *)((u8 *)p - 4);
+
+                max_hp = p->max_hp;
+                if (q[0] / 2 >= max_hp) {
+                    max_hp = q[0] / 2;
+                }
+                ((SubObj2 *)D_800F5F6C)[k].a70 = max_hp;
+                ((SubObj2 *)D_800F5F6C)[k].a74 = q[1];
+                ((SubObj2 *)D_800F5F6C)[k].a7C = 2;
+                ((SubObj2 *)D_800F5F6C)[k].a84 = (s32)sel;
+                {
+                    s32 *zp = p->arr98;
+                    gte_copyn(zp, zp);
+                    zp[idx] = 0;
+                }
+                ((SubObj2 *)D_800F5F6C)[k].a88 = D_800AEA08;
+                ((SubObj2 *)D_800F5F6C)[k].ptrs[0] = (SubVec16 *)&((SubObj2 *)D_800F5F6C)[k].arr[0];
+                ((SubObj2 *)D_800F5F6C)[k].ptrs[1] = (SubVec16 *)&((SubObj2 *)D_800F5F6C)[k].arr[1];
+                ((SubObj2 *)D_800F5F6C)[k].ptrs[2] = (SubVec16 *)&((SubObj2 *)D_800F5F6C)[k].arr[2];
+                ((SubObj2 *)D_800F5F6C)[k].ptrs[3] = (SubVec16 *)&((SubObj2 *)D_800F5F6C)[k].arr[3];
+                ((SubObj2 *)D_800F5F6C)[k].ptrs[4] = (SubVec16 *)&((SubObj2 *)D_800F5F6C)[k].arr[4];
+
+                {
+                    s32 a = *(s32 *)&((SubObj2 *)D_800F5F6C)[k].arr[0];
+                    s32 b = *(s32 *)((u8 *)D_800F5F6C + (k * 0xC8 + 0xA4));
+                    *(s32 *)((u8 *)D_800F5F6C + 0xA8 + k * 0xC8) = a;
+                    *(s32 *)((u8 *)D_800F5F6C + 0xAC + k * 0xC8) = b;
+                    *(s32 *)((u8 *)D_800F5F6C + 0xB0 + k * 0xC8) = a;
+                    *(s32 *)((u8 *)D_800F5F6C + 0xB4 + k * 0xC8) = b;
+                    *(s32 *)((u8 *)D_800F5F6C + 0xB8 + k * 0xC8) = a;
+                    *(s32 *)((u8 *)D_800F5F6C + 0xBC + k * 0xC8) = b;
+                    *(s32 *)((u8 *)D_800F5F6C + 0xC0 + k * 0xC8) = a;
+                    *(s32 *)((u8 *)D_800F5F6C + 0xC4 + k * 0xC8) = b;
+                }
+
+                D_8009A000[0] = 0x2B;
+                D_8009A004 = 0x40;
+                D_8009A008 = 0x1D2;
+                func_8002DA7C();
+                break;
+            }
+            sel++;
+        } while (sel < &D_800B08EC[12]);
+    }
+end:;
+}
 
 void func_800AB484(s32 arg0) {
     s32 i;

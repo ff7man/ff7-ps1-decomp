@@ -381,5 +381,11 @@ extern s32 D_800AE978;
 extern s32 D_800AE980;
 extern s32 D_800AE684[];
 typedef struct { u16 ang[3]; s16 pad6; s32 f8; s32 fC; s32 f10; s32 f14; s32 f18; s32 f1C; s32 f20; s32 f24; s32 f28; s32 pad2C; } SubCamEntU;
+void func_800AB118(void);
+extern s32 D_800AE984[];
+typedef struct { s32 a, b; } SubPairP;
+typedef union { SubPairP p; s16 s[4]; } SubPair;
+typedef struct { SubVec32 v0; SubVec32 v1; SubVec16 s2; u8 pad28[0x10]; SubVec16 s3; SubVec16 s4; SubVec16 s5; u8 pad50[0x14]; s32 a64; s32 a68; s32 a6C; s32 a70; s32 a74; s32 a78; s32 a7C; s32 a80; s32 a84; s32 a88; SubVec16 *ptrs[5]; SubPair arr[5]; } SubObj2;
+typedef struct { s16 s0[3]; s16 pad6; s16 s8[3]; u8 padE[0x82]; s32 max_hp; s32 pad94; s32 arr98[4]; } SubStateEC;
 
 #endif /* SUBMAR_DECLS_H */
