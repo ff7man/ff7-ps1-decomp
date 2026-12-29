@@ -175,7 +175,7 @@ extern MgMat D_801F02A8;
 extern MgMat D_801F02C8;
 extern MgMat D_801F02E8;
 void func_801B575C(void);
-s32 func_801B1AF4(void *, s32, s32, s32, s32, s32, s32, s32, void *, void *);
+s32 func_801B1AF4(void *arg0, s32 arg1, s32 arg2, s32 pk, s32 arg4, s32 uv, s16 arg6, s16 arg7, void *arg8, void *arg9);
 s32 func_801B2250(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5, s16 arg6, void *arg7, void *arg8);
 extern MgKjState *D_801F020C;
 void func_801B54CC(void);
