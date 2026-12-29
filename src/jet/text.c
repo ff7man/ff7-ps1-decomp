@@ -583,7 +583,75 @@ void func_800A1B64(s32 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A1CD8);
+void func_800A1CD8(s32 arg0, s32 arg1, s32 arg2, s16 arg3, u16 arg4) {
+    s32 divisor;
+    u8 leading_zero;
+    s32 val;
+    s32 i;
+    s32 digit;
+    s32 x_off;
+    s32 x;
+    u16 base_x;
+    JetPolyFT4 *p;
+    JetPolyFT4 *p2;
+
+    divisor = 1000;
+    leading_zero = 1;
+    val = arg0 + 1;
+    base_x = arg1;
+    p = (JetPolyFT4 *)((JetDrawCtx3 *)D_800D1964)->prim;
+
+    for (i = 0; i < 4; i++) {
+        x = arg1 + i * 0xE;
+        x_off = i * 0xE + 0x10;
+        digit = 0;
+        while (divisor < val) {
+            val -= divisor;
+            digit++;
+        }
+        if (digit != 0) {
+            leading_zero = 0;
+        }
+        if (arg0 == 0) {
+            if (divisor == 1) {
+                leading_zero = 0;
+            }
+        }
+        if (arg3 == 1 || digit != 0 || !leading_zero) {
+            p->x0 = x;
+            p->y0 = arg2;
+            p->x1 = base_x + x_off;
+            p->y1 = arg2;
+            p->x2 = x;
+            p->y2 = arg2 + 0x10;
+            p->x3 = base_x + x_off;
+            p->y3 = arg2 + 0x10;
+            p->r0 = 0x80;
+            p->g0 = 0x80;
+            p->b0 = 0x80;
+            p->u0 = (digit << 4) + 0x30;
+            p->v0 = arg4;
+            p->u1 = (digit << 4) + 0x40;
+            p->v1 = arg4;
+            p->u2 = (digit << 4) + 0x30;
+            p->v2 = arg4 + 0x12;
+            p->u3 = (digit << 4) + 0x40;
+            p->v3 = arg4 + 0x12;
+            gte_clob_v1();
+            p->tpage = D_800A89A0;
+            gte_copy(p2, p);
+            gte_clob_v1();
+            p->clut = D_800EE1A8;
+            func_80046848(p2, 1);
+            p->tag.addr = ((JetDrawCtx3 *)D_800D1964)->ot.addr;
+            ((JetDrawCtx3 *)D_800D1964)->ot.addr = (u32)p;
+            p++;
+        }
+        divisor /= 10;
+    }
+
+    ((JetDrawCtx3 *)D_800D1964)->prim = (u8 *)p;
+}
 
 void func_800A1F18(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 arg9) {
     s32 *gp = &D_800D1964;

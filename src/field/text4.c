@@ -7870,7 +7870,73 @@ s32 func_800CEB94(void) {
     return 0;
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800CEE44);
+static inline void set_bit1(u16 *q, s32 ci, u8 ch, u8 v) {
+    if (ci != v) {
+        s32 one = 1;
+        gte_copy(one, one);
+        *q |= one << ch;
+    }
+}
+
+static inline void set_bit2(s32 ci, u8 ch) {
+    if (ci != 0xFF) {
+        D_8009D788[1] |= 1 << ch;
+    }
+}
+
+s32 func_800CEE44(void) {
+    s32 i;
+    u8 ch;
+    u8 *p;
+    u16 *d_78a;
+    u8 val;
+    s32 ch_i;
+
+    if (D_8009D820 & 3) {
+        func_800BEAD4("prtyp", 1);
+    }
+    ch = *((D_8009C6DC + D_800831FC[D_800722C4]) + 1);
+    i = 0;
+    do {
+        if (D_8009D391[i] == ch) {
+            D_800831FC[D_800722C4] += 2;
+            func_800CEB20();
+            ((void (*)(s32))func_800CF5A0)(0);
+            return 0;
+        }
+        i++;
+    } while (i < 3);
+    ch_i = ch;
+    i = 0;
+    d_78a = D_8009D78A;
+    p = ((u8 *)d_78a) - 0x3F9;
+    do {
+        val = *p;
+        if (val == 0xFF) {
+            gte_clob_a2();
+            *p = ch;
+            set_bit1(d_78a, ch_i, ch, val);
+            if (D_8009D820 & 3) {
+                func_800BECA4("p+ ef=", D_8009AD30[ch_i], 2);
+            }
+            goto after_add;
+        }
+        i++;
+        p++;
+    } while (i < 3);
+    D_8009D393 = ch;
+    ch_i = ch;
+    gte_copy(ch, ch);
+    set_bit2(ch_i, ch);
+    if (D_8009D820 & 3) {
+        func_800BECA4("p+ lf=", D_8009AD30[ch_i], 2);
+    }
+after_add:
+    D_800831FC[D_800722C4] += 2;
+    func_800CEB20();
+    ((void (*)(s32))func_800CF5A0)(1);
+    return 0;
+}
 
 s32 func_800CF028(void) {
     s32 i;

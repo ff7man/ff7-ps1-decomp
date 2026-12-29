@@ -513,7 +513,69 @@ void func_800A2798(s32 arg0, s32 arg1) {
     D_8012AF54++;
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A28E4);
+void func_800A28E4(u16 arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4, u16 arg5, s32 arg6, u16 arg7, u16 arg8, u16 arg9, u16 arg10, CondorXY *arg11)
+{
+  CondorAnimX *anim;
+  s32 i;
+  s32 j;
+  u16 y;
+  u16 tpage_x;
+  s32 mode;
+  u32 page_y;
+  u8 *p0;
+  u8 *p1;
+  s16 clut;
+  u16 has_mode;
+
+  has_mode = arg6;
+  if (has_mode == 0)
+  {
+    gte_use(arg0);
+    mode = 0;
+  }
+  else
+  {
+    mode = arg6 - 1;
+  }
+  anim = (CondorAnimX *) (&D_8010BB94[arg0]);
+  anim->w = arg1;
+  anim->h = arg2;
+  anim->x = 0;
+  anim->y = 0;
+  anim->par = arg11;
+  anim->a = D_80129F38;
+  if (arg10 >= 0x100)
+  {
+    gte_use(arg6);
+    clut = func_80046634(arg9 - 0x40, arg10 - 0x100);
+  }
+  else
+  {
+    clut = func_80046634(arg9, arg10);
+  }
+  func_80044A68(&anim->pad2[0], 0, 0, func_8004656C(arg5, (u16) mode, arg7, arg8) & 0xFFFF, 0);
+  for (i = 0; i < (s32) anim->h; i++)
+  {
+    p0 = D_80120C2C;
+    p1 = p0 + 0x69BC;
+    for (j = 0; j < (s32) anim->w; j++)
+    {
+      y = arg4 + (i << 4);
+      if (has_mode)
+      {
+        func_80046848((u8 *)(D_80129F38 << 4) + (u32)p0, 1);
+        func_80046848((u8 *)(D_80129F38 << 4) + (u32)p1, 1);
+      }
+      *((s16 *) ((D_80120C2C + (D_80129F38 << 4)) + 0xE)) = clut;
+      *((s16 *) (((D_80120C2C + 0x69BC) + (D_80129F38 << 4)) + 0xE)) = clut;
+      p0[(D_80129F38 << 4) + 0xC] = arg3 + (j << 4);
+      p0[(D_80129F38 << 4) + 0xD] = y;
+      p1[(D_80129F38 << 4) + 0xC] = arg3 + (j << 4);
+      p1[(D_80129F38 << 4) + 0xD] = y;
+      D_80129F38++;
+    }
+  }
+}
 
 void func_800A2B40(u16 arg0, u16 arg1, u16 arg2) {
     CondorAnim *anim;
@@ -6328,7 +6390,227 @@ s16 func_800B17A0(void *arg0, s32 arg1) {
     return -1;
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800B18E0);
+void func_800B18E0(u8 *arg0, s32 arg1, s32 arg2, s16 arg3)
+{
+  CondorObj *var_s7;
+  u8 *var_s4_2;
+  s32 var_s2;
+  s32 var_s5;
+  s32 var_s4;
+  s32 var_s6;
+  s32 var_v0;
+  u8 *temp_s0;
+  u8 *temp_s0_2;
+  u8 *temp_s0_3;
+  u8 *temp_s0_4;
+  u8 *temp_s0_5;
+  u8 *temp_s1_2;
+  u8 *var_s1;
+  u8 *var_s1_2;
+  u8 *var_s1_3;
+  u8 *var_s1_4;
+  u8 *var_s1_5;
+  D_8012C434 = 0x60;
+  D_8012C438 = 0;
+  D_8012C43C = 0;
+  func_80044A68(arg0 + 0x6590, 0, 0, func_8004656C(1, 0, 0x140, 0) & 0xFFFF, 0);
+  func_80044A68(arg0 + 0x659C, 0, 0, func_8004656C(1, 0, 0x1C0, 0) & 0xFFFF, 0);
+  func_80044A68(arg0 + 0x65A8, 0, 0, func_8004656C(1, 0, 0x140, 0x100) & 0xFFFF, 0);
+  func_80044A68(arg0 + 0x65B4, 0, 0, func_8004656C(1, 0, 0x1C0, 0x100) & 0xFFFF, 0);
+  func_80044A68(arg0 + 0x65C0, 0, 0, func_8004656C(1, 0, 0x240, 0) & 0xFFFF, 0);
+  func_80044A68(arg0 + 0x65CC, 0, 0, func_8004656C(1, 0, 0x2C0, 0) & 0xFFFF, 0);
+  func_80044A68(arg0 + 0x65D8, 0, 0, func_8004656C(1, 0, 0x240, 0x100) & 0xFFFF, 0);
+  func_80044A68(arg0 + 0x65E4, 0, 0, func_8004656C(1, 0, 0x2C0, 0x100) & 0xFFFF, 0);
+  var_s1 = arg0 + 0x5330;
+  for (var_s5 = 0; var_s5 < 0xE; var_s5++)
+  {
+    for (var_s2 = 0; var_s2 < 0x15; var_s2++)
+    {
+      func_8004694C(var_s1);
+      func_80046848(var_s1, 0);
+      *((s16 *) (var_s1 + 0xE)) = func_80046634(0, 0x1F0);
+      var_s1[0xC] = 0;
+      var_s1[0xD] = 0;
+      var_s1[4] = 0;
+      var_s1[5] = 0;
+      var_s1[6] = 0;
+      var_s1 += 0x10;
+    }
+
+  }
+
+  var_s7 = D_800BE8C0;
+  var_s5 = 0;
+  var_s6 = 0;
+  for (; var_s5 < 0x46; var_s5++)
+  {
+    var_s1_2 = var_s6 + D_800C0994;
+    for (var_s2 = 0; var_s2 < 0x34; var_s2++)
+    {
+      temp_s0 = var_s1_2;
+      temp_s0 = temp_s0 + (arg3 * 0x1C);
+      func_800468C0(temp_s0);
+      func_80046848(temp_s0, 0);
+      var_s1_2 += 0x50;
+    }
+
+    var_s7->flags = 0;
+    var_s7++;
+    var_s6 += 0x1044;
+  }
+
+  for (var_s5 = 0; var_s5 < 3; var_s5++)
+  {
+    var_s1_3 = ((CondorBuf1524 *)&D_80107C2C)[var_s5].b;
+    for (var_s2 = 0; var_s2 < 0x34; var_s2++)
+    {
+      temp_s0_2 = var_s1_3 + (arg3 * 0x28);
+      func_800468D4(temp_s0_2);
+      func_80046848(temp_s0_2, 1);
+      temp_s0_2[0x24] = 0x20;
+      temp_s0_2[0x18] = 0x20;
+      temp_s0_2[0xC] = 0x20;
+      temp_s0_2[0x25] = 0x10;
+      temp_s0_2[0x19] = 0x10;
+      temp_s0_2[0xD] = 0x10;
+      *((s16 *) (temp_s0_2 + 0x1A)) = func_8004656C(0, 1, 0x340, 0);
+      *((s16 *) (temp_s0_2 + 0xE)) = func_80046634(0x340, 0xF1);
+      var_s1_3 += 0x68;
+    }
+
+  }
+
+  var_s1_4 = arg0 + 0x4070;
+  for (var_s2 = 0; var_s2 < 0x12C; var_s2++)
+  {
+    func_8004694C(var_s1_4);
+    func_80046870(var_s1_4, 1);
+    var_s1_4[4] = 0xFF;
+    var_s1_4[5] = 0xFF;
+    var_s1_4[6] = 0xFF;
+    var_s1_4 += 0x10;
+  }
+
+  var_s1_5 = arg0 + 0x6834;
+  var_s2 = 0;
+  var_s4_2 = (u8 *)D_8011CB3C;
+  for (; var_s2 < 8; var_s2++)
+  {
+    var_s4_2[8] = 0xFF;
+    var_s4_2[9] = 0;
+    func_800468FC(var_s1_5);
+    func_80046870(var_s1_5, 0);
+    func_80046848(var_s1_5, 0);
+    var_s1_5[4] = 0x80;
+    var_s1_5[5] = 0x80;
+    var_s1_5[6] = 0x80;
+    *((s16 *) (var_s1_5 + 0x16)) = func_8004656C(0, 0, 0x340, 0);
+    *((s16 *) (var_s1_5 + 0xE)) = func_80046634(0x340, 0xF1);
+    var_s1_5[0xC] = 0;
+    var_s1_5[0xD] = 0;
+    var_s1_5[0x14] = 0x3F;
+    var_s1_5[0x15] = 0;
+    var_s1_5[0x1C] = 0;
+    var_s1_5[0x1D] = 0x20;
+    var_s1_5[0x24] = 0x3F;
+    var_s1_5[0x25] = 0x20;
+    var_s1_5 += 0x28;
+    var_s4_2 += 0x10;
+  }
+
+  var_s1 = arg0 + 0x6974;
+  func_800468FC(var_s1);
+  func_80046870(var_s1, 0);
+  func_80046848(var_s1, 1);
+  arg0[0x6978] = 0x80;
+  arg0[0x6979] = 0x80;
+  arg0[0x697A] = 0x80;
+  *((s16 *) (arg0 + 0x698A)) = func_8004656C(0, 0, 0x380, 0);
+  temp_s1_2 = arg0 + 0x6788;
+  *((s16 *) (arg0 + 0x6982)) = func_80046634(0x380, 0xF2);
+  arg0[0x6981] = 0x30;
+  arg0[0x6989] = 0x30;
+  arg0[0x6980] = 0;
+  arg0[0x6988] = 0x5F;
+  arg0[0x6990] = 0;
+  arg0[0x6991] = 0x70;
+  arg0[0x6998] = 0x5F;
+  arg0[0x6999] = 0x70;
+  temp_s0_3 = temp_s1_2 + ((arg3 * 0x18) + 0xC);
+  func_800468E8(temp_s0_3);
+  func_80046870(temp_s0_3, 0);
+  func_80046848(temp_s0_3, 1);
+  temp_s0_3[4] = 0x40;
+  temp_s0_3[5] = 0x40;
+  temp_s0_3[6] = 0x40;
+  ((CondorGfx *)arg0)->v[0].x = -0x20;
+  ((CondorGfx *)arg0)->v[0].y = -8;
+  ((CondorGfx *)arg0)->v[0].z = D_8012C388;
+  ((CondorGfx *)arg0)->v[1].x = 0x20;
+  ((CondorGfx *)arg0)->v[1].y = -8;
+  ((CondorGfx *)arg0)->v[1].z = D_8012C388;
+  ((CondorGfx *)arg0)->v[2].x = -0x20;
+  ((CondorGfx *)arg0)->v[2].y = 8;
+  ((CondorGfx *)arg0)->v[2].z = D_8012C388;
+  ((CondorGfx *)arg0)->v[3].x = 0x20;
+  ((CondorGfx *)arg0)->v[3].y = 8;
+  ((CondorGfx *)arg0)->v[3].z = D_8012C388;
+  func_80044A68(temp_s1_2, 0, 0, func_8004656C(0, 2, 0x350, 0x10) & 0xFFFF, 0);
+  var_v0 = 0x78;
+  do
+  {
+    *((s16 *) (&D_8012C5FC[var_v0])) = 0;
+    var_v0 -= 8;
+  }
+  while (var_v0 >= 0);
+  temp_s0_4 = arg0 + 0x699C;
+  func_800469C4(temp_s0_4);
+  func_80046870(temp_s0_4, 0);
+  func_80046848(temp_s0_4, 1);
+  arg0[0x69A0] = 0;
+  arg0[0x69A1] = 0;
+  arg0[0x69A2] = 0;
+  *((s16 *) (arg0 + 0x69A4)) = 0;
+  *((s16 *) (arg0 + 0x69A8)) = 0x200;
+  *((s16 *) (arg0 + 0x69AA)) = 0x200;
+  *((s16 *) (arg0 + 0x69A6)) = 0x200;
+  for (var_s2 = 0; var_s2 < 4; var_s2++)
+  {
+    temp_s0_5 = (u8 *)&((CondorGfx2 *)arg0)->q[var_s2];
+    func_80046898(temp_s0_5);
+    func_80046870(temp_s0_5, 0);
+    func_80046848(temp_s0_5, 1);
+    switch (var_s2)
+    {
+      case 0:
+        arg0[0x67E8] = 0xC0;
+        arg0[0x67E9] = 0xC0;
+        arg0[0x67EA] = 0xC0;
+        break;
+
+      case 1:
+        arg0[0x67FC] = 0x60;
+        arg0[0x67FD] = 0x10;
+        arg0[0x67FE] = 0x10;
+        break;
+
+      case 2:
+        arg0[0x6810] = 0x10;
+        arg0[0x6811] = 0x60;
+        arg0[0x6812] = 0x10;
+        break;
+
+      case 3:
+        arg0[0x6824] = 0x10;
+        arg0[0x6825] = 0x60;
+        arg0[0x6826] = 0x60;
+        break;
+
+    }
+
+  }
+
+}
 
 void func_800B1FD0(CondorTri *arg0) {
     u8 padA[0x50];

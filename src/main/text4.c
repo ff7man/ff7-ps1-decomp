@@ -50,6 +50,7 @@ void func_80020B68(s32 arg0, s32 arg1, s32 arg2);
 extern struct { s16 v; u8 pad[0x43E]; } D_8009D862[];
 void func_800264A8(MnCursor *arg0);
 void func_8001E040(u16 *arg0);
+extern s16 D_80069548;
 
 void func_8001BDB0(u8 arg0, u8 *arg1) {
     s32 i;

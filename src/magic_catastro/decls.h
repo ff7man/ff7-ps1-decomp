@@ -175,7 +175,7 @@ typedef struct { u32 addr : 24; u32 len : 8; } VhTag;
 typedef struct { u8 *data; u32 f4; u8 pad8[2]; s16 fA; u16 fC; } VhModel;
 MgPolyT *func_801B0080(s32 *arg0, s32 arg1, s32 arg2, MgPolyT *arg3);
 M2C_UNK func_800D461C(MgMat *);
-M2C_UNK func_801B27BC(MgSVec *);
+void func_801B27BC(MgSVec *arg0);
 s32 func_801B3184(MgSVec *arg0);
 extern s32 D_801C86B0;
 extern M2C_UNK D_801C86C0;
@@ -199,5 +199,7 @@ extern s32 D_801C8638[3];
 extern CatMat *D_801C8644;
 extern s32 D_801C8648;
 extern CatCell D_801D9A90[0x20][0x10];
+extern s16 D_801D890A[32][17][4];
+extern u8 D_801D9AA4[32][16][0x78];
 
 #endif /* MAGIC_CATASTRO_DECLS_H */

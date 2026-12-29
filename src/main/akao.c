@@ -27,6 +27,9 @@ extern volatile s32 D_8009A00C;
 extern volatile s32 D_8009A010;
 extern volatile s32 D_8009A014;
 void func_80034BB0(s32 *arg0, u8 *arg1);
+s32 func_80036244(u16 *arg0, s32 arg1);
+extern u8 *D_8003623C;
+extern void *D_80036240;
 
 void func_80029A50(void) {
     func_80038FEC(0);
@@ -5299,4 +5302,38 @@ INCLUDE_ASM("../asm/us/main/nonmatchings/akao", D_8003623C);
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/akao", D_80036240);
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/akao", func_80036244);
+s32 func_80036244(u16 *arg0, s32 arg1) {
+    s32 a2;
+    s32 a3;
+    s32 v0;
+    s32 t0;
+    s32 t1;
+    s32 t2;
+
+    t0 = arg1 << 3;
+    t1 = (s16)arg0[1] << 2;
+    gte_use10(t0);
+    a2 = t0 + t1;
+    gte_use(t0);
+    gte_use(t1);
+    gte_clob_v0();
+    gte_clob_v1();
+    a2 += (s32)arg0;
+    a2 += 4;
+    gte_copy(a2, a2);
+    t2 = *(s16 *)(a2 + 2) << 2;
+    a3 = t2 + (s32)arg0;
+    gte_use(t2);
+    gte_clob_v0();
+    gte_clob_v1();
+    a3 = *(s32 *)(a3 + 4);
+    a3 += (s32)arg0;
+    v0 = *(s32 *)a3;
+    a3 += 4;
+    gte_use10(a2);
+    D_8003623C = (u8 *)a2;
+    D_80036240 = (void *)a3;
+    gte_use(arg0);
+    gte_use(arg1);
+    return v0;
+}

@@ -735,7 +735,75 @@ s32 func_801B24C8(MgSVec *arg0) {
     return D_801C8648;
 }
 
-INCLUDE_ASM("../asm/us/magic_catastro/nonmatchings/text", func_801B27BC);
+void func_801B27BC(MgSVec *arg0)
+{
+  s32 x0;
+  s32 x1;
+  s32 z0;
+  s32 z1;
+  s32 i;
+  s32 j;
+  s32 vx;
+  s32 vz;
+  vx = arg0->vx;
+  x0 = ((vx - 2000) / 768) + 16;
+  vz = arg0->vz - (*((s32 *) (&D_801D8898)));
+  if (x0 <= 0)
+  {
+    x0 = 1;
+  }
+  x1 = ((vx + 2000) / 768) + 16;
+  if (x1 >= 33)
+  {
+    x1 = 32;
+  }
+  z0 = ((vz - 2000) / 768) + 8;
+  if (z0 <= 0)
+  {
+    z0 = 1;
+  }
+  z1 = ((vz + 2000) / 768) + 8;
+  if (z1 >= 17)
+  {
+    x1 = 16;
+  }
+  for (i = x0; i < x1; i++)
+  {
+    s32 dx = ((i - 16) * 0x300) - vx;
+    for (j = z0; j < z1; j++)
+    {
+      s32 dz = ((j - 8) * 0x300) - vz;
+      s32 dist;
+      s32 sq;
+      s32 f;
+      s32 val;
+      f = (func_80039F5C((dx * dx) + (dz * dz)) << 12) / 2000;
+      dist = f;
+      sq = dist * dist;
+      if (sq < 0)
+      {
+        sq += 0xFFF;
+      }
+      f = 0x1000 - (sq >> 12);
+      {
+        s32 p125 = f * 0x7D;
+        s32 cur = D_801D890A[i][j][0];
+        val = p125 >> 10;
+        gte_clob_v0();
+        gte_clob_a1();
+        if (cur < val)
+      {
+        s32 c = ((-(f * 0x60)) >> 12) + 0x80;
+        u32 t16 = c << 16;
+        u32 t8 = c << 8;
+        u32 tag = 0x3C000000;
+        u32 rgb = c | (t16 | (t8 | tag));
+        *((u32 *) (&D_801D9AA4[i][j][0])) = (*((u32 *) (&D_801D9AA4[i][j][0x34])) = (*((u32 *) (&D_801D9AA4[i][j][-0x6C])) = (*((u32 *) (&D_801D9AA4[i][j][-0x38])) = (*((u32 *) (&D_801D9AA4[i][j][-0x768])) = (*((u32 *) (&D_801D9AA4[i][j][-0x734])) = (*((u32 *) (&D_801D9AA4[i][j][-0x7D4])) = (D_801D890A[i][j][0] = val, *((u32 *) (&D_801D9AA4[i][j][-0x7A0])) = rgb)))))));
+      }
+      }
+    }
+  }
+}
 
 INCLUDE_RODATA("../asm/us/magic_catastro/nonmatchings/text", D_801B0050);
 

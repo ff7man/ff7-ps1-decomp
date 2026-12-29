@@ -930,7 +930,64 @@ u8 func_800A5AC8(s32 arg0, s32 arg1, s32 arg2, BtlRes *r) {
     return ret;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text1c", func_800A5BC8);
+void func_800A5BC8(s32 arg0, s32 arg1) {
+    BtlRes sp18;
+    s32 chance;
+    s32 j;
+    s32 flag;
+    s32 i;
+    s32 mask;
+    u8 tmp;
+    s32 k;
+    u8 *p;
+
+    if (((arg1 == 0) || (!(D_800F83E0[arg0].a & 0x82804C44))) && (arg0 < 3)) {
+        if (!((*D_800F83E4[arg0]) & 0x10)) {
+            i = 0;
+            k = (arg1 * 3) + 1;
+            p = &D_8009D870[arg0 * 0x440];
+            for (; i < 8; i++) {
+                for (j = 0; j < 3; j++) {
+                    if (p[i * 3] == k + j) {
+                        tmp = p[(i * 3) + 2];
+                        chance = tmp & 0xFF;
+                        if (chance != 0) {
+                            if (arg1 == 0) {
+                                chance = 0x64;
+                                p[(i * 3) + 2] = tmp - 1;
+                            }
+                            if (func_80014BA8(0x64) < chance) {
+                                if ((func_800A5AC8(arg0, j, p[(i * 3) + 1], &sp18) & 2) != 0) {
+                                    s32 t = arg0 * 12;
+                                    s32 o;
+                                    gte_copyn(o, t);
+                                    mask = ((u16 (*)[1])((u8 *)D_800F83FA + ((o + arg0) << 3)))[0][0];
+                                } else {
+                                    mask = 1 << arg0;
+                                }
+                                switch (arg1) {
+                                case 0:
+                                    flag = 0;
+                                    mask &= 0xF;
+                                    break;
+                                case 1:
+                                    flag = 1;
+                                    D_800F5BE1[arg0].a |= 4;
+                                    mask = 0;
+                                    break;
+                                case 2:
+                                    flag = 1;
+                                    break;
+                                }
+                                func_800A3E98(arg0, flag, sp18.a, sp18.b, mask);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 s32 func_800A5E0C(u8 *dst, u8 *src, u16 *args) {
     s32 n;

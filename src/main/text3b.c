@@ -8,6 +8,7 @@ void func_800197B8(u32 arg0);
 void func_80017678(void);
 extern u8 D_8009D302[];
 extern M2C_UNK D_800730D0;
+extern s16 D_80069548;
 
 void func_8001AEE4(void) {
     s16 t;

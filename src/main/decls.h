@@ -1709,7 +1709,6 @@ extern s16 D_80069540;
 extern s16 D_80069542;
 extern s16 D_80069544;
 extern s16 D_80069546;
-extern s16 D_80069548;
 extern s16 D_8006954A;
 extern s16 D_8006954C;
 extern s16 D_8006954E;

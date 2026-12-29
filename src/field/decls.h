@@ -1014,5 +1014,6 @@ extern u8 D_8009D70B;
 extern u8 D_800E48D8;
 void func_800AB728(void);
 s32 func_800C63CC(void);
+s32 func_800CEE44(void);
 
 #endif /* FIELD_DECLS_H */

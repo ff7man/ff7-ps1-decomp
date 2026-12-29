@@ -5347,7 +5347,51 @@ void func_800C627C(void) {
     func_800D2538((s32)&D_800F4B24, (s32)&D_80158D0C);
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C62F4);
+void func_800C62F4(u8 arg0) {
+    SpC62F4 *sp;
+    s32 idx;
+    s32 off;
+    s32 row;
+    s16 i;
+    s16 j;
+    u16 col;
+    u16 *src;
+    u16 *dst;
+    s32 (*p)[0x18];
+    s32 q;
+
+    sp = (SpC62F4 *)0x1F800020;
+    idx = arg0 & 0xFF;
+    off = idx * 0xB9C;
+    func_8003B69C(D_8015190C[idx].r, *(&D_8015190D + off), *(&D_8015190E + off));
+    i = 0;
+    p = D_800F8CF4;
+    *(s32 *)0x1F80002C = (s16)D_801518F8[idx].w;
+    do {
+        j = 1;
+        row = i << 5;
+        src = (u16 *)(row + (idx * 0x60 + (s32)p));
+        gte_copy(q, (s32)&D_80158D0C);
+        dst = (u16 *)(row + (idx * 0x60 + q));
+        gte_use(row);
+        for (; j < 0x10; j++) {
+            col = src[j];
+            sp->f8 = -0x8000;
+            sp->c0.b = (col & 0x7C00) >> 7;
+            sp->c0.g = (col & 0x3E0) >> 2;
+            sp->c0.r = (col & 0x1F) * 8;
+            gte_ldrgb(sp);
+            gte_mtc2(8, sp->w);
+            gte_dpcs();
+            gte_strgb(&sp->c1);
+            sp->c1.b >>= 3;
+            sp->c1.g >>= 3;
+            sp->c1.r >>= 3;
+            dst[j] = sp->c1.r + ((u16)sp->f8 + (sp->c1.b << 10) + (sp->c1.g << 5));
+        }
+        i++;
+    } while (i < 3);
+}
 
 void func_800C64AC(void) {
     func_800BBEAC(&func_800C679C);

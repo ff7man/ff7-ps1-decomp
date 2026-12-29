@@ -146,7 +146,6 @@ extern CondorLink D_8012B75C[];
 extern s16 D_8012B85C;
 void func_800B1620(void);
 void func_800ABC18(CondorObj *, s16);
-extern M2C_UNK D_80107C28;
 extern M2C_UNK D_80107C2C;
 extern CondorObj D_800C0918;
 extern s8 D_800C0853;
@@ -415,7 +414,6 @@ typedef struct { u8 pad0[4]; u8 r; u8 g; u8 b; u8 pad7[7]; u16 clut; } CondorCel
 typedef struct { u8 pad00[0x22]; u8 b22; u8 b23; u8 pad24[7]; u8 b2B; u8 pad2C[0x1C]; s16 x; s16 y; s16 w4C; s16 w4E; s16 w50; s16 w52; u8 pad54[0x24]; } CondorAct3;
 void func_800B0404(CondorEnt *arg0, CondorAct3 *e);
 void func_800BDA24(void);
-void func_800A28E4(u16 arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, u16 *arg11);
 M2C_UNK func_800A0548(u8 *, s32);
 M2C_UNK func_800A115C(u8 *, s32);
 M2C_UNK func_800A46E4(u8 *);
@@ -623,7 +621,7 @@ M2C_UNK func_800438D4(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32);
 M2C_UNK func_80043D3C(M2C_UNK);
 M2C_UNK func_80043DD8(M2C_UNK);
 M2C_UNK func_800443B0(Spr *);
-M2C_UNK func_800B18E0(Spr *, s32, s32, M2C_UNK);
+void func_800B18E0(u8 *arg0, s32 arg1, s32 arg2, s16 arg3);
 extern s8 D_8011CBD4;
 extern s8 D_8011CBD5;
 extern s8 D_8011CBD6;
@@ -704,5 +702,10 @@ extern s16 D_8012AF48;
 extern s16 D_8012AF4A;
 typedef struct { u8 b[28]; } CondorTbl28;
 extern CondorTbl28 D_800A0038;
+extern u8 D_800C0994[];
+typedef struct { u8 b[0x1524]; } CondorBuf1524;
+extern u8 D_8011CB45[];
+extern CondorBuf1524 D_80107C28[];
+void func_800A28E4(u16 arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4, u16 arg5, s32 arg6, u16 arg7, u16 arg8, u16 arg9, u16 arg10, CondorXY *arg11);
 
 #endif /* CONDOR_DECLS_H */

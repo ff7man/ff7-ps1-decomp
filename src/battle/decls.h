@@ -557,7 +557,7 @@ extern BtlStream14 D_8015184C[];
 s16 func_800BFB10(u8 *arg0, u8 arg1);
 extern BtlStream14 D_801518AC[];
 void func_800C627C(void);
-void func_800C62F4(u8);
+void func_800C62F4(u8 arg0);
 typedef struct { s16 x; s16 y; s16 w; s16 h; } BtlRect;
 extern BtlRect D_800F4B24;
 extern M2C_UNK D_80158D0C;
@@ -1996,5 +1996,10 @@ extern u8 D_8015195C[][0xB9C];
 extern s16 D_80151A4E[][0x5CE];
 extern u16 D_80151A84[][0x5CE];
 typedef struct { s16 n; u8 pad[0x2D]; u8 b[0x39]; s32 p[0x3F]; u8 c[0x34 * 50 + 0x10]; } Btl18F4;
+void func_800A5BC8(s32 arg0, s32 arg1);
+extern u8 D_8009D870[];
+extern u16 D_800F83FA[][0x34];
+typedef struct { u8 r, g, b, pad; } SpRgb;
+typedef struct { SpRgb c0; SpRgb c1; s16 f8; u16 padA; s32 w; } SpC62F4;
 
 #endif /* BATTLE_DECLS_H */
