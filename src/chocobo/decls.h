@@ -325,5 +325,23 @@ extern ChoSVec D_800F5058;
 extern ChoSVec D_800F5060;
 extern s16 D_800F5066;
 extern ChoRacerC D_800B75DC[];
+void func_800A02D0(void);
+typedef struct { s32 w[4]; } ChoI4;
+extern ChoRect D_800A0000;
+extern ChoI4 D_800A0008;
+extern s16 D_800F5090;
+extern s16 D_800F5094;
+extern s32 D_800B7634;
+extern s32 D_800B7638;
+extern s16 D_800F5068;
+extern u8 D_8009D4A1;
+extern u8 *D_800B66D0;
+s16 func_80043DD8(s32);
+void func_800A9D94(void);
+void func_8004418C(void *, s32);
+s32 func_8003CEDC(s32);
+void func_800443B0(void *);
+void func_8004433C(s32);
+void func_800AC554(void);
 
 #endif /* CHOCOBO_DECLS_H */

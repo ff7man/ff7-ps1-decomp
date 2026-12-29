@@ -679,5 +679,9 @@
 #define gte_pad_loop() \
     { asm volatile(""); asm volatile(""); asm volatile(""); asm volatile(""); asm volatile(""); \
       asm volatile(""); asm volatile(""); asm volatile(""); asm volatile(""); asm volatile(""); }
+#define gte_sp_push(x) asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(x) : "$8", "memory")
+#define gte_sp_pop() asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory")
+#define gte_clob_t4() asm volatile("" : : : "$12")
+#define gte_clob_t5() asm volatile("" : : : "$13")
 
 #endif /* GTE_H */
