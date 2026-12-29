@@ -468,7 +468,115 @@ void func_801B2748(void) {
     } while (i < 0x97C);
 }
 
-INCLUDE_ASM("../asm/us/magic_deadsef/nonmatchings/text", func_801B2908);
+extern s16 D_801B4456[];
+extern s16 D_801B4458[];
+extern s16 D_801B4468[];
+extern s16 D_801CD2AE[];
+typedef struct { s16 svx; s16 svy; s16 svz; s16 svpad; s32 sc_[4]; s16 mat_m[3][3]; s32 mat_t[3]; } DeadsefUnk;
+extern DeadsefUnk *D_801B4318;
+
+void func_801B2908(s32 arg0)
+{
+  s32 var_s5;
+  s32 var_s1;
+  s16 *var_s3;
+  s32 var_s2;
+  s16 *var_s4;
+  s32 var_s6;
+  unsigned int temp_v0;
+  s32 temp_s0;
+  s32 var_a0;
+  s32 var_a1;
+  s32 var_v1;
+  MgSVec *p;
+  DeadsefUnk *unk;
+  u16 *d44;
+  u8 *d54;
+  var_s5 = 0;
+  d44 = D_801B4444;
+  d54 = D_801B4454;
+  var_s1 = 0;
+  var_s3 = D_801C73D8;
+  var_s2 = 0;
+  var_s4 = D_801CD2AE;
+  D_801B4318->svy = 0;
+  D_801B4318->svx = 0;
+  D_801B4318->svz = 0;
+  func_8003C21C((s32) (&D_801B4318->svx), (s32) D_801B4318->mat_m);
+  D_801B4318->sc_[1] = 0x1000;
+  D_801B4318->sc_[0] = 0x1000;
+  D_801B4318->sc_[2] = 0x1000;
+  func_8003B35C((MgMat *) D_801B4318->mat_m, (MgMat *) D_801B4318->sc_);
+  var_s6 = 0;
+  do
+  {
+    temp_s0 = arg0 - (*((s16 *) (((u8 *) D_801CD2AC) + var_s6)));
+    if (temp_s0 >= 0)
+    {
+      if (temp_s0 < 0x28)
+      {
+        temp_v0 = (((*var_s4) * 0xF) >> 4) - 5;
+        *var_s4 = temp_v0;
+        unk = D_801B4318;
+        *var_s3 = ((u16) (*var_s3)) + temp_v0;
+        unk->svx = (*((u16 *) (((u8 *) D_801C73D4) + var_s2))) - d44[0];
+        unk->svy = (*((u16 *) ((((u8 *) D_801C73D4) + 2) + var_s2))) - d44[1];
+        func_8003B2CC((MgMat *) unk->mat_m, (MgSVec *) (&unk->svx), (MgSVec *) (&unk->svx));
+        var_a1 = 0;
+        *((u16 *) (((u8 *) D_801C73D4) + var_s2)) = D_801B4318->svx + d44[0];
+        *((u16 *) ((((u8 *) D_801C73D4) + 2) + var_s2)) = D_801B4318->svy + d44[1];
+        do
+        {
+          var_a0 = var_s1 + (var_a1 * 8);
+          *((s16 *) (D_801B4454 + var_a0)) = ((*((s16 *) (D_801B4454 + var_a0))) * 0xF) >> 4;
+          *((s16 *) (((u8 *) D_801B4456) + var_a0)) = ((*((s16 *) (((u8 *) D_801B4456) + var_a0))) * 0xF) >> 4;
+          var_a1++;
+        }
+        while (var_a1 < 4);
+        *((s16 *) (((u8 *) D_801B4458) + var_s1)) += 0x14;
+        *((s16 *) (((u8 *) D_801B4468) + var_s1)) -= 0x14;
+        D_801CBFB4[var_s5] = (temp_s0 << 0xC) / 40;
+        gte_clob_v0();
+        var_s1 += 0x20;
+      }
+      else
+      {
+        temp_s0 -= 0x28;
+        if (temp_s0 < 0x14)
+        {
+          *var_s3 = ((u16) (*var_s3)) - 0x1F4;
+        }
+        else
+          if (temp_s0 == 0x14)
+        {
+          var_a1 = 0;
+          var_v1 = var_s1;
+          do
+          {
+            p = (MgSVec *) (var_v1 + (s32)d54);
+            p->vz = 0;
+            p->vy = 0;
+            *((s16 *) (D_801B4454 + var_v1)) = 0;
+            var_v1 += 8;
+            var_a1++;
+          }
+          while (var_a1 < 4);
+        }
+        var_s1 += 0x20;
+      }
+    }
+    else
+    {
+      var_s1 += 0x20;
+    }
+    var_s3 += 4;
+    var_s2 += 8;
+    var_s4 += 2;
+    var_s5++;
+    var_s6 += 4;
+  }
+  while (var_s5 < 0x97C);
+}
 
 void func_801B2C30(void) {
     MgObj20 *p;
