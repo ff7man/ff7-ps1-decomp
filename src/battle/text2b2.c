@@ -4,9 +4,10 @@
 /* Declared here otherwise than in the other files (tools/work.py). */
 void func_800CD400(s16 arg0, s32 *arg1, s32 arg2);
 typedef struct { s16 k; u8 pad[0xB9A]; } BtlB9Ck;
-typedef struct { u8 f; u8 pad[0xB9B]; } BtlB9Cf;
 extern BtlB9Ck D_801518F2[];
 extern BtlB9Cf D_8015190B[];
+extern u8 D_80151A44[];
+extern BtlB9Cx D_801518FC[];
 
 s32 func_800D3548(u8 *buf, s32 *pos) {
     s32 p = *pos;

@@ -4,6 +4,8 @@
 
 /* Declared here otherwise than in the other files (tools/work.py). */
 extern u8 D_8015190B[][0xB9C];
+extern u8 D_80151909;
+extern u8 D_8015190A[];
 typedef struct { s8 a; s8 b; u8 pad[4]; s16 d; s16 e; s16 f; } Btl3798;
 extern Btl3798 D_80163798[];
 void func_800B79F0(void);
@@ -46,6 +48,10 @@ void func_800C5E94(void);
 typedef struct { s16 a; s16 b; } BtlSortEnt;
 typedef struct { u32 pad; BtlSortEnt e[3]; } BtlSort9C0;
 extern BtlSort9C0 D_800FA9C0;
+M2C_UNK func_800C7C4C(M2C_UNK, s32, void *, void *);
+extern u8 D_80151A44[];
+extern s8 D_800F8378;
+extern BtlB9Cx D_801518FC[];
 
 void func_800B30E4(void) {
     s32 i;

@@ -2,6 +2,8 @@
 #ifndef BATTLE_DECLS_H
 #define BATTLE_DECLS_H
 
+typedef struct { u8 f; u8 pad[0xB9B]; } BtlB9Cf;
+
 #include "main/decls.h"
 extern void (**D_800E7B1C[])(s32, s32);
 void func_800A4D88();
@@ -138,7 +140,6 @@ void func_800A4D2C(s32 arg0);
 extern u8 D_800E7A48;
 void func_800BB978(void);
 void func_800C74A4(void);
-M2C_UNK func_800C7C4C(M2C_UNK, s32, void *, void *);
 extern u8 *D_800F57D0;
 extern u8 D_80153BDD;
 void func_800DCF94(s16 arg0);
@@ -201,7 +202,6 @@ extern u8 *D_80163C74;
 void func_800D4484(s32 arg0, s32 arg1);
 void func_800B3DBC(void);
 void func_800B4794(void);
-extern u8 D_80151909;
 extern u16 D_80163614;
 void func_800AD088(void *arg0);
 void func_800ABA68(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -625,7 +625,6 @@ void func_800D7888(void);
 typedef struct { s16 a; s16 b; s16 x4; s16 x6; s16 x8; s16 xA; u8 pad[0xE]; s16 x1A; void *x1C; } BtlE7A88;
 void func_800D7B1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 typedef struct { u8 pad0[2]; s16 x2; s16 x4; u8 pad1[0x13]; u8 x19; u8 x1A; u8 pad2[0x15C - 0x1B]; u8 buf[0xB9C - 0x15C]; } BtlB9Cx;
-extern BtlB9Cx D_801518FC[];
 void func_800D7BA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s16 func_800CD558(s16 arg0, u8 *arg1);
 extern u8 D_80151920[][0xB9C];
@@ -1005,7 +1004,6 @@ extern u8 D_800F563C;
 extern s16 D_800FAFD4;
 extern u8 D_80151698;
 void func_800C5694(void);
-extern u8 D_8015190A[];
 void func_800B141C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_800B16D0(s32 arg0);
 void func_800C7220(void);
@@ -1342,7 +1340,6 @@ extern struct { s16 v; u8 pad[10]; } D_8016362C[];
 extern struct { s16 v; u8 pad[10]; } D_8016362E[];
 extern struct { s16 v; u8 pad[10]; } D_80163630[];
 extern struct { s16 v; u8 pad[10]; } D_80163632[];
-extern u8 D_80151A44[];
 M2C_UNK func_800E2C6C(BtlX240 *arg0);
 void func_800E2098(void);
 void func_800E3088(void);
@@ -1539,7 +1536,6 @@ typedef struct { s32 a; s32 b; } BtlP8;
 typedef struct { u16 a; u16 b; u16 c; } BtlV3;
 extern BtlP8 D_800E8C90[];
 extern BtlP8 D_80163CC4[];
-extern s8 D_800F8378;
 void func_800CF5BC(void);
 extern u8 D_801031F0;
 void func_800CFE60(void);
