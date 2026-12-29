@@ -950,7 +950,7 @@ extern Sb2TmplA D_800E0130;
 typedef struct { s16 x; s16 y; s16 n; u16 w; s16 sh; u8 padA[2]; s32 **strs; } Sb2MenuDa;
 extern Sb2MenuDa D_800DF61C[];
 extern u8 D_800A03C0[];
-s32 func_800AC580(s32, s32, u8 *);
+s32 func_800AC580(s32 arg0_i, s32 arg1, u8 *arg2_u);
 typedef struct { s16 a; s16 b; s16 c; s16 d; } Sb2RectDa;
 extern Sb2RectDa D_1F800080;
 typedef struct { u16 id; s16 x; s16 y; s16 z; s16 a; s16 b; u16 c; } Sb2PosDb;
@@ -1208,5 +1208,7 @@ typedef struct { Sb2Mat20 mats[21]; Sb2Vec8 pos[21]; Sb2Vec8 out[21]; Sb2Mat32 m
 extern u16 D_800DF404[];
 extern Sb2BoneInit *D_800DF40C[];
 extern Sb2OutLink *D_800DF5A0[];
+typedef struct { s32 c; u8 pad4[0x7C]; u16 x; u16 y; s16 w; s16 h; s16 x0; s16 y0; s16 x1; s16 y1; s16 x2; s16 y2; s16 x3; s16 y3; } Sb2WinBox;
+typedef struct { Sb2Tag tag; u32 r0; u32 xy0; u32 wh; } Sb2Tile;
 
 #endif /* SNOBO2_DECLS_H */

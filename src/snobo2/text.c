@@ -5291,7 +5291,99 @@ void func_800AC42C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_8010538C = (u8 *)p;
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800AC580);
+s32 func_800AC580(s32 arg0_i, s32 arg1, u8 *arg2_u) {
+    Sb2WinBox *arg0 = (Sb2WinBox *)arg0_i;
+    Sb2Tag *arg2 = (Sb2Tag *)arg2_u;
+    Sb2Tile *p;
+    u16 sp_x0;
+    u16 sp_x1m1;
+    u16 sp_y1m1;
+    s32 x0;
+    s32 y0;
+    s32 x1;
+    s32 y1;
+    s32 t;
+
+    p = (Sb2Tile *)D_8010538C;
+    arg0->c = 0x00E0E0E0;
+    t = (arg0->w * arg1) >> 8;
+    x0 = arg0->x + (arg0->w >> 1) - ((arg0->w * arg1) >> 9);
+    x1 = x0 + t;
+    sp_x0 = x0;
+    arg0->x0 = sp_x0;
+    sp_x1m1 = x1 - 1;
+    arg0->x1 = arg0->x2 = sp_x1m1;
+    arg0->x3 = x0 - 1;
+
+    t = (arg0->h * arg1) >> 8;
+    y0 = arg0->y + (arg0->h >> 1) - ((arg0->h * arg1) >> 9);
+    y1 = y0 + t;
+    arg0->y0 = arg0->y1 = y0 - 2;
+    arg0->y2 = arg0->y3 = y0 - 1;
+    p = func_800AC914(arg0, p, (s32 *)arg2);
+
+    arg0->x0 = arg0->x1 = x1;
+    arg0->x2 = arg0->x3 = x1 + 1;
+    arg0->y0 = y0 - 1;
+    sp_y1m1 = y1 - 1;
+    arg0->y1 = arg0->y2 = sp_y1m1;
+    arg0->y3 = y0;
+    p = func_800AC914(arg0, p, (s32 *)arg2);
+
+    arg0->x0 = x1;
+    arg0->x1 = arg0->x2 = sp_x0;
+    arg0->x3 = sp_x1m1;
+    arg0->y0 = arg0->y1 = y1;
+    arg0->y2 = arg0->y3 = y1 + 1;
+    p = func_800AC914(arg0, p, (s32 *)arg2);
+
+    arg0->x0 = arg0->x1 = x0 - 1;
+    arg0->x2 = arg0->x3 = x0 - 2;
+    arg0->y0 = y1;
+    arg0->y1 = arg0->y2 = y0;
+    arg0->y3 = sp_y1m1;
+    p = func_800AC914(arg0, p, (s32 *)arg2);
+
+    arg0->x0 = sp_x0;
+    arg0->y0 = y0;
+    p = func_800AC9C8(arg0, p, (s32 *)arg2);
+    arg0->x0 = sp_x1m1;
+    p = func_800AC9C8(arg0, p, (s32 *)arg2);
+    arg0->y0 = sp_y1m1;
+    p = func_800AC9C8(arg0, p, (s32 *)arg2);
+    arg0->x0 = sp_x0;
+    p = func_800AC9C8(arg0, p, (s32 *)arg2);
+
+    arg0->c = 0x00202020;
+    arg0->x0 = arg0->x1 = sp_x0;
+    arg0->x2 = x0 + 1;
+    arg0->x3 = x1 - 2;
+    arg0->y0 = y1 - 2;
+    arg0->y1 = y0 + 1;
+    arg0->y2 = arg0->y3 = y0;
+    p = func_800AC914(arg0, p, (s32 *)arg2);
+
+    arg0->x0 = x0 + 2;
+    arg0->x1 = sp_x1m1;
+    arg0->x2 = arg0->x3 = x1 + 2;
+    arg0->y0 = arg0->y1 = y1 + 2;
+    arg0->y2 = sp_y1m1;
+    arg0->y3 = y0 + 2;
+    p = func_800AC914(arg0, p, (s32 *)arg2);
+
+    arg0->x0 = x0 + 1;
+    arg0->y0 = y0 + 1;
+    p = func_800AC9C8(arg0, p, (s32 *)arg2);
+
+    *(u32 *)p = 0x03000000;
+    p->r0 = 0x62402020;
+    p->xy0 = (((s16)y0 + 1) << 16) | (u16)(x0 + 1);
+    p->wh = (((s16)(y1 - 1) - (s16)y0) << 16) | (u16)((x1 - 1) - x0);
+    p->tag.addr = arg2->addr;
+    arg2->addr = (u32)p;
+    p++;
+    D_8010538C = (u8 *)p;
+}
 
 void *func_800AC914(void *arg0, void *arg1, s32 *arg2) {
     M2C_FIELD(arg1, s32 *, 0) = 0x06000000;
