@@ -414,5 +414,12 @@ extern u16 D_800AE734[];
 extern u16 D_800AE778[];
 extern u16 D_800AE7BC[];
 typedef struct { s32 x; s32 y; s32 z; u8 padC[8]; s16 v14; s16 v16; u8 pad18[0x1C]; s16 a34; s16 a36; s16 a38; u8 pad3A[0x12]; s16 v4C; s16 v4E; u8 pad50[0xE]; s16 v5E; u8 pad60[0xC]; s32 cam_idx; u8 pad70[0x20]; s32 tile_idx; u8 pad94[4]; s32 f98; u8 pad9C[0x10]; s32 fAC; } SubCtrlD0;
+void func_800A36F4(void);
+typedef struct { s32 x; s32 y; s32 z; s32 pad0C; s32 f10; s16 vx; s16 vy; s16 vz; s16 pad1A; s16 f1C; s16 f1E; s16 f20; s16 pad22; s16 f24; s16 f26; s16 f28; s16 pad2A; s32 f2C; s32 f30; u32 flags; u32 state; s32 f3C; s32 f40; s32 f44; s32 f48; s16 f4C; s16 f4E; s16 f50; s16 pad52; u8 *p54; u8 *p58; s32 f5C; u32 f60[4]; s32 tile; } SubSel2;
+typedef struct { s32 x; s32 y; s32 z; s32 pad0C; s32 f10; s32 f14; void *f18; } SubPathNode;
+extern s32 D_800AD8D4;
+extern s32 D_800AD8D8;
+extern s32 D_800AD8F0;
+extern s32 D_800F6030[];
 
 #endif /* SUBMAR_DECLS_H */
