@@ -1962,5 +1962,10 @@ extern u8 D_80063028[];
 void func_80030380(void);
 extern u16 D_80062E0A;
 extern s32 D_800966E8[];
+void func_80035744(void);
+extern u16 D_80095DBC;
+extern s32 D_80095D8C;
+extern u16 D_80095DBE;
+extern u16 D_80095DB6;
 
 #endif /* MAIN_DECLS_H */

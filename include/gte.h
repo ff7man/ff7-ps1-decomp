@@ -634,5 +634,29 @@
 #define gte_reg_t4(x) register s32 x asm("$12")
 #define gte_reg_t5(x) register s32 x asm("$13")
 #define gte_reg_t6(x) register s32 x asm("$14")
+#define gte_ctc2z(n) asm volatile("ctc2 $0,$" #n)
+#define gte_mtc2z(n) asm volatile("mtc2 $0,$" #n)
+#define gte_stsxy3_o(p, o) \
+    asm volatile("swc2 $12,%1(%0)\n\tswc2 $13,%2(%0)\n\tswc2 $14,%3(%0)" \
+                 : : "r"(p), "i"(o), "i"((o) + 4), "i"((o) + 8) : "memory")
+#define gte_stsxy12_10(p) \
+    asm volatile("swc2 $13,16(%0)\n\tswc2 $14,24(%0)" : : "r"(p) : "memory")
+#define gte_stsxy3_8c(p) \
+    asm volatile("swc2 $12,8(%0)\n\tswc2 $13,12(%0)\n\tswc2 $14,16(%0)" : : "r"(p) : "memory")
+#define gte_ldlvl_1(p, o) \
+    asm volatile("lwc2 $9,%1(%0)\n\tlwc2 $10,%1(%0)\n\tlwc2 $11,%1(%0)" : : "r"(p), "i"(o))
+#define gte_strgb_o(p, o) \
+    asm volatile("swc2 $22,%1(%0)" : : "r"(p), "i"(o) : "memory")
+#define gte_hide(x) asm volatile("" : "=r"(x) : "0"(x))
+#define gte_reg_a1(x) register s32 x asm("$5")
+#define gte_reg_a2(x) register s32 x asm("$6")
+#define gte_reg_a3(x) register s32 x asm("$7")
+#define gte_reg_t0(x) register s32 x asm("$8")
+#define gte_reg_t1(x) register s32 x asm("$9")
+#define gte_reg_t2(x) register s32 x asm("$10")
+#define gte_reg_t3(x) register s32 x asm("$11")
+#define gte_reg_t7(x) register s32 x asm("$15")
+#define gte_reg_t8(x) register s32 x asm("$24")
+#define gte_reg_t9(x) register s32 x asm("$25")
 
 #endif /* GTE_H */
