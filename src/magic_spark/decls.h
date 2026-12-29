@@ -65,7 +65,7 @@ extern u8 D_8015190F[][0xB9C];
 extern u16 D_801518F6[][0x5CE];
 extern s16 D_801E39CA;
 typedef struct { s16 a; s16 pad[2]; s16 b; } SpRec;
-void func_801B1508();
+void func_801B1508(void);
 void func_800D54EC(s32, s16 *);
 extern u8 D_80151909[][0xB9C];
 extern u8 D_80151A4C[];
@@ -83,5 +83,12 @@ s32 func_80039F5C(s32);
 void func_8003B16C(MgMat *, MgMat *);
 void func_8003A63C(MgMat *, MgMat *, MgMat *);
 void func_8003C4AC(MgSVec *, MgMat *);
+void func_8003AB84(MgMat *, MgVec *, MgVec *);
+void func_800D55F4(s32, s32, s32);
+s32 func_800D56A8(MgSVec *);
+void func_800D5774(s32);
+extern u8 D_800F5B70[];
+typedef struct { s16 v; } SpHalf;
+extern SpHalf D_800F5B74;
 
 #endif /* MAGIC_SPARK_DECLS_H */
