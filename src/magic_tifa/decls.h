@@ -178,7 +178,7 @@ void func_801B7574(void);
 void func_801B96B4(void);
 void func_801BBA30(void);
 s32 func_800D56A8(void *);
-void func_800D55F4(s32, s32, s32);
+void func_800D55F4();
 void func_800D5774(s32);
 void func_800D3E8C(s32);
 void func_801B5C74(void);

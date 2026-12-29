@@ -22,8 +22,117 @@ extern u32 D_800F83E4[];
 extern u32 D_800F8410[];
 u8 *func_800A5E0C(u8 *, u8 *, u16 *);
 u8 *func_800A5F90(s32);
+void func_8003BF8C(void *, void *);
+void func_8003B35C(void *, void *);
+void func_8003B48C(void *);
+void func_8003B51C(void *);
+s32 func_8003BBDC(void *, void *, s32 *, s32 *);
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/text2", func_80013C9C);
+void func_80013C9C(void) {
+    Color4 c;
+    s32 sp18;
+    s32 sp1C;
+    s32 j;
+    s32 i;
+    s32 next;
+    s32 v0;
+    s32 a1;
+    u8 *base;
+    u8 *p;
+    Vec8 *s4;
+    Pt16 *s6;
+    Pt16 *s2;
+    Vec8 *s1;
+
+    func_800440C8(D_80062D44, 0, 8);
+    D_8019DA94 += 1;
+    a1 = (D_8019DA94 & 1);
+    base = (u8 *)&((Buf *)0x8019C000)[a1];
+    D_8019D5E8 = (s32)base;
+    if (D_8019DA9C++ >= 0x2F) {
+        if (D_8019DAA4 != 0) {
+            D_8019DAA4 -= 1;
+        }
+        c.cd = ((Buf *)0x8019C000)[a1].data[7];
+        c.r = D_8019DAA4;
+        c.g = D_8019DAA4;
+        c.b = D_8019DAA4;
+        {
+        s32 off;
+        for (j = 0, off = 0; j < 7; j++, off += 0x28) {
+            s32 row;
+            for (i = 0, row = off, p = base; i < 10; i++, p += 0x118) {
+                *(Color4 *)(row + (s32)p + 8) = c;
+            }
+        }
+        }
+        if (D_8019DA9C >= 0x4F) {
+            D_80095DD4 = 0;
+        }
+    } else {
+        for (j = 0; j < 7; j++) {
+            for (i = 0; i < 10; i++) {
+                s32 off = j * 0x28 + i * 0x118;
+                *(u16 *)(base + off + 0x1A) = func_8004656C(2, (D_8019DA9C % 5) == 0 ? 3 : 0, (i << 5) & -64, 0);
+            }
+        }
+    }
+    func_8003BF8C((void *)0x8019DA0C, D_80063028);
+    func_8003B35C(D_80063028, (void *)0x8019DA14);
+    func_8003B48C(D_80063028);
+    func_8003B51C(D_80063028);
+    D_8019DA10 -= 3;
+    v0 = D_8019DA98;
+    D_8019DA98 = v0 + 10;
+    D_8019DA14 += v0 >> 4;
+    D_8019DA18 += v0 >> 4;
+    j = 0;
+    s6 = (Pt16 *)0x8019D8AC;
+    s4 = (Vec8 *)0x8019D5EC;
+    while (j < 8) {
+        i = 0;
+        s2 = s6;
+        s1 = s4;
+        while (i < 11) {
+            func_8003BBDC(s1, s2, &sp18, &sp1C);
+            s2 += 8;
+            i++;
+            s1 += 8;
+        }
+        s6++; j++; s4++;
+    }
+    func_8004418C(base, 1);
+    {
+        s32 off;
+        j = 0;
+        next = 4;
+        off = 0;
+        while (j < 7) {
+        s32 r0;
+        i = 0;
+        r0 = j * 4;
+        while (i < 10) {
+            s32 colOff = i * 0x118;
+            u8 *poly = (u8 *)(off + (colOff + (s32)base));
+            s32 c0 = r0 + i * 0x20;
+            s32 c1 = r0 + (i + 1) * 0x20;
+            s32 c2 = next + i * 0x20;
+            s32 c3 = next + (i + 1) * 0x20;
+            *(u16 *)(poly + 0xC) = *(u16 *)(0x8019D8AC + c0);
+            *(u16 *)(poly + 0xE) = *(u16 *)(0x8019D8AE + c0);
+            *(u16 *)(poly + 0x14) = *(u16 *)(0x8019D8AC + c1);
+            *(u16 *)(poly + 0x16) = *(u16 *)(0x8019D8AE + c1);
+            *(u16 *)(poly + 0x1C) = *(u16 *)(0x8019D8AC + c2);
+            *(u16 *)(poly + 0x1E) = *(u16 *)(0x8019D8AE + c2);
+            *(u16 *)(poly + 0x24) = *(u16 *)(0x8019D8AC + c3);
+            *(u16 *)(poly + 0x26) = *(u16 *)(0x8019D8AE + c3);
+            func_80046794(base, base + (colOff + 4) + off);
+            i++;
+        }
+        next += 4; j++; off += 0x28;
+    }
+    }
+}
 
 void func_800140A4(void) {
     s32 temp_v0;

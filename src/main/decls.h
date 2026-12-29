@@ -551,7 +551,7 @@ void func_80026090(void);
 extern s32 D_80062F90;
 void func_80034104(void);
 void func_800140A4(void);
-M2C_UNK func_80013C9C();
+void func_80013C9C(void);
 void func_8002B8B4(void *arg0);
 void func_8003252C(void *arg0);
 void func_800335D8(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
@@ -1953,5 +1953,12 @@ void func_8002E478(void *arg0, void *arg1, s32 arg2);
 void func_8001C0EC(s32 arg0);
 extern u8 D_8001029C[6][4];
 extern u8 D_800831C4[0x36];
+typedef struct { u8 r, g, b, cd; } Color4;
+typedef struct { s16 x, y; } Pt16;
+typedef struct { s16 x, y, z, pad; } Vec8;
+typedef struct { u32 ot; u8 data[0xAF0]; } Buf;
+extern s32 D_8019DA94;
+extern u8 D_80062D44[];
+extern u8 D_80063028[];
 
 #endif /* MAIN_DECLS_H */
