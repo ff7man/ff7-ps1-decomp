@@ -1000,7 +1000,7 @@ extern u16 D_800E1036[][0x158][8];
 void func_800D0B4C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4);
 void func_800B0FB0(FdLitHdr *arg0, s16 arg1, s16 arg2, s16 arg3);
 s32 func_800B86D8(FdSkH *arg0, u8 *arg1);
-void func_800B8CF0(FdSkRec *arg0);
+void func_800B8CF0(FdSkRec *arg0_raw);
 
 s32 func_800B9B0C(u8 *arg0, u8 *arg1);
 
@@ -1036,5 +1036,6 @@ void func_800B5504(FdSkRec *arg0, s16 *arg1);
 void func_8003BF3C(void *, void *);
 typedef struct { s16 x; u16 y, z, w; } FdLight;
 typedef struct { u8 pad0[2]; u8 f2; u8 pad3; u32 f4; u32 f8; u8 padC[2]; u16 fE; u8 pad10[6]; u16 f16; u32 f18; u32 f1C; } FdLitHdr3;
+typedef struct { u32 flag; s32 dpq; } FdFogV;
 
 #endif /* FIELD_DECLS_H */

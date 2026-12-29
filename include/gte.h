@@ -692,5 +692,20 @@
 #define gte_stotz_o(p, o) asm volatile("swc2 $7,%1(%0)" : : "r"(p), "i"(o) : "memory")
 #define gte_stopz_o(p, o) asm volatile("swc2 $24,%1(%0)" : : "r"(p), "i"(o) : "memory")
 #define gte_ldv1_2(p) asm volatile("lwc2 $2,0(%0)\n\tlwc2 $3,4(%1)" : : "r"(p), "r"(p))
+#define gte_mt3v_012_r(r12, r13, r14, r15) \
+    asm volatile("ctc2 %0,$0\n\tandi %1,%1,0xFFFF\n\tsll %0,%2,16\n\tor %1,%1,%0\n\tctc2 %1,$1\n\t" \
+                 "srl %1,%2,16\n\tandi %0,%6,0xFFFF\n\tsll %0,%0,16\n\tor %2,%1,%0\n\tctc2 %2,$2" \
+                 : "=r"(r12), "=r"(r13), "=r"(r14) : "0"(r12), "1"(r13), "2"(r14), "r"(r15))
+#define gte_mt3v_34(p) \
+    asm volatile("lw $12,16(%0)\n\tlw $13,20(%0)\n\tctc2 $12,$3\n\tctc2 $13,$4\n\tlw $14,8(%0)" \
+                 : : "r"(p) : "$12", "$13", "$14")
+#define gte_ld3v_next_r(p, r12, r13, r14, r15) \
+    asm volatile("lw %0,0(%4)\n\tlw %1,4(%4)\n\tlw %2,8(%4)\n\tlw %3,12(%4)" \
+                 : "=r"(r12), "=r"(r13), "=r"(r14), "=r"(r15) : "r"(p))
+#define gte_ld1v_01(p) \
+    asm volatile("lw $12,0(%0)\n\tlw $13,4(%0)\n\tctc2 $12,$0\n\tctc2 $13,$1" : : "r"(p) : "$12", "$13")
+#define gte_ldir3_col_p(p, c) \
+    asm volatile("lw %0,0(%1)\n\tnop\n\tandi $12,%0,0xFF\n\tmtc2 $12,$9\n\tsrl $12,%0,8\n\tandi $12,$12,0xFF\n\tmtc2 $12,$10\n\t" \
+                 "srl $12,%0,16\n\tandi $12,$12,0xFF\n\tmtc2 $12,$11" : "=&r"(c) : "r"(p) : "$12")
 
 #endif /* GTE_H */
