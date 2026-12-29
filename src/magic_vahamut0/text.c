@@ -301,7 +301,343 @@ void func_801B13AC(s32 arg0, s32 arg1, s16 arg2) {
     p->unk14 = arg2;
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut0/nonmatchings/text", func_801B1410);
+MgPolyT *func_801B1410(void *arg0, s32 arg1, s32 arg2, MgPolyT *arg3, s32 arg4, s32 arg5) {
+    u8 *pk;
+    s32 flag;
+    s32 opz;
+    s32 otz;
+    u32 w;
+    u8 *base;
+    s16 *list;
+    u8 *va;
+    u8 *vb;
+    u8 *vc;
+    u8 *da;
+    u8 *db;
+    u8 *dc;
+    u8 *vd;
+    u8 *dd;
+    u32 *ot;
+    u16 tpage;
+    s32 n;
+    s32 i;
+
+    base = ((VhModel *)arg0)->data + 4;
+    list = (s16 *)(base + *(u32 *)((VhModel *)arg0)->data);
+    n = *list;
+    list++;
+    tpage = ((VhModel *)arg0)->fC | (*(u16 *)list & 0x19F);
+    list++;
+    va = base + list[0];
+    vb = base + list[1];
+    vc = base + list[2];
+    da = (u8 *)arg4 + list[0];
+    db = (u8 *)arg4 + list[1];
+    dc = (u8 *)arg4 + list[2];
+    pk = (u8 *)arg3;
+    for (i = 0; i < n; list += 8, i++) {
+        VhFt3 *r;
+
+        r = (VhFt3 *)list;
+        D_801FC900[0].vx = *(u16 *)(va + 0) + ((*(s16 *)(da + 0) * arg5) >> 12);
+        D_801FC900[0].vy = *(u16 *)(va + 2) + ((*(s16 *)(da + 2) * arg5) >> 12);
+        D_801FC900[0].vz = *(u16 *)(va + 4) + ((*(s16 *)(da + 4) * arg5) >> 12);
+        D_801FC900[1].vx = *(u16 *)(vb + 0) + ((*(s16 *)(db + 0) * arg5) >> 12);
+        D_801FC900[1].vy = *(u16 *)(vb + 2) + ((*(s16 *)(db + 2) * arg5) >> 12);
+        D_801FC900[1].vz = *(u16 *)(vb + 4) + ((*(s16 *)(db + 4) * arg5) >> 12);
+        D_801FC900[2].vx = *(u16 *)(vc + 0) + ((*(s16 *)(dc + 0) * arg5) >> 12);
+        D_801FC900[2].vy = *(u16 *)(vc + 2) + ((*(s16 *)(dc + 2) * arg5) >> 12);
+        D_801FC900[2].vz = *(u16 *)(vc + 4) + ((*(s16 *)(dc + 4) * arg5) >> 12);
+        gte_ldv3_mmk(&D_801FC900[0], &D_801FC900[1], &D_801FC900[2]);
+        gte_rtpt();
+        va = base + list[8];
+        vb = base + list[9];
+        vc = base + list[10];
+        da = (u8 *)arg4 + list[8];
+        db = (u8 *)arg4 + list[9];
+        dc = (u8 *)arg4 + list[10];
+        gte_stflg_mk(&flag);
+        if ((flag & 0x60000) == 0) {
+            if (((VhModel *)arg0)->f4 & 0x20) {
+                opz = 1;
+            } else {
+                gte_nclip();
+                gte_stopz_m(&opz);
+            }
+            if (opz > 0) {
+                gte_avsz3();
+                *(u32 *)pk = 0x07000000;
+                gte_stotz_m(&otz);
+                ot = (u32 *)otz;
+                ot = (u32 *)((s32)ot >> (14 - arg2));
+                ot = (u32 *)((s32)ot << 2);
+                ot = (u32 *)((u32)ot + (u32)arg1);
+                ((Vh0Tag *)pk)->addr = ((Vh0Tag *)ot)->addr;
+                ((Vh0Tag *)ot)->addr = (u32)pk;
+                gte_stsxy3_m(pk + 8, pk + 0x10, pk + 0x18);
+                *(u32 *)(pk + 0xC) = r->uv0;
+                *(u16 *)(pk + 0x14) = r->uv1;
+                *(u16 *)(pk + 0x1C) = r->uv2;
+                *(u16 *)(pk + 0x16) = tpage;
+                if (((VhModel *)arg0)->f4 & 0x80) {
+                    u32 c;
+                    u32 a;
+                    u32 x;
+
+                    c = r->col;
+                    a = c << 16;
+                    x = (c << 8) | 0x24000000;
+                    w = c | (a | x);
+                    if (((VhModel *)arg0)->fA != 0) {
+                        gte_ldrgb_m(&w);
+                        gte_mv12(*(u16 *)&((VhModel *)arg0)->fA);
+                        gte_mtir0_t();
+                        gte_dpcs();
+                        gte_strgb_m(pk + 4);
+                        pk[7] = 0x24;
+                    } else {
+                        *(u32 *)(pk + 4) = w;
+                    }
+                } else {
+                    u32 c;
+                    u32 a;
+                    u32 x;
+
+                    c = w;
+                    a = c << 16;
+                    x = (c << 8) | 0x24000000;
+                    *(u32 *)(pk + 4) = a | x | c;
+                }
+                if (((VhModel *)arg0)->f4 & 8) {
+                    pk[7] |= 2;
+                }
+                pk += 0x20;
+            }
+        }
+    }
+    n = *list;
+    list += 2;
+    i = 0;
+    
+    va = base + list[0];
+    vb = base + list[1];
+    vc = base + list[2];
+    da = (u8 *)arg4 + list[0];
+    db = (u8 *)arg4 + list[1];
+    dc = (u8 *)arg4 + list[2];
+    for (i = 0; i < n; list += 10, i++) {
+        VhFt4 *r;
+
+        r = (VhFt4 *)list;
+        D_801FC900[0].vx = *(u16 *)(va + 0) + ((*(s16 *)(da + 0) * arg5) >> 12);
+        D_801FC900[0].vy = *(u16 *)(va + 2) + ((*(s16 *)(da + 2) * arg5) >> 12);
+        D_801FC900[0].vz = *(u16 *)(va + 4) + ((*(s16 *)(da + 4) * arg5) >> 12);
+        D_801FC900[1].vx = *(u16 *)(vb + 0) + ((*(s16 *)(db + 0) * arg5) >> 12);
+        D_801FC900[1].vy = *(u16 *)(vb + 2) + ((*(s16 *)(db + 2) * arg5) >> 12);
+        D_801FC900[1].vz = *(u16 *)(vb + 4) + ((*(s16 *)(db + 4) * arg5) >> 12);
+        D_801FC900[2].vx = *(u16 *)(vc + 0) + ((*(s16 *)(dc + 0) * arg5) >> 12);
+        D_801FC900[2].vy = *(u16 *)(vc + 2) + ((*(s16 *)(dc + 2) * arg5) >> 12);
+        D_801FC900[2].vz = *(u16 *)(vc + 4) + ((*(s16 *)(dc + 4) * arg5) >> 12);
+        gte_ldv3_mmk(&D_801FC900[0], &D_801FC900[1], &D_801FC900[2]);
+        gte_rtpt();
+        va = base + list[10];
+        vb = base + list[11];
+        vc = base + list[12];
+        da = (u8 *)arg4 + list[10];
+        db = (u8 *)arg4 + list[11];
+        dc = (u8 *)arg4 + list[12];
+        gte_stflg_mk(&flag);
+        if ((flag & 0x60000) == 0) {
+            if (((VhModel *)arg0)->f4 & 0x20) {
+                opz = 1;
+            } else {
+                gte_nclip();
+                gte_stopz_m(&opz);
+            }
+            if (opz >= 0) {
+                gte_stsxy3_m(pk + 8, pk + 0x10, pk + 0x18);
+                vd = base + r->vi[3];
+                dd = (u8 *)arg4 + r->vi[3];
+                D_801FC900[3].vx = *(u16 *)(vd + 0) + ((*(s16 *)(dd + 0) * arg5) >> 12);
+                D_801FC900[3].vy = *(u16 *)(vd + 2) + ((*(s16 *)(dd + 2) * arg5) >> 12);
+                D_801FC900[3].vz = *(u16 *)(vd + 4) + ((*(s16 *)(dd + 4) * arg5) >> 12);
+                gte_ldv0(&D_801FC900[3]);
+                gte_rtps();
+                gte_stsxy_m(pk + 0x20);
+                gte_avsz4();
+                gte_stotz_m(&otz);
+                {
+                    u32 tg = 0x09000000;
+                    s32 sh;
+                    ot = (u32 *)otz;
+                    *(u32 *)pk = tg;
+                    sh = 14 - arg2;
+                    gte_use(sh);
+                    ot = (u32 *)((s32)ot >> sh);
+                    ot = (u32 *)((s32)ot << 2);
+                    ot = (u32 *)((u32)ot + (u32)arg1);
+                    *(u32 *)pk = (*ot & 0x00FFFFFF) | tg;
+                    *ot = (*ot & 0xFF000000) | ((u32)pk & 0x00FFFFFF);
+                }
+                *(u32 *)(pk + 0xC) = r->uv0;
+                *(u16 *)(pk + 0x14) = r->uv1;
+                *(u16 *)(pk + 0x1C) = r->uv2;
+                *(u16 *)(pk + 0x24) = r->uv3;
+                *(u16 *)(pk + 0x16) = tpage;
+                if (((VhModel *)arg0)->f4 & 0x80) {
+                    u32 c;
+                    u32 a;
+                    u32 x;
+
+                    c = r->col;
+                    a = c << 16;
+                    x = (c << 8) | 0x2C000000;
+                    w = a | x | c;
+                    if (((VhModel *)arg0)->fA != 0) {
+                        gte_ldrgb_m(&w);
+                        gte_mv12(*(u16 *)&((VhModel *)arg0)->fA);
+                        gte_mtir0_t();
+                        gte_dpcs();
+                        gte_strgb_m(pk + 4);
+                        pk[7] = 0x2C;
+                    } else {
+                        *(u32 *)(pk + 4) = w;
+                    }
+                } else {
+                    u32 c;
+                    u32 a;
+                    u32 x;
+
+                    c = *(u8 *)&((VhModel *)arg0)->fA;
+                    w = c;
+                    a = c << 16;
+                    x = (c << 8) | 0x2C000000;
+                    *(u32 *)(pk + 4) = a | x | c;
+                }
+                if (((VhModel *)arg0)->f4 & 8) {
+                    pk[7] |= 2;
+                }
+                pk += 0x28;
+            }
+        }
+    }
+    n = *list;
+    list += 2;
+    i = 0;
+    va = base + list[0];
+    vb = base + list[1];
+    vc = base + list[2];
+    da = (u8 *)arg4 + list[0];
+    db = (u8 *)arg4 + list[1];
+    dc = (u8 *)arg4 + list[2];
+    for (i = 0; i < n; list += 10, i++) {
+        D_801FC900[0].vx = *(u16 *)(va + 0) + ((*(s16 *)(da + 0) * arg5) >> 12);
+        D_801FC900[0].vy = *(u16 *)(va + 2) + ((*(s16 *)(da + 2) * arg5) >> 12);
+        D_801FC900[0].vz = *(u16 *)(va + 4) + ((*(s16 *)(da + 4) * arg5) >> 12);
+        D_801FC900[1].vx = *(u16 *)(vb + 0) + ((*(s16 *)(db + 0) * arg5) >> 12);
+        D_801FC900[1].vy = *(u16 *)(vb + 2) + ((*(s16 *)(db + 2) * arg5) >> 12);
+        D_801FC900[1].vz = *(u16 *)(vb + 4) + ((*(s16 *)(db + 4) * arg5) >> 12);
+        D_801FC900[2].vx = *(u16 *)(vc + 0) + ((*(s16 *)(dc + 0) * arg5) >> 12);
+        D_801FC900[2].vy = *(u16 *)(vc + 2) + ((*(s16 *)(dc + 2) * arg5) >> 12);
+        D_801FC900[2].vz = *(u16 *)(vc + 4) + ((*(s16 *)(dc + 4) * arg5) >> 12);
+        gte_ldv3_mmk(&D_801FC900[0], &D_801FC900[1], &D_801FC900[2]);
+        gte_rtpt();
+        va = base + list[10];
+        vb = base + list[11];
+        vc = base + list[12];
+        da = (u8 *)arg4 + list[10];
+        db = (u8 *)arg4 + list[11];
+        dc = (u8 *)arg4 + list[12];
+        gte_stflg_mk(&flag);
+        if ((flag & 0x60000) == 0) {
+            gte_nclip();
+            gte_stopz_m(&opz);
+            if (opz > 0) {
+                gte_avsz3();
+                *(u32 *)pk = 0x06000000;
+                gte_stotz_m(&otz);
+                ot = (u32 *)otz;
+                ot = (u32 *)((s32)ot >> (14 - arg2));
+                ot = (u32 *)((s32)ot << 2);
+                ot = (u32 *)((u32)ot + (u32)arg1);
+                ((Vh0Tag *)pk)->addr = ((Vh0Tag *)ot)->addr;
+                ((Vh0Tag *)ot)->addr = (u32)pk;
+                gte_stsxy3_m(pk + 8, pk + 0x10, pk + 0x18);
+                *(u32 *)(pk + 4) = ((VhG3 *)list)->c0;
+                *(u32 *)(pk + 0xC) = ((VhG3 *)list)->c1;
+                *(u32 *)(pk + 0x14) = ((VhG3 *)list)->c2;
+                if (((VhModel *)arg0)->f4 & 8) {
+                    pk[7] |= 2;
+                }
+                pk += 0x1C;
+            }
+        }
+    }
+    n = *list;
+    list += 2;
+    i = 0;
+    va = base + list[0];
+    vb = base + list[1];
+    vc = base + list[2];
+    da = (u8 *)arg4 + list[0];
+    db = (u8 *)arg4 + list[1];
+    dc = (u8 *)arg4 + list[2];
+    for (i = 0; i < n; list += 12, i++) {
+
+        D_801FC900[0].vx = *(u16 *)(va + 0) + ((*(s16 *)(da + 0) * arg5) >> 12);
+        D_801FC900[0].vy = *(u16 *)(va + 2) + ((*(s16 *)(da + 2) * arg5) >> 12);
+        D_801FC900[0].vz = *(u16 *)(va + 4) + ((*(s16 *)(da + 4) * arg5) >> 12);
+        D_801FC900[1].vx = *(u16 *)(vb + 0) + ((*(s16 *)(db + 0) * arg5) >> 12);
+        D_801FC900[1].vy = *(u16 *)(vb + 2) + ((*(s16 *)(db + 2) * arg5) >> 12);
+        D_801FC900[1].vz = *(u16 *)(vb + 4) + ((*(s16 *)(db + 4) * arg5) >> 12);
+        D_801FC900[2].vx = *(u16 *)(vc + 0) + ((*(s16 *)(dc + 0) * arg5) >> 12);
+        D_801FC900[2].vy = *(u16 *)(vc + 2) + ((*(s16 *)(dc + 2) * arg5) >> 12);
+        D_801FC900[2].vz = *(u16 *)(vc + 4) + ((*(s16 *)(dc + 4) * arg5) >> 12);
+        gte_ldv3_mmk(&D_801FC900[0], &D_801FC900[1], &D_801FC900[2]);
+        gte_rtpt();
+        va = base + list[12];
+        vb = base + list[13];
+        vc = base + list[14];
+        da = (u8 *)arg4 + list[12];
+        db = (u8 *)arg4 + list[13];
+        dc = (u8 *)arg4 + list[14];
+        gte_stflg_mk(&flag);
+        if ((flag & 0x60000) == 0) {
+            gte_nclip();
+            gte_stopz_m(&opz);
+            if (opz >= 0) {
+                gte_stsxy3_m(pk + 8, pk + 0x10, pk + 0x18);
+                vd = base + ((VhG4 *)list)->vi[3];
+                dd = (u8 *)arg4 + ((VhG4 *)list)->vi[3];
+                D_801FC900[3].vx = *(u16 *)(vd + 0) + ((*(s16 *)(dd + 0) * arg5) >> 12);
+                D_801FC900[3].vy = *(u16 *)(vd + 2) + ((*(s16 *)(dd + 2) * arg5) >> 12);
+                D_801FC900[3].vz = *(u16 *)(vd + 4) + ((*(s16 *)(dd + 4) * arg5) >> 12);
+                gte_ldv0(&D_801FC900[3]);
+                gte_rtps();
+                gte_stsxy_m(pk + 0x20);
+                gte_avsz4();
+                gte_stotz_m(&otz);
+                ot = (u32 *)otz;
+                *(u32 *)pk = 0x08000000;
+                ot = (u32 *)((s32)ot >> (14 - arg2));
+                ot = (u32 *)((s32)ot << 2);
+                ot = (u32 *)((u32)ot + (u32)arg1);
+                ((Vh0Tag *)pk)->addr = ((Vh0Tag *)ot)->addr;
+                ((Vh0Tag *)ot)->addr = (u32)pk;
+                *(u32 *)(pk + 4) = ((VhG4 *)list)->c0;
+                *(u32 *)(pk + 0xC) = ((VhG4 *)list)->c1;
+                *(u32 *)(pk + 0x14) = ((VhG4 *)list)->c2;
+                *(u32 *)(pk + 0x1C) = ((VhG4 *)list)->c3;
+                if (((VhModel *)arg0)->f4 & 8) {
+                    pk[7] |= 2;
+                }
+                pk += 0x24;
+            }
+        }
+    }
+    gte_use(vc);
+    return (MgPolyT *)pk;
+}
 
 void func_801B24A4(void) {
     s32 i;

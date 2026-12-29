@@ -12720,7 +12720,276 @@ void func_800C3DB0(WmPrimHdr *hdr, s32 flag) {
 
 INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800C4148);
 
-INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800C4FB4);
+void func_800C4FB4(FdLitHdr *arg0, s16 *arg1, void *arg2, void *arg3) {
+    s32 ot_base;
+    WmLitVert *vtx;
+    u32 i;
+    u32 n;
+    s32 flag;
+    u8 *src;
+    u8 *pk;
+    u32 cnt;
+
+    ot_base = D_800C7530;
+    gte_SetRotTrans_d4(arg2);
+    src = (u8 *)(arg0->f18 + 4);
+    n = *(u8 *)((u8 *)arg0 + 2);
+    vtx = (WmLitVert *)D_800C80BC;
+    flag = 0;
+    if (arg1[0] == 0 && arg1[1] == 0) {
+        flag = arg1[2] == -0x1000;
+    }
+    for (i = 0; i < n; i++) {
+        gte_ldv0c(src);
+        gte_mvmva(1, 0, 0, 0, 0);
+        src += 8;
+        gte_stsv(&vtx[i].vx);
+        if (flag != 0) {
+            if (vtx[i].vz > 0) {
+                vtx[i].vz = 0;
+            }
+        } else if (vtx[i].vz < 0) {
+            vtx[i].vz = 0;
+        }
+    }
+    gte_SetRotTrans_d4(arg3);
+    for (i = 0; i < n; i++) {
+        gte_ldv0c(&vtx[i].vx);
+        gte_rtps();
+        gte_stsxy(&vtx[i].xy);
+        gte_stsz(&vtx[i].z);
+    }
+    pk = (u8 *)arg0->f1C;
+    if (D_800C752C != 0) {
+        pk += arg0->f16;
+    }
+    cnt = arg0->f4;
+    n = cnt & 0xFF;
+    for (i = 0; i < n; i++, pk += 0x34, src += 0x18) {
+        u32 idx = *(u32 *)src; u32 *tag; u32 *ot; s32 opz; s32 otz; WmLitVert *v0, *v1, *v2, *v3; s32 xy0, xy1, xy2, xy3;
+        s32 *pp = (s32 *)(pk + 0x2C);
+        tag = (u32 *)pk;
+        v0 = vtx + (idx & 0xFF);
+        v1 = vtx + ((idx & 0xFF00) >> 8);
+        v2 = vtx + ((idx >> 16) & 0xFF);
+        v3 = vtx + (idx >> 24);
+        xy0 = v0->xy;
+        xy1 = v1->xy;
+        xy2 = v2->xy;
+        xy3 = v3->xy;
+        gte_ldsxy3_d(xy0, xy1, xy2);
+        gte_nclip();
+        pp[-9] = xy0;
+        pp[-6] = xy1;
+        pp[-3] = xy2;
+        pp[0] = xy3;
+        gte_mfc2n(24, opz);
+        if (opz <= 0 || (v0->vz == 0 && v1->vz == 0 && v2->vz == 0 && v3->vz == 0)) {
+            *(u32 *)pk &= 0xFF000000;
+        } else {
+            *tag = (*tag & 0xFF000000) | (*(u32 *)((((u32)(v0->z + v1->z + v2->z + v3->z) >> 4) << 2) + ot_base) & 0xFFFFFF);
+            ot = (u32 *)((((u32)(v0->z + v1->z + v2->z + v3->z) >> 4) << 2) + ot_base);
+            *ot = (*ot & 0xFF000000) | ((u32)tag & 0xFFFFFF);
+        }
+    }
+    n = (cnt & 0xFF00) >> 8;
+    for (i = 0; i < n; i++, pk += 0x28, src += 0x14) {
+        u32 idx = *(u32 *)src; u32 *tag; u32 *ot; s32 opz; s32 otz; WmLitVert *v0, *v1, *v2, *v3; s32 xy0, xy1, xy2, xy3;
+        s32 *pp = (s32 *)(pk + 0x20);
+        tag = (u32 *)pk;
+        v0 = vtx + (idx & 0xFF);
+        v1 = vtx + ((idx & 0xFF00) >> 8);
+        v2 = vtx + ((idx >> 16) & 0xFF);
+        xy0 = v0->xy;
+        xy1 = v1->xy;
+        xy2 = v2->xy;
+        gte_ldsxy3_d(xy0, xy1, xy2);
+        gte_nclip();
+        pp[-6] = xy0;
+        pp[-3] = xy1;
+        pp[0] = xy2;
+        gte_mfc2n(24, opz);
+        if (opz <= 0 || (v0->vz == 0 && v1->vz == 0 && v2->vz == 0)) {
+            *(u32 *)pk &= 0xFF000000;
+        } else {
+            gte_ldsz3_d(v0->z, v1->z, v2->z);
+            gte_avsz3();
+            gte_mfc2n(7, otz);
+            ot = (u32 *)((otz * 4) + ot_base);
+            *tag = (*tag & 0xFF000000) | (*ot & 0xFFFFFF);
+            *ot = (*ot & 0xFF000000) | ((u32)tag & 0xFFFFFF);
+        }
+    }
+    n = (cnt >> 16) & 0xFF;
+    for (i = 0; i < n; i++, pk += 0x28, src += 0xC) {
+        u32 idx = *(u32 *)src; u32 *tag; u32 *ot; s32 opz; s32 otz; WmLitVert *v0, *v1, *v2, *v3; s32 xy0, xy1, xy2, xy3;
+        s32 *pp = (s32 *)(pk + 0x20);
+        tag = (u32 *)pk;
+        v0 = vtx + (idx & 0xFF);
+        v1 = vtx + ((idx & 0xFF00) >> 8);
+        v2 = vtx + ((idx >> 16) & 0xFF);
+        v3 = vtx + (idx >> 24);
+        xy0 = v0->xy;
+        xy1 = v1->xy;
+        xy2 = v2->xy;
+        xy3 = v3->xy;
+        gte_ldsxy3_d(xy0, xy1, xy2);
+        gte_nclip();
+        pp[-6] = xy0;
+        pp[-4] = xy1;
+        pp[-2] = xy2;
+        pp[0] = xy3;
+        gte_mfc2n(24, opz);
+        if (opz <= 0 || (v0->vz == 0 && v1->vz == 0 && v2->vz == 0 && v3->vz == 0)) {
+            *(u32 *)pk &= 0xFF000000;
+        } else {
+            *tag = (*tag & 0xFF000000) | (*(u32 *)((((u32)(v0->z + v1->z + v2->z + v3->z) >> 4) << 2) + ot_base) & 0xFFFFFF);
+            ot = (u32 *)((((u32)(v0->z + v1->z + v2->z + v3->z) >> 4) << 2) + ot_base);
+            *ot = (*ot & 0xFF000000) | ((u32)tag & 0xFFFFFF);
+        }
+    }
+    n = cnt >> 24;
+    for (i = 0; i < n; i++, pk += 0x20, src += 0xC) {
+        u32 idx = *(u32 *)src; u32 *tag; u32 *ot; s32 opz; s32 otz; WmLitVert *v0, *v1, *v2, *v3; s32 xy0, xy1, xy2, xy3;
+        s32 *pp = (s32 *)(pk + 0x18);
+        tag = (u32 *)pk;
+        v0 = vtx + (idx & 0xFF);
+        v1 = vtx + ((idx & 0xFF00) >> 8);
+        v2 = vtx + ((idx >> 16) & 0xFF);
+        xy0 = v0->xy;
+        xy1 = v1->xy;
+        xy2 = v2->xy;
+        gte_ldsxy3_d(xy0, xy1, xy2);
+        gte_nclip();
+        pp[-4] = xy0;
+        pp[-2] = xy1;
+        pp[0] = xy2;
+        gte_mfc2n(24, opz);
+        if (opz <= 0 || (v0->vz == 0 && v1->vz == 0 && v2->vz == 0)) {
+            *(u32 *)pk &= 0xFF000000;
+        } else {
+            gte_ldsz3_d(v0->z, v1->z, v2->z);
+            gte_avsz3();
+            gte_mfc2n(7, otz);
+            ot = (u32 *)((otz * 4) + ot_base);
+            *tag = (*tag & 0xFF000000) | (*ot & 0xFFFFFF);
+            *ot = (*ot & 0xFF000000) | ((u32)tag & 0xFFFFFF);
+        }
+    }
+    cnt = arg0->f8;
+    n = cnt & 0xFF;
+    for (i = 0; i < n; i++, pk += 0x14, src += 8) {
+        u32 idx = *(u32 *)src; u32 *tag; u32 *ot; s32 opz; s32 otz; WmLitVert *v0, *v1, *v2, *v3; s32 xy0, xy1, xy2, xy3;
+        s32 *pp = (s32 *)(pk + 0x10);
+        tag = (u32 *)pk;
+        v0 = vtx + (idx & 0xFF);
+        v1 = vtx + ((idx & 0xFF00) >> 8);
+        v2 = vtx + ((idx >> 16) & 0xFF);
+        xy0 = v0->xy;
+        xy1 = v1->xy;
+        xy2 = v2->xy;
+        gte_ldsxy3_d(xy0, xy1, xy2);
+        gte_nclip();
+        pp[-2] = xy0;
+        pp[-1] = xy1;
+        pp[0] = xy2;
+        gte_mfc2n(24, opz);
+        if (opz <= 0 || (v0->vz == 0 && v1->vz == 0 && v2->vz == 0)) {
+            *(u32 *)pk &= 0xFF000000;
+        } else {
+            gte_ldsz3_d(v0->z, v1->z, v2->z);
+            gte_avsz3();
+            gte_mfc2n(7, otz);
+            ot = (u32 *)((otz * 4) + ot_base);
+            *tag = (*tag & 0xFF000000) | (*ot & 0xFFFFFF);
+            *ot = (*ot & 0xFF000000) | ((u32)tag & 0xFFFFFF);
+        }
+    }
+    n = (cnt & 0xFF00) >> 8;
+    for (i = 0; i < n; i++, pk += 0x18, src += 8) {
+        u32 idx = *(u32 *)src; u32 *tag; u32 *ot; s32 opz; s32 otz; WmLitVert *v0, *v1, *v2, *v3; s32 xy0, xy1, xy2, xy3;
+        s32 *pp = (s32 *)(pk + 0x14);
+        tag = (u32 *)pk;
+        v0 = vtx + (idx & 0xFF);
+        v1 = vtx + ((idx & 0xFF00) >> 8);
+        v2 = vtx + ((idx >> 16) & 0xFF);
+        v3 = vtx + (idx >> 24);
+        xy0 = v0->xy;
+        xy1 = v1->xy;
+        xy2 = v2->xy;
+        xy3 = v3->xy;
+        gte_ldsxy3_d(xy0, xy1, xy2);
+        gte_nclip();
+        pp[-3] = xy0;
+        pp[-2] = xy1;
+        pp[-1] = xy2;
+        pp[0] = xy3;
+        gte_mfc2n(24, opz);
+        if (opz <= 0 || (v0->vz == 0 && v1->vz == 0 && v2->vz == 0)) {
+            *(u32 *)pk &= 0xFF000000;
+        } else {
+            *tag = (*tag & 0xFF000000) | (*(u32 *)((((u32)(v0->z + v1->z + v2->z + v3->z) >> 4) << 2) + ot_base) & 0xFFFFFF);
+            ot = (u32 *)((((u32)(v0->z + v1->z + v2->z + v3->z) >> 4) << 2) + ot_base);
+            *ot = (*ot & 0xFF000000) | ((u32)tag & 0xFFFFFF);
+        }
+    }
+    n = (cnt >> 16) & 0xFF;
+    for (i = 0; i < n; i++, pk += 0x1C, src += 0x10) {
+        u32 idx = *(u32 *)src; u32 *tag; u32 *ot; s32 opz; s32 otz; WmLitVert *v0, *v1, *v2, *v3; s32 xy0, xy1, xy2, xy3;
+        s32 *pp = (s32 *)(pk + 0x18);
+        tag = (u32 *)pk;
+        v0 = vtx + (idx & 0xFF);
+        v1 = vtx + ((idx & 0xFF00) >> 8);
+        v2 = vtx + ((idx >> 16) & 0xFF);
+        xy0 = v0->xy;
+        xy1 = v1->xy;
+        xy2 = v2->xy;
+        gte_ldsxy3_d(xy0, xy1, xy2);
+        gte_nclip();
+        pp[-4] = xy0;
+        pp[-2] = xy1;
+        pp[0] = xy2;
+        gte_mfc2n(24, opz);
+        if (opz <= 0 || (v0->vz == 0 && v1->vz == 0 && v2->vz == 0)) {
+            *(u32 *)pk &= 0xFF000000;
+        } else {
+            gte_ldsz3_d(v0->z, v1->z, v2->z);
+            gte_avsz3();
+            gte_mfc2n(7, otz);
+            ot = (u32 *)((otz * 4) + ot_base);
+            *tag = (*tag & 0xFF000000) | (*ot & 0xFFFFFF);
+            *ot = (*ot & 0xFF000000) | ((u32)tag & 0xFFFFFF);
+        }
+    }
+    n = cnt >> 24;
+    for (i = 0; i < n; i++, pk += 0x24, src += 0x14) {
+        u32 idx = *(u32 *)src; u32 *tag; u32 *ot; s32 opz; s32 otz; WmLitVert *v0, *v1, *v2, *v3; s32 xy0, xy1, xy2, xy3;
+        s32 *pp = (s32 *)(pk + 0x20);
+        tag = (u32 *)pk;
+        v0 = vtx + (idx & 0xFF);
+        v1 = vtx + ((idx & 0xFF00) >> 8);
+        v2 = vtx + ((idx >> 16) & 0xFF);
+        v3 = vtx + (idx >> 24);
+        xy0 = v0->xy;
+        xy1 = v1->xy;
+        xy2 = v2->xy;
+        xy3 = v3->xy;
+        gte_ldsxy3_d(xy0, xy1, xy2);
+        gte_nclip();
+        pp[-6] = xy0;
+        pp[-4] = xy1;
+        pp[-2] = xy2;
+        pp[0] = xy3;
+        gte_mfc2n(24, opz);
+        if (opz <= 0 || (v0->vz == 0 && v1->vz == 0 && v2->vz == 0)) {
+            *(u32 *)pk &= 0xFF000000;
+        } else {
+            *tag = (*tag & 0xFF000000) | (*(u32 *)((((u32)(v0->z + v1->z + v2->z + v3->z) >> 4) << 2) + ot_base) & 0xFFFFFF);
+            ot = (u32 *)((((u32)(v0->z + v1->z + v2->z + v3->z) >> 4) << 2) + ot_base);
+            *ot = (*ot & 0xFF000000) | ((u32)tag & 0xFFFFFF);
+        }
+    }
+}
 
 s32 func_800C5CD4(void *arg0, void *arg1) {
     WmSkH *h;
