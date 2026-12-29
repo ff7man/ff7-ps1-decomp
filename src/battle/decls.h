@@ -40,7 +40,7 @@ extern volatile s32 D_800F39EC;
 void func_800A7940(void);
 void func_800E58B0(void);
 extern s8 D_800F3468;
-extern s8 D_800F5760;
+extern u8 D_800F5760;
 void func_800A5A88(void);
 void func_800A73D8(void);
 void func_800A76AC(void);
@@ -2075,5 +2075,17 @@ s32 func_80026C5C(s32, s32, s32, s32);
 typedef struct { u8 a; u8 b; u8 c; u8 d; u8 e; u8 f; } BtlX6Cmd;
 typedef struct { u8 pad0[0x21]; u8 x21; u8 pad22[0x2A]; BtlX6Cmd x4C[16]; u8 padAC[0x394]; } BtlX440Cmd;
 typedef struct { s32 v; } BtlPtrW;
+extern u8 D_800F3450[];
+extern u8 D_800F346C[];
+extern u8 D_800F3478[];
+extern u8 D_800F3490[];
+extern u8 D_800F34A6[];
+extern u8 D_800F34BC[];
+extern u8 D_800F34E8[];
+extern u8 D_8009D2F9;
+extern u8 D_8009D2FA;
+extern u8 D_8009D2FB;
+void func_80028E00();
+typedef struct { s16 x; s16 y; s16 w; s16 h; } BtlRect16;
 
 #endif /* BATTLE_DECLS_H */

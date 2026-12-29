@@ -182,4 +182,96 @@ s32 func_800E5960(s32 arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2d", func_800E5978);
+void func_800E5978(void) {
+    BtlRect16 r;
+    s32 sp20;
+    s32 i;
+    s32 j;
+    s32 n;
+    s32 v;
+    s32 idx;
+    s32 col; s32 a; s32 b; s32 y; s32 q; s32 prod; s32 rem; s32 dy; void *p0;
+    u32 val;
+    volatile BtlSprt *p_ot;
+    volatile BtlSprt *volatile *pp;
+
+    switch ((u8)D_800F57D4) {
+    case 0:
+        D_8009D2FC = D_80163604 + 1;
+        func_80026F44(0x10, 8, (s32)D_800F346C, 7);
+        func_80026F44(0x2E, 0x1C, (s32)D_800F3478, 7);
+        val = D_8009D2F8 + (D_8009D2F9 << 8) + (D_8009D2FA << 16) + (D_8009D2FB << 24);
+        func_80026F44(0xB0, 0xC, (s32)D_800F3490, 5);
+        func_80028E00(0xF0, 0x1C, val, 0xA, 7);
+        break;
+    case 1:
+        n = D_80163604 + 1;
+        sp20 = 0xA0 - (n << 4);
+        func_80028930(sp20, 3, n << 5, 0x32);
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < 4; j++) {
+                pp = &D_80062F24;
+                idx = func_800E5960((j - (v = D_800F3808[i] / 8 + 1)) % 3);
+                col = (s32)D_800F5778[i * 3 + idx] >> 24;
+                y = j << 5;
+                p0 = (void *)*pp;
+                q = col / 5;
+                gte_copyn(b, q);
+                prod = b * 5;
+                gte_use(q);
+                rem = col - prod;
+                gte_use(prod);
+                a = rem << 5;
+                gte_use(b);
+                dy = (((u16)D_800F3808[i] & 7) << 2) - 0x34;
+                y += dy;
+                b <<= 5;
+                func_80046960(p0);
+                func_80046870((void *)*pp, 1);
+                D_80062F24->x = sp20 + (i << 5);
+                gte_use(y); gte_use(y); gte_use(y); gte_use(y); gte_use(y); gte_use(y); D_80062F24->y = y;
+                D_80062F24->u = a;
+                gte_use(b); gte_use(b); gte_use(b); gte_use(b); gte_use(b); gte_use(b); gte_use(b); gte_use(b); gte_use(b); D_80062F24->v = b;
+                D_80062F24->w = 0x20;
+                D_80062F24->h = 0x20;
+                gte_use(col); gte_use(col); gte_use(col); gte_use(col); D_80062F24->clut = func_80046634(0x120, D_800F3450[col] + 0x1E0);
+                p_ot = *pp;
+                *(volatile BtlSprt **)pp = p_ot + 1;
+                
+                func_80046794((s32 *)D_80062FC4, (s32 *)p_ot);
+            }
+        }
+        r.x = 0;
+        r.y = 0;
+        r.w = 0x100;
+        r.h = 0x100;
+        ((void (*)(s32, s32, s32, BtlRect16))func_80026A34)(0, 1, 0x58, r);
+        func_800D9BF4(0x1C);
+        for (i = 0; i < n; i++) {
+            if (D_800F381C[i] == 0) {
+                D_800F3808[i] += 1;
+            } else if (D_800F3808[i] & 7) {
+                D_800F3808[i] += 1;
+            }
+        }
+        if (D_800F5760 != 0) {
+            D_800F5760--;
+        }
+        if ((D_80062D7C & 0x20) && D_800F5760 == 0 && D_80062D99 == 0) {
+            D_800F381C[D_80163604] = 1;
+            func_800BB9FC(0x1E3);
+        }
+        break;
+    case 2:
+        func_80026F44(0xA0 - (func_80026B70((M2C_UNK *)D_800F34A6) / 2), 0x16, (s32)D_800F34A6, D_800F1998 & 7);
+        break;
+    case 3:
+        func_80026F44(0x89, 0x1C, (s32)D_800F34E8, 7);
+        a = func_800E5960((1 - D_800F3808[D_80163604] / 8) % 3);
+        func_80026F44(0x55, 0xC, (s32)(D_800F34E8 + 0x20 + (((BtlS4 *)D_800F5778)[D_80163604 * 3 + a].b[3] << 5)), D_800F1998 & 7);
+        break;
+    case 5:
+        func_80026F44(0xA0 - (func_80026B70((M2C_UNK *)D_800F34BC) / 2), 0xC, (s32)D_800F34BC, D_800F1998 & 7);
+        break;
+    }
+}
