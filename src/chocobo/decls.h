@@ -153,7 +153,7 @@ extern char D_800B23EC[][16];
 extern s32 D_800B745C[3];
 void func_800A44E4(void);
 typedef struct { s16 f0; u8 pad2[0xA2]; } ChoRacerQ;
-void func_800A4888(s16 arg0);
+void func_800A4888(s32);
 void func_800A6E50(s32);
 extern ChoRacerQ D_800B764E[];
 extern s32 D_800B733C;
@@ -246,7 +246,7 @@ typedef struct { s16 x0; s16 y0; s16 z0; s16 pad6; s16 x1; s16 y1; s16 z1; s16 f
 typedef struct { s16 f0; s16 f2; s16 f4; s16 f6; u8 pad8[2]; s16 fA; u8 padC[4]; ChoSVec p10; s32 f18; u8 pad1C[4]; s32 f20; u8 pad24[4]; ChoSVec p28; s16 f30; s16 f32; u8 pad34[6]; s16 f3A; u8 pad3C[4]; ChoSVec p40; s16 f48; s16 f4A; s16 f4C; s16 f4E; s16 f50; s16 f52; s16 f54; s16 f56; s16 f58; s16 f5A; u8 pad5C[2]; s16 f5E; s16 f60; s16 f62; u8 pad64[2]; s16 f66; s32 f68; s32 f6C; s16 f70; s16 f72; u8 pad74[8]; s16 f7C; s16 f7E; s16 f80; s16 f82; s16 f84; s16 f86; u8 pad88[0xE]; s16 f96; s16 f98; s16 f9A; u8 pad9C[4]; s16 fA0; s16 fA2; } ChoHorse;
 s32 func_80039A74(s16);
 s32 func_80039B40(s16);
-void func_8002DA7C(void);
+void func_8002DA7C();
 void func_800A8AE8(void);
 typedef struct { s32 id; s32 key; } ChoPair;
 typedef struct { u8 pad0[0x10]; u16 f10; u8 pad12[2]; u16 f14; u8 pad16[0x52]; s32 f68; s32 f6C; s16 f70; u8 pad72[0xC]; s16 f7E; s16 f80; s16 f82; u8 pad84[0xE]; s16 f92; u8 pad94[0x10]; } ChoRacerW;
@@ -291,10 +291,8 @@ extern s32 D_800B15A4;
 extern s32 D_800B7444;
 extern s32 D_800B7448;
 extern s32 D_800B744C;
-s32 func_80039F5C(s32);
-extern s32 D_800B7564[];
-extern s32 D_800B75B4[];
-typedef struct { s16 f0; s16 pad2; s32 f4; s32 f8; } ChoSfx;
-typedef struct { s16 f0; s16 f2; s16 f4; s16 f6; u8 pad8[8]; ChoSVec p10; u8 pad18[0x18]; u16 f30; u16 f32; u8 pad34[0x18]; s16 f4C; u8 pad4E[0x22]; s16 f70; u16 f72; u16 f74; u16 f76; s16 f78; u8 pad7A[2]; s16 f7C; s16 f7E; s16 f80; u8 pad82[0xE]; s16 f90; s16 f92; s16 f94; u8 pad96[0xE]; } ChoRcr4888;
+void func_800A2984(void);
+typedef struct { u8 pad0[0x24]; s16 f24; u8 pad26[2]; u8 *f28; } ChoWork2984;
+typedef struct { u32 tag; s32 r0; s32 xy0; s32 uv0; s32 xy1; s32 uv1; s32 xy2; } ChoPolyFT3;
 
 #endif /* CHOCOBO_DECLS_H */

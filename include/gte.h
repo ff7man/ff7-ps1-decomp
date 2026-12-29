@@ -152,6 +152,12 @@
 #define gte_stsz3_m(p) \
     asm volatile("move $12,%0\n\tswc2 $17,0($12)\n\tswc2 $18,4($12)\n\tswc2 $19,8($12)" : : "r"(p) : "$12", "memory")
 
+/* the three / four screen Z results (data registers 17..19 / 16..19) to consecutive words */
+#define gte_stsz3c(r) \
+    asm volatile("swc2 $17,0(%0)\n\tswc2 $18,4(%0)\n\tswc2 $19,8(%0)" : : "r"(r) : "memory")
+#define gte_stsz4c(r) \
+    asm volatile("swc2 $16,0(%0)\n\tswc2 $17,4(%0)\n\tswc2 $18,8(%0)\n\tswc2 $19,12(%0)" : : "r"(r) : "memory")
+
 /* background colour (control registers 21 to 23), each component times 16 */
 #define gte_SetBackColor(r, g, b) \
     asm volatile("move $12,%0\n\tmove $13,%1\n\tmove $14,%2\n\tsll $12,$12,4\n\tsll $13,$13,4\n\tsll $14,$14,4\n\t" \

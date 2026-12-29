@@ -511,7 +511,47 @@ void func_800A28D8(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/chocobo/nonmatchings/text", func_800A2984);
+void func_800A2984(void) {
+    s32 sp0[4];
+    s32 opz;
+    s32 flag;
+    s32 i;
+    s32 cnt;
+    u8 *tri;
+    ChoPolyFT3 *poly;
+    u32 *ot;
+
+    for (i = 0, cnt = 0; i < (*(ChoWork2984 **)&D_800F5084)->f24; i++) {
+        u8 **pb = &D_800F5074;
+        tri = (*(ChoWork2984 **)&D_800F5084)->f28 + i * 0x24;
+        gte_ldv3c(tri);
+        gte_rtpt();
+        poly = (ChoPolyFT3 *)(*pb + (cnt * 0x1C + 0x1C7F8));
+        poly->r0 = *(s32 *)(tri + 0x18);
+        ((u8 *)poly)[3] = 6;
+        ((u8 *)poly)[7] = 0x30;
+        gte_cfc2n(31, flag);
+        if (flag >= 0) {
+            gte_nclip();
+            poly->uv0 = *(s32 *)(tri + 0x1C);
+            poly->uv1 = *(s32 *)(tri + 0x20);
+            gte_stopz(&opz);
+            if (opz >= 0) {
+                u32 mask;
+                if (cnt >= 0xF9) {
+                    break;
+                }
+                gte_stsxy3_8(poly);
+                ot = (u32 *)(*pb + 0x1C7EC);
+                cnt++;
+                mask = 0xFFFFFF;
+                poly->tag = (poly->tag & 0xFF000000) | (*ot & mask);
+                *ot = (*ot & 0xFF000000) | ((u32)poly & mask);
+                gte_use(mask);
+            }
+        }
+    }
+}
 
 void func_800A2AFC(void) {
     s32 t;
