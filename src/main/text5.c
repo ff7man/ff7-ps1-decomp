@@ -20,7 +20,6 @@ s32 func_80026B70(u8 *arg0);
 M2C_UNK func_80027B84(Rect16 *arg0);
 M2C_UNK func_80028030(Rect16 *arg0, s32 arg1);
 void func_80026F44(s16 arg0, s16 arg1, u8 *arg2, s32 arg3);
-s16 func_80026C5C(s16, s16, s32, s32);
 extern u8 D_80062DFD;
 s32 func_80028CA0(s16 arg0, s16 arg1, s8 arg2, s8 arg3, u16 arg4, u16 arg5, s16 arg6, s32 arg7);
 void func_80028E00(s32 arg0, s16 arg1, u32 value, s32 n, u8 clut);
@@ -28,6 +27,7 @@ void func_800285AC(s16 arg0, s16 arg1, s32 arg2, s16 arg3, u8 arg4, u8 arg5, u8 
 void func_80027408(MainGauge *arg0);
 void func_80029114(s32 arg0, s32 arg1, u32 value, s32 n, u8 clut);
 extern s32 D_80083338;
+s32 func_80026C5C(s32 x, s32 y, s32 clut, u16 ch);
 
 void func_80026A00(s32 arg0) {
     D_80062FC4 = arg0;
@@ -123,7 +123,90 @@ s32 func_80026B70(u8 *arg0) {
     return total;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/text5", func_80026C5C);
+s32 func_80026C5C(s32 x, s32 y, s32 clut, u16 ch) {
+    s16 sp18[4];
+    u8 *p;
+    u16 s0;
+    s16 s1;
+    u16 s2;
+    s16 s4;
+    s16 s5;
+    void *ptr;
+
+    s4 = 0;
+    s5 = 0;
+    p = (u8 *)&ch;
+    switch (*p) {
+    case 0xF8:
+        return x;
+    case 0xFA:
+        p++;
+        s2 = 0x84;
+        s1 = 0xE7;
+        break;
+    case 0xFB:
+        p++;
+        s2 = 0;
+        s4 = 0x10;
+        s1 = 0x1B9;
+        break;
+    case 0xFC:
+        p++;
+        s2 = 0x84;
+        s4 = 0x10;
+        s1 = 0x2A0;
+        break;
+    case 0xFD:
+        p++;
+        s2 = 0x84;
+        s1 = 0x372;
+        s5 = -0x40;
+        break;
+    case 0xFE:
+        p++;
+        s2 = 0x84;
+        s4 = 0x10;
+        s1 = 0x444;
+        s5 = -0x40;
+        break;
+    case 0xF9:
+    default:
+        s1 = 0;
+        s2 = 0;
+        break;
+    }
+
+    gte_clob_a0();
+    ch = *p;
+    s0 = (ch % 21) * 12;
+    s2 += (ch / 21) * 12;
+    x += D_800707C0[ch + s1] >> 5;
+    ((u8 *)D_80062F24)[3] = 4;
+    (*(u8 *volatile *)&D_80062F24)[7] = 0x64;
+    func_80046870((*(u8 *volatile *)&D_80062F24), 1);
+    *(s16 *)((*(u8 *volatile *)&D_80062F24) + 8) = x;
+    *(s16 *)((*(u8 *volatile *)&D_80062F24) + 10) = y;
+    (*(u8 *volatile *)&D_80062F24)[12] = s0;
+    (*(u8 *volatile *)&D_80062F24)[13] = s2;
+    *(s16 *)((*(u8 *volatile *)&D_80062F24) + 16) = 0xC;
+    *(s16 *)((*(u8 *volatile *)&D_80062F24) + 18) = 0xC;
+    *(s16 *)((*(u8 *volatile *)&D_80062F24) + 14) = func_80046634(s4 + 0x100, clut + 0x1F0);
+    ptr = (*(u8 *volatile *)&D_80062F24);
+    (*(u8 *volatile *)&D_80062F24) = (u8 *)ptr + 0x14;
+    func_80046794(D_80062FC4, ptr);
+    x += D_800707C0[ch + s1] & 0x1F;
+    if (D_80062DFD == 0) {
+        sp18[2] = 0xFF;
+        sp18[3] = 0xFF;
+        sp18[0] = 0;
+        sp18[1] = 0;
+        func_80044A68((*(u8 *volatile *)&D_80062F24), 0, 1, (((s5 + 0x380) & 0x3FF) >> 6) | 0x30, sp18);
+        ptr = (*(u8 *volatile *)&D_80062F24);
+        (*(u8 *volatile *)&D_80062F24) = (u8 *)ptr + 0xC;
+        func_80046794(D_80062FC4, ptr);
+    }
+    return x;
+}
 
 void func_80026F44(s16 arg0, s16 arg1, u8 *arg2, s32 arg3) {
     s16 sp18[4];
@@ -140,11 +223,11 @@ void func_80026F44(s16 arg0, s16 arg1, u8 *arg2, s32 arg3) {
                     break;
                 }
                 if ((u8)(c + 6) < 5 || c == 0xF8) {
-                    arg0 = func_80026C5C(arg0, arg1, arg3 & 0xFF, c | (arg2[1] << 8));
+                    arg0 = ((s16 (*)(s16, s16, s32, s32))func_80026C5C)(arg0, arg1, arg3 & 0xFF, c | (arg2[1] << 8));
                     arg2 += 2;
                 } else {
                     arg2 += 1;
-                    arg0 = func_80026C5C(arg0, arg1, arg3 & 0xFF, c);
+                    arg0 = ((s16 (*)(s16, s16, s32, s32))func_80026C5C)(arg0, arg1, arg3 & 0xFF, c);
                 }
                 i++;
                 if (!(i < D_80062DFC)) {
