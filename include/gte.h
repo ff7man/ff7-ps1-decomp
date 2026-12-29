@@ -707,5 +707,11 @@
 #define gte_ldir3_col_p(p, c) \
     asm volatile("lw %0,0(%1)\n\tnop\n\tandi $12,%0,0xFF\n\tmtc2 $12,$9\n\tsrl $12,%0,8\n\tandi $12,$12,0xFF\n\tmtc2 $12,$10\n\t" \
                  "srl $12,%0,16\n\tandi $12,$12,0xFF\n\tmtc2 $12,$11" : "=&r"(c) : "r"(p) : "$12")
+#define gte_stsv_m(p) \
+    asm volatile("move $12,%0\n\tmfc2 $13,$9\n\tmfc2 $14,$10\n\tmfc2 $15,$11\n\tsh $13,0($12)\n\tsh $14,2($12)\n\t" \
+                 "sh $15,4($12)" : : "r"(p) : "$12", "$13", "$14", "$15", "memory")
+#define gte_SetTransMatrix_mm(m) \
+    asm volatile("move $12,%0\n\tlw $13,20($12)\n\tlw $14,24($12)\n\tctc2 $13,$5\n\tlw $15,28($12)\n\tctc2 $14,$6\n\t" \
+                 "ctc2 $15,$7" : : "r"(m) : "$12", "$13", "$14", "$15", "memory")
 
 #endif /* GTE_H */

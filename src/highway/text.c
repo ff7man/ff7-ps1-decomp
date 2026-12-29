@@ -95,7 +95,667 @@ void func_800A0554(void) {
     D_800B3BF8 = func_8003CEDC(1);
 }
 
-INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800A057C);
+void func_800A057C(s32 arg0) {
+    u8 pad[128];
+    s32 *uv3;
+    s32 i;
+    s32 j;
+    s32 segIdx;
+    s32 prevIdx;
+    s32 spA8;
+    s32 spB0;
+    s32 spB8;
+    HwRoadElem *seg;
+    HwRoadElem *seg2;
+    HwRoadTmp *tmp;
+    s32 isPrev;
+    s32 k;
+    HwQuadScr *p18C;
+    HwQuadScr *p1CC;
+    s32 *p160;
+    HwPolyFT4U *prim;
+    HwSVec *vtxOut;
+    HwSVec *vtxIn;
+    s32 col;
+    s32 zAvg;
+    s32 maxZ;
+    HwTag *ot;
+    HwTag *otSub;
+    s32 *uv0;
+    s32 *uv1;
+    s32 *uv2;
+    s32 uvOff;
+    s16 texIdx;
+    s32 uvIdx;
+    s16 *prevPt;
+    gte_reg_v0(prevPt3);
+    gte_reg_a1(vbase);
+
+    seg = (HwRoadElem *)&D_800BE558[D_8010EB88 % 80];
+    prim = ((HwOtCtx *)arg0)->prim;
+    seg->t[0] = seg->pos[0] - D_800B41C8.x;
+    seg->t[1] = seg->pos[1] - D_800B41C8.y;
+    spB8 = 0;
+    seg->t[2] = seg->pos[2] - D_800B41C8.z;
+
+    gte_SetRotMatrix(D_801163E8);
+    gte_ldmcol_m(&seg->m[0]);
+    gte_mvmva(1, 0, 3, 3, 0);
+    gte_stir3h_m((u8 *)D_8010EA34);
+    gte_ldmcol_m(&seg->m[1]);
+    gte_mvmva(1, 0, 3, 3, 0);
+    gte_stir3h_m((u8 *)D_8010EA34 + 2);
+    gte_ldmcol_m(&seg->m[2]);
+    gte_mvmva(1, 0, 3, 3, 0);
+    gte_stir3h_m((u8 *)D_8010EA34 + 4);
+    gte_SetTransMatrix_m(D_801163E8);
+    gte_ldv0w_m(&seg->t[0]);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stir3_m((u8 *)D_8010EA34 + 0x14);
+    gte_SetRotMatrix_mm((u8 *)D_8010EA34);
+    gte_SetTransMatrix_m((u8 *)D_8010EA34);
+
+    vtxOut = (HwSVec *)seg->vtx;
+    *(s16 *)((u8 *)D_801163E8 + 0xA8) = -(s16)((seg->w44 << 16) >> 17);
+    *(s16 *)((u8 *)D_801163E8 + 0xB0) = (s16)((seg->w44 << 16) >> 17);
+    *(s16 *)((u8 *)D_801163E8 + 0xB8) = -(s16)((seg->w44 << 16) >> 17) - 0x1E;
+    *(s16 *)((u8 *)D_801163E8 + 0xC0) = (s16)((seg->w44 << 16) >> 17) + 0x1E;
+
+    vtxIn = (HwSVec *)((u8 *)D_801163E8 + 0xA8);
+    for (k = 0; k < 4; k++, vtxIn++, vtxOut++) {
+        p18C = (HwQuadScr *)((u8 *)D_80110BB8 + 0x18C);
+        gte_ldv0(vtxIn);
+        gte_rtps();
+        gte_stsxy_mk(&p18C->xy[k]);
+        gte_stszotz_m(&p18C->z[k]);
+        gte_stsv_m(vtxOut);
+    }
+
+    i = 1;
+    do {
+        segIdx = (i + D_8010EB88) % 80;
+        seg = (HwRoadElem *)&D_800BE558[segIdx];
+        if (*(s16 *)((u8 *)D_800BE5B0 + segIdx * 0x144) == 0) {
+            seg->t[0] = seg->pos[0] - D_800B41C8.x;
+            seg->t[1] = seg->pos[1] - D_800B41C8.y;
+            seg->t[2] = seg->pos[2] - D_800B41C8.z;
+
+            gte_SetRotMatrix(D_801163E8);
+            gte_ldmcol_m(&seg->m[0]);
+            gte_mvmva(1, 0, 3, 3, 0);
+            gte_stir3h_m((u8 *)D_8010EA34);
+            gte_ldmcol_m(&seg->m[1]);
+            gte_mvmva(1, 0, 3, 3, 0);
+            gte_stir3h_m((u8 *)D_8010EA34 + 2);
+            gte_ldmcol_m(&seg->m[2]);
+            gte_mvmva(1, 0, 3, 3, 0);
+            gte_stir3h_m((u8 *)D_8010EA34 + 4);
+            gte_SetTransMatrix_m(D_801163E8);
+            gte_ldv0w_m(&seg->t[0]);
+            gte_mvmva(1, 0, 0, 0, 0);
+            gte_stir3_m((u8 *)D_8010EA34 + 0x14);
+            gte_SetRotMatrix_mm((u8 *)D_8010EA34);
+            gte_SetTransMatrix_m((u8 *)D_8010EA34);
+
+            gte_use10(seg);
+            vtxOut = (HwSVec *)seg->vtx;
+            *(s16 *)((u8 *)D_801163E8 + 0xA8) = -(s16)((seg->w44 << 16) >> 17);
+            *(s16 *)((u8 *)D_801163E8 + 0xB0) = (s16)((seg->w44 << 16) >> 17);
+            *(s16 *)((u8 *)D_801163E8 + 0xB8) = -(s16)((seg->w44 << 16) >> 17) - 0x1E;
+            *(s16 *)((u8 *)D_801163E8 + 0xC0) = (s16)((seg->w44 << 16) >> 17) + 0x1E;
+
+            vtxIn = (HwSVec *)((u8 *)D_801163E8 + 0xA8);
+            for (k = 0; k < 4; k++, vtxIn++, vtxOut++) {
+                tmp = D_80110BB8;
+                p1CC = (HwQuadScr *)((u8 *)tmp + 0x1CC);
+                gte_ldv0(vtxIn);
+                gte_rtps();
+                gte_stsxy_mk(&p1CC->xy[k]);
+                gte_stszotz_m(&p1CC->z[k]);
+                gte_stsv_m(vtxOut);
+            }
+
+            col = 0x80 - (*(s32 *)((u8 *)tmp + 0x1DC) >> 5);
+            seg2 = (HwRoadElem *)&D_800BE558[segIdx];
+            col = (col + (col << 8) + (col << 16)) + 0x2C000000;
+            for (j = 0; j < (s32)seg2->n; j++) {
+                func_800A2ADC((s32)arg0, (s32)seg2->p[j], 0xC8, 0);
+            }
+
+            spA8 = func_800ACAF0(&seg2->vtx[8]);
+            spB0 = func_800ACAF0(&seg2->vtx[12]);
+            if (((s32 (*)(s32))func_80039F5C)(
+                    seg2->vtx[0] * seg2->vtx[0] +
+                    seg2->vtx[1] * seg2->vtx[1] +
+                    seg2->vtx[2] * seg2->vtx[2]) < 0x3E8) {
+                spB0 = 1;
+            }
+
+            isPrev = ((i - 1) == spB8);
+            if ((spA8 | spB0 | isPrev) != 0) {
+                uv0 = (s32 *)((u8 *)&D_8010FBF0 + D_800BE59E[segIdx].v[0] * 0x10);
+                uvOff = D_800BE5A4[segIdx].unk0 * 0x10;
+                uv1 = (s32 *)((u8 *)&D_800BDF04 + uvOff);
+                uv2 = (s32 *)((u8 *)&D_8010EA3C + uvOff);
+                uv3 = (s32 *)((u8 *)&D_8010EAE4 + uvOff);
+                zAvg = (p1CC->z[0] + p1CC->z[1]) >> 1;
+
+                if (zAvg >= 0x3E9) {
+                    maxZ = p18C->z[0];
+                    if (maxZ < p18C->z[1]) {
+                        maxZ = p18C->z[1];
+                    }
+                    if (maxZ < p1CC->z[0]) {
+                        maxZ = p1CC->z[0];
+                    }
+                    if (maxZ < p1CC->z[1]) {
+                        maxZ = p1CC->z[1];
+                    }
+                    ot = &((HwOtCtx *)arg0)->ot[maxZ];
+                    if (maxZ < 0xFAB) {
+                        prim->r0 = col;
+                        *(s32 *)&prim->u0 = uv0[0];
+                        *(s32 *)&prim->u1 = uv0[1];
+                        *(s32 *)&prim->u2 = uv0[2];
+                        *(s32 *)&prim->u3 = uv0[3];
+                        prim->x0.w = ((HwSpRoad *)D_80110BB8)->p18C[0];
+                        prim->x1.w = ((HwSpRoad *)D_80110BB8)->p18C[1];
+                        prim->x2.w = ((HwSpRoad *)D_80110BB8)->p1CC[0];
+                        prim->x3.w = ((HwSpRoad *)D_80110BB8)->p1CC[1];
+                        prim->tag.addr = ot[0x55].addr;
+                        ot[0x55].addr = (u32)prim;
+                        prim++;
+                    }
+
+                    maxZ = p18C->z[2];
+                    if (maxZ < p18C->z[0]) {
+                        maxZ = p18C->z[0];
+                    }
+                    if (maxZ < p1CC->z[2]) {
+                        maxZ = p1CC->z[2];
+                    }
+                    if (maxZ < p1CC->z[0]) {
+                        maxZ = p1CC->z[0];
+                    }
+                    if (maxZ < (0x1000 - D_800B4218)) {
+                        prim->r0 = col;
+                        *(s32 *)&prim->u0 = uv1[0];
+                        *(s32 *)&prim->u1 = uv1[1];
+                        *(s32 *)&prim->u2 = uv1[2];
+                        *(s32 *)&prim->u3 = uv1[3];
+                        prim->x0.w = ((HwSpRoad *)D_80110BB8)->p18C[2];
+                        prim->x1.w = ((HwSpRoad *)D_80110BB8)->p1CC[2];
+                        prim->x2.w = ((HwSpRoad *)D_80110BB8)->p18C[0];
+                        *(s32 *)&prim->x3 = ((HwSpRoad *)D_80110BB8)->p1CC[0];
+                        prim->tag.addr = (((HwOtCtx *)arg0)->ot + maxZ)[D_800B4218].addr;
+                        (((HwOtCtx *)arg0)->ot + maxZ)[D_800B4218].addr = (u32)prim;
+                        prim++;
+                    }
+
+                    maxZ = p18C->z[3];
+                    if (maxZ < p18C->z[1]) {
+                        maxZ = p18C->z[1];
+                    }
+                    if (maxZ < p1CC->z[3]) {
+                        maxZ = p1CC->z[3];
+                    }
+                    if (maxZ < p1CC->z[1]) {
+                        maxZ = p1CC->z[1];
+                    }
+                    if (maxZ < (0x1000 - D_800B421C)) {
+                        prim->r0 = col;
+                        *(s32 *)&prim->u0 = uv1[0];
+                        *(s32 *)&prim->u1 = uv1[1];
+                        *(s32 *)&prim->u2 = uv1[2];
+                        *(s32 *)&prim->u3 = uv1[3];
+                        prim->x0.w = ((HwSpRoad *)D_80110BB8)->p18C[3];
+                        prim->x1.w = ((HwSpRoad *)D_80110BB8)->p1CC[3];
+                        prim->x2.w = ((HwSpRoad *)D_80110BB8)->p18C[1];
+                        *(s32 *)&prim->x3 = ((HwSpRoad *)D_80110BB8)->p1CC[1];
+                        prim->tag.addr = (((HwOtCtx *)arg0)->ot + maxZ)[D_800B421C].addr;
+                        (((HwOtCtx *)arg0)->ot + maxZ)[D_800B421C].addr = (u32)prim;
+                        prim++;
+                    }
+                } else if (zAvg < 0x12C) {
+                    gte_clob_t3();
+                    gte_use(col);
+                    gte_SetRotMatrix(&D_800BD55C);
+                    gte_SetTransMatrix_mm(&D_800BD55C);
+                    prevIdx = segIdx - 1;
+                    if (prevIdx < 0) {
+                        prevIdx = segIdx + 0x4F;
+                    }
+                    maxZ = p18C->z[0];
+                    if (maxZ < p18C->z[1]) {
+                        maxZ = p18C->z[1];
+                    }
+                    if (maxZ < p1CC->z[0]) {
+                        maxZ = p1CC->z[0];
+                    }
+                    if (maxZ < p1CC->z[1]) {
+                        maxZ = p1CC->z[1];
+                    }
+                    maxZ += 0x55;
+                    otSub = (HwTag *)((maxZ * 4 + (s32)arg0) + 0x1EC);
+                    if ((maxZ - 0x55) >= 0x29) {
+                        prevPt = ((HwRoadElem *)D_800BE558)[prevIdx].vtx;
+                        D_80116358[-11].p->x = (prevPt[4] + prevPt[0]) >> 1;
+                        D_80116358[-11].p->y = (prevPt[5] + prevPt[1]) >> 1;
+                        seg = (HwRoadElem *)((HwRoadElem *)D_800BE558)[segIdx].vtx;
+                        D_80116358[-11].p->z = (prevPt[6] + prevPt[2]) >> 1;
+                        D_80116358[-10].p->x = (prevPt[0] + ((s16 *)seg)[0]) >> 1;
+                        D_80116358[-10].p->y = (prevPt[1] + ((s16 *)seg)[1]) >> 1;
+                        D_80116358[-10].p->z = (prevPt[2] + ((s16 *)seg)[2]) >> 1;
+                        D_80116358[-9].p->x = (prevPt[4] + ((s16 *)seg)[4]) >> 1;
+                        D_80116358[-9].p->y = (prevPt[5] + ((s16 *)seg)[5]) >> 1;
+                        D_80116358[-9].p->z = (prevPt[6] + ((s16 *)seg)[6]) >> 1;
+                        D_80116358[-8].p->x = (D_80116358[-10].p->x + D_80116358[-9].p->x) >> 1;
+                        D_80116358[-8].p->y = (D_80116358[-10].p->y + D_80116358[-9].p->y) >> 1;
+                        D_80116358[-8].p->z = (D_80116358[-10].p->z + D_80116358[-9].p->z) >> 1;
+                        D_80116358[-7].p->x = (D_80116358[-11].p->x + prevPt[0]) >> 1;
+                        D_80116358[-7].p->y = (D_80116358[-11].p->y + prevPt[1]) >> 1;
+                        D_80116358[-7].p->z = (D_80116358[-11].p->z + prevPt[2]) >> 1;
+                        D_80116358[-6].p->x = (D_80116358[-11].p->x + prevPt[4]) >> 1;
+                        D_80116358[-6].p->y = (D_80116358[-11].p->y + prevPt[5]) >> 1;
+                        D_80116358[-6].p->z = (D_80116358[-11].p->z + prevPt[6]) >> 1;
+                        D_80116358[-5].p->x = (D_80116358[-10].p->x + D_80116358[-8].p->x) >> 1;
+                        D_80116358[-5].p->y = (D_80116358[-10].p->y + D_80116358[-8].p->y) >> 1;
+                        D_80116358[-5].p->z = (D_80116358[-10].p->z + D_80116358[-8].p->z) >> 1;
+                        D_80116358[-4].p->x = (D_80116358[-9].p->x + D_80116358[-8].p->x) >> 1;
+                        D_80116358[-4].p->y = (D_80116358[-9].p->y + D_80116358[-8].p->y) >> 1;
+                        D_80116358[-4].p->z = (D_80116358[-9].p->z + D_80116358[-8].p->z) >> 1;
+                        D_80116358[-3].p->x = (((s16 *)seg)[4] + ((s16 *)seg)[0]) >> 1;
+                        D_80116358[-3].p->y = (((s16 *)seg)[5] + ((s16 *)seg)[1]) >> 1;
+                        D_80116358[-3].p->z = (((s16 *)seg)[6] + ((s16 *)seg)[2]) >> 1;
+                        D_80116358[-2].p->x = (((s16 *)seg)[4] + D_80116358[-3].p->x) >> 1;
+                        D_80116358[-2].p->y = (((s16 *)seg)[5] + D_80116358[-3].p->y) >> 1;
+                        D_80116358[-2].p->z = (((s16 *)seg)[6] + D_80116358[-3].p->z) >> 1;
+                        D_80116358[-1].p->x = (((s16 *)seg)[0] + D_80116358[-3].p->x) >> 1;
+                        D_80116358[-1].p->y = (((s16 *)seg)[1] + D_80116358[-3].p->y) >> 1;
+                        D_80116358[-1].p->z = (((s16 *)seg)[2] + D_80116358[-3].p->z) >> 1;
+
+                        vtxOut = ((HwSpRoad *)D_80110BB8)->sp108;
+                        p160 = ((HwSpRoad *)D_80110BB8)->sp160;
+                        for (k = 0; k < 11; k++, p160++, vtxOut++) {
+                            gte_ldv0(vtxOut);
+                            gte_rtps();
+                            gte_stsxy_mk(p160);
+                        }
+
+                        texIdx = seg2->tex46;
+
+                        uv0 = (s32 *)((u8 *)D_80110078 + (texIdx << 7));
+                        *(s32 *)&prim->u0 = uv0[0];
+                        *(s32 *)&prim->u1 = uv0[1];
+                        *(s32 *)&prim->u2 = uv0[2];
+                        *(s32 *)&prim->u3 = uv0[3];
+                        prim->x0.w = ((HwSpRoad *)D_80110BB8)->p18C[0];
+                        prim->x1.w = *((HwWPtr *)D_80116358)[9].p;
+                        prim->x2.w = *((HwWPtr *)D_80116358)[6].p;
+                        prim->x3.w = *((HwWPtr *)D_80116358)[11].p;
+                        prim->r0 = col;
+                        prim->tag.addr = otSub->addr;
+                        otSub->addr = (u32)prim;
+                        prim++;
+
+                        uvIdx = texIdx * 8;
+                        uvIdx += 1;
+                        uv0 = (s32 *)&((HwUv4 *)D_80110078)[uvIdx];
+                        *(s32 *)&prim->u0 = uv0[0];
+                        *(s32 *)&prim->u1 = uv0[1];
+                        *(s32 *)&prim->u2 = uv0[2];
+                        *(s32 *)&prim->u3 = uv0[3];
+                        prim->x0.w = *((HwWPtr *)D_80116358)[9].p;
+                        prim->x1.w = *((HwWPtr *)D_80116358)[5].p;
+                        prim->x2.w = *((HwWPtr *)D_80116358)[11].p;
+                        prim->x3.w = *((HwWPtr *)D_80116358)[8].p;
+                        prim->r0 = col;
+                        prim->tag.addr = otSub->addr;
+                        otSub->addr = (u32)prim;
+                        prim++;
+
+                        uvIdx += 1;
+                        uv0 = (s32 *)&((HwUv4 *)D_80110078)[uvIdx];
+                        *(s32 *)&prim->u0 = uv0[0];
+                        *(s32 *)&prim->u1 = uv0[1];
+                        *(s32 *)&prim->u2 = uv0[2];
+                        *(s32 *)&prim->u3 = uv0[3];
+                        prim->x0.w = *((HwWPtr *)D_80116358)[5].p;
+                        prim->x1.w = *((HwWPtr *)D_80116358)[10].p;
+                        prim->x2.w = *((HwWPtr *)D_80116358)[8].p;
+                        prim->x3.w = *((HwWPtr *)D_80116358)[12].p;
+                        prim->r0 = col;
+                        prim->tag.addr = otSub->addr;
+                        otSub->addr = (u32)prim;
+                        prim++;
+
+                        uvIdx += 1;
+                        uv0 = (s32 *)&((HwUv4 *)D_80110078)[uvIdx];
+                        *(s32 *)&prim->u0 = uv0[0];
+                        *(s32 *)&prim->u1 = uv0[1];
+                        *(s32 *)&prim->u2 = uv0[2];
+                        *(s32 *)&prim->u3 = uv0[3];
+                        prim->r0 = col;
+                        prim->x0.w = *((HwWPtr *)D_80116358)[10].p;
+                        prim->x1.w = ((HwSpRoad *)D_80110BB8)->p18C[1];
+                        prim->x2.w = *((HwWPtr *)D_80116358)[12].p;
+                        prim->x3.w = *((HwWPtr *)D_80116358)[7].p;
+                        prim->tag.addr = otSub->addr;
+                        otSub->addr = (u32)prim;
+                        prim++;
+
+                        uvIdx += 1;
+                        uv0 = (s32 *)&((HwUv4 *)D_80110078)[uvIdx];
+                        *(s32 *)&prim->u0 = uv0[0];
+                        *(s32 *)&prim->u1 = uv0[1];
+                        *(s32 *)&prim->u2 = uv0[2];
+                        *(s32 *)&prim->u3 = uv0[3];
+                        prim->x0.w = *((HwWPtr *)D_80116358)[6].p;
+                        prim->x1.w = *((HwWPtr *)D_80116358)[11].p;
+                        prim->x2.w = ((HwSpRoad *)D_80110BB8)->p1CC[0];
+                        prim->x3.w = *((HwWPtr *)D_80116358)[15].p;
+                        prim->r0 = col;
+                        prim->tag.addr = otSub->addr;
+                        otSub->addr = (u32)prim;
+                        prim++;
+
+                        uvIdx += 1;
+                        uv0 = (s32 *)&((HwUv4 *)D_80110078)[uvIdx];
+                        *(s32 *)&prim->u0 = uv0[0];
+                        *(s32 *)&prim->u1 = uv0[1];
+                        *(s32 *)&prim->u2 = uv0[2];
+                        *(s32 *)&prim->u3 = uv0[3];
+                        prim->x0.w = *((HwWPtr *)D_80116358)[11].p;
+                        prim->x1.w = *((HwWPtr *)D_80116358)[8].p;
+                        prim->x2.w = *((HwWPtr *)D_80116358)[15].p;
+                        prim->x3.w = *((HwWPtr *)D_80116358)[13].p;
+                        prim->r0 = col;
+                        prim->tag.addr = otSub->addr;
+                        otSub->addr = (u32)prim;
+                        prim++;
+
+                        uvIdx += 1;
+                        uv0 = (s32 *)&((HwUv4 *)D_80110078)[uvIdx];
+                        *(s32 *)&prim->u0 = uv0[0];
+                        *(s32 *)&prim->u1 = uv0[1];
+                        *(s32 *)&prim->u2 = uv0[2];
+                        *(s32 *)&prim->u3 = uv0[3];
+                        prim->x0.w = *((HwWPtr *)D_80116358)[8].p;
+                        prim->x1.w = *((HwWPtr *)D_80116358)[12].p;
+                        prim->x2.w = *((HwWPtr *)D_80116358)[13].p;
+                        prim->x3.w = *((HwWPtr *)D_80116358)[14].p;
+                        prim->r0 = col;
+                        prim->tag.addr = otSub->addr;
+                        otSub->addr = (u32)prim;
+                        prim++;
+
+                        uvIdx += 1;
+                        uv0 = (s32 *)&((HwUv4 *)D_80110078)[uvIdx];
+                        *(s32 *)&prim->u0 = uv0[0];
+                        *(s32 *)&prim->u1 = uv0[1];
+                        *(s32 *)&prim->u2 = uv0[2];
+                        *(s32 *)&prim->u3 = uv0[3];
+                        prim->x0.w = *((HwWPtr *)D_80116358)[12].p;
+                        prim->x1.w = *((HwWPtr *)D_80116358)[7].p;
+                        prim->x2.w = *((HwWPtr *)D_80116358)[14].p;
+                        prim->x3.w = ((HwSpRoad *)D_80110BB8)->p1CC[1];
+                        prim->r0 = col;
+                        prim->tag.addr = otSub->addr;
+                        otSub->addr = (u32)prim;
+                        prim++;
+                    }
+
+                    maxZ = p18C->z[2];
+                    if (maxZ < p18C->z[0]) {
+                        maxZ = p18C->z[0];
+                    }
+                    if (maxZ < p1CC->z[2]) {
+                        maxZ = p1CC->z[2];
+                    }
+                    if (maxZ < p1CC->z[0]) {
+                        maxZ = p1CC->z[0];
+                    }
+                    if (maxZ >= 0x47) {
+                        prevPt3 = prevIdx * 0x144;
+                        vbase = (s32)((HwRoadElem *)D_800BE558)[0].vtx;
+                        gte_hide(vbase);
+                        prevPt = (s16 *)(prevPt3 + vbase);
+                        D_80116358[-11].p->x = (prevPt[0] + prevPt[8]) >> 1;
+                        D_80116358[-11].p->y = (prevPt[1] + prevPt[9]) >> 1;
+                        seg = (HwRoadElem *)(segIdx * 0x144 + vbase);
+                        D_80116358[-11].p->z = (prevPt[2] + prevPt[10]) >> 1;
+                        D_80116358[-10].p->x = (((s16 *)seg)[0] + ((s16 *)seg)[8]) >> 1;
+                        D_80116358[-10].p->y = (((s16 *)seg)[1] + ((s16 *)seg)[9]) >> 1;
+                        D_80116358[-10].p->z = (((s16 *)seg)[2] + ((s16 *)seg)[10]) >> 1;
+
+                        vtxOut = ((HwSpRoad *)D_80110BB8)->sp108;
+                        p160 = ((HwSpRoad *)D_80110BB8)->sp160;
+                        for (k = 0; k < 2; k++, p160++, vtxOut++) {
+                            gte_ldv0(vtxOut);
+                            gte_rtps();
+                            gte_stsxy_mk(p160);
+                        }
+
+                        prim->r0 = col;
+                        *(s32 *)&prim->u0 = uv2[0];
+                        *(s32 *)&prim->u1 = uv2[1];
+                        *(s32 *)&prim->u2 = uv2[2];
+                        *(s32 *)&prim->u3 = uv2[3];
+                        prim->x0.w = ((HwSpRoad *)D_80110BB8)->p18C[2];
+                        prim->x1.w = ((HwSpRoad *)D_80110BB8)->p1CC[2];
+                        prim->x2.w = *((HwWPtr *)D_80116358)[5].p;
+                        *(s32 *)&prim->x3 = *((HwWPtr *)D_80116358)[6].p;
+                        prim->tag.addr = (((HwOtCtx *)arg0)->ot + maxZ)[D_800B4218].addr;
+                        (((HwOtCtx *)arg0)->ot + maxZ)[D_800B4218].addr = (u32)prim;
+                        prim++;
+
+                        prim->r0 = col;
+                        *(s32 *)&prim->u0 = uv3[0];
+                        *(s32 *)&prim->u1 = uv3[1];
+                        *(s32 *)&prim->u2 = uv3[2];
+                        *(s32 *)&prim->u3 = uv3[3];
+                        prim->x0.w = *((HwWPtr *)D_80116358)[5].p;
+                        prim->x1.w = *((HwWPtr *)D_80116358)[6].p;
+                        prim->x2.w = ((HwSpRoad *)D_80110BB8)->p18C[0];
+                        *(s32 *)&prim->x3 = ((HwSpRoad *)D_80110BB8)->p1CC[0];
+                        prim->tag.addr = (((HwOtCtx *)arg0)->ot + maxZ)[D_800B4218].addr;
+                        (((HwOtCtx *)arg0)->ot + maxZ)[D_800B4218].addr = (u32)prim;
+                        prim++;
+                    }
+
+                    maxZ = p18C->z[3];
+                    if (maxZ < p18C->z[0]) {
+                        maxZ = p18C->z[1];
+                    }
+                    if (maxZ < p1CC->z[2]) {
+                        maxZ = p1CC->z[3];
+                    }
+                    if (maxZ < p1CC->z[0]) {
+                        maxZ = p1CC->z[1];
+                    }
+                    if (maxZ >= 0x47) {
+                        prevPt3 = prevIdx * 0x144;
+                        vbase = (s32)((HwRoadElem *)D_800BE558)[0].vtx;
+                        gte_hide(vbase);
+                        prevPt3 = prevPt3 + vbase;
+                        D_80116358[-11].p->x = (((s16 *)prevPt3)[4] + ((s16 *)prevPt3)[12]) >> 1;
+                        D_80116358[-11].p->y = (((s16 *)prevPt3)[5] + ((s16 *)prevPt3)[13]) >> 1;
+                        D_80116358[-11].p->z = (((s16 *)prevPt3)[6] + ((s16 *)prevPt3)[14]) >> 1;
+                        k = 0;
+                        gte_barrier();
+                        prevPt3 = segIdx * 0x144 + vbase;
+                        vbase = (s32)D_80110BB8;
+                        D_80116358[-10].p->x = (((s16 *)prevPt3)[4] + ((s16 *)prevPt3)[12]) >> 1;
+                        vtxOut = ((HwSpRoad *)vbase)->sp108;
+                        D_80116358[-10].p->y = (((s16 *)prevPt3)[5] + ((s16 *)prevPt3)[13]) >> 1;
+                        p160 = ((HwSpRoad *)vbase)->sp160;
+                        D_80116358[-10].p->z = (((s16 *)prevPt3)[6] + ((s16 *)prevPt3)[14]) >> 1;
+                        for (; k < 2; k++, p160++, vtxOut++) {
+                            gte_ldv0(vtxOut);
+                            gte_rtps();
+                            gte_stsxy_mk(p160);
+                        }
+
+                        prim->r0 = col;
+                        *(s32 *)&prim->u0 = uv2[0];
+                        *(s32 *)&prim->u1 = uv2[1];
+                        *(s32 *)&prim->u2 = uv2[2];
+                        *(s32 *)&prim->u3 = uv2[3];
+                        prim->x0.w = ((HwSpRoad *)D_80110BB8)->p18C[3];
+                        prim->x1.w = ((HwSpRoad *)D_80110BB8)->p1CC[3];
+                        prim->x2.w = *((HwWPtr *)D_80116358)[5].p;
+                        *(s32 *)&prim->x3 = *((HwWPtr *)D_80116358)[6].p;
+                        prim->tag.addr = (((HwOtCtx *)arg0)->ot + maxZ)[D_800B421C].addr;
+                        (((HwOtCtx *)arg0)->ot + maxZ)[D_800B421C].addr = (u32)prim;
+                        prim++;
+
+                        prim->r0 = col;
+                        *(s32 *)&prim->u0 = uv3[0];
+                        *(s32 *)&prim->u1 = uv3[1];
+                        *(s32 *)&prim->u2 = uv3[2];
+                        *(s32 *)&prim->u3 = uv3[3];
+                        prim->x0.w = *((HwWPtr *)D_80116358)[5].p;
+                        prim->x1.w = *((HwWPtr *)D_80116358)[6].p;
+                        prim->x2.w = ((HwSpRoad *)D_80110BB8)->p18C[1];
+                        *(s32 *)&prim->x3 = ((HwSpRoad *)D_80110BB8)->p1CC[1];
+                        prim->tag.addr = (((HwOtCtx *)arg0)->ot + maxZ)[D_800B421C].addr;
+                        (((HwOtCtx *)arg0)->ot + maxZ)[D_800B421C].addr = (u32)prim;
+                        prim++;
+                    }
+                } else {
+                    gte_SetRotMatrix(&D_800BD55C);
+                    gte_SetTransMatrix_mm(&D_800BD55C);
+                    prevIdx = segIdx - 1;
+                    if (prevIdx < 0) {
+                        prevIdx = segIdx + 0x4F;
+                    }
+                    maxZ = p18C->z[0];
+                    if (maxZ < p18C->z[1]) {
+                        maxZ = p18C->z[1];
+                    }
+                    if (maxZ < p1CC->z[0]) {
+                        maxZ = p1CC->z[0];
+                    }
+                    if (maxZ < p1CC->z[1]) {
+                        maxZ = p1CC->z[1];
+                    }
+                    prevPt = ((HwRoadElem *)D_800BE558)[prevIdx].vtx;
+                    D_80116358[-11].p->x = (prevPt[4] + prevPt[0]) >> 1;
+                    otSub = (HwTag *)((maxZ * 4 + (s32)arg0) + 0x340);
+                    D_80116358[-11].p->y = (prevPt[5] + prevPt[1]) >> 1;
+                    seg = (HwRoadElem *)((HwRoadElem *)D_800BE558)[segIdx].vtx;
+                    D_80116358[-11].p->z = (prevPt[6] + prevPt[2]) >> 1;
+                    D_80116358[-10].p->x = (((s16 *)seg)[0] + ((s16 *)seg)[4]) >> 1;
+                    D_80116358[-10].p->y = (((s16 *)seg)[1] + ((s16 *)seg)[5]) >> 1;
+                    D_80116358[-10].p->z = (((s16 *)seg)[2] + ((s16 *)seg)[6]) >> 1;
+
+                    vtxOut = ((HwSpRoad *)D_80110BB8)->sp108;
+                    p160 = ((HwSpRoad *)D_80110BB8)->sp160;
+                    for (k = 0; k < 2; k++, p160++, vtxOut++) {
+                        gte_ldv0(vtxOut);
+                        gte_rtps();
+                        gte_stsxy_mk(p160);
+                    }
+
+                    texIdx = seg2->tex46;
+
+                    uv0 = (s32 *)&((HwUv4 *)D_8010FDC4)[texIdx * 2];
+                    *(s32 *)&prim->u0 = uv0[0];
+                    *(s32 *)&prim->u1 = uv0[1];
+                    *(s32 *)&prim->u2 = uv0[2];
+                    *(s32 *)&prim->u3 = uv0[3];
+                    prim->x0.w = ((HwSpRoad *)D_80110BB8)->p18C[0];
+                    prim->x1.w = *((HwWPtr *)D_80116358)[5].p;
+                    prim->x2.w = ((HwSpRoad *)D_80110BB8)->p1CC[0];
+                    prim->x3.w = *((HwWPtr *)D_80116358)[6].p;
+                    prim->r0 = col;
+                    prim->tag.addr = otSub->addr;
+                    otSub->addr = (u32)prim;
+                    prim++;
+
+                    uvIdx = (texIdx * 2) | 1;
+                    uv0 = (s32 *)&((HwUv4 *)D_8010FDC4)[uvIdx];
+                    *(s32 *)&prim->u0 = uv0[0];
+                    *(s32 *)&prim->u1 = uv0[1];
+                    *(s32 *)&prim->u2 = uv0[2];
+                    *(s32 *)&prim->u3 = uv0[3];
+                    prim->x0.w = *((HwWPtr *)D_80116358)[5].p;
+                    prim->x1.w = ((HwSpRoad *)D_80110BB8)->p18C[1];
+                    prim->x2.w = *((HwWPtr *)D_80116358)[6].p;
+                    prim->x3.w = ((HwSpRoad *)D_80110BB8)->p1CC[1];
+                    prim->r0 = col;
+                    prim->tag.addr = otSub->addr;
+                    otSub->addr = (u32)prim;
+                    prim++;
+
+                    maxZ = p18C->z[2];
+                    if (maxZ < p18C->z[0]) {
+                        maxZ = p18C->z[0];
+                    }
+                    if (maxZ < p1CC->z[2]) {
+                        maxZ = p1CC->z[2];
+                    }
+                    if (maxZ < p1CC->z[0]) {
+                        maxZ = p1CC->z[0];
+                    }
+                    if (maxZ < (0x1000 - D_800B4218)) {
+                        prim->r0 = col;
+                        *(s32 *)&prim->u0 = uv1[0];
+                        *(s32 *)&prim->u1 = uv1[1];
+                        *(s32 *)&prim->u2 = uv1[2];
+                        *(s32 *)&prim->u3 = uv1[3];
+                        prim->x0.w = ((HwSpRoad *)D_80110BB8)->p18C[2];
+                        prim->x1.w = ((HwSpRoad *)D_80110BB8)->p1CC[2];
+                        prim->x2.w = ((HwSpRoad *)D_80110BB8)->p18C[0];
+                        *(s32 *)&prim->x3 = ((HwSpRoad *)D_80110BB8)->p1CC[0];
+                        prim->tag.addr = (((HwOtCtx *)arg0)->ot + maxZ)[D_800B4218].addr;
+                        (((HwOtCtx *)arg0)->ot + maxZ)[D_800B4218].addr = (u32)prim;
+                        prim++;
+                    }
+
+                    maxZ = p18C->z[3];
+                    if (maxZ < p18C->z[1]) {
+                        maxZ = p18C->z[1];
+                    }
+                    if (maxZ < p1CC->z[3]) {
+                        maxZ = p1CC->z[3];
+                    }
+                    if (maxZ < p1CC->z[1]) {
+                        maxZ = p1CC->z[1];
+                    }
+                    if (maxZ < (0x1000 - D_800B421C)) {
+                        prim->r0 = col;
+                        *(s32 *)&prim->u0 = uv1[0];
+                        *(s32 *)&prim->u1 = uv1[1];
+                        *(s32 *)&prim->u2 = uv1[2];
+                        *(s32 *)&prim->u3 = uv1[3];
+                        prim->x0.w = ((HwSpRoad *)D_80110BB8)->p18C[3];
+                        prim->x1.w = ((HwSpRoad *)D_80110BB8)->p1CC[3];
+                        prim->x2.w = ((HwSpRoad *)D_80110BB8)->p18C[1];
+                        *(s32 *)&prim->x3 = ((HwSpRoad *)D_80110BB8)->p1CC[1];
+                        prim->tag.addr = (((HwOtCtx *)arg0)->ot + maxZ)[D_800B421C].addr;
+                        (((HwOtCtx *)arg0)->ot + maxZ)[D_800B421C].addr = (u32)prim;
+                        prim++;
+                    }
+                }
+            }
+
+            if ((spA8 | spB0) != 0) {
+                spB8 = i;
+            }
+            p18C->xy[0] = p1CC->xy[0];
+            p18C->xy[1] = p1CC->xy[1];
+            p18C->xy[2] = p1CC->xy[2];
+            p18C->xy[3] = p1CC->xy[3];
+            p18C->z[0] = p1CC->z[0];
+            p18C->z[1] = p1CC->z[1];
+            p18C->z[2] = p1CC->z[2];
+            p18C->z[3] = p1CC->z[3];
+        }
+        i += 1;
+    } while (i < 0x50);
+    ((HwOtCtx *)arg0)->prim = prim;
+}
 
 void func_800A2ADC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     HwSrc *s;
