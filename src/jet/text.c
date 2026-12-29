@@ -1646,7 +1646,78 @@ void func_800A3D50(JetDrawCtx2 *arg0) {
 
 INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A3E58);
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A40F4);
+s16 func_800A40F4(JetObjFull *arg0, s16 arg1)
+{
+  s16 *p;
+  s16 idx;
+  JetObjFull *tbl;
+  JetObjFull *obj;
+  JetNode *par;
+  s32 tmp;
+  s32 f30;
+  JetSprDefS *def;
+  s32 mx;
+  s32 my;
+  s32 mz;
+  s32 x0;
+  s32 x1;
+  s32 y0;
+  s32 y1;
+  s32 z0;
+  s32 z1;
+  s32 pad[4];
+  p = &D_800EE42C;
+  if ((*p) < 0x63)
+  {
+    *p += 1;
+    idx = func_800A4400();
+    ((JetObjFull *) D_800D1DC0)[idx] = *arg0;
+    tbl = (JetObjFull *) D_800D1DC0;
+    obj = &tbl[idx];
+    gte_clob_s4();
+    tmp = arg0->f30;
+    obj->unkDA = 1;
+    obj->unkD8 = idx;
+    f30 = tmp;
+    if (arg1 == 0) {
+      par = &D_800D16E4;
+    } else {
+      par = tbl[arg1].node;
+    }
+    gte_copyn(tmp, tmp);
+    obj->node = ((JetNode *(*)(s16, s32, s32, s32, JetNode *, s32, s32, s32, s16, s16, s16)) func_800A80F8)(tmp, 0, 0, 1, par, arg0->x, arg0->y, arg0->z, arg0->rx, arg0->ry, arg0->rz);
+    def = &((JetSprDefS *) D_800A89D8)[(s16) f30];
+    x0 = def->unkC;
+    x1 = def->unk4;
+    y1 = def->pad6;
+    y0 = def->padE;
+    z1 = def->unk8;
+    z0 = def->unk10;
+    mx = x0 + x1;
+    mx = mx >> 1;
+    my = (((s16) y0) + ((s16) y1)) >> 1;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[0].vz = z0;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[1].vz = z1;
+    mz = (((s16) z0) + ((s16) z1)) >> 1;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[0].vx = mx;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[0].vy = my;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[1].vx = mx;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[1].vy = my;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[2].vx = mx;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[2].vy = y0;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[2].vz = mz;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[3].vx = mx;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[3].vy = y1;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[3].vz = mz;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[4].vx = x0;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[4].vy = my;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[4].vz = mz;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[5].vx = x1;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[5].vy = my;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[5].vz = mz;
+  }
+  return idx;
+}
 
 void func_800A4390(void *arg0) {
     s16 *p;
@@ -1723,7 +1794,7 @@ void func_800A45C0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
     D_800D1CBC = 1;
     D_800D1CB0 = 0;
     D_800D1CB4 = (s16) arg4;
-    func_800A40F4(p, 0, arg2, arg3);
+    ((s16 (*)())func_800A40F4)(p, 0, arg2, arg3);
 }
 
 void func_800A4650(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
@@ -1737,7 +1808,7 @@ void func_800A4650(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
     D_800D1CB0 = 0;
     D_800D1D2C = 0;
     D_800D1CB4 = (s16) arg4;
-    func_800A40F4(p, 0, arg2, arg3);
+    ((s16 (*)())func_800A40F4)(p, 0, arg2, arg3);
 }
 
 INCLUDE_RODATA("../asm/us/jet/nonmatchings/text", D_800A0008);
@@ -1753,7 +1824,7 @@ static inline void JetSpawnAt(s32 x, s32 y, s32 z, s32 type, s32 arg) {
     D_800D1CB4 = arg;
     D_800D1CB0 = 0;
     D_800D1D2C = 0;
-    func_800A40F4(q - 10, 0);
+    func_800A40F4((void *)(q - 10), 0);
 }
 
 static inline void JetSetAnim(JetObjA *obj, s32 n) {
@@ -1794,7 +1865,7 @@ static inline void JetSpawnSym(s32 x, s32 y, s32 z, s32 type, s32 arg) {
     D_800D1CB4 = arg;
     D_800D1CB0 = 0;
     D_800D1D2C = 0;
-    func_800A40F4(&D_800D1C84.x, 0);
+    func_800A40F4((void *)&D_800D1C84.x, 0);
 }
 
 void func_800A46E8(s32 arg0) {
@@ -2300,7 +2371,7 @@ void func_800A46E8(s32 arg0) {
                             pa[12] = 0x2A;
                             D_800D1CB0 = 0;
                             D_800D1D2C = 0;
-                            func_800A40F4(pa, 0);
+                            func_800A40F4((void *)pa, 0);
                         } while (++n < st->f84);
                     }
                 }
@@ -2369,7 +2440,7 @@ void func_800A46E8(s32 arg0) {
                                 D_800D1C88 = (s16) y;
                                 D_800D1C8C = (s16) z;
                                 D_800D1CB4 = (s16) (r % 3 + 0x44);
-                                func_800A40F4(pc - 10, 0, r / 3);
+                                ((s16 (*)())func_800A40F4)(pc - 10, 0, r / 3);
                             }
                             st->f34 = 0;
                         }
@@ -2447,7 +2518,7 @@ void func_800A46E8(s32 arg0) {
                                 z += r2 % 100;
                                 z -= 0x32;
                                 D_800D1C8C = (s16) z;
-                                func_800A40F4(pe - 10, 0);
+                                func_800A40F4((void *)(pe - 10), 0);
                             } while (n < st->f84);
                         }
                         JetSpawnAt(obj->x, obj->y, obj->z, 0x10, 0x29);
@@ -2642,7 +2713,7 @@ void func_800A46E8(s32 arg0) {
                     D_800D1CB4 = 0x3B;
                     D_800D1CB0 = 0;
                     D_800D1D2C = 0;
-                    func_800A40F4(p - 10, 0);
+                    func_800A40F4((void *)(p - 10), 0);
                 } else {
                     st->f3C++;
                 }
@@ -2831,7 +2902,7 @@ void func_800A6B08(JetSpawn *arg0) {
     D_800D1C84.x = x;
     D_800D1C88 = (s16) a;
     D_800D1C8C = (s16) b;
-    func_800A40F4((JetFld *)(p - 10), 0);
+    func_800A40F4((void *)(p - 10), 0);
 }
 
 void func_800A6BD8(arg0) {
@@ -2873,7 +2944,7 @@ void func_800A6BD8(arg0) {
             D_800D1C88 = (s16) y;
             D_800D1C8C = (s16) z;
             D_800D1CB4 = (s16) (r - r / 3 * 3 + 0x3F);
-            func_800A40F4((JetFld *)(p1 - 10), 0, r / 3);
+            ((s16 (*)())func_800A40F4)((JetFld *)(p1 - 10), 0, r / 3);
         } while (i < 3);
         D_800A89CC = 0x64;
         D_800E25E8 = 1;
@@ -2913,7 +2984,7 @@ void func_800A6BD8(arg0) {
             D_800D1C88 = (s16) y;
             D_800D1C8C = (s16) z;
             D_800D1CB4 = (s16) (r - r / 3 * 3 + 0x3C);
-            func_800A40F4((JetFld *)(p2 - 10), 0, r / 3);
+            ((s16 (*)())func_800A40F4)((JetFld *)(p2 - 10), 0, r / 3);
         } while (i < 3);
         D_800A89CC = 0x64;
         D_800E25E8 = 1;
@@ -2979,7 +3050,7 @@ void func_800A6BD8(arg0) {
             D_800D1C88 = (s16) y;
             D_800D1C8C = (s16) z;
             D_800D1CB4 = (s16) (r - r / 3 * 3 + 0x3F);
-            func_800A40F4((JetFld *)(p5 - 10), 0, r / 3);
+            ((s16 (*)())func_800A40F4)((JetFld *)(p5 - 10), 0, r / 3);
         } while (i < 0x64);
         D_800A89CC = 0x64;
         D_800E25E8 = 1;

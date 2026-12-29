@@ -623,4 +623,16 @@
 #define gte_clob_s7() asm volatile("" : : : "$23")
 #define gte_clob_s8() asm volatile("" : : : "$30")
 
+#define gte_ldv2c(v) asm volatile("lwc2 $4,0(%0)\n\tlwc2 $5,4(%0)" : : "r"(v))
+#define gte_stlvnl_10(p) asm volatile("swc2 $25,16(%0)\n\tswc2 $26,20(%0)\n\tswc2 $27,24(%0)" : : "r"(p) : "memory")
+#define gte_ldlvl_xz(p) asm volatile("lwc2 $9,0(%0)\n\tmtc2 $0,$10\n\tlwc2 $11,8(%0)" : : "r"(p))
+#define gte_rtpt_m() gte_cmdm(0x0280030)
+#define gte_barrier() asm volatile("" : : : "memory")
+#define gte_reg_v0(x) register s32 x asm("$2")
+#define gte_reg_v1(x) register s32 x asm("$3")
+#define gte_reg_a0(x) register s32 x asm("$4")
+#define gte_reg_t4(x) register s32 x asm("$12")
+#define gte_reg_t5(x) register s32 x asm("$13")
+#define gte_reg_t6(x) register s32 x asm("$14")
+
 #endif /* GTE_H */

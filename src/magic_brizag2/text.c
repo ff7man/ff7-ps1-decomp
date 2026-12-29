@@ -1451,7 +1451,168 @@ void func_801B46E0(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B498C);
+void func_801B498C(void) {
+    Bz2_498CScr *scr;
+    Bz2PolyG4 *p;
+    Bz2PolyG4 *p2;
+    MgTask *task;
+    s32 i;
+    s32 n;
+    s32 half;
+    s32 t;
+    s16 a;
+    MgSVec pad[3];
+
+    scr = (Bz2_498CScr *)0x1F800000;
+    p = (Bz2PolyG4 *)D_801EA264;
+    scr->sv0.vx = 0;
+    task = &D_80162978[D_8015169C];
+    scr->sv0.vy = task->unk6;
+    scr->sv0.vz = 0;
+    func_8003BF8C(&scr->sv0, &scr->m10);
+    scr->m10.t[0] = *(s16 *)&D_801EA270;
+    scr->m10.t[1] = task->unk4;
+    scr->m10.t[2] = D_801EA274;
+    func_8003A63C(&D_800FA63C, &scr->m10, &scr->m10);
+
+    scr->sv1.vx = 0;
+    scr->sv1.vy = task->unk10;
+    scr->sv1.vz = 0;
+    func_8003BF8C(&scr->sv1, &scr->m30);
+
+    scr->v58.vx = task->unk18;
+    scr->v58.vy = 0;
+    scr->v58.vz = 0;
+    scr->v68.vx = (u16)task->unk18 - (u16)task->unk1C - (u16)task->unk1C;
+    scr->v68.vy = -(s16)task->unk1A;
+    scr->v68.vz = 0;
+    scr->v78.vx = (u16)task->unk18 - (u16)task->unk1C;
+    scr->v78.vy = task->unk1A;
+    scr->v78.vz = 0;
+
+    *(u32 *)&scr->c80 = D_801D8E30[task->unk1E];
+    *(u32 *)&scr->c84 = D_801D8E34[task->unk1E];
+    *(u32 *)&scr->c88 = D_801D8E38[task->unk1E];
+    *(u32 *)&scr->c8C = D_801D8E3C[task->unk1E];
+
+    if (task->unk2 >= task->unk14) {
+        t = (0x1000 / task->unk16) * (task->unk2 - task->unk14);
+        func_8003B69C(0, 0, 0);
+        func_8003B91C((u8 *)0x1F800080, (u8 *)0x1F800084, (u8 *)0x1F800088, t, (u8 *)0x1F800080, (u8 *)0x1F800084, (u8 *)0x1F800088);
+        func_8003B710((u8 *)0x1F80008C, t, (u8 *)0x1F80008C);
+    } else if (task->unk2 < 6) {
+        t = 0x1000 - task->unk2 * 0x2AA;
+        func_8003B69C(0, 0, 0);
+        func_8003B91C((u8 *)0x1F800080, (u8 *)0x1F800084, (u8 *)0x1F800088, t, (u8 *)0x1F800080, (u8 *)0x1F800084, (u8 *)0x1F800088);
+        func_8003B710((u8 *)0x1F80008C, t, (u8 *)0x1F80008C);
+    }
+
+    scr->c90 = scr->c80;
+    scr->c94 = scr->c88;
+
+    n = task->unkA;
+    half = n / 2;
+    gte_SetTransMatrix(&scr->m10);
+
+    for (i = 0; i < n; i++) {
+        p2 = p + 1;
+        *(Bz2B8 *)&scr->v50 = *(Bz2B8 *)&scr->v58;
+        gte_SetRotMatrix_d(&scr->m30);
+        gte_ldv0c(&scr->v50);
+        gte_mvmva(1, 0, 0, 3, 0);
+        *(Bz2B8 *)&scr->v60 = *(Bz2B8 *)&scr->v68;
+        gte_stlvnl_c(&scr->lvA8);
+
+        gte_ldv0c(&scr->v60);
+        gte_mvmva(1, 0, 0, 3, 0);
+        scr->v58.vx = scr->lvA8[0];
+        scr->v58.vy = scr->lvA8[1];
+        scr->v58.vz = scr->lvA8[2];
+        *(Bz2B8 *)&scr->v70 = *(Bz2B8 *)&scr->v78;
+        gte_stlvnl_c(&scr->lvA8);
+
+        gte_ldv0c(&scr->v70);
+        gte_mvmva(1, 0, 0, 3, 0);
+        scr->v68.vx = scr->lvA8[0];
+        scr->v68.vy = scr->lvA8[1];
+        scr->v68.vz = scr->lvA8[2];
+        gte_stlvnl_c(&scr->lvA8);
+
+        scr->v78.vx = scr->lvA8[0];
+        scr->v78.vy = scr->lvA8[1];
+        scr->v78.vz = scr->lvA8[2];
+
+        gte_SetRotMatrix_d(&scr->m10);
+        gte_ldv3(&scr->v50, &scr->v58, &scr->v78);
+        gte_rtpt();
+
+        t = (((i < half) ? (i + 1) : (n - i)) << 12) / half;
+
+        gte_stsxy3(&p2->xy0, &p2->xy1, &p2->xy3);
+
+        gte_ldv3(&scr->v60, &scr->v68, &scr->v70);
+        gte_rtpt();
+
+        ((u8 *)p)[3] = 8;
+        ((u8 *)p)[7] = 0x38;
+        ((u8 *)p2)[3] = 8;
+        ((u8 *)p2)[7] = 0x38;
+        p->xy2 = p2->xy0;
+        p->xy3 = p2->xy1;
+
+        gte_stsxy3(&p->xy0, &p->xy1, &p2->xy2);
+        gte_avsz3();
+        gte_stotz(&scr->otz);
+
+        gte_SetFarColor(scr->c84.r, scr->c84.g, scr->c84.b);
+        gte_ldrgb(&scr->c80);
+        gte_mtc2(8, t);
+        gte_dpcs();
+        p->c0 = *(u32 *)&scr->c90 | 0x3A000000;
+        p->c2 = *(u32 *)&scr->c94;
+        p2->c0 = *(u32 *)&scr->c94 | 0x3A000000;
+        p2->c2 = *(u32 *)&scr->c90;
+        gte_strgb(&scr->c90);
+
+        gte_SetFarColor(scr->c8C.r, scr->c8C.g, scr->c8C.b);
+        gte_ldrgb(&scr->c88);
+        gte_dpcs();
+        p->c1 = *(u32 *)&scr->c90;
+        p2->c3 = *(u32 *)&scr->c90;
+        gte_strgb(&scr->c94);
+        p->c3 = *(u32 *)&scr->c94;
+        *(s32 *)((u8 *)p2 + 0xC) = *(u32 *)&scr->c94;
+
+        p->tag.addr = ((MgTag *)D_801517C0 + (scr->otz >> 2) + 0x1C)->addr;
+        D_800D3544 += 2;
+        ((MgTag *)D_801517C0 + (scr->otz >> 2) + 0x1C)->addr = (u32)p;
+        D_800D3546 += 2;
+        p2->tag.addr = ((MgTag *)D_801517C0 + (scr->otz >> 2) + 0x1C)->addr;
+        ((MgTag *)D_801517C0 + (scr->otz >> 2) + 0x1C)->addr = (u32)p2;
+        p += 2;
+    }
+
+    D_801EA264 = (s32)p;
+    if (task->unk2 >= task->unk12) {
+        task->unk0 = -1;
+    }
+    if (D_80062D98 == 0) {
+        if (task->unkA >= task->unkE) {
+            task->unk6 += task->unk8;
+        }
+        task->unkA += task->unkC;
+        if (task->unkA >= 2) {
+            a = task->unkA;
+            if (task->unkE < a) {
+                a = task->unkE;
+            }
+        } else {
+            a = 2;
+        }
+        task->unkA = a;
+        task->unk2++;
+    }
+}
 
 void func_801B5258(void) {
     MgTask *t;

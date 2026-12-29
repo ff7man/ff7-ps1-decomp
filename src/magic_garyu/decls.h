@@ -110,7 +110,7 @@ extern MgActorPos D_80151A4C[];
 extern u8 D_80151909[][0xB9C];
 extern u8 D_801D62FC[];
 extern u16 D_801D6302;
-extern GyB8 D_801D6304[];
+extern u16 D_801D6304[][4];
 extern GyB8 D_801D6354[];
 extern u8 D_801D63A4[];
 void func_801B2D34(void);
@@ -126,5 +126,9 @@ void func_801B1C9C(void);
 typedef struct { s16 flag; s16 val; s32 pad[10]; } GyEnt2;
 typedef struct { MgSVec v; s32 arr[10]; } GyStack;
 extern GyEnt2 D_801D9DD8[];
+typedef struct { u8 pad0[4]; GyB8 pre; GyB8 pos; u8 pad[0xB88]; } GyAct40;
+extern GyAct40 D_80151A40[];
+extern u16 D_80151A44[][0x5CE];
+extern s16 D_80151A48[][0x5CE];
 
 #endif /* MAGIC_GARYU_DECLS_H */

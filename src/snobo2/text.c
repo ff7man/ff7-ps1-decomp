@@ -1139,7 +1139,174 @@ s32 func_800A39AC(SbMesh *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     return 0;
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800A3AE4);
+static inline void link_prim(SbMeshA3 *arg0, s32 otz, s32 *prim) {
+    ((SbPTag *)prim)->addr = ((SbPTag *)&arg0->ot[otz])->addr;
+    ((SbPTag *)&arg0->ot[otz])->addr = (u32)prim;
+}
+
+void func_800A3AE4(SbMeshA3 *arg0) {
+    if (arg0->f0 == 0) {
+        s32 col_cnt = 0x47;
+        if (arg0->f350 < 0x1000U) {
+            s32 *prim = arg0->prim;
+            u32 *tri = (u32 *)(arg0->f3C + 0x254);
+            do {
+                u32 t = *tri++;
+                s32 i1 = t >> 8;
+                s32 i2 = t >> 16;
+                t &= 0xFF;
+                i1 &= 0xFF;
+                i2 &= 0xFF;
+                gte_mv12(arg0->xy[t]);
+                gte_mv13(arg0->xy[i1]);
+                gte_mv14(arg0->xy[i2]);
+                gte_ldsxy3_k();
+                gte_nclip();
+                gte_stopz_m(&arg0->cross);
+                if (arg0->cross >= 0) {
+                    u32 max_z = arg0->z[t];
+                    s32 otz;
+                    if (max_z < arg0->z[i1]) {
+                        max_z = arg0->z[i1];
+                    }
+                    if (max_z < arg0->z[i2]) {
+                        max_z = arg0->z[i2];
+                    }
+                    otz = (s32)max_z >> 2;
+                    if ((u32)(otz - 1) < 0xFFFU) {
+                        *prim = 0x06000000;
+                        prim[1] = arg0->col[t];
+                        prim[2] = arg0->xy[t];
+                        prim[3] = arg0->col[i1];
+                        prim[4] = arg0->xy[i1];
+                        prim[5] = arg0->col[i2];
+                        prim[6] = arg0->xy[i2];
+                        link_prim(arg0, otz, prim);
+                        prim += 7;
+                    }
+                }
+                col_cnt--;
+            } while (col_cnt != -1);
+            arg0->prim = prim;
+            return;
+        }
+        {
+            s32 *prim = arg0->prim;
+            s32 i = 0;
+            s32 j = 0;
+            do {
+                s32 i1 = i + 1;
+                s32 i2 = i + 7;
+                s32 i3 = i + 8;
+                gte_mv12(arg0->xy[i]);
+                gte_mv13(arg0->xy[i1]);
+                gte_mv14(arg0->xy[i2]);
+                gte_ldsxy3_k();
+                gte_nclip();
+                gte_stopz_m(&arg0->cross);
+                if (arg0->cross >= 0) {
+                    u32 max_z = arg0->z[i];
+                    s32 otz;
+                    if (max_z < arg0->z[i1]) {
+                        max_z = arg0->z[i1];
+                    }
+                    if (max_z < arg0->z[i2]) {
+                        max_z = arg0->z[i2];
+                    }
+                    if (max_z < arg0->z[i3]) {
+                        max_z = arg0->z[i3];
+                    }
+                    otz = (s32)max_z >> 2;
+                    if ((u32)(otz - 1) < 0xFFFU) {
+                        *prim = 0x08000000;
+                        prim[1] = arg0->col[i] | 0x08000000;
+                        prim[2] = arg0->xy[i];
+                        prim[3] = arg0->col[i1];
+                        prim[4] = arg0->xy[i1];
+                        prim[5] = arg0->col[i2];
+                        prim[6] = arg0->xy[i2];
+                        prim[7] = arg0->col[i3];
+                        prim[8] = arg0->xy[i3];
+                        link_prim(arg0, otz, prim);
+                        prim += 9;
+                    }
+                }
+                j++;
+                i++;
+                if (j >= 6) {
+                    j = 0;
+                    i++;
+                }
+            } while (i < 0x29);
+            arg0->prim = prim;
+            return;
+        }
+    }
+    {
+        s32 i = 0;
+        s32 *prim;
+        arg0->f4 = 0;
+        arg0->fC[0] = D_800B8448[arg0->f26 * 2];
+        prim = arg0->prim;
+        arg0->fC[1] = D_800B844C[arg0->f26 * 2];
+        do {
+            arg0->f4 += 1;
+            if ((s16)arg0->f4 >= 7) {
+                arg0->f4 = 0;
+            } else {
+                s32 i1 = i + 1;
+                s32 i2 = i + 7;
+                s32 i3 = i + 8;
+                u32 max_z = arg0->z[i];
+                if (max_z < arg0->z[i1]) {
+                    max_z = arg0->z[i1];
+                }
+                if (max_z < arg0->z[i2]) {
+                    max_z = arg0->z[i2];
+                }
+                if (max_z < arg0->z[i3]) {
+                    max_z = arg0->z[i3];
+                }
+                max_z = (s32)max_z >> 2;
+                if ((u32)(max_z - 1) < 0xFFFU) {
+                    gte_mv12(arg0->xy[i]);
+                    gte_mv13(arg0->xy[i1]);
+                    gte_mv14(arg0->xy[i2]);
+                    gte_ldsxy3_k();
+                    gte_nclip();
+                    gte_stopz_m(&arg0->cross);
+                    gte_clob_t7();
+                    if (arg0->cross > 0) {
+                        *prim = 0x04000000;
+                        prim[1] = arg0->fC[i & 1];
+                        prim[2] = arg0->xy[i];
+                        prim[3] = arg0->xy[i1];
+                        prim[4] = arg0->xy[i2];
+                        link_prim(arg0, max_z, prim);
+                        prim += 5;
+                    }
+                    gte_mv12(arg0->xy[i1]);
+                    gte_mv13(arg0->xy[i3]);
+                    gte_mv14(arg0->xy[i2]);
+                    gte_ldsxy3_k();
+                    gte_nclip();
+                    gte_stopz_m(&arg0->cross);
+                    if (arg0->cross > 0) {
+                        *prim = 0x04000000;
+                        prim[1] = arg0->fC[i & 1];
+                        prim[2] = arg0->xy[i1];
+                        prim[3] = arg0->xy[i3];
+                        prim[4] = arg0->xy[i2];
+                        link_prim(arg0, max_z, prim);
+                        prim += 5;
+                    }
+                }
+            }
+            i++;
+        } while (i < 0x2A);
+        arg0->prim = prim;
+    }
+}
 
 void func_800A4180(SbMesh *arg0) {
     s32 *p;

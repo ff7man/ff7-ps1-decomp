@@ -5877,7 +5877,71 @@ void func_800C74E4(void) {
     D_80153BBA = 0;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C76C8);
+void func_800C76C8(void *arg0_v, void *arg1_v, s16 arg2) {
+    s16 *arg0 = (s16 *)arg0_v;
+    u16 *arg1 = (u16 *)arg1_v;
+    s32 off;
+    s32 idx;
+    s32 idx2;
+    s32 idx3;
+    s32 idx4;
+    s32 val;
+    s32 *sc;
+    u8 *p;
+    u8 *flags;
+    u8 *ptr_base;
+    u8 *pb2;
+    u8 *pb3;
+
+    p = (u8 *)D_801518E4 + arg2 * 0xB9C;
+    *(s16 *)(p + 0x1A0) = 0;
+    *(s16 *)(p + 0x19E) = 0;
+    *(s16 *)((u8 *)D_80151A80 + arg2 * 0xB9C) = 0;
+    *arg0 = *arg1 + 1;
+    *(s32 *)0x1F800000 = 0;
+    if (*arg0 > 0) {
+        arg1 += 2;
+        off = arg2 * 0xB9C;
+    loop:
+        sc = (s32 *)0x1F800000;
+        flags = (u8 *)D_80151923 + off;
+        flags[*sc] = 0;
+        idx = *sc;
+        gte_use10(idx);
+        gte_use10(idx);
+        val = ((s32 *)arg1)[idx * 2 + 1];
+        gte_use10(val);
+        gte_use10(val);
+        gte_use10(flags);
+        if (val != 0) {
+            if (val < 0) {
+                flags[idx] = 1;
+                ptr_base = (u8 *)D_80151923 + 0x39;
+                idx2 = *sc;
+                ((void **)(ptr_base + off))[idx2] = (u8 *)arg1 + ((((s32 *)arg1)[idx2 * 2 + 1] & 0x7FFFFFFF) - 4);
+            } else {
+                pb2 = (u8 *)D_80151923 + 0x39;
+                ((void **)(pb2 + off))[idx] = (u8 *)arg1 + (val - 4);
+            }
+        } else {
+            pb3 = (u8 *)D_80151923 + 0x39;
+            ((void **)(pb3 + off))[idx] = 0;
+        }
+        idx3 = *(s32 *)0x1F800000;
+        if (idx3 != 0) {
+            u8 *base = (u8 *)D_80151A58 + off;
+            func_800BB67C((s32)(base + ((s16 *)arg1)[idx3 * 4] * 0x34), base + idx3 * 0x34);
+            idx4 = *(s32 *)0x1F800000;
+            ((Unk174 *)((u8 *)D_80151A58 - 0x174 + idx4 * 0x34 + off))->f19E = 0;
+            *(s16 *)((u8 *)D_80151A80 + idx4 * 0x34 + off) = 0;
+            *(u16 *)((u8 *)D_80151A84 + idx4 * 0x34 + off) = arg1[((s16 *)arg1)[idx4 * 4] * 4 + 1];
+        }
+        (*(s32 *)0x1F800000)++;
+        if (*(s32 *)0x1F800000 < *arg0) {
+            goto loop;
+        }
+    }
+}
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C7924);
 

@@ -95,5 +95,15 @@ s32 func_801B15A8(BzShCtx *, s32);
 BzG3Ent *func_801B03C0(BzShCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3);
 void func_801B0368(BzCtx2 *arg0);
 void func_801B1114(BzCtx *arg0);
+extern s16 D_801D960C;
+extern u32 D_801C0AF0[];
+extern u32 D_801C0AF4[];
+extern u32 D_801C0AF8[];
+extern u32 D_801C0AFC[];
+void func_8003B710(u8 *, s32, u8 *);
+void func_8003B91C(u8 *, u8 *, u8 *, s32, u8 *, u8 *, u8 *);
+typedef struct { BzTag tag; u32 c0; s32 xy0; u32 c1; s32 xy1; u32 c2; s32 xy2; u32 c3; s32 xy3; } BzPolyG4;
+typedef struct { u8 r, g, b, pad; } BzRGB;
+typedef struct { MgSVec sv0; MgSVec sv1; MgMat m10; MgMat m30; MgSVec v50; MgSVec v58; MgSVec v60; MgSVec v68; MgSVec v70; MgSVec v78; BzRGB c80; BzRGB c84; BzRGB c88; BzRGB c8C; BzRGB c90; BzRGB c94; s32 pad98; s32 pad9C; s32 otz; s32 padA4; s32 lvA8[3]; } Bz254CScr;
 
 #endif /* MAGIC_BRIZAG_DECLS_H */

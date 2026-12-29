@@ -157,7 +157,7 @@ extern u8 D_801D393C[];
 extern u8 D_801D394C[];
 extern s16 D_801D3956;
 void func_801B3C2C(void);
-s32 func_801B0E64(void *, s32, s32, s32, MgMat *, TiPart *);
+s32 func_801B0E64(void *arg0, s32 arg1, s32 arg2, s32 arg3, MgMat *arg4, TiPart *arg5);
 extern M2C_UNK D_801D390C;
 extern s32 D_801D3910;
 extern s16 D_801D3916;
@@ -173,5 +173,6 @@ extern s32 D_801D3DD4[];
 void func_800D2538(void *, void *);
 void func_800D54EC(s32, void *);
 extern MgVec D_801D35BC;
+typedef struct { u32 tag; } TiHdr;
 
 #endif /* MAGIC_TITAN_DECLS_H */

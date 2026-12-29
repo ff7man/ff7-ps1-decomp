@@ -151,5 +151,18 @@ extern s16 D_1F8000B6;
 extern s16 D_1F8000B8;
 void func_800D5774(s32);
 void func_801B498C(void);
+extern s16 D_801EA274;
+extern u16 D_800D3544;
+extern u16 D_800D3546;
+extern u32 D_801D8E30[];
+extern u32 D_801D8E34[];
+extern u32 D_801D8E38[];
+extern u32 D_801D8E3C[];
+void func_8003B710(u8 *, s32, u8 *);
+void func_8003B91C(u8 *, u8 *, u8 *, s32, u8 *, u8 *, u8 *);
+typedef struct { u8 b[8]; } Bz2B8;
+typedef struct { MgTag tag; u32 c0; s32 xy0; u32 c1; s32 xy1; u32 c2; s32 xy2; u32 c3; s32 xy3; } Bz2PolyG4;
+typedef struct { u8 r, g, b, pad; } Bz2RGB;
+typedef struct { MgSVec sv0; MgSVec sv1; MgMat m10; MgMat m30; MgSVec v50; MgSVec v58; MgSVec v60; MgSVec v68; MgSVec v70; MgSVec v78; Bz2RGB c80; Bz2RGB c84; Bz2RGB c88; Bz2RGB c8C; Bz2RGB c90; Bz2RGB c94; s32 pad98; s32 pad9C; s32 otz; s32 padA4; s32 lvA8[3]; } Bz2_498CScr;
 
 #endif /* MAGIC_BRIZAG2_DECLS_H */

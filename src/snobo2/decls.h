@@ -1171,5 +1171,10 @@ extern s16 D_800DF774[];
 extern u8 D_80106AF3[];
 extern u16 D_800DFA3C;
 typedef struct { u32 tag; u32 r0g0b0code; s32 xy0; s32 uv0; s32 xy1; s32 uv1; s32 xy2; s32 uv2; s32 xy3; s32 uv3; } Sb2PolyFT4;
+extern s32 D_800B8448[];
+extern s32 D_800B844C[];
+typedef struct { u32 addr : 24; u32 len : 8; } SbPTag;
+typedef struct { u8 f0; u8 pad1[3]; u16 f4; u8 pad6[6]; s32 fC[2]; s32 cross; u8 pad18[0xE]; s16 f26; u8 pad28[0x14]; u8 *f3C; u8 pad40[0x64]; s32 col[0x3E]; s32 xy[0x40]; u32 z[0x2D]; u32 f350; u8 pad354[0x48]; s32 *ot; s32 *prim; } SbMeshA3;
+void func_800A3AE4(SbMeshA3 *arg0);
 
 #endif /* SNOBO2_DECLS_H */

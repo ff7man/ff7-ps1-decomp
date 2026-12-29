@@ -528,7 +528,77 @@ void func_800A3188(void) {
     } while (i < 0x1000);
 }
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A32C8);
+void func_800A32C8(void) {
+    SubSel *p;
+    s32 *sc;
+    s32 *sc10;
+    gte_reg_t4(sum);
+    gte_reg_t5(sh);
+    gte_reg_t6(lz);
+    gte_reg_v0(v0);
+    s32 a1;
+    s32 d0;
+
+    sc = (s32 *)0x1F800000;
+    p = D_800B08EC;
+    sc10 = (s32 *)0x1F800010;
+    do {
+        gte_use10(sc);
+        if (p->flags & 3) {
+            sc[0] = (((s32 *)p->p58)[0] - p->x) >> 12;
+            sc[1] = (((s32 *)p->p58)[1] - p->y) >> 12;
+            sc[2] = (((s32 *)p->p58)[2] - p->z) >> 12;
+            func_800A35F4(sc);
+            v0 = sc[1];
+            d0 = sc[0];
+            gte_ctc2(0, d0);
+            gte_ctc2(2, v0);
+            v0 = sc[2];
+            gte_ctc2(4, v0);
+            v0 = (s32)&D_800B5F3C;
+            gte_ldlvl(v0);
+            gte_op1();
+            gte_stlvnl_10(sc);
+            if (func_800A35F4(sc10) == 0) {
+                v0 = (s32)D_800AD430;
+                gte_ldlvl(v0);
+                gte_op1();
+                gte_stlvnl_10(sc);
+                if (func_800A35F4(sc10) == 0) {
+                    v0 = (s32)D_800AD410;
+                    gte_ldlvl(v0);
+                    gte_op1();
+                    gte_stlvnl_10(sc);
+                    func_800A35F4(sc10);
+                }
+            }
+            gte_ldlvl_xz(sc);
+            gte_sqr0();
+            gte_mfc2(25, sum);
+            gte_mfc2n(27, sh);
+            sum += sh;
+            gte_mtc2(30, sum);
+            gte_nop();
+            gte_nop();
+            gte_mfc2n(31, lz);
+            lz = (lz >> 1) << 1;
+            sh = (31 - lz) / 2;
+            if (lz == 0x20) {
+                sum = 0;
+            }
+            if (lz < 0x18) {
+                sum >>= 0x18 - lz;
+            } else {
+                sum <<= lz - 0x18;
+            }
+            a1 = (u16_800AD40C[sum] << sh) >> 12;
+            *(s16 *)((u8 *)p + 0x24) = -func_800A3534(sc[1], a1);
+            *(s16 *)((u8 *)p + 0x26) = -func_800A3534(sc[6], sc[4]);
+            *(s16 *)((u8 *)p + 0x28) = 0;
+        }
+        p++;
+    } while ((u32)p < (u32)D_800B0E5C);
+}
 
 INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A3534);
 
@@ -1949,7 +2019,75 @@ void func_800A9130(void) {
 
 INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A93B4);
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A96C8);
+void func_800A96C8(void) {
+    SubObj *p;
+    s32 *sc;
+    s32 *sc10;
+    gte_reg_t4(sum);
+    gte_reg_t5(sh);
+    gte_reg_t6(lz);
+    gte_reg_v0(v0);
+    s32 a1;
+    s32 d0;
+
+    sc = (s32 *)0x1F800000;
+    p = D_800F5F6C;
+    sc10 = (s32 *)0x1F800010;
+    do {
+        gte_use10(sc);
+        sc[0] = (p->v1.vx - p->v0.vx) >> 12;
+        sc[1] = (p->v1.vy - p->v0.vy) >> 12;
+        sc[2] = (p->v1.vz - p->v0.vz) >> 12;
+        p->a64 = func_800A99D4(sc);
+        v0 = sc[1];
+        d0 = sc[0];
+        gte_ctc2(0, d0);
+        gte_ctc2(2, v0);
+        v0 = sc[2];
+        gte_ctc2(4, v0);
+        v0 = (s32)&D_800B5F3C;
+        gte_ldlvl(v0);
+        gte_op1();
+        gte_stlvnl_10(sc);
+        if (func_800A99D4(sc10) == 0) {
+            v0 = (s32)D_800AD430;
+            gte_ldlvl(v0);
+            gte_op1();
+            gte_stlvnl_10(sc);
+            if (func_800A99D4(sc10) == 0) {
+                v0 = (s32)D_800AD410;
+                gte_ldlvl(v0);
+                gte_op1();
+                gte_stlvnl_10(sc);
+                func_800A99D4(sc10);
+            }
+        }
+        gte_ldlvl_xz(sc);
+        gte_sqr0();
+        gte_mfc2(25, sum);
+        gte_mfc2n(27, sh);
+        sum += sh;
+        gte_mtc2(30, sum);
+        gte_nop();
+        gte_nop();
+        gte_mfc2n(31, lz);
+        lz = (lz >> 1) << 1;
+        sh = (31 - lz) / 2;
+        if (lz == 0x20) {
+            sum = 0;
+        }
+        if (lz < 0x18) {
+            sum >>= 0x18 - lz;
+        } else {
+            sum <<= lz - 0x18;
+        }
+        a1 = (u16_800AD40C[sum] << sh) >> 12;
+        p->s4.vx = -func_800A9914(sc[1], a1);
+        p->s4.vy = -func_800A9914(sc[6], sc[4]);
+        p->s4.vz = 0;
+        p++;
+    } while ((u32)p < (u32)&D_800F786C);
+}
 
 INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A9914);
 
