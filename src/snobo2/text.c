@@ -1044,7 +1044,114 @@ INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800A2AE8);
 
 INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800A2EF0);
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800A32C8);
+static inline s32 SbStep2E(SbScratch_A32C8 *p) {
+    u16 old = p->f2E;
+    u16 dec;
+    gte_clob_v1();
+    dec = old - 1;
+    gte_clob_a0();
+    p->f2E = dec;
+    return (s16)old;
+}
+
+void func_800A32C8(s32 arg0, s32 arg1) {
+    SbScratch_A32C8 *p;
+    s16 var_t2;
+    s16 var_t4;
+    s16 idx;
+    u16 n;
+    u16 m;
+
+    p = (SbScratch_A32C8 *)0x1F800000;
+    p->f28 = 0;
+    p->f0 = ((u8)D_801053A4) & ((u8)D_80103984);
+    p->m84 = D_801069FC;
+    n = D_801069CC;
+    m = D_80106B04;
+    p->f2E = arg1;
+    p->f36 = 0;
+    var_t4 = n - arg0;
+    var_t2 = m;
+    p->f32 = var_t2;
+    p->f34 = n;
+    p->f39C = D_80105380;
+    p->f3A0 = D_8010538C;
+    p->f18 = D_80106A60;
+    p->f1C = D_80106A64;
+    p->f20 = D_80106A68;
+    var_t4 = var_t4;
+    if (var_t4 < 0) {
+        idx = D_80106AF8[3];
+        if (idx == 0xFF) {
+            var_t4 = 0;
+        } else {
+            var_t4 = var_t4 + ((SbQ_A32C8 *)D_800C824C)[idx].f0;
+            if (var_t4 < 0) {
+                var_t4 = 0;
+            }
+            var_t2 = idx;
+        }
+    }
+    p->f24 = var_t4;
+    p->f26 = var_t2;
+    p->f38 = &((SbQ_A32C8 *)D_800C824C)[var_t2];
+    p->f40 = p->f38->unk1C + (p->f24 * 12);
+    func_800A370C((SbObjM *)p);
+    func_800A4180((SbMesh *)p);
+    while (1) {
+        u16 c;
+        func_800A3AE4((SbMeshA3 *)p);
+        func_800A3674(p);
+        p->f3 = 0;
+        if (SbStep2E(p) > 0) {
+            gte_clob_v0();
+            do {
+                if (*(s16 *)p->f3C == 3) {
+                    p->f26 = p->f38->f4;
+                    p->f28 = p->f38->f5;
+                    p->f24 = 0;
+                    p->f38 = &((SbQ_A32C8 *)D_800C824C)[p->f26];
+                    p->f40 = (*(SbQ_A32C8 * volatile *)&p->f38)->unk1C;
+                    p->f30 = --p->f2E;
+                    p->f2 = 1;
+                } else {
+                    p->f24++;
+                    if (p->f24 >= p->f38->f0) {
+                        break;
+                    }
+                    p->f2 = 0;
+                    p->f40 += 0xC;
+                }
+                func_800A370C((SbObjM *)p);
+                if (p->f2 != 0) {
+                    func_800A39AC((SbMesh *)p, (s32 *)p->f268, (s32 *)p->f368, (s32 *)p->f168);
+                } else {
+                    func_800A39AC((SbMesh *)p, (s32 *)p->f244, (s32 *)p->f344, (s32 *)p->f14C);
+                }
+                func_800A3AE4((SbMeshA3 *)p);
+                func_800A3674(p);
+            } while (p->f2E-- > 0);
+        }
+        c = p->f28;
+        if (c == 0) {
+            break;
+        }
+        p->f26 = c;
+        p->f38 = &((SbQ_A32C8 *)D_800C824C)[*(volatile s16 *)&p->f26];
+        p->f28 = 0;
+        p->f24 = 0;
+        p->f40 = p->f38->unk1C;
+        p->f2E = p->f30;
+        func_800A370C((SbObjM *)p);
+        if (func_800A39AC((SbMesh *)p, (s32 *)((s32)p | 0x280), (s32 *)((s32)p | 0x380), (s32 *)((s32)p | 0x180)) != 0) {
+            break;
+        }
+    }
+    D_8010538C = p->f3A0;
+    func_800A4494((SbFxSrc *)p);
+    func_800A47D0(p);
+    func_800B3BEC(p);
+}
 
 void func_800A3674(void *arg0) {
     SbFF784 *p;
