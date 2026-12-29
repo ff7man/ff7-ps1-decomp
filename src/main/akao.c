@@ -3234,7 +3234,271 @@ void func_80030380(void) {
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/akao", func_800308D4);
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/akao", func_80030E7C);
+void func_80030E7C(AkaoChannel *ch, AkaoSong *song, s32 bit) {
+    u8 op;
+    u32 len_idx;
+    u32 freq;
+    u8 *entry;
+    u16 oct;
+    s16 c4;
+
+    while (1) {
+        op = *ch->addr++;
+        if (op < 0xA0) {
+            break;
+        }
+        D_80049828[op](ch, song, bit);
+        if (op == 0xA0) {
+            break;
+        }
+    }
+    if (op == 0xA0) {
+        return;
+    }
+
+    len_idx = func_800318BC((u8 *)ch);
+    c4 = ch->unkC4;
+    if (c4 != 0) {
+        u16 u = c4 << 8;
+        gte_copyn(u, u);
+        ch->unk56 = u + c4;
+    }
+    gte_use10(len_idx);
+    gte_use10(len_idx);
+    if ((ch->unk56 & 0xFF) != 0) {
+        if (len_idx >= 0x8F || (len_idx < 0x84 && !(ch->unk6E & 5))) {
+            ch->unk56 -= 0x200;
+        }
+    } else {
+        u16 val = D_80049C28[(u8)(op % 11)];
+        if ((u32)(len_idx - 0x84) >= 0xBU && !(ch->unk6E & 5)) {
+            val -= 0x200;
+        }
+        ch->unk56 = val;
+    }
+    ch->unkC2 = (u8)ch->unk56;
+
+    if (op >= 0x8F) {
+        ch->unk6C = 0;
+        M2C_SFIELD(ch, u16 *, 0xD6) = 0;
+        M2C_SFIELD(ch, u16 *, 0xD8) = 0;
+        ch->unk6E &= 0xFFFD;
+        return;
+    }
+
+    if (op < 0x84) {
+        op = op / 11;
+        if (ch->unk38 & 8) {
+            if (ch->unk54 == 0) {
+                song->unk8 |= bit;
+            } else {
+                D_80099FD0 |= bit;
+            }
+            entry = ch->start;
+            entry += (op % 12) * 5;
+            if (entry[0] != M2C_SFIELD(ch, u16 *, 0x58)) {
+                M2C_SFIELD(ch, u16 *, 0x58) = entry[0];
+                M2C_SFIELD(ch, s32 *, 0xE4) = *(s32 *)D_80075F28[entry[0]];
+                M2C_SFIELD(ch, s32 *, 0xE8) = D_80075F2C[entry[0] * 16];
+                M2C_SFIELD(ch, u16 *, 0xFA) = D_80075F30[entry[0] * 64];
+                M2C_SFIELD(ch, u16 *, 0xFC) = D_80075F31[entry[0] * 64];
+                M2C_SFIELD(ch, u16 *, 0xFE) = D_80075F32[entry[0] * 64];
+                M2C_SFIELD(ch, u16 *, 0x100) = D_80075F33[entry[0] * 64];
+                M2C_SFIELD(ch, s32 *, 0xEC) = D_80075F35[entry[0] * 64];
+                M2C_SFIELD(ch, s32 *, 0xF0) = D_80075F36[entry[0] * 64];
+                if (!(ch->unk38 & 0x200)) {
+                    M2C_SFIELD(ch, u16 *, 0x102) = D_80075F34[entry[0] * 64];
+                    M2C_SFIELD(ch, s32 *, 0xF4) = D_80075F37[entry[0] * 64];
+                    ch->unkE0 |= 0x1FF80;
+                } else {
+                    ch->unkE0 |= 0x1BB80;
+                }
+            }
+            {
+                u32 n = entry[1];
+                gte_reg_a0(off);
+                u32 r;
+                u32 *row;
+                gte_reg_v1(r4);
+                off = entry[0] << 6;
+                oct = (u8)(n / 12);
+                r = (u8)(n % 12);
+                gte_copyn(r, r);
+                {
+                    u8 *base = (u8 *)D_80075F38;
+                    r4 = r << 2;
+                    row = (u32 *)(off + base);
+                }
+                r4 += (u32)row;
+                freq = *(u32 *)r4;
+            }
+            if (oct >= 7) {
+                freq <<= (oct - 6);
+            } else if (oct < 6) {
+                freq >>= (6 - oct);
+            }
+            ch->unk44 = (entry[2] + (entry[3] << 8)) << 16;
+            ch->unk60 = entry[4] << 8;
+        } else {
+            op += M2C_SFIELD(ch, u16 *, 0x66) * 12;
+            if (ch->unk6C != 0 && M2C_SFIELD(ch, u16 *, 0x6A) != 0) {
+                u32 tmp = op + ch->unkCC;
+                op = M2C_SFIELD(ch, u8 *, 0x6A) + M2C_SFIELD(ch, u8 *, 0xD4);
+                M2C_SFIELD(ch, u16 *, 0x68) = ch->unk6C;
+                ch->unkD2 = (tmp - M2C_SFIELD(ch, u16 *, 0x6A)) - M2C_SFIELD(ch, u16 *, 0xD4);
+                M2C_SFIELD(ch, u16 *, 0xD0) = M2C_SFIELD(ch, u16 *, 0x6A) - (ch->unkCC - M2C_SFIELD(ch, u16 *, 0xD4));
+            } else {
+                M2C_SFIELD(ch, u16 *, 0xD0) = op;
+                op += (u8)ch->unkCC;
+            }
+            oct = op / 12;
+            op = op % 12;
+            if (!(ch->unk6E & 2)) {
+                if (ch->unk54 == 0) {
+                    u32 m = song->unk8 | bit;
+                    song->unk8 = m;
+                    if (ch->unk38 & 0x100) {
+                        u32 shift = M2C_SFIELD(ch, u16 *, 0x24);
+                        if (M2C_SFIELD(ch, u32 *, 0x24) >= 0x18) {
+                            shift -= 0x18;
+                        }
+                        song->unk8 = (1 << shift) | m;
+                    }
+                } else {
+                    D_80099FD0 |= bit;
+                }
+                ch->unk64 = 0;
+            }
+            {
+                u32 k = op;
+                u32 *row;
+                gte_hide(k);
+                row = ((u32 (*)[16])D_80075F38)[M2C_SFIELD(ch, u16 *, 0x58)];
+                freq = row[k];
+            }
+            if (oct >= 7) {
+                freq <<= (oct - 6);
+            } else if (oct < 6) {
+                freq >>= (6 - oct);
+            }
+        }
+
+        if (ch->unk54 == 0) {
+            song->unkC |= bit;
+        } else {
+            D_80099FD4 |= bit;
+        }
+        ch->unkE0 |= 0x13;
+        if ((s16)ch->unkCE != 0) {
+            if ((s16)ch->unkCE > 0) {
+                freq += (u32)(freq * (s16)ch->unkCE) >> 7;
+            } else {
+                freq += (u32)(freq * (s16)ch->unkCE) >> 8;
+            }
+            freq &= 0xFFFF;
+        }
+        M2C_SFIELD(ch, u32 *, 0x30) = freq;
+        if (ch->unk38 & 1) {
+            u16 u7e = ch->unk7E;
+            u32 lo = (u7e & 0x7F00) >> 8;
+            {
+                gte_reg_v0(prod);
+                u32 q7;
+                u16 i7a;
+                s32 tmp;
+                if (u7e & 0x8000) {
+                    prod = lo * freq;
+                } else {
+                    prod = lo * ((freq * 15) >> 8);
+                }
+                gte_hide(prod);
+                q7 = (u32)prod >> 7;
+                gte_clob_v0();
+                i7a = M2C_SFIELD(ch, u16 *, 0x7A);
+                M2C_SFIELD(ch, u16 *, 0x7C) = q7;
+                tmp = D_8004A5CC[i7a];
+                M2C_SFIELD(ch, u16 *, 0x74) = M2C_SFIELD(ch, u16 *, 0x72);
+                M2C_SFIELD(ch, u16 *, 0x78) = 1;
+                M2C_SFIELD(ch, s32 *, 0x18) = tmp;
+            }
+        }
+        if (ch->unk38 & 2) {
+            {
+                s32 tmp = D_8004A5CC[M2C_SFIELD(ch, u16 *, 0x8E)];
+                M2C_SFIELD(ch, u16 *, 0x88) = M2C_SFIELD(ch, u16 *, 0x86);
+                M2C_SFIELD(ch, u16 *, 0x8C) = 1;
+                M2C_SFIELD(ch, s32 *, 0x1C) = tmp;
+            }
+        }
+        if (ch->unk38 & 4) {
+            {
+                s32 tmp = D_8004A5CC[M2C_SFIELD(ch, u16 *, 0x9C)];
+                M2C_SFIELD(ch, u16 *, 0x9A) = 1;
+                M2C_SFIELD(ch, s32 *, 0x20) = tmp;
+            }
+        }
+        M2C_SFIELD(ch, u16 *, 0xD6) = 0;
+        M2C_SFIELD(ch, u16 *, 0xD8) = 0;
+        ch->unk34 = 0;
+    }
+    ch->unk6E = (ch->unk6E & 0xFFFD) | ((ch->unk6E & 1) << 1);
+    if ((s16)ch->unkD2 != 0) {
+        M2C_SFIELD(ch, u16 *, 0xD0) += (s16)ch->unkD2;
+        op = M2C_SFIELD(ch, u8 *, 0xD0) + (u8)ch->unkCC;
+        if (ch->unk54 == 0) {
+            {
+                u32 op0 = op;
+                u32 r;
+                u32 *row;
+                {
+                    gte_reg_v0(q);
+                    q = op0 / 12;
+                    gte_hide(q);
+                    r = (u8)(op0 - q * 12);
+                }
+                gte_hide(r);
+                row = ((u32 (*)[16])D_80075F38)[M2C_SFIELD(ch, u16 *, 0x58)];
+                freq = row[r];
+            }
+            if ((s16)ch->unkCE != 0) {
+                if ((s16)ch->unkCE > 0) {
+                    freq += (u32)(freq * (s16)ch->unkCE) >> 7;
+                } else {
+                    freq += (u32)(freq * (s16)ch->unkCE) >> 8;
+                }
+                freq &= 0xFFFF;
+            }
+            freq <<= 16;
+        } else {
+            {
+                u32 op0 = op;
+                u32 r;
+                u32 *row;
+                {
+                    gte_reg_v0(q);
+                    q = op0 / 12;
+                    gte_hide(q);
+                    r = (u8)(op0 - q * 12);
+                }
+                gte_hide(r);
+                row = ((u32 (*)[16])D_80075F38)[M2C_SFIELD(ch, u16 *, 0x58)];
+                freq = row[r] << 16;
+            }
+        }
+        op /= 12;
+        if (op >= 7) {
+            freq <<= (op - 6);
+        } else if (op < 6) {
+            freq >>= (6 - op);
+        }
+        gte_use(op);
+        ch->unk64 = M2C_SFIELD(ch, u16 *, 0x68);
+        M2C_SFIELD(ch, s32 *, 0x4C) = (s32)(freq - ((M2C_SFIELD(ch, u32 *, 0x30) << 16) + ch->unk34)) / (s32)ch->unk64;
+        ch->unkD2 = 0;
+    }
+    M2C_SFIELD(ch, u16 *, 0x6A) = M2C_SFIELD(ch, u16 *, 0xD0);
+    M2C_SFIELD(ch, u16 *, 0xD4) = ch->unkCC;
+}
 
 void func_80031820(AkaoChannel *ch, u16 arg1) {
     u8 *e;

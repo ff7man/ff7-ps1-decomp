@@ -2001,5 +2001,16 @@ extern u8 D_80062EB4;
 extern u8 D_80049470;
 extern u8 D_80049471;
 extern u8 D_80049472;
+void func_80030E7C(AkaoChannel *ch, AkaoSong *song, s32 bit);
+extern s32 D_80075F2C[];
+extern u8 D_80075F30[];
+extern u8 D_80075F31[];
+extern u8 D_80075F32[];
+extern u8 D_80075F33[];
+extern u8 D_80075F35[];
+extern u8 D_80075F36[];
+extern u8 D_80075F37[];
+extern void (*D_80049828[])(AkaoChannel *ch, AkaoSong *song, s32 bit);
+extern u16 D_80049C28[];
 
 #endif /* MAIN_DECLS_H */
