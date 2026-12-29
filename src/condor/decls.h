@@ -415,7 +415,7 @@ typedef struct { u8 pad00[0x22]; u8 b22; u8 b23; u8 pad24[7]; u8 b2B; u8 pad2C[0
 void func_800B0404(CondorEnt *arg0, CondorAct3 *e);
 void func_800BDA24(void);
 M2C_UNK func_800A0548(u8 *, s32);
-M2C_UNK func_800A115C(u8 *, s32);
+void func_800A115C(u8 *arg0, s32 arg1);
 s32 func_800A46E4(u8 *arg0);
 void func_800B0D50(void);
 void func_800B7EC0(s16 arg0, s16 arg1);
@@ -712,5 +712,12 @@ typedef struct { u16 x; u16 y; u16 z; u16 pad06; u16 px; u16 py; u16 pz; u16 pad
 extern u8 D_800C0990[];
 typedef struct { u16 w00; u8 b02; u8 b03; u8 b04; u8 b05; u16 w06; u16 w08; u16 w0A; u16 w0C; u16 w0E; u8 b10; u8 b11; u8 b12; u8 b13; u8 b14; u8 b15; u8 b16; u8 b17; u16 w18; u16 w1A; u16 w1C; u16 w1E; u8 b20; u8 b21; u8 b22; u8 b23; u16 w24; u16 w26; u16 w28; u8 b2A; u8 b2B; u8 b2C; u8 pad2D[0xB]; u16 w38; u8 pad3A[2]; u8 b3C; u8 b3D; u16 w3E; u8 b40; u8 b41; u8 b42; u8 b43; u8 pad44[4]; s16 h48; s16 h4A; u16 w4C; u16 w4E; s16 h50; s16 h52; u16 w54; u8 pad56[0xA]; u16 w60; u16 w62; u16 w64; u8 pad66[2]; s32 w68; s32 w6C; s32 w70; u8 pad74[4]; } CondorObj72C;
 s32 func_80042DA8(void);
+void func_8003A98C(CondorMat *);
+extern u16 D_8012C758;
+extern CondorMat *D_8012C75C;
+typedef struct { CondorTag *ot; s32 opz; u32 otz; } CondorScr;
+typedef struct { CondorTag tag; u8 pad04[4]; s32 xy0; u8 pad0C[4]; s32 xy1; u8 pad14[4]; s32 xy2; } CondorMdlPrim;
+typedef struct { CondorMdlPrim pr[2]; CondorSV v0; CondorSV v1; CondorSV v2; } CondorMdlTri;
+typedef struct { u8 n; u8 pad[3]; CondorMdlTri tri[52]; } CondorMdl;
 
 #endif /* CONDOR_DECLS_H */
