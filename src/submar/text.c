@@ -742,7 +742,102 @@ void func_800A44A4(void) {
 
 INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A4624);
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A4914);
+void func_800A4914(void) {
+    SubSel *e;
+    u8 *b;
+    u8 *pkt;
+    u8 *cur;
+    gte_reg_a0(st);
+    u32 v;
+    s32 flg;
+    u32 sxy;
+    s32 sx;
+    s32 sy;
+    s16 r;
+    s32 sz;
+    s32 x0, y0, x1, y1;
+
+    e = D_800B08EC;
+    b = D_801C5700;
+    pkt = b + D_800AD3B8 * 0x240;
+    cur = pkt;
+    do {
+        st = e->state;
+        if (st != 0) {
+            v = ((e->x >> 12) & 0xFFFF) | ((e->y >> 12) << 16);
+            gte_mtc2(0, v);
+            v = (e->z >> 12) & 0xFFFF;
+            gte_mtc2(1, v);
+            gte_rtps();
+            gte_nop();
+            switch ((u32)st) {
+            case 0x800:
+                v = 0xC0;
+                break;
+            case 0x400:
+                v = 0x8080;
+                break;
+            case 0x200:
+                v = 0x4040;
+                break;
+            case 0x100:
+                v = 0x8000;
+                break;
+            }
+            if (*(s32 *)e->pad44 <= 0) {
+                v = 0x00C00000;
+            }
+            v |= 0x4A000000;
+            *(u32 *)(cur + 0x04) = v;
+            *(u32 *)(cur + 0x1C) = v;
+            *(u32 *)(cur + 0x14) = 0x55555555;
+            *(u32 *)(cur + 0x2C) = 0x55555555;
+            gte_cfc2n(31, flg);
+            if (flg >= 0) {
+                gte_mfc2n(14, sxy);
+                sx = (s16)sxy;
+                sy = (s32)sxy >> 16;
+                r = e->f40 / 64;
+                if (r >= 8) {
+                    r = 7;
+                    gte_clob_a3();
+                }
+                if (r < 0) {
+                    r = 0;
+                    gte_clob_a1();
+                }
+                sz = D_800AD8F4[r];
+                *(u32 *)(cur + 0x00) = 0x05000000;
+                x0 = sx - sz;
+                y0 = sy - sz;
+                x1 = sx + sz;
+                y1 = sy + sz;
+                *(s16 *)(cur + 0x08) = x0;
+                *(s16 *)(cur + 0x0A) = y0;
+                *(s16 *)(cur + 0x0E) = y0;
+                *(s16 *)(cur + 0x0C) = x1;
+                *(s16 *)(cur + 0x10) = x1;
+                *(s16 *)(cur + 0x12) = y1;
+                *(u32 *)pkt = (*(u8 *)(pkt + 3) << 24) | (((u32)cur << 8) >> 8);
+                pkt = cur;
+                cur = pkt + 0x18;
+                *(s16 *)(pkt + 0x20) = x0;
+                *(s16 *)(pkt + 0x22) = y0;
+                *(s16 *)(pkt + 0x24) = x0;
+                *(s16 *)(pkt + 0x26) = y1;
+                *(s16 *)(pkt + 0x28) = x1;
+                *(s16 *)(pkt + 0x2A) = y1;
+                *(u32 *)(pkt + 0x18) = 0x05000000;
+                *(u32 *)pkt = (*(u8 *)(pkt + 3) << 24) | (((u32)cur << 8) >> 8);
+                pkt = cur;
+                cur = pkt + 0x18;
+                gte_use(sz);
+            }
+        }
+        e++;
+    } while ((u32)e < (u32)D_800B0E5C);
+    *(u32 *)pkt |= 0xFFFFFF;
+}
 
 void func_800A4B50(SubEnt *p) {
     u32 idx;

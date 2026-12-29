@@ -344,5 +344,8 @@ extern s32 D_800AD410[];
 s32 func_800A9914(s32, s32);
 void func_800A32C8(void);
 s32 func_800A3534(s32, s32);
+void func_800A4914(void);
+extern u16 D_800AD8F4[];
+extern u8 D_801C5700[];
 
 #endif /* SUBMAR_DECLS_H */
