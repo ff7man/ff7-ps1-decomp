@@ -1379,7 +1379,102 @@ void func_801B52A0(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut0/nonmatchings/text", func_801B53C0);
+void func_801B53C0(void)
+{
+  s32 i;
+  s32 j;
+  s32 k;
+  s32 r;
+  s32 v_end;
+  u8 u0;
+  u8 u1;
+  u16 a1;
+  u16 a0;
+  s32 *p;
+  u8 *q;
+  D_801FD928 = ((s32) D_801FD154) + 0x3E80;
+  for (i = 0; i < 0x20; i++)
+  {
+    r = i * 4;
+    v_end = r + 4;
+    if (v_end >= 0x80)
+    {
+      v_end = 0x7F;
+    }
+    for (j = 0; j < 0x10; j++)
+    {
+      s32 r0, cur_row, c0, b;
+      r0 = 0x1080 + (i * 0x780);
+      cur_row = i * 0x80;
+      c0 = 0x80 + (i * 0x80);
+      b = D_801FD928;
+      p = (s32 *)((r0 + b) + (j * 0x78));
+      p[0] = (cur_row + D_801FD928) + (j * 8);
+      p[1] = (cur_row + b) + (((j + 1) % 16) * 8);
+      p[2] = (c0 + b) + (j * 8);
+      p[3] = (c0 + b) + (((j + 1) % 16) * 8);
+      if (j < 8)
+      {
+        gte_clob_a0();
+        gte_use10(b);
+        a1 = j;
+        a0 = j + 1;
+      }
+      else
+      {
+        a1 = 16 - j;
+        a0 = a1 - 1;
+        gte_clob_v1();
+      }
+      gte_use10(a0);
+      u0 = (a1 * 0xFF) / 8;
+      u1 = (a0 * 0xFF) / 8;
+      for (k = 0; k < 2; k++)
+      {
+        q = ((u8 *) p) + (k * 0x34);
+        *((s32 *) (q + 0x10)) = 0x0C000000;
+        *((s32 *) (q + 0x14)) = 0x3C808080;
+        *((s32 *) (q + 0x20)) = 0x3C808080;
+        *((s32 *) (q + 0x2C)) = 0x3C808080;
+        *((s32 *) (q + 0x38)) = 0x3C808080;
+        gte_use(u0);
+        gte_use(u0);
+        gte_use10(u1);
+        q[0x1C] = u0;
+        q[0x1D] = i * 8;
+        q[0x28] = u1;
+        q[0x29] = i * 8;
+        q[0x34] = u0;
+        q[0x35] = v_end * 2;
+        q[0x40] = u1;
+        q[0x41] = v_end * 2;
+        *((s16 *) (q + 0x2A)) = 0xAE;
+        *((s16 *) (q + 0x1E)) = 0x3FB0;
+      }
+    }
+  }
+
+  for (i = 0; i < 0x21; i++)
+  {
+    if (i < 0x20)
+    {
+      r = i << 8;
+    }
+    else
+    {
+      r = 0x1FC0;
+    }
+    for (j = 0; j < 0x10; j++)
+    {
+      ((Vh0Big *) D_801FD928)->row[i].e[j].vx = (r * func_80039A74(j << 8)) >> 12;
+      ((Vh0Big *) D_801FD928)->row[i].e[j].vy = 0;
+      ((Vh0Big *) D_801FD928)->row[i].e[j].vz = ((-r) * func_80039B40(j << 8)) >> 12;
+    }
+
+    ((Vh0Big *) D_801FD928)->a[i] = 0;
+    ((Vh0Big *) D_801FD928)->b[i] = 0;
+  }
+}
 
 void func_801B563C(void) {
     s32 i;
