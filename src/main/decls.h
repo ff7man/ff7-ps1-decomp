@@ -2031,5 +2031,6 @@ extern s32 D_80062DC0;
 extern s32 D_80062DC4;
 extern s32 D_80062F9C;
 extern s32 D_80062FF0;
+typedef struct { s32 w00; s16 h04; s16 h06; u16 w08; u16 w0A; u16 w0C; u16 w0E; s16 h10; u16 w12; s16 h14; s16 h16; s8 b18; u8 b19; u8 b1A; u8 b1B; u8 b1C; u8 b1D; u8 pad1E[2]; s32 w20; s16 h24; s16 h26; s16 h28; s16 h2A; s16 h2C; u8 pad2E[2]; } WinEntry;
 
 #endif /* MAIN_DECLS_H */
