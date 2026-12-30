@@ -16,6 +16,11 @@ s32 func_800484A8(void);
 s32 func_8004656C(s32 tp, s32 abr, s32 x, s32 y);
 M2C_UNK func_80042DC8();
 void func_80048498(void *, s32, s32);
+s32 func_80048998(s32 arg0);
+void func_80042AF0(void);
+void func_80042B00(void);
+void func_80042BA0(s32);
+void func_800489F0(s32 arg0);
 
 s32 func_8004602C(s32 arg0) {
     D_80062D14 = ((s32 (*)(s32)) func_8003D23C)(0);
@@ -954,9 +959,27 @@ void func_800487F0(MainTag *arg0, u32 arg1) {
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/lib5", func_80048968);
 
+INCLUDE_ASM("../asm/us/main/nonmatchings/lib5", func_80048978);
+
+INCLUDE_ASM("../asm/us/main/nonmatchings/lib5", func_80048988);
+
+s32 func_80048998(s32 arg0) {
+    func_800489E0(arg0);
+    return func_800489D0(arg0, 0x3F, 0);
+}
+
 INCLUDE_ASM("../asm/us/main/nonmatchings/lib5", func_800489D0);
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/lib5", func_800489E0);
+
+void func_800489F0(s32 arg0) {
+    func_80042BA0(0);
+    func_80042AF0();
+    func_80048AAC(arg0);
+    func_80048B34();
+    func_80048BEC();
+    func_80042B00();
+}
 
 void func_80048A44(void) {
     func_80042AF0();

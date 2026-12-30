@@ -27,6 +27,7 @@ void func_80046530(u8 *arg0, s32 arg1, s32 arg2);
 void func_8003D0C0(void);
 void func_8004655C(u32 arg0);
 s32 func_8004602C(s32 arg0);
+void *func_800444AC(void *arg0);
 
 INCLUDE_RODATA("../asm/us/main/nonmatchings/lib4", D_80010C98);
 
@@ -264,7 +265,82 @@ s32 func_80044474(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib4", func_800444AC);
+static inline s32 dr_disp(Rect16 *r) {
+    if ((u8)(D_80062C00 - 1) < 2) {
+        return 0x05000000 | (((r->y & 0xFFF) << 12) | (func_80045024(r) & 0xFFF));
+    } else {
+        return 0x05000000 | (((r->y & 0x3FF) << 10) | (r->x & 0x3FF));
+    }
+}
+
+void *func_800444AC(void *arg0) {
+    DispEnv *env = arg0;
+    s32 h0, h1, v0, v1, mode, small, dh;
+
+    mode = 0x08000000;
+    if (*(volatile u8 *)&D_80062C02 >= 2) {
+        D_80062BFC("PutDispEnv(%08x)...\n", env);
+    }
+
+    M2C_FIELD(D_80062BF8, void (**)(s32), 0x10)(dr_disp(&env->disp));
+
+    if (D_80062C74 != *(s32 *)&env->screen.x || D_80062C78 != *(s32 *)&env->screen.w) {
+        env->pad0 = func_80043928();
+        h0 = env->screen.x * 10 + 0x260;
+        v0 = env->screen.y + (env->pad0 ? 0x13 : 0x10);
+        h1 = h0 + (env->screen.w ? env->screen.w * 10 : 0xA00);
+        v1 = v0 + (env->screen.h ? env->screen.h : 0xF0);
+
+        h0 = h0 < 0x1F4 ? 0x1F4 : (h0 > 0xCDA ? 0xCDA : h0);
+        h1 = h1 < h0 + 0x50 ? h0 + 0x50 : (h1 > 0xCDA ? 0xCDA : h1);
+        v0 = v0 < 0 ? 0 : (v0 > (env->pad0 ? 0x136 : 0xFE) ? (env->pad0 ? 0x136 : 0xFE) : v0);
+        v1 = v1 < v0 + 1 ? v0 + 1 : (v1 > (env->pad0 ? 0x138 : 0x100) ? (env->pad0 ? 0x138 : 0x100) : v1);
+
+        M2C_FIELD(D_80062BF8, void (**)(s32), 0x10)(0x06000000 | ((h1 & 0xFFF) << 12) | (h0 & 0xFFF));
+        M2C_FIELD(D_80062BF8, void (**)(s32), 0x10)(0x07000000 | ((v1 & 0x3FF) << 10) | (v0 & 0x3FF));
+    }
+
+    if (D_80062C7C != *(s32 *)&env->isinter || *(s32 *)D_80062C6C != *(s32 *)&env->disp.x || D_80062C70 != *(s32 *)&env->disp.w) {
+        env->pad0 = func_80043928();
+        if (env->pad0 == 1) {
+            mode |= 0x08;
+        }
+        if (env->isrgb24) {
+            mode |= 0x10;
+        }
+        if (env->isinter) {
+            mode |= 0x20;
+        }
+        if (*(volatile u8 *)&D_80062C03) {
+            mode |= 0x80;
+        }
+
+        if (env->disp.w <= 280) {
+            mode |= 0;
+        } else if (env->disp.w <= 352) {
+            mode |= 0x01;
+        } else if (env->disp.w <= 400) {
+            mode |= 0x40;
+        } else if (env->disp.w <= 560) {
+            mode |= 0x02;
+        } else {
+            mode |= 0x03;
+        }
+
+        small = env->pad0;
+        dh = env->disp.h;
+        if (small ? dh <= 288 : dh <= 256) {
+            mode |= 0;
+        } else {
+            mode |= 0x24;
+        }
+
+        M2C_FIELD(D_80062BF8, void (**)(s32), 0x10)(mode);
+    }
+
+    func_80042D98((u8 *)D_80062C6C, env, 0x14);
+    return env;
+}
 
 s32 func_800448D0(s32 arg0) {
     func_80042D98(arg0, D_80062C6C, 0x14);

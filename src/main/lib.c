@@ -255,7 +255,74 @@ void func_8003695C(s32 arg0, s32 arg1, s32 arg2) {
     *D_8004AB00 = 0x01000200;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_80036A18);
+s32 func_80036A18(s32 arg0, ...) {
+    char *ap;
+    u32 i;
+    u16 t;
+    u32 val;
+    s32 ctrl;
+
+    ap = (char *)&arg0 + 4;
+    switch (arg0) {
+    case 2:
+        val = *(u32 *)ap;
+        D_8004AAF4[0xD3] = (*(u16 *)&D_8004AB0C) = val >> D_8004AB1C;
+        break;
+    case 1:
+        D_8004AB44 = 0;
+        i = 0;
+        while (D_8004AAF4[0xD3] != (*(u16 *)&D_8004AB0C)) {
+            if (++i > 0xF00) {
+                return -2;
+            }
+        }
+        t = D_8004AAF4[0xD5];
+        t = (t & 0xFFCF) | 0x20;
+        D_8004AAF4[0xD5] = t;
+        break;
+    case 0:
+        D_8004AB44 = 1;
+        i = 0;
+        while (D_8004AAF4[0xD3] != (*(u16 *)&D_8004AB0C)) {
+            if (++i > 0xF00) {
+                return -2;
+            }
+        }
+        t = D_8004AAF4[0xD5];
+        t |= 0x30;
+        D_8004AAF4[0xD5] = t;
+        break;
+    case 3:
+        t = (D_8004AB44 == 1) ? 0x30 : 0x20;
+        i = 0;
+        while ((D_8004AAF4[0xD5] & 0x30) != t) {
+            if (++i > 0xF00) {
+                return -2;
+            }
+        }
+        if (D_8004AB44 == 1) {
+            func_80036F4C();
+        } else {
+            func_80036F20();
+        }
+        val = *(u32 *)(ap += 4, ap - 4);
+        D_8004AB48 = val;
+        val = *(u32 *)ap;
+        D_8004AB4C = (val / 0x40) + ((val % 0x40) ? 1 : 0);
+        *D_8004AAF8 = D_8004AB48;
+        *D_8004AAFC = (D_8004AB4C << 16) | 0x10;
+        if (D_8004AB44 == 1) {
+            ctrl = 0x01000200;
+        } else {
+            ctrl = 0x01000201;
+        }
+        *D_8004AB00 = ctrl;
+        break;
+    default:
+        return 0;
+    }
+    return 0;
+}
 
 s32 func_80036CA8(s32 arg0, s32 arg1) {
     if (D_8004AB10 == 0) {
@@ -819,7 +886,175 @@ s32 func_80037D90(u32 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_80037E1C);
+static inline void psyq_rev_copy(u8 *dst, u8 *src) {
+    s32 i;
+    for (i = sizeof(PsyqSpuRevParam) - 1; i != -1; i--) {
+        *dst++ = *src++;
+    }
+}
+
+s32 func_80037E1C(void *arg0) {
+    PsyqSpuReverbAttr *attr = arg0;
+    u32 mode;
+    s32 rev_on;
+    s32 set_mode;
+    s32 set_delay;
+    s32 set_feedback;
+    s32 clear_mode;
+    s32 all;
+    PsyqSpuRevParam entry;
+    u32 mask;
+    u16 t;
+
+    rev_on = 0;
+    set_mode = 0;
+    set_delay = 0;
+    clear_mode = 0;
+    mask = attr->mask;
+    set_feedback = 0;
+    all = (mask == 0);
+    entry.mask = 0;
+
+    if (all || (mask & 1)) {
+        mode = attr->mode;
+        if (mode & 0x100) {
+            mode &= ~0x100;
+            clear_mode = 1;
+        }
+        if (mode >= 10) {
+            return -1;
+        }
+        if (func_80037D90((&D_8004AB5C)[mode]) != 0) {
+            return -1;
+        }
+        set_mode = 1;
+        D_8004A6A4 = mode;
+        {
+            s32 idx;
+            idx = D_8004A6A4;
+            D_8004A69C = (&D_8004AB5C)[idx];
+            psyq_rev_copy((u8 *)&entry, (u8 *)&D_8004ABAC[idx]);
+        }
+        switch (D_8004A6A4) {
+        case 7:
+            D_8004A6B0 = 0x7F;
+            D_8004A6AC = 0x7F;
+            break;
+        case 8:
+            D_8004A6B0 = 0;
+            D_8004A6AC = 0x7F;
+            break;
+        default:
+            D_8004A6B0 = 0;
+            D_8004A6AC = 0;
+            break;
+        }
+    }
+
+    if (all || (mask & 8)) {
+        s32 m;
+
+        m = D_8004A6A4;
+        if (m < 9) {
+            if (m >= 7) {
+                s32 delay;
+                s32 d;
+
+                set_delay = 1;
+                if (set_mode == 0) {
+                    psyq_rev_copy((u8 *)&entry, (u8 *)&D_8004ABAC[D_8004A6A4]);
+                    entry.mask = 0x0C011C00;
+                }
+                delay = attr->delay;
+                D_8004A6AC = delay;
+                entry.mLSAME = ((delay * 0x2000) / 127) - entry.dAPF1;
+                d = (delay * 0x1000) / 127;
+                entry.mRSAME = d - entry.dAPF2;
+                entry.mLCOMB1 = d + entry.mRCOMB1;
+                entry.dLSAME = d + entry.dRSAME;
+                entry.mLAPF1 = d + entry.mLAPF2;
+                entry.mRAPF1 = d + entry.mRAPF2;
+            } else {
+                D_8004A6AC = 0;
+            }
+        } else {
+            D_8004A6AC = 0;
+        }
+    }
+
+    if (all || (mask & 0x10)) {
+        s32 m;
+
+        m = D_8004A6A4;
+        if (m < 9) {
+            if (m >= 7) {
+                s32 fb;
+
+                set_feedback = 1;
+                if (set_mode == 0) {
+                    if (set_delay == 0) {
+                        psyq_rev_copy((u8 *)&entry, (u8 *)&D_8004ABAC[D_8004A6A4]);
+                        entry.mask = 0x80;
+                    } else {
+                        entry.mask |= 0x80;
+                    }
+                }
+                fb = attr->feedback;
+                D_8004A6B0 = fb;
+                entry.vWALL = (fb * 0x8100) / 127;
+            } else {
+                D_8004A6B0 = 0;
+            }
+        } else {
+            D_8004A6B0 = 0;
+        }
+    }
+
+    if (set_mode != 0) {
+        rev_on = (D_8004AAF4[0xD5] >> 7) & 1;
+        if (rev_on != 0) {
+            t = D_8004AAF4[0xD5];
+            t &= 0xFF7F;
+            D_8004AAF4[0xD5] = t;
+        }
+        goto zero_depth;
+    } else {
+        if (all || (mask & 2)) {
+            D_8004AAF4[0xC2] = attr->depth.left;
+            D_8004A6A8 = attr->depth.left;
+        }
+        if (all || (mask & 4)) {
+            D_8004AAF4[0xC3] = attr->depth.right;
+            D_8004A6AA = attr->depth.right;
+        }
+        goto skip_zero_depth;
+    }
+zero_depth:
+    D_8004AAF4[0xC2] = 0;
+    D_8004AAF4[0xC3] = 0;
+    D_8004A6A8 = 0;
+    D_8004A6AA = 0;
+skip_zero_depth:
+
+    if (set_mode != 0 || set_delay != 0 || set_feedback != 0) {
+        func_8003832C(&entry);
+    }
+
+    if (clear_mode != 0) {
+        func_800388E8(D_8004A6A4);
+    }
+
+    if (set_mode != 0) {
+        func_80036D98(0xD1, D_8004A69C, 0);
+        if (rev_on != 0) {
+            t = D_8004AAF4[0xD5];
+            t |= 0x80;
+            D_8004AAF4[0xD5] = t;
+        }
+    }
+
+    return 0;
+}
 
 void func_8003832C(void *arg0) {
     s32 temp_a1;
