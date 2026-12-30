@@ -2050,8 +2050,6 @@ typedef struct { u32 mask; u16 dAPF1; u16 dAPF2; s16 vIIR; s16 vCOMB1; s16 vCOMB
 extern PsyqSpuRevParam D_8004ABAC[10];
 typedef struct { u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u8 sign; u8 pad[2]; s32 w; s32 p; } FmtState;
 extern FmtState D_80062BA8;
-extern u8 D_80010BBC[];
-extern u8 D_80010BD0[];
 s32 func_80043634(u8 *arg0);
 u8 *func_80043644(u8 *arg0, s32 arg1, s32 arg2);
 extern s32 D_8004AB48;

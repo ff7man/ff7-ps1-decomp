@@ -63,10 +63,6 @@ INCLUDE_ASM("../asm/us/main/nonmatchings/lib3c", func_80042D98);
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/lib3c", func_80042DC8);
 
-INCLUDE_RODATA("../asm/us/main/nonmatchings/lib3c", D_80010BBC);
-
-INCLUDE_RODATA("../asm/us/main/nonmatchings/lib3c", D_80010BD0);
-
 s32 func_80042DD8(char *arg0, char *arg1, ...) {
     u8 tmp[0x200];
     FmtState st;
@@ -222,10 +218,10 @@ s32 func_80042DD8(char *arg0, char *arg1, ...) {
             st.f4 = 1;
             st.f6 = 1;
         case 'X':
-            tbl = D_80010BBC;
+            tbl = (u8 *)"0123456789ABCDEF";
             goto hex_conv;
         case 'x':
-            tbl = D_80010BD0;
+            tbl = (u8 *)"0123456789abcdef";
         hex_conv:
             uv = st.f6 ? *ap++ : *ap++;
             if (st.f5) {
